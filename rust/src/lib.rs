@@ -1,5 +1,5 @@
 //! Official Rust client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders,
-//! invoices and settlement for cloud spend.
+//! invoices and settlement for any supplier.
 //!
 //! ```no_run
 //! # async fn run() -> Result<(), Box<dyn std::error::Error>> {

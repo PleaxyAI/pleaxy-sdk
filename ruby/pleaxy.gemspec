@@ -23,7 +23,7 @@ Gem::Specification.new do |s|
   s.email       = ["support@pleaxy.ai"]
   s.homepage    = "https://pleaxy.ai/sdks"
   s.summary     = "Official Ruby client for the Pleaxy API"
-  s.description = "Purchase orders, invoices and settlement for cloud spend: the official Ruby client for the Pleaxy API."
+  s.description = "Purchase orders, invoices and settlement for any supplier: the official Ruby client for the Pleaxy API."
   s.license     = "MIT"
   s.required_ruby_version = ">= 3.0"
   s.metadata    = {

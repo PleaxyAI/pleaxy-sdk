@@ -1,6 +1,6 @@
 # Pleaxy Rust SDK
 
-The official Rust client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for cloud spend.
+The official Rust client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for any supplier.
 
 ```bash
 cargo add pleaxy
@@ -11,7 +11,7 @@ Async, on `reqwest` with rustls. Rust 1.88+.
 ## Quickstart
 
 ```rust
-use pleaxy::models::{create_purchase_order_input, line_item_input, CreatePurchaseOrderInput, LineItemInput};
+use pleaxy::models::{line_item_input, CreatePurchaseOrderInput, LineItemInput};
 
 let client = pleaxy::Client::builder()
     .api_key(std::env::var("PLEAXY_API_KEY")?)            // <keyId>.<secret>, minted by a workspace administrator
@@ -19,21 +19,21 @@ let client = pleaxy::Client::builder()
     .build()?;
 
 let mut line = LineItemInput::new(
-    line_item_input::ScopeType::Sku,
-    "EC2 m5.large".into(),
+    line_item_input::ScopeType::Custom,
+    "Hot-rolled steel plate, 10 mm".into(),
     line_item_input::RuleType::Quantity,
-    "hr".into(),
-    0.096,     // unit price
-    5000.0,    // quantity
+    "t".into(),
+    920.0,     // unit price
+    20.0,      // quantity
     0.0,       // not-to-exceed amount
     "2026-01-01".into(),
     "2026-12-31".into(),
 );
-line.scope_id = Some(Some("AWS-EC2-M5LG".into()));
+line.line_type = Some(line_item_input::LineType::Goods);
 line.payment_terms = Some("Net 30".into());
 
-let mut input = CreatePurchaseOrderInput::new("Amazon Web Services".into(), vec![line]);
-input.provider = Some(create_purchase_order_input::Provider::Aws);
+let mut input = CreatePurchaseOrderInput::new("Northgate Steel".into(), vec![line]);
+input.supplier_contact_email = Some("orders@northgate-steel.example".into());
 
 let po = client.purchase_orders().create_purchase_order(input).await?;
 println!("{}", po.id);

@@ -1,6 +1,6 @@
 # Pleaxy Java SDK
 
-The official Java client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for cloud spend.
+The official Java client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for any supplier.
 
 ```xml
 <dependency>
@@ -26,16 +26,16 @@ PleaxyClient client = PleaxyClient.builder()
     .build();
 
 PurchaseOrder po = client.purchaseOrders().createPurchaseOrder(new CreatePurchaseOrderInput()
-    .supplier("Amazon Web Services")
-    .provider(CreatePurchaseOrderInput.ProviderEnum.AWS)
+    .supplier("Northgate Steel")
+    .supplierContactEmail("orders@northgate-steel.example")
     .lineItems(List.of(new LineItemInput()
-        .scopeType(LineItemInput.ScopeTypeEnum.SKU)
-        .scopeId("AWS-EC2-M5LG")
-        .name("EC2 m5.large")
+        .scopeType(LineItemInput.ScopeTypeEnum.CUSTOM)
+        .name("Hot-rolled steel plate, 10 mm")
         .ruleType(LineItemInput.RuleTypeEnum.QUANTITY)
-        .unit("hr")
-        .unitPrice(0.096)
-        .qty(5000.0)
+        .lineType(LineItemInput.LineTypeEnum.GOODS)
+        .unit("t")
+        .unitPrice(920.0)
+        .qty(20.0)
         .nteAmount(0.0)
         .paymentTerms("Net 30")
         .validFrom("2026-01-01")

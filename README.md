@@ -1,6 +1,6 @@
 # Pleaxy SDKs
 
-Official clients for the [Pleaxy API](https://pleaxy.ai/api-reference) - purchase orders, invoices and settlement for cloud spend - generated from the same OpenAPI document as the API Reference.
+Official clients for the [Pleaxy API](https://pleaxy.ai/api-reference) - purchase orders, invoices and settlement for any supplier - generated from the same OpenAPI document as the API Reference.
 
 | Language | Package | Install | |
 |---|---|---|---|

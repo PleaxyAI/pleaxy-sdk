@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pleaxy"
 version = "0.3.0"
-description = "Official Python client for the Pleaxy API: purchase orders, invoices and settlement for cloud spend."
+description = "Official Python client for the Pleaxy API: purchase orders, invoices and settlement for any supplier."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"

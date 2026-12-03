@@ -14,7 +14,7 @@ additionalProperties:
   gemLicense: MIT
   gemHomepage: https://pleaxy.ai/sdks
   gemSummary: Official Ruby client for the Pleaxy API
-  gemDescription: "Purchase orders, invoices and settlement for cloud spend: the official Ruby client for the Pleaxy API."
+  gemDescription: "Purchase orders, invoices and settlement for any supplier: the official Ruby client for the Pleaxy API."
   gemAuthor: Pleaxy
   gemAuthorEmail: support@pleaxy.ai
   gemRequiredRubyVersion: ">= 3.0"

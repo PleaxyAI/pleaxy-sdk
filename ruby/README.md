@@ -1,6 +1,6 @@
 # Pleaxy Ruby SDK
 
-The official Ruby client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for cloud spend.
+The official Ruby client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for any supplier.
 
 ```bash
 gem install pleaxy
@@ -20,17 +20,17 @@ client = Pleaxy::Client.new(
 
 po = client.purchase_orders.create_purchase_order(
   Pleaxy::CreatePurchaseOrderInput.new(
-    supplier: 'Amazon Web Services',
-    provider: 'aws',
+    supplier: 'Northgate Steel',
+    supplier_contact_email: 'orders@northgate-steel.example',
     line_items: [
       Pleaxy::LineItemInput.new(
-        scope_type: 'sku',
-        scope_id: 'AWS-EC2-M5LG',
-        name: 'EC2 m5.large',
+        scope_type: 'custom',
+        name: 'Hot-rolled steel plate, 10 mm',
         rule_type: 'quantity',
-        unit: 'hr',
-        unit_price: 0.096,
-        qty: 5000,
+        line_type: 'goods',
+        unit: 't',
+        unit_price: 920,
+        qty: 20,
         nte_amount: 0,
         payment_terms: 'Net 30',
         valid_from: '2026-01-01',

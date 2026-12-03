@@ -21,17 +21,17 @@ func main() {
 	}
 
 	po, err := client.CreatePurchaseOrder(context.Background(), pleaxy.CreatePurchaseOrderInput{
-		Supplier: "Amazon Web Services",
-		Provider: pleaxy.Ptr(pleaxy.CreatePurchaseOrderInputProviderAws),
+		Supplier:             "Northgate Steel",
+		SupplierContactEmail: pleaxy.Ptr("orders@northgate-steel.example"),
 		LineItems: []pleaxy.LineItemInput{
 			{
-				ScopeType:    pleaxy.LineItemInputScopeTypeSku,
-				ScopeId:      pleaxy.Ptr("AWS-EC2-M5LG"),
-				Name:         "EC2 m5.large",
+				ScopeType:    pleaxy.LineItemInputScopeTypeCustom,
+				Name:         "Hot-rolled steel plate, 10 mm",
 				RuleType:     pleaxy.LineItemInputRuleTypeQuantity,
-				Unit:         "hr",
-				UnitPrice:    0.096,
-				Qty:          5000,
+				LineType:     pleaxy.Ptr(pleaxy.LineItemInputLineTypeGoods),
+				Unit:         "t",
+				UnitPrice:    920,
+				Qty:          20,
 				NteAmount:    0,
 				PaymentTerms: pleaxy.Ptr("Net 30"),
 				ValidFrom:    "2026-01-01",

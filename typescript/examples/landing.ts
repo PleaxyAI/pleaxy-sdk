@@ -10,17 +10,17 @@ declare const invoiceId: string;
 
 // Create a purchase order
 const po = await pleaxy.purchaseOrders.createPurchaseOrder({
-  supplier: "Amazon Web Services",
-  provider: "aws",
+  supplier: "Northgate Steel",
+  supplierContactEmail: "orders@northgate-steel.example",
   lineItems: [
     {
-      scopeType: "sku",
-      scopeId: "AWS-EC2-M5LG",
-      name: "EC2 m5.large",
+      scopeType: "custom",
+      name: "Hot-rolled steel plate, 10 mm",
       ruleType: "quantity",
-      unit: "hr",
-      unitPrice: 0.096,
-      qty: 5_000,
+      lineType: "goods",
+      unit: "t",
+      unitPrice: 920,
+      qty: 20,
       nteAmount: 0,
       paymentTerms: "Net 30",
       validFrom: "2026-01-01",

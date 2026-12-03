@@ -1,7 +1,5 @@
 //! The quickstart on pleaxy.ai/sdks. Built in CI (cargo build --examples), so it can't drift from the SDK.
-use pleaxy::models::{
-    create_purchase_order_input, line_item_input, CreatePurchaseOrderInput, LineItemInput,
-};
+use pleaxy::models::{line_item_input, CreatePurchaseOrderInput, LineItemInput};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -11,21 +9,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .build()?;
 
     let mut line = LineItemInput::new(
-        line_item_input::ScopeType::Sku,
-        "EC2 m5.large".into(),
+        line_item_input::ScopeType::Custom,
+        "Hot-rolled steel plate, 10 mm".into(),
         line_item_input::RuleType::Quantity,
-        "hr".into(),
-        0.096,
-        5000.0,
+        "t".into(),
+        920.0,
+        20.0,
         0.0,
         "2026-01-01".into(),
         "2026-12-31".into(),
     );
-    line.scope_id = Some(Some("AWS-EC2-M5LG".into()));
+    line.line_type = Some(line_item_input::LineType::Goods);
     line.payment_terms = Some("Net 30".into());
 
-    let mut input = CreatePurchaseOrderInput::new("Amazon Web Services".into(), vec![line]);
-    input.provider = Some(create_purchase_order_input::Provider::Aws);
+    let mut input = CreatePurchaseOrderInput::new("Northgate Steel".into(), vec![line]);
+    input.supplier_contact_email = Some("orders@northgate-steel.example".into());
 
     match client.purchase_orders().create_purchase_order(input).await {
         Ok(po) => println!("{} {:?}", po.id, po.status),

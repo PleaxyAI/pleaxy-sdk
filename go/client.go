@@ -1,5 +1,5 @@
 // Package pleaxy is the official Go client for the Pleaxy API: purchase orders,
-// invoices and settlement for cloud spend.
+// invoices and settlement for any supplier.
 //
 //	client, err := pleaxy.NewClient(pleaxy.Config{
 //		APIKey:      os.Getenv("PLEAXY_API_KEY"),

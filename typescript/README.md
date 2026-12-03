@@ -1,6 +1,6 @@
 # Pleaxy TypeScript SDK
 
-The official TypeScript/JavaScript client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for cloud spend.
+The official TypeScript/JavaScript client for the [Pleaxy API](https://pleaxy.ai/api-reference): purchase orders, invoices and settlement for any supplier.
 
 ```bash
 npm install @pleaxy/sdk
@@ -19,17 +19,17 @@ const pleaxy = new Pleaxy({
 });
 
 const po = await pleaxy.purchaseOrders.createPurchaseOrder({
-  supplier: "Amazon Web Services",
-  provider: "aws",
+  supplier: "Northgate Steel",
+  supplierContactEmail: "orders@northgate-steel.example",
   lineItems: [
     {
-      scopeType: "sku",
-      scopeId: "AWS-EC2-M5LG",
-      name: "EC2 m5.large",
+      scopeType: "custom",
+      name: "Hot-rolled steel plate, 10 mm",
       ruleType: "quantity",
-      unit: "hr",
-      unitPrice: 0.096,
-      qty: 5_000,
+      lineType: "goods",
+      unit: "t",
+      unitPrice: 920,
+      qty: 20,
       nteAmount: 0,
       paymentTerms: "Net 30",
       validFrom: "2026-01-01",
