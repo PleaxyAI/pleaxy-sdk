@@ -20,7 +20,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	po, err := client.CreatePurchaseOrder(context.Background(), pleaxy.CreatePurchaseOrderInput{
+	po, err := client.CreatePurchaseOrder(context.Background(), nil, pleaxy.CreatePurchaseOrderInput{
 		Supplier:             "Northgate Steel",
 		SupplierContactEmail: pleaxy.Ptr("orders@northgate-steel.example"),
 		LineItems: []pleaxy.LineItemInput{

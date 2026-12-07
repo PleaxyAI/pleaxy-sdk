@@ -15,8 +15,11 @@ def _get_kwargs(
     *,
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Dict[str, Any]:
     headers: Dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     params: Dict[str, Any] = {}
 
@@ -71,12 +74,14 @@ def sync_detailed(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[DocumentCommentView]:
     """[Both] Comment on a purchase order - as AddInvoiceComment. Human session only.
 
     Args:
         po_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -91,6 +96,7 @@ def sync_detailed(
         po_id=po_id,
         body=body,
         buyer=buyer,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -106,12 +112,14 @@ def sync(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[DocumentCommentView]:
     """[Both] Comment on a purchase order - as AddInvoiceComment. Human session only.
 
     Args:
         po_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -127,6 +135,7 @@ def sync(
         client=client,
         body=body,
         buyer=buyer,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -136,12 +145,14 @@ async def asyncio_detailed(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[DocumentCommentView]:
     """[Both] Comment on a purchase order - as AddInvoiceComment. Human session only.
 
     Args:
         po_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -156,6 +167,7 @@ async def asyncio_detailed(
         po_id=po_id,
         body=body,
         buyer=buyer,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -169,12 +181,14 @@ async def asyncio(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[DocumentCommentView]:
     """[Both] Comment on a purchase order - as AddInvoiceComment. Human session only.
 
     Args:
         po_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -191,5 +205,6 @@ async def asyncio(
             client=client,
             body=body,
             buyer=buyer,
+            idempotency_key=idempotency_key,
         )
     ).parsed

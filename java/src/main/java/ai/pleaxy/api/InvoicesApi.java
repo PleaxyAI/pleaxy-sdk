@@ -272,11 +272,12 @@ public class InvoicesApi {
    * [Both] Record an invoice - or, with \&quot;documentType\&quot;: \&quot;credit_note\&quot; and the body of CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a buyer for one of its suppliers, including an off-platform cloud provider from GET .../invoices/counterparties; a supplier for one of its buyers, signed-in session only). The server computes the total from the line items, stores it in the buyer&#39;s workspace, and whoever entered it can&#39;t approve, resolve, export or record payment for it unless a signed-in person is the only one in the workspace who could; paying it through Stripe always takes someone else. cXML or UBL (buyer only): a supplier&#39;s document as received. JSON with supplier and amount and no connectionId (buyer only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
    * 
    * @param createManualInvoiceInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return CreateInvoiceResult
    * @throws ApiException if fails to make API call
    */
-  public CreateInvoiceResult createInvoice(CreateManualInvoiceInput createManualInvoiceInput) throws ApiException {
-    ApiResponse<CreateInvoiceResult> localVarResponse = createInvoiceWithHttpInfo(createManualInvoiceInput);
+  public CreateInvoiceResult createInvoice(CreateManualInvoiceInput createManualInvoiceInput, String idempotencyKey) throws ApiException {
+    ApiResponse<CreateInvoiceResult> localVarResponse = createInvoiceWithHttpInfo(createManualInvoiceInput, idempotencyKey);
     return localVarResponse.getData();
   }
 
@@ -284,11 +285,12 @@ public class InvoicesApi {
    * [Both] Record an invoice - or, with \&quot;documentType\&quot;: \&quot;credit_note\&quot; and the body of CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a buyer for one of its suppliers, including an off-platform cloud provider from GET .../invoices/counterparties; a supplier for one of its buyers, signed-in session only). The server computes the total from the line items, stores it in the buyer&#39;s workspace, and whoever entered it can&#39;t approve, resolve, export or record payment for it unless a signed-in person is the only one in the workspace who could; paying it through Stripe always takes someone else. cXML or UBL (buyer only): a supplier&#39;s document as received. JSON with supplier and amount and no connectionId (buyer only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
    * 
    * @param createManualInvoiceInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApiResponse&lt;CreateInvoiceResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<CreateInvoiceResult> createInvoiceWithHttpInfo(CreateManualInvoiceInput createManualInvoiceInput) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createInvoiceRequestBuilder(createManualInvoiceInput);
+  public ApiResponse<CreateInvoiceResult> createInvoiceWithHttpInfo(CreateManualInvoiceInput createManualInvoiceInput, String idempotencyKey) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createInvoiceRequestBuilder(createManualInvoiceInput, idempotencyKey);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -316,7 +318,7 @@ public class InvoicesApi {
     }
   }
 
-  private HttpRequest.Builder createInvoiceRequestBuilder(CreateManualInvoiceInput createManualInvoiceInput) throws ApiException {
+  private HttpRequest.Builder createInvoiceRequestBuilder(CreateManualInvoiceInput createManualInvoiceInput, String idempotencyKey) throws ApiException {
     // verify the required parameter 'createManualInvoiceInput' is set
     if (createManualInvoiceInput == null) {
       throw new ApiException(400, "Missing the required parameter 'createManualInvoiceInput' when calling createInvoice");
@@ -328,6 +330,9 @@ public class InvoicesApi {
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
 
@@ -2179,7 +2184,7 @@ public class InvoicesApi {
   }
 
   /**
-   * [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer&#39;s switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day.
+   * [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer&#39;s switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer&#39;s own connections stay the buyer&#39;s.
    * 
    * @param connectionId  (required)
    * @param createFeedInvoiceInput  (required)
@@ -2192,7 +2197,7 @@ public class InvoicesApi {
   }
 
   /**
-   * [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer&#39;s switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day.
+   * [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer&#39;s switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer&#39;s own connections stay the buyer&#39;s.
    * 
    * @param connectionId  (required)
    * @param createFeedInvoiceInput  (required)

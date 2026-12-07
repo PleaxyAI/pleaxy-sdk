@@ -57,9 +57,19 @@ impl Client {
         CloudConnections(self)
     }
 
+    /// Contracts operations.
+    pub fn contracts(&self) -> Contracts<'_> {
+        Contracts(self)
+    }
+
     /// CreditNotes operations.
     pub fn credit_notes(&self) -> CreditNotes<'_> {
         CreditNotes(self)
+    }
+
+    /// CreditRequests operations.
+    pub fn credit_requests(&self) -> CreditRequests<'_> {
+        CreditRequests(self)
     }
 
     /// DocumentSync operations.
@@ -110,6 +120,11 @@ impl Client {
     /// PurchaseRequests operations.
     pub fn purchase_requests(&self) -> PurchaseRequests<'_> {
         PurchaseRequests(self)
+    }
+
+    /// Receipts operations.
+    pub fn receipts(&self) -> Receipts<'_> {
+        Receipts(self)
     }
 
     /// RequestTypes operations.
@@ -163,6 +178,7 @@ impl<'a> Activity<'a> {
         invoice_id: &str,
         create_comment_input: crate::models::CreateCommentInput,
         buyer: Option<&str>,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::DocumentCommentView,
         crate::apis::Error<crate::apis::activity_api::AddInvoiceCommentError>,
@@ -172,6 +188,7 @@ impl<'a> Activity<'a> {
             invoice_id,
             create_comment_input,
             buyer,
+            idempotency_key,
         )
         .await
     }
@@ -181,6 +198,7 @@ impl<'a> Activity<'a> {
         po_id: &str,
         create_comment_input: crate::models::CreateCommentInput,
         buyer: Option<&str>,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::DocumentCommentView,
         crate::apis::Error<crate::apis::activity_api::AddPurchaseOrderCommentError>,
@@ -190,6 +208,7 @@ impl<'a> Activity<'a> {
             po_id,
             create_comment_input,
             buyer,
+            idempotency_key,
         )
         .await
     }
@@ -880,6 +899,293 @@ impl<'a> CloudConnections<'a> {
     }
 }
 
+/// Contracts operations: `client.contracts()`.
+#[derive(Debug, Clone, Copy)]
+pub struct Contracts<'a>(&'a Client);
+
+impl<'a> Contracts<'a> {
+    pub async fn acknowledge_contract(
+        &self,
+        contract_id: &str,
+        acknowledge_contract_input: crate::models::AcknowledgeContractInput,
+    ) -> Result<
+        crate::models::ContractSupplierView,
+        crate::apis::Error<crate::apis::contracts_api::AcknowledgeContractError>,
+    > {
+        crate::apis::contracts_api::acknowledge_contract(
+            &self.0.config,
+            contract_id,
+            acknowledge_contract_input,
+        )
+        .await
+    }
+
+    pub async fn add_contract_clause(
+        &self,
+        contract_id: &str,
+        add_contract_clause_input: crate::models::AddContractClauseInput,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::AddContractClauseError>,
+    > {
+        crate::apis::contracts_api::add_contract_clause(
+            &self.0.config,
+            contract_id,
+            add_contract_clause_input,
+        )
+        .await
+    }
+
+    pub async fn ask_contract_recheck(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::AskContractRecheckResult,
+        crate::apis::Error<crate::apis::contracts_api::AskContractRecheckError>,
+    > {
+        crate::apis::contracts_api::ask_contract_recheck(&self.0.config, contract_id).await
+    }
+
+    pub async fn confirm_contract_milestone(
+        &self,
+        contract_id: &str,
+        milestone_id: &str,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::ConfirmContractMilestoneError>,
+    > {
+        crate::apis::contracts_api::confirm_contract_milestone(
+            &self.0.config,
+            contract_id,
+            milestone_id,
+        )
+        .await
+    }
+
+    pub async fn create_contract(
+        &self,
+        create_contract_input: crate::models::CreateContractInput,
+        idempotency_key: Option<&str>,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::CreateContractError>,
+    > {
+        crate::apis::contracts_api::create_contract(
+            &self.0.config,
+            create_contract_input,
+            idempotency_key,
+        )
+        .await
+    }
+
+    pub async fn dispute_contract(
+        &self,
+        contract_id: &str,
+        dispute_contract_input: crate::models::DisputeContractInput,
+    ) -> Result<
+        crate::models::ContractSupplierView,
+        crate::apis::Error<crate::apis::contracts_api::DisputeContractError>,
+    > {
+        crate::apis::contracts_api::dispute_contract(
+            &self.0.config,
+            contract_id,
+            dispute_contract_input,
+        )
+        .await
+    }
+
+    pub async fn edit_contract_clause(
+        &self,
+        contract_id: &str,
+        index: f64,
+        edit_contract_clause_input: crate::models::EditContractClauseInput,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::EditContractClauseError>,
+    > {
+        crate::apis::contracts_api::edit_contract_clause(
+            &self.0.config,
+            contract_id,
+            index,
+            edit_contract_clause_input,
+        )
+        .await
+    }
+
+    pub async fn get_contract(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::GetContractResult,
+        crate::apis::Error<crate::apis::contracts_api::GetContractError>,
+    > {
+        crate::apis::contracts_api::get_contract(&self.0.config, contract_id).await
+    }
+
+    pub async fn get_contract_activity(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::ContractActivity,
+        crate::apis::Error<crate::apis::contracts_api::GetContractActivityError>,
+    > {
+        crate::apis::contracts_api::get_contract_activity(&self.0.config, contract_id).await
+    }
+
+    pub async fn get_contract_settings(
+        &self,
+    ) -> Result<
+        crate::models::ContractSettingsView,
+        crate::apis::Error<crate::apis::contracts_api::GetContractSettingsError>,
+    > {
+        crate::apis::contracts_api::get_contract_settings(&self.0.config).await
+    }
+
+    pub async fn list_contract_compliance(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        Vec<crate::models::ContractComplianceCheck>,
+        crate::apis::Error<crate::apis::contracts_api::ListContractComplianceError>,
+    > {
+        crate::apis::contracts_api::list_contract_compliance(&self.0.config, contract_id).await
+    }
+
+    pub async fn list_contract_versions(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        Vec<crate::models::ContractVersion>,
+        crate::apis::Error<crate::apis::contracts_api::ListContractVersionsError>,
+    > {
+        crate::apis::contracts_api::list_contract_versions(&self.0.config, contract_id).await
+    }
+
+    pub async fn list_contracts(
+        &self,
+    ) -> Result<
+        Vec<crate::models::ListContractsItem>,
+        crate::apis::Error<crate::apis::contracts_api::ListContractsError>,
+    > {
+        crate::apis::contracts_api::list_contracts(&self.0.config).await
+    }
+
+    pub async fn list_price_indexes(
+        &self,
+    ) -> Result<
+        crate::models::ListPriceIndexesResult,
+        crate::apis::Error<crate::apis::contracts_api::ListPriceIndexesError>,
+    > {
+        crate::apis::contracts_api::list_price_indexes(&self.0.config).await
+    }
+
+    pub async fn recheck_contract_invoice(
+        &self,
+        contract_id: &str,
+        invoice_id: &str,
+    ) -> Result<
+        crate::models::ContractComplianceCheck,
+        crate::apis::Error<crate::apis::contracts_api::RecheckContractInvoiceError>,
+    > {
+        crate::apis::contracts_api::recheck_contract_invoice(
+            &self.0.config,
+            contract_id,
+            invoice_id,
+        )
+        .await
+    }
+
+    pub async fn recheck_contract_invoices(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::RecheckContractInvoicesResult,
+        crate::apis::Error<crate::apis::contracts_api::RecheckContractInvoicesError>,
+    > {
+        crate::apis::contracts_api::recheck_contract_invoices(&self.0.config, contract_id).await
+    }
+
+    pub async fn remove_contract_clause(
+        &self,
+        contract_id: &str,
+        index: f64,
+        remove_contract_clause_input: crate::models::RemoveContractClauseInput,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::RemoveContractClauseError>,
+    > {
+        crate::apis::contracts_api::remove_contract_clause(
+            &self.0.config,
+            contract_id,
+            index,
+            remove_contract_clause_input,
+        )
+        .await
+    }
+
+    pub async fn reread_contract_clauses(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::RereadContractClausesError>,
+    > {
+        crate::apis::contracts_api::reread_contract_clauses(&self.0.config, contract_id).await
+    }
+
+    pub async fn send_contract_to_supplier(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::SendContractToSupplierError>,
+    > {
+        crate::apis::contracts_api::send_contract_to_supplier(&self.0.config, contract_id).await
+    }
+
+    pub async fn terminate_contract(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::TerminateContractError>,
+    > {
+        crate::apis::contracts_api::terminate_contract(&self.0.config, contract_id).await
+    }
+
+    pub async fn unconfirm_contract_milestone(
+        &self,
+        contract_id: &str,
+        milestone_id: &str,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::UnconfirmContractMilestoneError>,
+    > {
+        crate::apis::contracts_api::unconfirm_contract_milestone(
+            &self.0.config,
+            contract_id,
+            milestone_id,
+        )
+        .await
+    }
+
+    pub async fn update_contract(
+        &self,
+        contract_id: &str,
+        update_contract_input: crate::models::UpdateContractInput,
+    ) -> Result<
+        crate::models::Contract,
+        crate::apis::Error<crate::apis::contracts_api::UpdateContractError>,
+    > {
+        crate::apis::contracts_api::update_contract(
+            &self.0.config,
+            contract_id,
+            update_contract_input,
+        )
+        .await
+    }
+}
+
 /// CreditNotes operations: `client.credit_notes()`.
 #[derive(Debug, Clone, Copy)]
 pub struct CreditNotes<'a>(&'a Client);
@@ -899,6 +1205,7 @@ impl<'a> CreditNotes<'a> {
         &self,
         invoice_id: &str,
         apply_credits_input: crate::models::ApplyCreditsInput,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::ApplyCreditsResult,
         crate::apis::Error<crate::apis::credit_notes_api::ApplyCreditsError>,
@@ -907,6 +1214,7 @@ impl<'a> CreditNotes<'a> {
             &self.0.config,
             invoice_id,
             apply_credits_input,
+            idempotency_key,
         )
         .await
     }
@@ -914,12 +1222,17 @@ impl<'a> CreditNotes<'a> {
     pub async fn create_credit_note(
         &self,
         create_credit_note_input: crate::models::CreateCreditNoteInput,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::CreateCreditNoteResult,
         crate::apis::Error<crate::apis::credit_notes_api::CreateCreditNoteError>,
     > {
-        crate::apis::credit_notes_api::create_credit_note(&self.0.config, create_credit_note_input)
-            .await
+        crate::apis::credit_notes_api::create_credit_note(
+            &self.0.config,
+            create_credit_note_input,
+            idempotency_key,
+        )
+        .await
     }
 
     pub async fn get_credit_note(
@@ -1030,6 +1343,175 @@ impl<'a> CreditNotes<'a> {
         crate::apis::Error<crate::apis::credit_notes_api::VoidCreditNoteError>,
     > {
         crate::apis::credit_notes_api::void_credit_note(&self.0.config, credit_note_id).await
+    }
+}
+
+/// CreditRequests operations: `client.credit_requests()`.
+#[derive(Debug, Clone, Copy)]
+pub struct CreditRequests<'a>(&'a Client);
+
+impl<'a> CreditRequests<'a> {
+    pub async fn close_credit_request(
+        &self,
+        credit_request_id: &str,
+        close_credit_request_input: crate::models::CloseCreditRequestInput,
+    ) -> Result<
+        crate::models::CloseCreditRequestResult,
+        crate::apis::Error<crate::apis::credit_requests_api::CloseCreditRequestError>,
+    > {
+        crate::apis::credit_requests_api::close_credit_request(
+            &self.0.config,
+            credit_request_id,
+            close_credit_request_input,
+        )
+        .await
+    }
+
+    pub async fn create_credit_request(
+        &self,
+        create_credit_request_input: crate::models::CreateCreditRequestInput,
+        idempotency_key: Option<&str>,
+    ) -> Result<
+        crate::models::CreateCreditRequestResult,
+        crate::apis::Error<crate::apis::credit_requests_api::CreateCreditRequestError>,
+    > {
+        crate::apis::credit_requests_api::create_credit_request(
+            &self.0.config,
+            create_credit_request_input,
+            idempotency_key,
+        )
+        .await
+    }
+
+    pub async fn delete_credit_request(
+        &self,
+        credit_request_id: &str,
+    ) -> Result<(), crate::apis::Error<crate::apis::credit_requests_api::DeleteCreditRequestError>>
+    {
+        crate::apis::credit_requests_api::delete_credit_request(&self.0.config, credit_request_id)
+            .await
+    }
+
+    pub async fn get_credit_request(
+        &self,
+        credit_request_id: &str,
+    ) -> Result<
+        crate::models::GetCreditRequestResult,
+        crate::apis::Error<crate::apis::credit_requests_api::GetCreditRequestError>,
+    > {
+        crate::apis::credit_requests_api::get_credit_request(&self.0.config, credit_request_id)
+            .await
+    }
+
+    pub async fn keep_credit_request_findings(
+        &self,
+        credit_request_id: &str,
+        keep_findings_input: crate::models::KeepFindingsInput,
+    ) -> Result<
+        crate::models::KeepCreditRequestFindingsResult,
+        crate::apis::Error<crate::apis::credit_requests_api::KeepCreditRequestFindingsError>,
+    > {
+        crate::apis::credit_requests_api::keep_credit_request_findings(
+            &self.0.config,
+            credit_request_id,
+            keep_findings_input,
+        )
+        .await
+    }
+
+    pub async fn link_credit_request_credit_note(
+        &self,
+        credit_request_id: &str,
+        link_credit_note_input: crate::models::LinkCreditNoteInput,
+    ) -> Result<
+        crate::models::LinkCreditRequestCreditNoteResult,
+        crate::apis::Error<crate::apis::credit_requests_api::LinkCreditRequestCreditNoteError>,
+    > {
+        crate::apis::credit_requests_api::link_credit_request_credit_note(
+            &self.0.config,
+            credit_request_id,
+            link_credit_note_input,
+        )
+        .await
+    }
+
+    pub async fn list_credit_requests(
+        &self,
+    ) -> Result<
+        crate::models::ListCreditRequestsResult,
+        crate::apis::Error<crate::apis::credit_requests_api::ListCreditRequestsError>,
+    > {
+        crate::apis::credit_requests_api::list_credit_requests(&self.0.config).await
+    }
+
+    pub async fn mark_credit_request_sent(
+        &self,
+        credit_request_id: &str,
+        mark_requested_input: crate::models::MarkRequestedInput,
+    ) -> Result<
+        crate::models::MarkCreditRequestSentResult,
+        crate::apis::Error<crate::apis::credit_requests_api::MarkCreditRequestSentError>,
+    > {
+        crate::apis::credit_requests_api::mark_credit_request_sent(
+            &self.0.config,
+            credit_request_id,
+            mark_requested_input,
+        )
+        .await
+    }
+
+    pub async fn pay_credit_request_under_protest(
+        &self,
+        credit_request_id: &str,
+        pay_under_protest_input: crate::models::PayUnderProtestInput,
+    ) -> Result<
+        crate::models::PayCreditRequestUnderProtestResult,
+        crate::apis::Error<crate::apis::credit_requests_api::PayCreditRequestUnderProtestError>,
+    > {
+        crate::apis::credit_requests_api::pay_credit_request_under_protest(
+            &self.0.config,
+            credit_request_id,
+            pay_under_protest_input,
+        )
+        .await
+    }
+
+    pub async fn reopen_credit_request(
+        &self,
+        credit_request_id: &str,
+    ) -> Result<
+        crate::models::ReopenCreditRequestResult,
+        crate::apis::Error<crate::apis::credit_requests_api::ReopenCreditRequestError>,
+    > {
+        crate::apis::credit_requests_api::reopen_credit_request(&self.0.config, credit_request_id)
+            .await
+    }
+
+    pub async fn send_credit_request(
+        &self,
+        credit_request_id: &str,
+    ) -> Result<
+        crate::models::SendCreditRequestResult,
+        crate::apis::Error<crate::apis::credit_requests_api::SendCreditRequestError>,
+    > {
+        crate::apis::credit_requests_api::send_credit_request(&self.0.config, credit_request_id)
+            .await
+    }
+
+    pub async fn unlink_credit_request_credit_note(
+        &self,
+        credit_request_id: &str,
+        credit_note_id: &str,
+    ) -> Result<
+        crate::models::UnlinkCreditRequestCreditNoteResult,
+        crate::apis::Error<crate::apis::credit_requests_api::UnlinkCreditRequestCreditNoteError>,
+    > {
+        crate::apis::credit_requests_api::unlink_credit_request_credit_note(
+            &self.0.config,
+            credit_request_id,
+            credit_note_id,
+        )
+        .await
     }
 }
 
@@ -1586,11 +2068,17 @@ impl<'a> Invoices<'a> {
     pub async fn create_invoice(
         &self,
         create_manual_invoice_input: crate::models::CreateManualInvoiceInput,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::CreateInvoiceResult,
         crate::apis::Error<crate::apis::invoices_api::CreateInvoiceError>,
     > {
-        crate::apis::invoices_api::create_invoice(&self.0.config, create_manual_invoice_input).await
+        crate::apis::invoices_api::create_invoice(
+            &self.0.config,
+            create_manual_invoice_input,
+            idempotency_key,
+        )
+        .await
     }
 
     pub async fn export_invoices_for_payment(
@@ -2093,6 +2581,7 @@ impl<'a> PurchaseOrders<'a> {
     pub async fn create_purchase_order(
         &self,
         create_purchase_order_input: crate::models::CreatePurchaseOrderInput,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::PurchaseOrder,
         crate::apis::Error<crate::apis::purchase_orders_api::CreatePurchaseOrderError>,
@@ -2100,6 +2589,7 @@ impl<'a> PurchaseOrders<'a> {
         crate::apis::purchase_orders_api::create_purchase_order(
             &self.0.config,
             create_purchase_order_input,
+            idempotency_key,
         )
         .await
     }
@@ -2381,6 +2871,131 @@ impl<'a> PurchaseRequests<'a> {
     }
 }
 
+/// Receipts operations: `client.receipts()`.
+#[derive(Debug, Clone, Copy)]
+pub struct Receipts<'a>(&'a Client);
+
+impl<'a> Receipts<'a> {
+    pub async fn create_receipt(
+        &self,
+        po_id: &str,
+        create_receipt_input: crate::models::CreateReceiptInput,
+        buyer: Option<&str>,
+        idempotency_key: Option<&str>,
+    ) -> Result<
+        crate::models::CreateReceiptResult,
+        crate::apis::Error<crate::apis::receipts_api::CreateReceiptError>,
+    > {
+        crate::apis::receipts_api::create_receipt(
+            &self.0.config,
+            po_id,
+            create_receipt_input,
+            buyer,
+            idempotency_key,
+        )
+        .await
+    }
+
+    pub async fn get_receipt_acceptance_record(
+        &self,
+        po_id: &str,
+        receipt_id: &str,
+        buyer: Option<&str>,
+    ) -> Result<
+        Vec<u8>,
+        crate::apis::Error<crate::apis::receipts_api::GetReceiptAcceptanceRecordError>,
+    > {
+        self.0
+            .download(
+                reqwest::Method::GET,
+                &"/purchase-orders/{poId}/receipts/{receiptId}/acceptance-record"
+                    .replace("{poId}", &crate::apis::urlencode(po_id))
+                    .replace("{receiptId}", &crate::apis::urlencode(receipt_id)),
+                &[("buyer", buyer)],
+                None::<&()>,
+            )
+            .await
+    }
+
+    pub async fn get_receipt_attachment(
+        &self,
+        po_id: &str,
+        receipt_id: &str,
+        buyer: Option<&str>,
+    ) -> Result<
+        crate::models::GetReceiptAttachmentResult,
+        crate::apis::Error<crate::apis::receipts_api::GetReceiptAttachmentError>,
+    > {
+        crate::apis::receipts_api::get_receipt_attachment(&self.0.config, po_id, receipt_id, buyer)
+            .await
+    }
+
+    pub async fn list_receipts(
+        &self,
+        po_id: &str,
+        buyer: Option<&str>,
+    ) -> Result<
+        Vec<crate::models::ListReceiptsItem>,
+        crate::apis::Error<crate::apis::receipts_api::ListReceiptsError>,
+    > {
+        crate::apis::receipts_api::list_receipts(&self.0.config, po_id, buyer).await
+    }
+
+    pub async fn record_receipt_return(
+        &self,
+        po_id: &str,
+        receipt_id: &str,
+        return_receipt_input: crate::models::ReturnReceiptInput,
+    ) -> Result<
+        crate::models::RecordReceiptReturnResult,
+        crate::apis::Error<crate::apis::receipts_api::RecordReceiptReturnError>,
+    > {
+        crate::apis::receipts_api::record_receipt_return(
+            &self.0.config,
+            po_id,
+            receipt_id,
+            return_receipt_input,
+        )
+        .await
+    }
+
+    pub async fn request_receipt_upload(
+        &self,
+        po_id: &str,
+        request_receipt_upload_input: crate::models::RequestReceiptUploadInput,
+        buyer: Option<&str>,
+    ) -> Result<
+        crate::models::RequestReceiptUploadResult,
+        crate::apis::Error<crate::apis::receipts_api::RequestReceiptUploadError>,
+    > {
+        crate::apis::receipts_api::request_receipt_upload(
+            &self.0.config,
+            po_id,
+            request_receipt_upload_input,
+            buyer,
+        )
+        .await
+    }
+
+    pub async fn reverse_receipt(
+        &self,
+        po_id: &str,
+        receipt_id: &str,
+        reverse_receipt_input: crate::models::ReverseReceiptInput,
+    ) -> Result<
+        crate::models::ReverseReceiptResult,
+        crate::apis::Error<crate::apis::receipts_api::ReverseReceiptError>,
+    > {
+        crate::apis::receipts_api::reverse_receipt(
+            &self.0.config,
+            po_id,
+            receipt_id,
+            reverse_receipt_input,
+        )
+        .await
+    }
+}
+
 /// RequestTypes operations: `client.request_types()`.
 #[derive(Debug, Clone, Copy)]
 pub struct RequestTypes<'a>(&'a Client);
@@ -2469,6 +3084,7 @@ impl<'a> Sourcing<'a> {
     pub async fn create_sourcing_event(
         &self,
         create_sourcing_event_input: crate::models::CreateSourcingEventInput,
+        idempotency_key: Option<&str>,
     ) -> Result<
         crate::models::BuyerSourcingEventView,
         crate::apis::Error<crate::apis::sourcing_api::CreateSourcingEventError>,
@@ -2476,6 +3092,7 @@ impl<'a> Sourcing<'a> {
         crate::apis::sourcing_api::create_sourcing_event(
             &self.0.config,
             create_sourcing_event_input,
+            idempotency_key,
         )
         .await
     }
@@ -2520,6 +3137,8 @@ impl<'a> SupplierConnections<'a> {
     pub async fn browse_supplier_directory(
         &self,
         offset: Option<&str>,
+        verified: Option<&str>,
+        country: Option<&str>,
         segment: Option<&str>,
         category: Option<&str>,
         q: Option<&str>,
@@ -2530,6 +3149,8 @@ impl<'a> SupplierConnections<'a> {
         crate::apis::supplier_connections_api::browse_supplier_directory(
             &self.0.config,
             offset,
+            verified,
+            country,
             segment,
             category,
             q,

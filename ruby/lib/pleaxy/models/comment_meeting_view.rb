@@ -29,6 +29,8 @@ module Pleaxy
 
     attr_accessor :link
 
+    attr_accessor :decline_reason
+
     attr_accessor :topic
 
     attr_accessor :duration_minutes
@@ -48,8 +50,6 @@ module Pleaxy
     attr_accessor :attendee_name
 
     attr_accessor :attendee_side
-
-    attr_accessor :decline_reason
 
     attr_accessor :closed_by_side
 
@@ -87,6 +87,7 @@ module Pleaxy
         :'can_cancel' => :'canCancel',
         :'updated_at' => :'updatedAt',
         :'link' => :'link',
+        :'decline_reason' => :'declineReason',
         :'topic' => :'topic',
         :'duration_minutes' => :'durationMinutes',
         :'time_zone' => :'timeZone',
@@ -97,7 +98,6 @@ module Pleaxy
         :'accepted_time' => :'acceptedTime',
         :'attendee_name' => :'attendeeName',
         :'attendee_side' => :'attendeeSide',
-        :'decline_reason' => :'declineReason',
         :'closed_by_side' => :'closedBySide',
         :'closed_by_name' => :'closedByName'
       }
@@ -118,6 +118,7 @@ module Pleaxy
         :'can_cancel' => :'Boolean',
         :'updated_at' => :'String',
         :'link' => :'String',
+        :'decline_reason' => :'String',
         :'topic' => :'String',
         :'duration_minutes' => :'Float',
         :'time_zone' => :'String',
@@ -128,7 +129,6 @@ module Pleaxy
         :'accepted_time' => :'String',
         :'attendee_name' => :'String',
         :'attendee_side' => :'String',
-        :'decline_reason' => :'String',
         :'closed_by_side' => :'String',
         :'closed_by_name' => :'String'
       }
@@ -185,6 +185,10 @@ module Pleaxy
         self.link = attributes[:'link']
       end
 
+      if attributes.key?(:'decline_reason')
+        self.decline_reason = attributes[:'decline_reason']
+      end
+
       if attributes.key?(:'topic')
         self.topic = attributes[:'topic']
       end
@@ -225,10 +229,6 @@ module Pleaxy
 
       if attributes.key?(:'attendee_side')
         self.attendee_side = attributes[:'attendee_side']
-      end
-
-      if attributes.key?(:'decline_reason')
-        self.decline_reason = attributes[:'decline_reason']
       end
 
       if attributes.key?(:'closed_by_side')
@@ -315,6 +315,7 @@ module Pleaxy
           can_cancel == o.can_cancel &&
           updated_at == o.updated_at &&
           link == o.link &&
+          decline_reason == o.decline_reason &&
           topic == o.topic &&
           duration_minutes == o.duration_minutes &&
           time_zone == o.time_zone &&
@@ -325,7 +326,6 @@ module Pleaxy
           accepted_time == o.accepted_time &&
           attendee_name == o.attendee_name &&
           attendee_side == o.attendee_side &&
-          decline_reason == o.decline_reason &&
           closed_by_side == o.closed_by_side &&
           closed_by_name == o.closed_by_name
     end
@@ -339,7 +339,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [status, attendees, can_answer, can_propose, can_cancel, updated_at, link, topic, duration_minutes, time_zone, times, proposed_by, proposer_name, counter_proposals, accepted_time, attendee_name, attendee_side, decline_reason, closed_by_side, closed_by_name].hash
+      [status, attendees, can_answer, can_propose, can_cancel, updated_at, link, decline_reason, topic, duration_minutes, time_zone, times, proposed_by, proposer_name, counter_proposals, accepted_time, attendee_name, attendee_side, closed_by_side, closed_by_name].hash
     end
 
     # Builds the object from hash

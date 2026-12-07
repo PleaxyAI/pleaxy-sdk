@@ -24,7 +24,7 @@ module Pleaxy
     # The month, YYYY-MM.
     attr_accessor :period
 
-    # Active users in the identity provider that month: those holding a seat who signed in.
+    # Active users that month: those holding a seat who signed in, as the identity provider or the provider's admin console reports them.
     attr_accessor :active_users
 
     attr_accessor :source

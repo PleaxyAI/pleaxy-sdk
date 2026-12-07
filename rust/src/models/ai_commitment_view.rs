@@ -82,10 +82,10 @@ pub enum Kind {
     Seats,
     #[serde(rename = "prepaid_credit")]
     PrepaidCredit,
-    #[serde(rename = "capacity")]
-    Capacity,
     #[serde(rename = "spend")]
     Spend,
+    #[serde(rename = "capacity")]
+    Capacity,
 }
 
 impl Default for Kind {

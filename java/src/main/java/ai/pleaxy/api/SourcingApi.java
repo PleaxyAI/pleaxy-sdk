@@ -89,11 +89,12 @@ public class SourcingApi {
    * [Buyer] Start an RFQ as a draft: blank, or &#x60;{ fromRequestId }&#x60; from an approved request with no order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to &#x60;sourcing&#x60;)
    * 
    * @param createSourcingEventInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return BuyerSourcingEventView
    * @throws ApiException if fails to make API call
    */
-  public BuyerSourcingEventView createSourcingEvent(CreateSourcingEventInput createSourcingEventInput) throws ApiException {
-    ApiResponse<BuyerSourcingEventView> localVarResponse = createSourcingEventWithHttpInfo(createSourcingEventInput);
+  public BuyerSourcingEventView createSourcingEvent(CreateSourcingEventInput createSourcingEventInput, String idempotencyKey) throws ApiException {
+    ApiResponse<BuyerSourcingEventView> localVarResponse = createSourcingEventWithHttpInfo(createSourcingEventInput, idempotencyKey);
     return localVarResponse.getData();
   }
 
@@ -101,11 +102,12 @@ public class SourcingApi {
    * [Buyer] Start an RFQ as a draft: blank, or &#x60;{ fromRequestId }&#x60; from an approved request with no order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to &#x60;sourcing&#x60;)
    * 
    * @param createSourcingEventInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApiResponse&lt;BuyerSourcingEventView&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<BuyerSourcingEventView> createSourcingEventWithHttpInfo(CreateSourcingEventInput createSourcingEventInput) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createSourcingEventRequestBuilder(createSourcingEventInput);
+  public ApiResponse<BuyerSourcingEventView> createSourcingEventWithHttpInfo(CreateSourcingEventInput createSourcingEventInput, String idempotencyKey) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createSourcingEventRequestBuilder(createSourcingEventInput, idempotencyKey);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -133,7 +135,7 @@ public class SourcingApi {
     }
   }
 
-  private HttpRequest.Builder createSourcingEventRequestBuilder(CreateSourcingEventInput createSourcingEventInput) throws ApiException {
+  private HttpRequest.Builder createSourcingEventRequestBuilder(CreateSourcingEventInput createSourcingEventInput, String idempotencyKey) throws ApiException {
     // verify the required parameter 'createSourcingEventInput' is set
     if (createSourcingEventInput == null) {
       throw new ApiException(400, "Missing the required parameter 'createSourcingEventInput' when calling createSourcingEvent");
@@ -145,6 +147,9 @@ public class SourcingApi {
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
 

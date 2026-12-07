@@ -22,7 +22,7 @@ pub struct SetAiSeatCountInput {
     /// The month, YYYY-MM.
     #[serde(rename = "period")]
     pub period: String,
-    /// Active users in the identity provider that month: those holding a seat who signed in.
+    /// Active users that month: those holding a seat who signed in, as the identity provider or the provider's admin console reports them.
     #[serde(rename = "activeUsers")]
     pub active_users: f64,
     #[serde(rename = "source")]

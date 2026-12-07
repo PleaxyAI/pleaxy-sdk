@@ -44,7 +44,9 @@ pub struct InboundEmail {
     #[serde(rename = "text", skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
     #[serde(rename = "attachments", skip_serializing_if = "Option::is_none")]
-    pub attachments: Option<Vec<models::InboundEmailAttachmentsInner>>,
+    pub attachments: Option<Vec<models::CreditRequestReplyAttachmentsInner>>,
+    #[serde(rename = "receiptFiles", skip_serializing_if = "Option::is_none")]
+    pub receipt_files: Option<Vec<models::ReceiptAttachment>>,
     #[serde(rename = "draft", skip_serializing_if = "Option::is_none")]
     pub draft: Option<models::InboundEmailDraft>,
     #[serde(rename = "result", skip_serializing_if = "Option::is_none")]
@@ -72,6 +74,7 @@ impl InboundEmail {
             summary: None,
             text: None,
             attachments: None,
+            receipt_files: None,
             draft: None,
             result: None,
             decision: None,

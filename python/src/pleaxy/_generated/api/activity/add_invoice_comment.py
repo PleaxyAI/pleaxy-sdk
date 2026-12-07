@@ -15,8 +15,11 @@ def _get_kwargs(
     *,
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Dict[str, Any]:
     headers: Dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     params: Dict[str, Any] = {}
 
@@ -71,6 +74,7 @@ def sync_detailed(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[DocumentCommentView]:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
@@ -78,6 +82,7 @@ def sync_detailed(
     Args:
         invoice_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -92,6 +97,7 @@ def sync_detailed(
         invoice_id=invoice_id,
         body=body,
         buyer=buyer,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -107,6 +113,7 @@ def sync(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[DocumentCommentView]:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
@@ -114,6 +121,7 @@ def sync(
     Args:
         invoice_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -129,6 +137,7 @@ def sync(
         client=client,
         body=body,
         buyer=buyer,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -138,6 +147,7 @@ async def asyncio_detailed(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[DocumentCommentView]:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
@@ -145,6 +155,7 @@ async def asyncio_detailed(
     Args:
         invoice_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -159,6 +170,7 @@ async def asyncio_detailed(
         invoice_id=invoice_id,
         body=body,
         buyer=buyer,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -172,6 +184,7 @@ async def asyncio(
     client: Union[AuthenticatedClient, Client],
     body: CreateCommentInput,
     buyer: Union[Unset, str] = UNSET,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[DocumentCommentView]:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
@@ -179,6 +192,7 @@ async def asyncio(
     Args:
         invoice_id (str):
         buyer (Union[Unset, str]):
+        idempotency_key (Union[Unset, str]):
         body (CreateCommentInput):
 
     Raises:
@@ -195,5 +209,6 @@ async def asyncio(
             client=client,
             body=body,
             buyer=buyer,
+            idempotency_key=idempotency_key,
         )
     ).parsed

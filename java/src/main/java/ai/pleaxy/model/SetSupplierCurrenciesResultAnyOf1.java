@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.pleaxy.model.EarlyPaymentStandingOffer;
+import ai.pleaxy.model.InviteBounce;
 import ai.pleaxy.model.LateFeeTerms;
 import ai.pleaxy.model.SupplierRegionRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -50,6 +51,7 @@ import ai.pleaxy.client.ApiClient;
   SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_QUESTIONNAIRE_TEMPLATE_VERSION,
   SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_CREATED_AT,
   SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_INVITED_AT,
+  SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_INVITE_BOUNCE,
   SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_RESPONDED_AT,
   SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_REVIEWED_AT,
   SetSupplierCurrenciesResultAnyOf1.JSON_PROPERTY_REVIEWED_BY,
@@ -215,6 +217,10 @@ public class SetSupplierCurrenciesResultAnyOf1 {
   public static final String JSON_PROPERTY_INVITED_AT = "invitedAt";
   @javax.annotation.Nullable
   private String invitedAt;
+
+  public static final String JSON_PROPERTY_INVITE_BOUNCE = "inviteBounce";
+  @javax.annotation.Nullable
+  private InviteBounce inviteBounce;
 
   public static final String JSON_PROPERTY_RESPONDED_AT = "respondedAt";
   @javax.annotation.Nullable
@@ -790,6 +796,30 @@ public class SetSupplierCurrenciesResultAnyOf1 {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setInvitedAt(@javax.annotation.Nullable String invitedAt) {
     this.invitedAt = invitedAt;
+  }
+
+
+  public SetSupplierCurrenciesResultAnyOf1 inviteBounce(@javax.annotation.Nullable InviteBounce inviteBounce) {
+    this.inviteBounce = inviteBounce;
+    return this;
+  }
+
+  /**
+   * Get inviteBounce
+   * @return inviteBounce
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INVITE_BOUNCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public InviteBounce getInviteBounce() {
+    return inviteBounce;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_INVITE_BOUNCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInviteBounce(@javax.annotation.Nullable InviteBounce inviteBounce) {
+    this.inviteBounce = inviteBounce;
   }
 
 
@@ -1563,6 +1593,7 @@ public class SetSupplierCurrenciesResultAnyOf1 {
         Objects.equals(this.questionnaireTemplateVersion, setSupplierCurrenciesResultAnyOf1.questionnaireTemplateVersion) &&
         Objects.equals(this.createdAt, setSupplierCurrenciesResultAnyOf1.createdAt) &&
         Objects.equals(this.invitedAt, setSupplierCurrenciesResultAnyOf1.invitedAt) &&
+        Objects.equals(this.inviteBounce, setSupplierCurrenciesResultAnyOf1.inviteBounce) &&
         Objects.equals(this.respondedAt, setSupplierCurrenciesResultAnyOf1.respondedAt) &&
         Objects.equals(this.reviewedAt, setSupplierCurrenciesResultAnyOf1.reviewedAt) &&
         Objects.equals(this.reviewedBy, setSupplierCurrenciesResultAnyOf1.reviewedBy) &&
@@ -1598,7 +1629,7 @@ public class SetSupplierCurrenciesResultAnyOf1 {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, buyerOrgId, buyerName, supplierOrgId, supplierName, invitedAsName, supplierContactEmail, status, origin, questionnaireRequested, questionnaireTemplateId, questionnaireTemplateVersion, createdAt, invitedAt, respondedAt, reviewedAt, reviewedBy, rejectionReason, cloudProvider, aiProvider, billingCurrency, paymentCurrency, offPlatformInvoicesRecorded, supplierRegion, acceptedRegionName, acceptedRegionMatchesRequest, invoiceFeedEnabled, invoiceFeedUpdatedAt, invoiceFeedUpdatedBy, commentsMuted, commentsMutedAt, commentsMutedBy, feedLastAttemptAt, feedLastAcceptedAt, feedAcceptedCount, feedLastRefusedAt, feedLastRefusedCode, feedLastValidAt, feedValidCount, lateFeeTerms, lateFeeTermsUpdatedAt, earlyPaymentStandingOffer, lateFeeTermsAttestedAt, lateFeeTermsAttestationVersion, questionnaireRedacted);
+    return Objects.hash(id, buyerOrgId, buyerName, supplierOrgId, supplierName, invitedAsName, supplierContactEmail, status, origin, questionnaireRequested, questionnaireTemplateId, questionnaireTemplateVersion, createdAt, invitedAt, inviteBounce, respondedAt, reviewedAt, reviewedBy, rejectionReason, cloudProvider, aiProvider, billingCurrency, paymentCurrency, offPlatformInvoicesRecorded, supplierRegion, acceptedRegionName, acceptedRegionMatchesRequest, invoiceFeedEnabled, invoiceFeedUpdatedAt, invoiceFeedUpdatedBy, commentsMuted, commentsMutedAt, commentsMutedBy, feedLastAttemptAt, feedLastAcceptedAt, feedAcceptedCount, feedLastRefusedAt, feedLastRefusedCode, feedLastValidAt, feedValidCount, lateFeeTerms, lateFeeTermsUpdatedAt, earlyPaymentStandingOffer, lateFeeTermsAttestedAt, lateFeeTermsAttestationVersion, questionnaireRedacted);
   }
 
   @Override
@@ -1619,6 +1650,7 @@ public class SetSupplierCurrenciesResultAnyOf1 {
     sb.append("    questionnaireTemplateVersion: ").append(toIndentedString(questionnaireTemplateVersion)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    invitedAt: ").append(toIndentedString(invitedAt)).append("\n");
+    sb.append("    inviteBounce: ").append(toIndentedString(inviteBounce)).append("\n");
     sb.append("    respondedAt: ").append(toIndentedString(respondedAt)).append("\n");
     sb.append("    reviewedAt: ").append(toIndentedString(reviewedAt)).append("\n");
     sb.append("    reviewedBy: ").append(toIndentedString(reviewedBy)).append("\n");
@@ -1765,6 +1797,11 @@ public class SetSupplierCurrenciesResultAnyOf1 {
     // add `invitedAt` to the URL query string
     if (getInvitedAt() != null) {
       joiner.add(String.format("%sinvitedAt%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getInvitedAt()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `inviteBounce` to the URL query string
+    if (getInviteBounce() != null) {
+      joiner.add(getInviteBounce().toUrlQueryString(prefix + "inviteBounce" + suffix));
     }
 
     // add `respondedAt` to the URL query string

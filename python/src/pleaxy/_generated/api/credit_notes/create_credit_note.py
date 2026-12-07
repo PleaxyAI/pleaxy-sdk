@@ -8,14 +8,17 @@ from ...client import AuthenticatedClient, Client
 from ...models.buyer_credit_note_view import BuyerCreditNoteView
 from ...models.create_credit_note_input import CreateCreditNoteInput
 from ...models.supplier_credit_note_view import SupplierCreditNoteView
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: CreateCreditNoteInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Dict[str, Any]:
     headers: Dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     _kwargs: Dict[str, Any] = {
         "method": "post",
@@ -81,6 +84,7 @@ def sync_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateCreditNoteInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
@@ -88,6 +92,7 @@ def sync_detailed(
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -100,6 +105,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -113,6 +119,7 @@ def sync(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateCreditNoteInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
@@ -120,6 +127,7 @@ def sync(
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -133,6 +141,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -140,6 +149,7 @@ async def asyncio_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateCreditNoteInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
@@ -147,6 +157,7 @@ async def asyncio_detailed(
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -159,6 +170,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -170,6 +182,7 @@ async def asyncio(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateCreditNoteInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
@@ -177,6 +190,7 @@ async def asyncio(
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -191,5 +205,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            idempotency_key=idempotency_key,
         )
     ).parsed

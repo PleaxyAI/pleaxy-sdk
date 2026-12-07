@@ -155,6 +155,7 @@ module Pleaxy
     # [Both] Record an invoice - or, with \"documentType\": \"credit_note\" and the body of CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a buyer for one of its suppliers, including an off-platform cloud provider from GET .../invoices/counterparties; a supplier for one of its buyers, signed-in session only). The server computes the total from the line items, stores it in the buyer's workspace, and whoever entered it can't approve, resolve, export or record payment for it unless a signed-in person is the only one in the workspace who could; paying it through Stripe always takes someone else. cXML or UBL (buyer only): a supplier's document as received. JSON with supplier and amount and no connectionId (buyer only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
     # @param create_manual_invoice_input [CreateManualInvoiceInput] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [CreateInvoiceResult]
     def create_invoice(create_manual_invoice_input, opts = {})
       data, _status_code, _headers = create_invoice_with_http_info(create_manual_invoice_input, opts)
@@ -164,6 +165,7 @@ module Pleaxy
     # [Both] Record an invoice - or, with \&quot;documentType\&quot;: \&quot;credit_note\&quot; and the body of CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a buyer for one of its suppliers, including an off-platform cloud provider from GET .../invoices/counterparties; a supplier for one of its buyers, signed-in session only). The server computes the total from the line items, stores it in the buyer&#39;s workspace, and whoever entered it can&#39;t approve, resolve, export or record payment for it unless a signed-in person is the only one in the workspace who could; paying it through Stripe always takes someone else. cXML or UBL (buyer only): a supplier&#39;s document as received. JSON with supplier and amount and no connectionId (buyer only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
     # @param create_manual_invoice_input [CreateManualInvoiceInput] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [Array<(CreateInvoiceResult, Integer, Hash)>] CreateInvoiceResult data, response status code and response headers
     def create_invoice_with_http_info(create_manual_invoice_input, opts = {})
       if @api_client.config.debugging
@@ -188,6 +190,7 @@ module Pleaxy
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -1665,7 +1668,7 @@ module Pleaxy
       return data, status_code, headers
     end
 
-    # [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day.
+    # [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the buyer's.
     # @param connection_id [String] 
     # @param create_feed_invoice_input [CreateFeedInvoiceInput] 
     # @param [Hash] opts the optional parameters
@@ -1675,7 +1678,7 @@ module Pleaxy
       data
     end
 
-    # [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer&#39;s switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day.
+    # [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer&#39;s switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer&#39;s own connections stay the buyer&#39;s.
     # @param connection_id [String] 
     # @param create_feed_invoice_input [CreateFeedInvoiceInput] 
     # @param [Hash] opts the optional parameters

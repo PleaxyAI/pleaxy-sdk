@@ -165,6 +165,7 @@ pub async fn apply_credits(
     configuration: &configuration::Configuration,
     invoice_id: &str,
     apply_credits_input: models::ApplyCreditsInput,
+    idempotency_key: Option<&str>,
 ) -> Result<models::ApplyCreditsResult, Error<ApplyCreditsError>> {
     let local_var_configuration = configuration;
 
@@ -181,6 +182,10 @@ pub async fn apply_credits(
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder =
             local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder =
+            local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
     }
     if let Some(ref local_var_apikey) = local_var_configuration.api_key {
         let local_var_key = local_var_apikey.key.clone();
@@ -218,6 +223,7 @@ pub async fn apply_credits(
 pub async fn create_credit_note(
     configuration: &configuration::Configuration,
     create_credit_note_input: models::CreateCreditNoteInput,
+    idempotency_key: Option<&str>,
 ) -> Result<models::CreateCreditNoteResult, Error<CreateCreditNoteError>> {
     let local_var_configuration = configuration;
 
@@ -230,6 +236,10 @@ pub async fn create_credit_note(
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder =
             local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(local_var_param_value) = idempotency_key {
+        local_var_req_builder =
+            local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
     }
     if let Some(ref local_var_apikey) = local_var_configuration.api_key {
         let local_var_key = local_var_apikey.key.clone();

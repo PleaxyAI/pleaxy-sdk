@@ -19,10 +19,11 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
-import ai.pleaxy.model.InboundEmailAttachmentsInner;
+import ai.pleaxy.model.CreditRequestReplyAttachmentsInner;
 import ai.pleaxy.model.InboundEmailDecision;
 import ai.pleaxy.model.InboundEmailDraft;
 import ai.pleaxy.model.InboundEmailResult;
+import ai.pleaxy.model.ReceiptAttachment;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -57,6 +58,7 @@ import ai.pleaxy.client.ApiClient;
   InboundEmail.JSON_PROPERTY_SUMMARY,
   InboundEmail.JSON_PROPERTY_TEXT,
   InboundEmail.JSON_PROPERTY_ATTACHMENTS,
+  InboundEmail.JSON_PROPERTY_RECEIPT_FILES,
   InboundEmail.JSON_PROPERTY_DRAFT,
   InboundEmail.JSON_PROPERTY_RESULT,
   InboundEmail.JSON_PROPERTY_DECISION
@@ -285,7 +287,11 @@ public class InboundEmail {
 
   public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
   @javax.annotation.Nullable
-  private List<InboundEmailAttachmentsInner> attachments = new ArrayList<>();
+  private List<CreditRequestReplyAttachmentsInner> attachments = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_RECEIPT_FILES = "receiptFiles";
+  @javax.annotation.Nullable
+  private List<ReceiptAttachment> receiptFiles = new ArrayList<>();
 
   public static final String JSON_PROPERTY_DRAFT = "draft";
   @javax.annotation.Nullable
@@ -670,12 +676,12 @@ public class InboundEmail {
   }
 
 
-  public InboundEmail attachments(@javax.annotation.Nullable List<InboundEmailAttachmentsInner> attachments) {
+  public InboundEmail attachments(@javax.annotation.Nullable List<CreditRequestReplyAttachmentsInner> attachments) {
     this.attachments = attachments;
     return this;
   }
 
-  public InboundEmail addAttachmentsItem(InboundEmailAttachmentsInner attachmentsItem) {
+  public InboundEmail addAttachmentsItem(CreditRequestReplyAttachmentsInner attachmentsItem) {
     if (this.attachments == null) {
       this.attachments = new ArrayList<>();
     }
@@ -690,15 +696,47 @@ public class InboundEmail {
   @javax.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ATTACHMENTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<InboundEmailAttachmentsInner> getAttachments() {
+  public List<CreditRequestReplyAttachmentsInner> getAttachments() {
     return attachments;
   }
 
 
   @JsonProperty(JSON_PROPERTY_ATTACHMENTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAttachments(@javax.annotation.Nullable List<InboundEmailAttachmentsInner> attachments) {
+  public void setAttachments(@javax.annotation.Nullable List<CreditRequestReplyAttachmentsInner> attachments) {
     this.attachments = attachments;
+  }
+
+
+  public InboundEmail receiptFiles(@javax.annotation.Nullable List<ReceiptAttachment> receiptFiles) {
+    this.receiptFiles = receiptFiles;
+    return this;
+  }
+
+  public InboundEmail addReceiptFilesItem(ReceiptAttachment receiptFilesItem) {
+    if (this.receiptFiles == null) {
+      this.receiptFiles = new ArrayList<>();
+    }
+    this.receiptFiles.add(receiptFilesItem);
+    return this;
+  }
+
+  /**
+   * Get receiptFiles
+   * @return receiptFiles
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RECEIPT_FILES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ReceiptAttachment> getReceiptFiles() {
+    return receiptFiles;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RECEIPT_FILES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReceiptFiles(@javax.annotation.Nullable List<ReceiptAttachment> receiptFiles) {
+    this.receiptFiles = receiptFiles;
   }
 
 
@@ -802,6 +840,7 @@ public class InboundEmail {
         Objects.equals(this.summary, inboundEmail.summary) &&
         Objects.equals(this.text, inboundEmail.text) &&
         Objects.equals(this.attachments, inboundEmail.attachments) &&
+        Objects.equals(this.receiptFiles, inboundEmail.receiptFiles) &&
         Objects.equals(this.draft, inboundEmail.draft) &&
         Objects.equals(this.result, inboundEmail.result) &&
         Objects.equals(this.decision, inboundEmail.decision);
@@ -809,7 +848,7 @@ public class InboundEmail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, poId, from, fromName, subject, receivedAt, trust, kind, outcome, reasonCode, reason, reasonMessageId, reasonParams, summary, text, attachments, draft, result, decision);
+    return Objects.hash(id, poId, from, fromName, subject, receivedAt, trust, kind, outcome, reasonCode, reason, reasonMessageId, reasonParams, summary, text, attachments, receiptFiles, draft, result, decision);
   }
 
   @Override
@@ -832,6 +871,7 @@ public class InboundEmail {
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
+    sb.append("    receiptFiles: ").append(toIndentedString(receiptFiles)).append("\n");
     sb.append("    draft: ").append(toIndentedString(draft)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
@@ -966,6 +1006,16 @@ public class InboundEmail {
       for (int i = 0; i < getAttachments().size(); i++) {
         if (getAttachments().get(i) != null) {
           joiner.add(getAttachments().get(i).toUrlQueryString(String.format("%sattachments%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `receiptFiles` to the URL query string
+    if (getReceiptFiles() != null) {
+      for (int i = 0; i < getReceiptFiles().size(); i++) {
+        if (getReceiptFiles().get(i) != null) {
+          joiner.add(getReceiptFiles().get(i).toUrlQueryString(String.format("%sreceiptFiles%s%s", prefix, suffix,
           "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }

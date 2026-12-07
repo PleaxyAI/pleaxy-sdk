@@ -7,14 +7,17 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.create_purchase_order_input import CreatePurchaseOrderInput
 from ...models.purchase_order import PurchaseOrder
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: CreatePurchaseOrderInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Dict[str, Any]:
     headers: Dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     _kwargs: Dict[str, Any] = {
         "method": "post",
@@ -58,10 +61,12 @@ def sync_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreatePurchaseOrderInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[PurchaseOrder]:
     """[Buyer] Create a purchase order
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreatePurchaseOrderInput):
 
     Raises:
@@ -74,6 +79,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -87,10 +93,12 @@ def sync(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreatePurchaseOrderInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[PurchaseOrder]:
     """[Buyer] Create a purchase order
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreatePurchaseOrderInput):
 
     Raises:
@@ -104,6 +112,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -111,10 +120,12 @@ async def asyncio_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreatePurchaseOrderInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[PurchaseOrder]:
     """[Buyer] Create a purchase order
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreatePurchaseOrderInput):
 
     Raises:
@@ -127,6 +138,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -138,10 +150,12 @@ async def asyncio(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreatePurchaseOrderInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[PurchaseOrder]:
     """[Buyer] Create a purchase order
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreatePurchaseOrderInput):
 
     Raises:
@@ -156,5 +170,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            idempotency_key=idempotency_key,
         )
     ).parsed

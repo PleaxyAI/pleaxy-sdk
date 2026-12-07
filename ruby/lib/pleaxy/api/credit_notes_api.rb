@@ -84,6 +84,7 @@ module Pleaxy
     # @param invoice_id [String] 
     # @param apply_credits_input [ApplyCreditsInput] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [ApplyCreditsResult]
     def apply_credits(invoice_id, apply_credits_input, opts = {})
       data, _status_code, _headers = apply_credits_with_http_info(invoice_id, apply_credits_input, opts)
@@ -94,6 +95,7 @@ module Pleaxy
     # @param invoice_id [String] 
     # @param apply_credits_input [ApplyCreditsInput] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [Array<(ApplyCreditsResult, Integer, Hash)>] ApplyCreditsResult data, response status code and response headers
     def apply_credits_with_http_info(invoice_id, apply_credits_input, opts = {})
       if @api_client.config.debugging
@@ -122,6 +124,7 @@ module Pleaxy
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -155,6 +158,7 @@ module Pleaxy
     # [Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
     # @param create_credit_note_input [CreateCreditNoteInput] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [CreateCreditNoteResult]
     def create_credit_note(create_credit_note_input, opts = {})
       data, _status_code, _headers = create_credit_note_with_http_info(create_credit_note_input, opts)
@@ -164,6 +168,7 @@ module Pleaxy
     # [Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and isn&#39;t for more than it is accepted at once; otherwise the buyer accepts or rejects it.
     # @param create_credit_note_input [CreateCreditNoteInput] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [Array<(CreateCreditNoteResult, Integer, Hash)>] CreateCreditNoteResult data, response status code and response headers
     def create_credit_note_with_http_info(create_credit_note_input, opts = {})
       if @api_client.config.debugging
@@ -188,6 +193,7 @@ module Pleaxy
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

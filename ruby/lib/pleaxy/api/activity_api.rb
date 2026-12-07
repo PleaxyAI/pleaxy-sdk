@@ -24,6 +24,7 @@ module Pleaxy
     # @param create_comment_input [CreateCommentInput] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :buyer 
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [DocumentCommentView]
     def add_invoice_comment(invoice_id, create_comment_input, opts = {})
       data, _status_code, _headers = add_invoice_comment_with_http_info(invoice_id, create_comment_input, opts)
@@ -35,6 +36,7 @@ module Pleaxy
     # @param create_comment_input [CreateCommentInput] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :buyer 
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [Array<(DocumentCommentView, Integer, Hash)>] DocumentCommentView data, response status code and response headers
     def add_invoice_comment_with_http_info(invoice_id, create_comment_input, opts = {})
       if @api_client.config.debugging
@@ -64,6 +66,7 @@ module Pleaxy
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -99,6 +102,7 @@ module Pleaxy
     # @param create_comment_input [CreateCommentInput] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :buyer 
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [DocumentCommentView]
     def add_purchase_order_comment(po_id, create_comment_input, opts = {})
       data, _status_code, _headers = add_purchase_order_comment_with_http_info(po_id, create_comment_input, opts)
@@ -110,6 +114,7 @@ module Pleaxy
     # @param create_comment_input [CreateCommentInput] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :buyer 
+    # @option opts [String] :idempotency_key Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
     # @return [Array<(DocumentCommentView, Integer, Hash)>] DocumentCommentView data, response status code and response headers
     def add_purchase_order_comment_with_http_info(po_id, create_comment_input, opts = {})
       if @api_client.config.debugging
@@ -139,6 +144,7 @@ module Pleaxy
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

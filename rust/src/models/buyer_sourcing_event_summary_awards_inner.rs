@@ -21,10 +21,10 @@ pub struct BuyerSourcingEventSummaryAwardsInner {
     pub contract_id: Option<String>,
     #[serde(rename = "order", skip_serializing_if = "Option::is_none")]
     pub order: Option<Order>,
-    #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
-    pub total: Option<f64>,
     #[serde(rename = "poId", skip_serializing_if = "Option::is_none")]
     pub po_id: Option<String>,
+    #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
+    pub total: Option<f64>,
     #[serde(rename = "supplierKey", skip_serializing_if = "Option::is_none")]
     pub supplier_key: Option<String>,
 }
@@ -36,8 +36,8 @@ impl BuyerSourcingEventSummaryAwardsInner {
             currency: None,
             contract_id: None,
             order: None,
-            total: None,
             po_id: None,
+            total: None,
             supplier_key: None,
         }
     }

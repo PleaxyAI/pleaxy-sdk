@@ -41,6 +41,7 @@ import ai.pleaxy.client.ApiClient;
   SupplierDirectoryListing.JSON_PROPERTY_REGIONS,
   SupplierDirectoryListing.JSON_PROPERTY_CATEGORIES,
   SupplierDirectoryListing.JSON_PROPERTY_SEGMENTS,
+  SupplierDirectoryListing.JSON_PROPERTY_COUNTRIES,
   SupplierDirectoryListing.JSON_PROPERTY_SPONSORED,
   SupplierDirectoryListing.JSON_PROPERTY_CONNECTION_ID
 })
@@ -65,6 +66,10 @@ public class SupplierDirectoryListing {
   public static final String JSON_PROPERTY_SEGMENTS = "segments";
   @javax.annotation.Nullable
   private List<String> segments = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_COUNTRIES = "countries";
+  @javax.annotation.Nullable
+  private List<String> countries = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SPONSORED = "sponsored";
   @javax.annotation.Nullable
@@ -221,6 +226,38 @@ public class SupplierDirectoryListing {
   }
 
 
+  public SupplierDirectoryListing countries(@javax.annotation.Nullable List<String> countries) {
+    this.countries = countries;
+    return this;
+  }
+
+  public SupplierDirectoryListing addCountriesItem(String countriesItem) {
+    if (this.countries == null) {
+      this.countries = new ArrayList<>();
+    }
+    this.countries.add(countriesItem);
+    return this;
+  }
+
+  /**
+   * Get countries
+   * @return countries
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_COUNTRIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getCountries() {
+    return countries;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_COUNTRIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCountries(@javax.annotation.Nullable List<String> countries) {
+    this.countries = countries;
+  }
+
+
   public SupplierDirectoryListing sponsored(@javax.annotation.Nullable Boolean sponsored) {
     this.sponsored = sponsored;
     return this;
@@ -286,13 +323,14 @@ public class SupplierDirectoryListing {
         Objects.equals(this.regions, supplierDirectoryListing.regions) &&
         Objects.equals(this.categories, supplierDirectoryListing.categories) &&
         Objects.equals(this.segments, supplierDirectoryListing.segments) &&
+        Objects.equals(this.countries, supplierDirectoryListing.countries) &&
         Objects.equals(this.sponsored, supplierDirectoryListing.sponsored) &&
         Objects.equals(this.connectionId, supplierDirectoryListing.connectionId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyName, verified, regions, categories, segments, sponsored, connectionId);
+    return Objects.hash(companyName, verified, regions, categories, segments, countries, sponsored, connectionId);
   }
 
   @Override
@@ -304,6 +342,7 @@ public class SupplierDirectoryListing {
     sb.append("    regions: ").append(toIndentedString(regions)).append("\n");
     sb.append("    categories: ").append(toIndentedString(categories)).append("\n");
     sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
+    sb.append("    countries: ").append(toIndentedString(countries)).append("\n");
     sb.append("    sponsored: ").append(toIndentedString(sponsored)).append("\n");
     sb.append("    connectionId: ").append(toIndentedString(connectionId)).append("\n");
     sb.append("}");
@@ -388,6 +427,15 @@ public class SupplierDirectoryListing {
         joiner.add(String.format("%ssegments%s%s=%s", prefix, suffix,
             "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
             URLEncoder.encode(ApiClient.valueToString(getSegments().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      }
+    }
+
+    // add `countries` to the URL query string
+    if (getCountries() != null) {
+      for (int i = 0; i < getCountries().size(); i++) {
+        joiner.add(String.format("%scountries%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
+            URLEncoder.encode(ApiClient.valueToString(getCountries().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
       }
     }
 

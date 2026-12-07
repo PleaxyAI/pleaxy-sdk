@@ -136,7 +136,7 @@ module Pleaxy
         :'mongodb' => :'AiProviderMongodb',
         :'confluent' => :'AiProviderConfluent',
         :'vercel' => :'AiProviderVercel',
-        :'credit_price' => :'AiProviderCreditPrice',
+        :'credit_price' => :'ContractTermCreditPrice',
         :'supplier_connection_id' => :'String',
         :'last_synced_at' => :'String',
         :'last_sync_status' => :'String',

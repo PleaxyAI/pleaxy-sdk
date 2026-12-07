@@ -121,6 +121,41 @@ const (
 	AddCloudProviderAsSupplierResultStatusSubmitted     AddCloudProviderAsSupplierResultStatus = "submitted"
 )
 
+// Defines values for AddContractClauseInputIndex.
+const (
+	AddContractClauseInputIndexEuHicp AddContractClauseInputIndex = "eu_hicp"
+	AddContractClauseInputIndexUkCpi  AddContractClauseInputIndex = "uk_cpi"
+	AddContractClauseInputIndexUsCpiU AddContractClauseInputIndex = "us_cpi_u"
+)
+
+// Defines values for AddContractClauseInputKind.
+const (
+	AddContractClauseInputKindCredit               AddContractClauseInputKind = "credit"
+	AddContractClauseInputKindDiscount             AddContractClauseInputKind = "discount"
+	AddContractClauseInputKindEarlyPaymentDiscount AddContractClauseInputKind = "early_payment_discount"
+	AddContractClauseInputKindMinimumCommitment    AddContractClauseInputKind = "minimum_commitment"
+	AddContractClauseInputKindPaymentTerms         AddContractClauseInputKind = "payment_terms"
+	AddContractClauseInputKindPriceIncrease        AddContractClauseInputKind = "price_increase"
+	AddContractClauseInputKindRenewal              AddContractClauseInputKind = "renewal"
+	AddContractClauseInputKindTermination          AddContractClauseInputKind = "termination"
+	AddContractClauseInputKindTieredPricing        AddContractClauseInputKind = "tiered_pricing"
+)
+
+// Defines values for AddContractClauseInputPer.
+const (
+	AddContractClauseInputPerInvoice AddContractClauseInputPer = "invoice"
+	AddContractClauseInputPerMonth   AddContractClauseInputPer = "month"
+	AddContractClauseInputPerQuarter AddContractClauseInputPer = "quarter"
+	AddContractClauseInputPerTerm    AddContractClauseInputPer = "term"
+	AddContractClauseInputPerYear    AddContractClauseInputPer = "year"
+)
+
+// Defines values for AddContractClauseInputTierBasis.
+const (
+	AddContractClauseInputTierBasisQuantity AddContractClauseInputTierBasis = "quantity"
+	AddContractClauseInputTierBasisSpend    AddContractClauseInputTierBasis = "spend"
+)
+
 // Defines values for AddInvoiceReplacementLinksResultCloudProvider.
 const (
 	AddInvoiceReplacementLinksResultCloudProviderAws   AddInvoiceReplacementLinksResultCloudProvider = "aws"
@@ -248,9 +283,23 @@ const (
 	Workspace        AiAttributionRuleInputDimension = "workspace"
 )
 
+// Defines values for AiCommitmentKind.
+const (
+	AiCommitmentKindCapacity AiCommitmentKind = "capacity"
+	AiCommitmentKindSeats    AiCommitmentKind = "seats"
+	AiCommitmentKindSpend    AiCommitmentKind = "spend"
+)
+
 // Defines values for AiCommitmentFindingType.
 const (
-	AiCommitment AiCommitmentFindingType = "ai_commitment"
+	AiCommitmentFindingTypeAiCommitment AiCommitmentFindingType = "ai_commitment"
+)
+
+// Defines values for AiCommitmentInputKind.
+const (
+	AiCommitmentInputKindCapacity AiCommitmentInputKind = "capacity"
+	AiCommitmentInputKindSeats    AiCommitmentInputKind = "seats"
+	AiCommitmentInputKindSpend    AiCommitmentInputKind = "spend"
 )
 
 // Defines values for AiCommitmentViewAiInvoicer.
@@ -1297,6 +1346,77 @@ const (
 	BankDetailsConfirmationStatusPending   BankDetailsConfirmationStatus = "pending"
 )
 
+// Defines values for BillingAuditClauseKind.
+const (
+	BillingAuditClauseKindCredit               BillingAuditClauseKind = "credit"
+	BillingAuditClauseKindDiscount             BillingAuditClauseKind = "discount"
+	BillingAuditClauseKindEarlyPaymentDiscount BillingAuditClauseKind = "early_payment_discount"
+	BillingAuditClauseKindMinimumCommitment    BillingAuditClauseKind = "minimum_commitment"
+	BillingAuditClauseKindOther                BillingAuditClauseKind = "other"
+	BillingAuditClauseKindPaymentTerms         BillingAuditClauseKind = "payment_terms"
+	BillingAuditClauseKindPriceIncrease        BillingAuditClauseKind = "price_increase"
+	BillingAuditClauseKindRenewal              BillingAuditClauseKind = "renewal"
+	BillingAuditClauseKindTermination          BillingAuditClauseKind = "termination"
+	BillingAuditClauseKindTieredPricing        BillingAuditClauseKind = "tiered_pricing"
+)
+
+// Defines values for BillingAuditFindingCode.
+const (
+	BillingAuditFindingCodeAiBatchDiscountMissing         BillingAuditFindingCode = "ai_batch_discount_missing"
+	BillingAuditFindingCodeAiCacheDiscountMissing         BillingAuditFindingCode = "ai_cache_discount_missing"
+	BillingAuditFindingCodeAiCapacityUnderused            BillingAuditFindingCode = "ai_capacity_underused"
+	BillingAuditFindingCodeAiCommitmentExceeded           BillingAuditFindingCode = "ai_commitment_exceeded"
+	BillingAuditFindingCodeAiDoubleBilled                 BillingAuditFindingCode = "ai_double_billed"
+	BillingAuditFindingCodeAiPriceCutNotApplied           BillingAuditFindingCode = "ai_price_cut_not_applied"
+	BillingAuditFindingCodeAiRateAboveContract            BillingAuditFindingCode = "ai_rate_above_contract"
+	BillingAuditFindingCodeAiRateAboveList                BillingAuditFindingCode = "ai_rate_above_list"
+	BillingAuditFindingCodeAiSeatsAboveActive             BillingAuditFindingCode = "ai_seats_above_active"
+	BillingAuditFindingCodeAiTokensMismatch               BillingAuditFindingCode = "ai_tokens_mismatch"
+	BillingAuditFindingCodeCommitmentShortfallOverbilled  BillingAuditFindingCode = "commitment_shortfall_overbilled"
+	BillingAuditFindingCodeContractCapExceeded            BillingAuditFindingCode = "contract_cap_exceeded"
+	BillingAuditFindingCodeContractCheckFailed            BillingAuditFindingCode = "contract_check_failed"
+	BillingAuditFindingCodeContractDiscountMissing        BillingAuditFindingCode = "contract_discount_missing"
+	BillingAuditFindingCodeContractMaxUnitPriceExceeded   BillingAuditFindingCode = "contract_max_unit_price_exceeded"
+	BillingAuditFindingCodeContractMilestoneAlreadyBilled BillingAuditFindingCode = "contract_milestone_already_billed"
+	BillingAuditFindingCodeContractMilestoneExceeded      BillingAuditFindingCode = "contract_milestone_exceeded"
+	BillingAuditFindingCodeContractMilestoneUnconfirmed   BillingAuditFindingCode = "contract_milestone_unconfirmed"
+	BillingAuditFindingCodeContractMilestoneUnknown       BillingAuditFindingCode = "contract_milestone_unknown"
+	BillingAuditFindingCodeContractNotActive              BillingAuditFindingCode = "contract_not_active"
+	BillingAuditFindingCodeContractOutsideTerm            BillingAuditFindingCode = "contract_outside_term"
+	BillingAuditFindingCodeContractRateExceeded           BillingAuditFindingCode = "contract_rate_exceeded"
+	BillingAuditFindingCodeContractRateNotChecked         BillingAuditFindingCode = "contract_rate_not_checked"
+	BillingAuditFindingCodeFixedDiscountMissing           BillingAuditFindingCode = "fixed_discount_missing"
+	BillingAuditFindingCodePoBalanceExceeded              BillingAuditFindingCode = "po_balance_exceeded"
+	BillingAuditFindingCodePoLineAmountExceeded           BillingAuditFindingCode = "po_line_amount_exceeded"
+	BillingAuditFindingCodePoLineMissing                  BillingAuditFindingCode = "po_line_missing"
+	BillingAuditFindingCodePoLinePriceExceeded            BillingAuditFindingCode = "po_line_price_exceeded"
+	BillingAuditFindingCodePoLineQtyExceeded              BillingAuditFindingCode = "po_line_qty_exceeded"
+	BillingAuditFindingCodePoLineUnassigned               BillingAuditFindingCode = "po_line_unassigned"
+	BillingAuditFindingCodePossibleDuplicate              BillingAuditFindingCode = "possible_duplicate"
+	BillingAuditFindingCodeReceiptAmountExceeded          BillingAuditFindingCode = "receipt_amount_exceeded"
+	BillingAuditFindingCodeReceiptMissing                 BillingAuditFindingCode = "receipt_missing"
+	BillingAuditFindingCodeReceiptQtyExceeded             BillingAuditFindingCode = "receipt_qty_exceeded"
+	BillingAuditFindingCodeTierPriceExceeded              BillingAuditFindingCode = "tier_price_exceeded"
+	BillingAuditFindingCodeUsageBilledMismatch            BillingAuditFindingCode = "usage_billed_mismatch"
+	BillingAuditFindingCodeUsageDiscrepancy               BillingAuditFindingCode = "usage_discrepancy"
+	BillingAuditFindingCodeUsageGrew                      BillingAuditFindingCode = "usage_grew"
+)
+
+// Defines values for BillingAuditFindingFixedDiscountPer.
+const (
+	BillingAuditFindingFixedDiscountPerInvoice BillingAuditFindingFixedDiscountPer = "invoice"
+	BillingAuditFindingFixedDiscountPerMonth   BillingAuditFindingFixedDiscountPer = "month"
+	BillingAuditFindingFixedDiscountPerQuarter BillingAuditFindingFixedDiscountPer = "quarter"
+	BillingAuditFindingFixedDiscountPerTerm    BillingAuditFindingFixedDiscountPer = "term"
+	BillingAuditFindingFixedDiscountPerYear    BillingAuditFindingFixedDiscountPer = "year"
+)
+
+// Defines values for BillingAuditFindingKind.
+const (
+	Recover BillingAuditFindingKind = "recover"
+	Review  BillingAuditFindingKind = "review"
+)
+
 // Defines values for BillingSummaryAvailablePlansPlan.
 const (
 	BillingSummaryAvailablePlansPlanAutonomous   BillingSummaryAvailablePlansPlan = "autonomous"
@@ -1534,6 +1654,40 @@ const (
 	ContractCap CapFindingType = "contract_cap"
 )
 
+// Defines values for ClaimFilingBlockedBy.
+const (
+	ClaimFilingBlockedByEmailOff  ClaimFilingBlockedBy = "email_off"
+	ClaimFilingBlockedByNoChannel ClaimFilingBlockedBy = "no_channel"
+)
+
+// Defines values for CloseCreditRequestInputOutcome.
+const (
+	CloseCreditRequestInputOutcomeCredited  CloseCreditRequestInputOutcome = "credited"
+	CloseCreditRequestInputOutcomeDeclined  CloseCreditRequestInputOutcome = "declined"
+	CloseCreditRequestInputOutcomeWithdrawn CloseCreditRequestInputOutcome = "withdrawn"
+)
+
+// Defines values for CloseCreditRequestResultOutcome.
+const (
+	CloseCreditRequestResultOutcomeCredited       CloseCreditRequestResultOutcome = "credited"
+	CloseCreditRequestResultOutcomeDeclined       CloseCreditRequestResultOutcome = "declined"
+	CloseCreditRequestResultOutcomePartlyCredited CloseCreditRequestResultOutcome = "partly_credited"
+	CloseCreditRequestResultOutcomeWithdrawn      CloseCreditRequestResultOutcome = "withdrawn"
+)
+
+// Defines values for CloseCreditRequestResultSource.
+const (
+	CloseCreditRequestResultSourceAudit   CloseCreditRequestResultSource = "audit"
+	CloseCreditRequestResultSourceInvoice CloseCreditRequestResultSource = "invoice"
+)
+
+// Defines values for CloseCreditRequestResultStatus.
+const (
+	CloseCreditRequestResultStatusClosed    CloseCreditRequestResultStatus = "closed"
+	CloseCreditRequestResultStatusDraft     CloseCreditRequestResultStatus = "draft"
+	CloseCreditRequestResultStatusRequested CloseCreditRequestResultStatus = "requested"
+)
+
 // Defines values for CloudAiSyncStateCode.
 const (
 	CloudAiSyncStateCodeAccessRevoked  CloudAiSyncStateCode = "access_revoked"
@@ -1704,6 +1858,326 @@ const (
 	ContractCommitment CommitmentFindingType = "contract_commitment"
 )
 
+// Defines values for ContractClausesRereadStatus.
+const (
+	ContractClausesRereadStatusDone    ContractClausesRereadStatus = "done"
+	ContractClausesRereadStatusFailed  ContractClausesRereadStatus = "failed"
+	ContractClausesRereadStatusReading ContractClausesRereadStatus = "reading"
+)
+
+// Defines values for ContractPaymentTermsRule0From.
+const (
+	ContractPaymentTermsRule0FromEndOfMonth ContractPaymentTermsRule0From = "end_of_month"
+)
+
+// Defines values for ContractPaymentTermsRule1From.
+const (
+	ContractPaymentTermsRule1FromNextMonthDay ContractPaymentTermsRule1From = "next_month_day"
+)
+
+// Defines values for ContractStatus.
+const (
+	ContractStatusActive     ContractStatus = "active"
+	ContractStatusDraft      ContractStatus = "draft"
+	ContractStatusExpired    ContractStatus = "expired"
+	ContractStatusTerminated ContractStatus = "terminated"
+)
+
+// Defines values for ContractAcknowledgementStatus.
+const (
+	ContractAcknowledgementStatusAcknowledged ContractAcknowledgementStatus = "acknowledged"
+	ContractAcknowledgementStatusDisputed     ContractAcknowledgementStatus = "disputed"
+	ContractAcknowledgementStatusPending      ContractAcknowledgementStatus = "pending"
+)
+
+// Defines values for ContractActivityInvoicesMatchStatus.
+const (
+	ContractActivityInvoicesMatchStatusDiscrepancy ContractActivityInvoicesMatchStatus = "discrepancy"
+	ContractActivityInvoicesMatchStatusMatched     ContractActivityInvoicesMatchStatus = "matched"
+	ContractActivityInvoicesMatchStatusPending     ContractActivityInvoicesMatchStatus = "pending"
+	ContractActivityInvoicesMatchStatusUnverified  ContractActivityInvoicesMatchStatus = "unverified"
+)
+
+// Defines values for ContractActivityPurchaseOrdersStatus.
+const (
+	ContractActivityPurchaseOrdersStatusAwaitingFulfillment ContractActivityPurchaseOrdersStatus = "awaiting_fulfillment"
+	ContractActivityPurchaseOrdersStatusCanceled            ContractActivityPurchaseOrdersStatus = "canceled"
+	ContractActivityPurchaseOrdersStatusClosed              ContractActivityPurchaseOrdersStatus = "closed"
+	ContractActivityPurchaseOrdersStatusDraft               ContractActivityPurchaseOrdersStatus = "draft"
+	ContractActivityPurchaseOrdersStatusExpired             ContractActivityPurchaseOrdersStatus = "expired"
+	ContractActivityPurchaseOrdersStatusInvoiced            ContractActivityPurchaseOrdersStatus = "invoiced"
+	ContractActivityPurchaseOrdersStatusPaid                ContractActivityPurchaseOrdersStatus = "paid"
+	ContractActivityPurchaseOrdersStatusPendingApproval     ContractActivityPurchaseOrdersStatus = "pending_approval"
+	ContractActivityPurchaseOrdersStatusRejected            ContractActivityPurchaseOrdersStatus = "rejected"
+)
+
+// Defines values for ContractAiScopeInputInvoicer.
+const (
+	ContractAiScopeInputInvoicerAnthropic  ContractAiScopeInputInvoicer = "anthropic"
+	ContractAiScopeInputInvoicerAws        ContractAiScopeInputInvoicer = "aws"
+	ContractAiScopeInputInvoicerAzure      ContractAiScopeInputInvoicer = "azure"
+	ContractAiScopeInputInvoicerCohere     ContractAiScopeInputInvoicer = "cohere"
+	ContractAiScopeInputInvoicerCoreweave  ContractAiScopeInputInvoicer = "coreweave"
+	ContractAiScopeInputInvoicerCrusoe     ContractAiScopeInputInvoicer = "crusoe"
+	ContractAiScopeInputInvoicerCursor     ContractAiScopeInputInvoicer = "cursor"
+	ContractAiScopeInputInvoicerDatabricks ContractAiScopeInputInvoicer = "databricks"
+	ContractAiScopeInputInvoicerGcp        ContractAiScopeInputInvoicer = "gcp"
+	ContractAiScopeInputInvoicerGithub     ContractAiScopeInputInvoicer = "github"
+	ContractAiScopeInputInvoicerLambda     ContractAiScopeInputInvoicer = "lambda"
+	ContractAiScopeInputInvoicerMicrosoft  ContractAiScopeInputInvoicer = "microsoft"
+	ContractAiScopeInputInvoicerMistral    ContractAiScopeInputInvoicer = "mistral"
+	ContractAiScopeInputInvoicerNebius     ContractAiScopeInputInvoicer = "nebius"
+	ContractAiScopeInputInvoicerOci        ContractAiScopeInputInvoicer = "oci"
+	ContractAiScopeInputInvoicerOpenai     ContractAiScopeInputInvoicer = "openai"
+	ContractAiScopeInputInvoicerOpenrouter ContractAiScopeInputInvoicer = "openrouter"
+	ContractAiScopeInputInvoicerSlack      ContractAiScopeInputInvoicer = "slack"
+	ContractAiScopeInputInvoicerSnowflake  ContractAiScopeInputInvoicer = "snowflake"
+	ContractAiScopeInputInvoicerXai        ContractAiScopeInputInvoicer = "xai"
+	ContractAiScopeInputInvoicerZoom       ContractAiScopeInputInvoicer = "zoom"
+)
+
+// Defines values for ContractAiScopeInputMeter.
+const (
+	ContractAiScopeInputMeterAudioSeconds      ContractAiScopeInputMeter = "audio_seconds"
+	ContractAiScopeInputMeterBatchInputTokens  ContractAiScopeInputMeter = "batch_input_tokens"
+	ContractAiScopeInputMeterBatchOutputTokens ContractAiScopeInputMeter = "batch_output_tokens"
+	ContractAiScopeInputMeterCacheWriteTokens  ContractAiScopeInputMeter = "cache_write_tokens"
+	ContractAiScopeInputMeterCachedInputTokens ContractAiScopeInputMeter = "cached_input_tokens"
+	ContractAiScopeInputMeterClusterHours      ContractAiScopeInputMeter = "cluster_hours"
+	ContractAiScopeInputMeterEmbeddingsTokens  ContractAiScopeInputMeter = "embeddings_tokens"
+	ContractAiScopeInputMeterGpuHours          ContractAiScopeInputMeter = "gpu_hours"
+	ContractAiScopeInputMeterImages            ContractAiScopeInputMeter = "images"
+	ContractAiScopeInputMeterInputTokens       ContractAiScopeInputMeter = "input_tokens"
+	ContractAiScopeInputMeterModelUnitsHours   ContractAiScopeInputMeter = "model_units_hours"
+	ContractAiScopeInputMeterOther             ContractAiScopeInputMeter = "other"
+	ContractAiScopeInputMeterOutputTokens      ContractAiScopeInputMeter = "output_tokens"
+	ContractAiScopeInputMeterPrepaidCredit     ContractAiScopeInputMeter = "prepaid_credit"
+	ContractAiScopeInputMeterPtuHours          ContractAiScopeInputMeter = "ptu_hours"
+	ContractAiScopeInputMeterRequests          ContractAiScopeInputMeter = "requests"
+	ContractAiScopeInputMeterSeats             ContractAiScopeInputMeter = "seats"
+)
+
+// Defines values for ContractAiScopeInputVendor.
+const (
+	ContractAiScopeInputVendorAmazon     ContractAiScopeInputVendor = "amazon"
+	ContractAiScopeInputVendorAnthropic  ContractAiScopeInputVendor = "anthropic"
+	ContractAiScopeInputVendorCohere     ContractAiScopeInputVendor = "cohere"
+	ContractAiScopeInputVendorDatabricks ContractAiScopeInputVendor = "databricks"
+	ContractAiScopeInputVendorDeepseek   ContractAiScopeInputVendor = "deepseek"
+	ContractAiScopeInputVendorGoogle     ContractAiScopeInputVendor = "google"
+	ContractAiScopeInputVendorMeta       ContractAiScopeInputVendor = "meta"
+	ContractAiScopeInputVendorMicrosoft  ContractAiScopeInputVendor = "microsoft"
+	ContractAiScopeInputVendorMistral    ContractAiScopeInputVendor = "mistral"
+	ContractAiScopeInputVendorNvidia     ContractAiScopeInputVendor = "nvidia"
+	ContractAiScopeInputVendorOpenai     ContractAiScopeInputVendor = "openai"
+	ContractAiScopeInputVendorSnowflake  ContractAiScopeInputVendor = "snowflake"
+	ContractAiScopeInputVendorUnknown    ContractAiScopeInputVendor = "unknown"
+	ContractAiScopeInputVendorXai        ContractAiScopeInputVendor = "xai"
+)
+
+// Defines values for ContractClauseIndex.
+const (
+	ContractClauseIndexEuHicp ContractClauseIndex = "eu_hicp"
+	ContractClauseIndexUkCpi  ContractClauseIndex = "uk_cpi"
+	ContractClauseIndexUsCpiU ContractClauseIndex = "us_cpi_u"
+)
+
+// Defines values for ContractClauseKind.
+const (
+	ContractClauseKindCredit               ContractClauseKind = "credit"
+	ContractClauseKindDiscount             ContractClauseKind = "discount"
+	ContractClauseKindEarlyPaymentDiscount ContractClauseKind = "early_payment_discount"
+	ContractClauseKindMinimumCommitment    ContractClauseKind = "minimum_commitment"
+	ContractClauseKindOther                ContractClauseKind = "other"
+	ContractClauseKindPaymentTerms         ContractClauseKind = "payment_terms"
+	ContractClauseKindPriceIncrease        ContractClauseKind = "price_increase"
+	ContractClauseKindRenewal              ContractClauseKind = "renewal"
+	ContractClauseKindTermination          ContractClauseKind = "termination"
+	ContractClauseKindTieredPricing        ContractClauseKind = "tiered_pricing"
+)
+
+// Defines values for ContractClausePayBy0From.
+const (
+	ContractClausePayBy0FromInvoiceDate ContractClausePayBy0From = "invoice_date"
+)
+
+// Defines values for ContractClausePayBy1From.
+const (
+	ContractClausePayBy1FromEndOfMonth ContractClausePayBy1From = "end_of_month"
+)
+
+// Defines values for ContractClausePayBy2From.
+const (
+	ContractClausePayBy2FromNextMonthDay ContractClausePayBy2From = "next_month_day"
+)
+
+// Defines values for ContractClausePer.
+const (
+	ContractClausePerInvoice ContractClausePer = "invoice"
+	ContractClausePerMonth   ContractClausePer = "month"
+	ContractClausePerQuarter ContractClausePer = "quarter"
+	ContractClausePerTerm    ContractClausePer = "term"
+	ContractClausePerYear    ContractClausePer = "year"
+)
+
+// Defines values for ContractClauseTierBasis.
+const (
+	ContractClauseTierBasisQuantity ContractClauseTierBasis = "quantity"
+	ContractClauseTierBasisSpend    ContractClauseTierBasis = "spend"
+)
+
+// Defines values for ContractComplianceCheckStatus.
+const (
+	ContractComplianceCheckStatusCompliant ContractComplianceCheckStatus = "compliant"
+	ContractComplianceCheckStatusUnchecked ContractComplianceCheckStatus = "unchecked"
+	ContractComplianceCheckStatusViolation ContractComplianceCheckStatus = "violation"
+)
+
+// Defines values for ContractComplianceCheckTermsAcknowledgement.
+const (
+	ContractComplianceCheckTermsAcknowledgementAcknowledged ContractComplianceCheckTermsAcknowledgement = "acknowledged"
+	ContractComplianceCheckTermsAcknowledgementDisputed     ContractComplianceCheckTermsAcknowledgement = "disputed"
+	ContractComplianceCheckTermsAcknowledgementPending      ContractComplianceCheckTermsAcknowledgement = "pending"
+)
+
+// Defines values for ContractComplianceResultStatus.
+const (
+	ContractComplianceResultStatusCompliant ContractComplianceResultStatus = "compliant"
+	ContractComplianceResultStatusUnchecked ContractComplianceResultStatus = "unchecked"
+	ContractComplianceResultStatusViolation ContractComplianceResultStatus = "violation"
+)
+
+// Defines values for ContractComplianceResultTermsAcknowledgement.
+const (
+	ContractComplianceResultTermsAcknowledgementAcknowledged ContractComplianceResultTermsAcknowledgement = "acknowledged"
+	ContractComplianceResultTermsAcknowledgementDisputed     ContractComplianceResultTermsAcknowledgement = "disputed"
+	ContractComplianceResultTermsAcknowledgementPending      ContractComplianceResultTermsAcknowledgement = "pending"
+)
+
+// Defines values for ContractDocumentContentType.
+const (
+	ContractDocumentContentTypeImagejpeg ContractDocumentContentType = "image/jpeg"
+	ContractDocumentContentTypeImagepng  ContractDocumentContentType = "image/png"
+)
+
+// Defines values for ContractSupplierViewClausesRereadStatus.
+const (
+	ContractSupplierViewClausesRereadStatusDone    ContractSupplierViewClausesRereadStatus = "done"
+	ContractSupplierViewClausesRereadStatusFailed  ContractSupplierViewClausesRereadStatus = "failed"
+	ContractSupplierViewClausesRereadStatusReading ContractSupplierViewClausesRereadStatus = "reading"
+)
+
+// Defines values for ContractSupplierViewPaymentTermsRule0From.
+const (
+	ContractSupplierViewPaymentTermsRule0FromEndOfMonth ContractSupplierViewPaymentTermsRule0From = "end_of_month"
+)
+
+// Defines values for ContractSupplierViewPaymentTermsRule1From.
+const (
+	ContractSupplierViewPaymentTermsRule1FromNextMonthDay ContractSupplierViewPaymentTermsRule1From = "next_month_day"
+)
+
+// Defines values for ContractSupplierViewStatus.
+const (
+	ContractSupplierViewStatusActive     ContractSupplierViewStatus = "active"
+	ContractSupplierViewStatusDraft      ContractSupplierViewStatus = "draft"
+	ContractSupplierViewStatusExpired    ContractSupplierViewStatus = "expired"
+	ContractSupplierViewStatusTerminated ContractSupplierViewStatus = "terminated"
+)
+
+// Defines values for ContractTermAiInvoicer.
+const (
+	ContractTermAiInvoicerAnthropic  ContractTermAiInvoicer = "anthropic"
+	ContractTermAiInvoicerAws        ContractTermAiInvoicer = "aws"
+	ContractTermAiInvoicerAzure      ContractTermAiInvoicer = "azure"
+	ContractTermAiInvoicerCohere     ContractTermAiInvoicer = "cohere"
+	ContractTermAiInvoicerCoreweave  ContractTermAiInvoicer = "coreweave"
+	ContractTermAiInvoicerCrusoe     ContractTermAiInvoicer = "crusoe"
+	ContractTermAiInvoicerCursor     ContractTermAiInvoicer = "cursor"
+	ContractTermAiInvoicerDatabricks ContractTermAiInvoicer = "databricks"
+	ContractTermAiInvoicerGcp        ContractTermAiInvoicer = "gcp"
+	ContractTermAiInvoicerGithub     ContractTermAiInvoicer = "github"
+	ContractTermAiInvoicerLambda     ContractTermAiInvoicer = "lambda"
+	ContractTermAiInvoicerMicrosoft  ContractTermAiInvoicer = "microsoft"
+	ContractTermAiInvoicerMistral    ContractTermAiInvoicer = "mistral"
+	ContractTermAiInvoicerNebius     ContractTermAiInvoicer = "nebius"
+	ContractTermAiInvoicerOci        ContractTermAiInvoicer = "oci"
+	ContractTermAiInvoicerOpenai     ContractTermAiInvoicer = "openai"
+	ContractTermAiInvoicerOpenrouter ContractTermAiInvoicer = "openrouter"
+	ContractTermAiInvoicerSlack      ContractTermAiInvoicer = "slack"
+	ContractTermAiInvoicerSnowflake  ContractTermAiInvoicer = "snowflake"
+	ContractTermAiInvoicerXai        ContractTermAiInvoicer = "xai"
+	ContractTermAiInvoicerZoom       ContractTermAiInvoicer = "zoom"
+)
+
+// Defines values for ContractTermAiMeter.
+const (
+	ContractTermAiMeterAudioSeconds      ContractTermAiMeter = "audio_seconds"
+	ContractTermAiMeterBatchInputTokens  ContractTermAiMeter = "batch_input_tokens"
+	ContractTermAiMeterBatchOutputTokens ContractTermAiMeter = "batch_output_tokens"
+	ContractTermAiMeterCacheWriteTokens  ContractTermAiMeter = "cache_write_tokens"
+	ContractTermAiMeterCachedInputTokens ContractTermAiMeter = "cached_input_tokens"
+	ContractTermAiMeterClusterHours      ContractTermAiMeter = "cluster_hours"
+	ContractTermAiMeterEmbeddingsTokens  ContractTermAiMeter = "embeddings_tokens"
+	ContractTermAiMeterGpuHours          ContractTermAiMeter = "gpu_hours"
+	ContractTermAiMeterImages            ContractTermAiMeter = "images"
+	ContractTermAiMeterInputTokens       ContractTermAiMeter = "input_tokens"
+	ContractTermAiMeterModelUnitsHours   ContractTermAiMeter = "model_units_hours"
+	ContractTermAiMeterOther             ContractTermAiMeter = "other"
+	ContractTermAiMeterOutputTokens      ContractTermAiMeter = "output_tokens"
+	ContractTermAiMeterPrepaidCredit     ContractTermAiMeter = "prepaid_credit"
+	ContractTermAiMeterPtuHours          ContractTermAiMeter = "ptu_hours"
+	ContractTermAiMeterRequests          ContractTermAiMeter = "requests"
+	ContractTermAiMeterSeats             ContractTermAiMeter = "seats"
+)
+
+// Defines values for ContractTermAiVendor.
+const (
+	ContractTermAiVendorAmazon     ContractTermAiVendor = "amazon"
+	ContractTermAiVendorAnthropic  ContractTermAiVendor = "anthropic"
+	ContractTermAiVendorCohere     ContractTermAiVendor = "cohere"
+	ContractTermAiVendorDatabricks ContractTermAiVendor = "databricks"
+	ContractTermAiVendorDeepseek   ContractTermAiVendor = "deepseek"
+	ContractTermAiVendorGoogle     ContractTermAiVendor = "google"
+	ContractTermAiVendorMeta       ContractTermAiVendor = "meta"
+	ContractTermAiVendorMicrosoft  ContractTermAiVendor = "microsoft"
+	ContractTermAiVendorMistral    ContractTermAiVendor = "mistral"
+	ContractTermAiVendorNvidia     ContractTermAiVendor = "nvidia"
+	ContractTermAiVendorOpenai     ContractTermAiVendor = "openai"
+	ContractTermAiVendorSnowflake  ContractTermAiVendor = "snowflake"
+	ContractTermAiVendorUnknown    ContractTermAiVendor = "unknown"
+	ContractTermAiVendorXai        ContractTermAiVendor = "xai"
+)
+
+// Defines values for ContractTermCreditPriceKind.
+const (
+	ContractTermCreditPriceKindCapacity ContractTermCreditPriceKind = "capacity"
+	ContractTermCreditPriceKindCommit   ContractTermCreditPriceKind = "commit"
+	ContractTermCreditPriceKindOnDemand ContractTermCreditPriceKind = "on_demand"
+)
+
+// Defines values for ContractVersionPriceIncreaseUncheckedIndex.
+const (
+	ContractVersionPriceIncreaseUncheckedIndexEuHicp ContractVersionPriceIncreaseUncheckedIndex = "eu_hicp"
+	ContractVersionPriceIncreaseUncheckedIndexUkCpi  ContractVersionPriceIncreaseUncheckedIndex = "uk_cpi"
+	ContractVersionPriceIncreaseUncheckedIndexUsCpiU ContractVersionPriceIncreaseUncheckedIndex = "us_cpi_u"
+)
+
+// Defines values for ContractVersionStatus.
+const (
+	ContractVersionStatusActive     ContractVersionStatus = "active"
+	ContractVersionStatusDraft      ContractVersionStatus = "draft"
+	ContractVersionStatusExpired    ContractVersionStatus = "expired"
+	ContractVersionStatusTerminated ContractVersionStatus = "terminated"
+)
+
+// Defines values for ContractVersionAcknowledgementStatus.
+const (
+	ContractVersionAcknowledgementStatusAcknowledged ContractVersionAcknowledgementStatus = "acknowledged"
+	ContractVersionAcknowledgementStatusDisputed     ContractVersionAcknowledgementStatus = "disputed"
+	ContractVersionAcknowledgementStatusPending      ContractVersionAcknowledgementStatus = "pending"
+)
+
 // Defines values for ConvertPurchaseRequestInputMatching.
 const (
 	ConvertPurchaseRequestInputMatchingThreeWay ConvertPurchaseRequestInputMatching = "three_way"
@@ -1849,6 +2323,14 @@ const (
 	CreateCommentInputVisibilityShared   CreateCommentInputVisibility = "shared"
 )
 
+// Defines values for CreateContractInputStatus.
+const (
+	CreateContractInputStatusActive     CreateContractInputStatus = "active"
+	CreateContractInputStatusDraft      CreateContractInputStatus = "draft"
+	CreateContractInputStatusExpired    CreateContractInputStatus = "expired"
+	CreateContractInputStatusTerminated CreateContractInputStatus = "terminated"
+)
+
 // Defines values for CreateCreditNoteInputReason.
 const (
 	CreateCreditNoteInputReasonEarlyPaymentDiscount CreateCreditNoteInputReason = "early_payment_discount"
@@ -1857,6 +2339,27 @@ const (
 	CreateCreditNoteInputReasonRebate               CreateCreditNoteInputReason = "rebate"
 	CreateCreditNoteInputReasonReturnedGoods        CreateCreditNoteInputReason = "returned_goods"
 	CreateCreditNoteInputReasonServiceCredit        CreateCreditNoteInputReason = "service_credit"
+)
+
+// Defines values for CreateCreditRequestResultOutcome.
+const (
+	CreateCreditRequestResultOutcomeCredited       CreateCreditRequestResultOutcome = "credited"
+	CreateCreditRequestResultOutcomeDeclined       CreateCreditRequestResultOutcome = "declined"
+	CreateCreditRequestResultOutcomePartlyCredited CreateCreditRequestResultOutcome = "partly_credited"
+	CreateCreditRequestResultOutcomeWithdrawn      CreateCreditRequestResultOutcome = "withdrawn"
+)
+
+// Defines values for CreateCreditRequestResultSource.
+const (
+	CreateCreditRequestResultSourceAudit   CreateCreditRequestResultSource = "audit"
+	CreateCreditRequestResultSourceInvoice CreateCreditRequestResultSource = "invoice"
+)
+
+// Defines values for CreateCreditRequestResultStatus.
+const (
+	CreateCreditRequestResultStatusClosed    CreateCreditRequestResultStatus = "closed"
+	CreateCreditRequestResultStatusDraft     CreateCreditRequestResultStatus = "draft"
+	CreateCreditRequestResultStatusRequested CreateCreditRequestResultStatus = "requested"
 )
 
 // Defines values for CreateFeedInvoiceInputDocumentType.
@@ -2388,9 +2891,124 @@ const (
 
 // Defines values for CreditPriceInputKind.
 const (
-	Capacity CreditPriceInputKind = "capacity"
-	Commit   CreditPriceInputKind = "commit"
-	OnDemand CreditPriceInputKind = "on_demand"
+	CreditPriceInputKindCapacity CreditPriceInputKind = "capacity"
+	CreditPriceInputKindCommit   CreditPriceInputKind = "commit"
+	CreditPriceInputKindOnDemand CreditPriceInputKind = "on_demand"
+)
+
+// Defines values for CreditRequestAnswerKind.
+const (
+	CreditRequestAnswerKindAccepted  CreditRequestAnswerKind = "accepted"
+	CreditRequestAnswerKindContested CreditRequestAnswerKind = "contested"
+)
+
+// Defines values for CreditRequestAnswerVia.
+const (
+	CreditRequestAnswerViaApp  CreditRequestAnswerVia = "app"
+	CreditRequestAnswerViaLink CreditRequestAnswerVia = "link"
+)
+
+// Defines values for CreditRequestDeliveryError.
+const (
+	CreditRequestDeliveryErrorEmailOff     CreditRequestDeliveryError = "email_off"
+	CreditRequestDeliveryErrorEmailRefused CreditRequestDeliveryError = "email_refused"
+	CreditRequestDeliveryErrorNoChannel    CreditRequestDeliveryError = "no_channel"
+)
+
+// Defines values for CreditRequestDeliveryStatus.
+const (
+	CreditRequestDeliveryStatusFailed CreditRequestDeliveryStatus = "failed"
+	CreditRequestDeliveryStatusQueued CreditRequestDeliveryStatus = "queued"
+	CreditRequestDeliveryStatusSent   CreditRequestDeliveryStatus = "sent"
+)
+
+// Defines values for CreditRequestFollowUpEscalatedReason.
+const (
+	CreditRequestFollowUpEscalatedReasonContested    CreditRequestFollowUpEscalatedReason = "contested"
+	CreditRequestFollowUpEscalatedReasonInvoiceDue   CreditRequestFollowUpEscalatedReason = "invoice_due"
+	CreditRequestFollowUpEscalatedReasonNoAnswer     CreditRequestFollowUpEscalatedReason = "no_answer"
+	CreditRequestFollowUpEscalatedReasonNoCreditNote CreditRequestFollowUpEscalatedReason = "no_credit_note"
+	CreditRequestFollowUpEscalatedReasonReplied      CreditRequestFollowUpEscalatedReason = "replied"
+)
+
+// Defines values for CreditRequestHistoryEntryAction.
+const (
+	CreditRequestHistoryEntryActionAnswered            CreditRequestHistoryEntryAction = "answered"
+	CreditRequestHistoryEntryActionClosed              CreditRequestHistoryEntryAction = "closed"
+	CreditRequestHistoryEntryActionCreated             CreditRequestHistoryEntryAction = "created"
+	CreditRequestHistoryEntryActionCreditNoteLinked    CreditRequestHistoryEntryAction = "credit_note_linked"
+	CreditRequestHistoryEntryActionCreditNoteUnlinked  CreditRequestHistoryEntryAction = "credit_note_unlinked"
+	CreditRequestHistoryEntryActionCreditNoteWithdrawn CreditRequestHistoryEntryAction = "credit_note_withdrawn"
+	CreditRequestHistoryEntryActionDeliveryFailed      CreditRequestHistoryEntryAction = "delivery_failed"
+	CreditRequestHistoryEntryActionEscalated           CreditRequestHistoryEntryAction = "escalated"
+	CreditRequestHistoryEntryActionFindingsRemoved     CreditRequestHistoryEntryAction = "findings_removed"
+	CreditRequestHistoryEntryActionProtested           CreditRequestHistoryEntryAction = "protested"
+	CreditRequestHistoryEntryActionQueued              CreditRequestHistoryEntryAction = "queued"
+	CreditRequestHistoryEntryActionReminded            CreditRequestHistoryEntryAction = "reminded"
+	CreditRequestHistoryEntryActionReopened            CreditRequestHistoryEntryAction = "reopened"
+	CreditRequestHistoryEntryActionReplied             CreditRequestHistoryEntryAction = "replied"
+	CreditRequestHistoryEntryActionRequested           CreditRequestHistoryEntryAction = "requested"
+)
+
+// Defines values for CreditRequestHistoryEntryAnswer.
+const (
+	CreditRequestHistoryEntryAnswerAccepted  CreditRequestHistoryEntryAnswer = "accepted"
+	CreditRequestHistoryEntryAnswerContested CreditRequestHistoryEntryAnswer = "contested"
+)
+
+// Defines values for CreditRequestHistoryEntryCreditNoteStatus.
+const (
+	CreditRequestHistoryEntryCreditNoteStatusRejected CreditRequestHistoryEntryCreditNoteStatus = "rejected"
+	CreditRequestHistoryEntryCreditNoteStatusVoid     CreditRequestHistoryEntryCreditNoteStatus = "void"
+)
+
+// Defines values for CreditRequestHistoryEntryOutcome.
+const (
+	CreditRequestHistoryEntryOutcomeCredited       CreditRequestHistoryEntryOutcome = "credited"
+	CreditRequestHistoryEntryOutcomeDeclined       CreditRequestHistoryEntryOutcome = "declined"
+	CreditRequestHistoryEntryOutcomePartlyCredited CreditRequestHistoryEntryOutcome = "partly_credited"
+	CreditRequestHistoryEntryOutcomeWithdrawn      CreditRequestHistoryEntryOutcome = "withdrawn"
+)
+
+// Defines values for CreditRequestHistoryEntryReason.
+const (
+	CreditRequestHistoryEntryReasonContested    CreditRequestHistoryEntryReason = "contested"
+	CreditRequestHistoryEntryReasonEmailOff     CreditRequestHistoryEntryReason = "email_off"
+	CreditRequestHistoryEntryReasonEmailRefused CreditRequestHistoryEntryReason = "email_refused"
+	CreditRequestHistoryEntryReasonInvoiceDue   CreditRequestHistoryEntryReason = "invoice_due"
+	CreditRequestHistoryEntryReasonNoAnswer     CreditRequestHistoryEntryReason = "no_answer"
+	CreditRequestHistoryEntryReasonNoChannel    CreditRequestHistoryEntryReason = "no_channel"
+	CreditRequestHistoryEntryReasonNoCreditNote CreditRequestHistoryEntryReason = "no_credit_note"
+	CreditRequestHistoryEntryReasonReplied      CreditRequestHistoryEntryReason = "replied"
+)
+
+// Defines values for CreditRequestHistoryEntryVia.
+const (
+	CreditRequestHistoryEntryViaPleaxy CreditRequestHistoryEntryVia = "pleaxy"
+)
+
+// Defines values for CreditRequestHoldEnding.
+const (
+	CreditRequestHoldEndingDebitNote         CreditRequestHoldEnding = "debit_note"
+	CreditRequestHoldEndingExportFirst       CreditRequestHoldEnding = "export_first"
+	CreditRequestHoldEndingNone              CreditRequestHoldEnding = "none"
+	CreditRequestHoldEndingPaymentInProgress CreditRequestHoldEnding = "payment_in_progress"
+	CreditRequestHoldEndingRelease           CreditRequestHoldEnding = "release"
+)
+
+// Defines values for CreditRequestHoldState.
+const (
+	CreditRequestHoldStateAnswered CreditRequestHoldState = "answered"
+	CreditRequestHoldStateCarried  CreditRequestHoldState = "carried"
+	CreditRequestHoldStateOpen     CreditRequestHoldState = "open"
+	CreditRequestHoldStatePaid     CreditRequestHoldState = "paid"
+	CreditRequestHoldStateReleased CreditRequestHoldState = "released"
+)
+
+// Defines values for CreditRequestReplyTrust.
+const (
+	CreditRequestReplyTrustUnverified CreditRequestReplyTrust = "unverified"
+	CreditRequestReplyTrustVerified   CreditRequestReplyTrust = "verified"
 )
 
 // Defines values for CreditSettlementInputCreditSettlement.
@@ -2435,6 +3053,13 @@ const (
 const (
 	DraftAiOrdersInputScopeAccount DraftAiOrdersInputScope = "account"
 	DraftAiOrdersInputScopeAi      DraftAiOrdersInputScope = "ai"
+)
+
+// Defines values for DueRuleInputFrom.
+const (
+	DueRuleInputFromEndOfMonth   DueRuleInputFrom = "end_of_month"
+	DueRuleInputFromInvoiceDate  DueRuleInputFrom = "invoice_date"
+	DueRuleInputFromNextMonthDay DueRuleInputFrom = "next_month_day"
 )
 
 // Defines values for EInvoiceSummaryContainer.
@@ -2497,6 +3122,28 @@ const (
 // Defines values for EarlyPaymentDiscountTakenSource.
 const (
 	EarlyPaymentDiscountTakenSourceSupplierOffer EarlyPaymentDiscountTakenSource = "supplier_offer"
+)
+
+// Defines values for EditContractClauseInputIndex.
+const (
+	EditContractClauseInputIndexEuHicp EditContractClauseInputIndex = "eu_hicp"
+	EditContractClauseInputIndexUkCpi  EditContractClauseInputIndex = "uk_cpi"
+	EditContractClauseInputIndexUsCpiU EditContractClauseInputIndex = "us_cpi_u"
+)
+
+// Defines values for EditContractClauseInputPer.
+const (
+	EditContractClauseInputPerInvoice EditContractClauseInputPer = "invoice"
+	EditContractClauseInputPerMonth   EditContractClauseInputPer = "month"
+	EditContractClauseInputPerQuarter EditContractClauseInputPer = "quarter"
+	EditContractClauseInputPerTerm    EditContractClauseInputPer = "term"
+	EditContractClauseInputPerYear    EditContractClauseInputPer = "year"
+)
+
+// Defines values for EditContractClauseInputTierBasis.
+const (
+	EditContractClauseInputTierBasisQuantity EditContractClauseInputTierBasis = "quantity"
+	EditContractClauseInputTierBasisSpend    EditContractClauseInputTierBasis = "spend"
 )
 
 // Defines values for FeedAttemptFormat.
@@ -2836,6 +3483,27 @@ const (
 	GeographyPresetIdLatam                 GeographyPresetId = "latam"
 	GeographyPresetIdNamer                 GeographyPresetId = "namer"
 	GeographyPresetIdUk                    GeographyPresetId = "uk"
+)
+
+// Defines values for GetCreditRequestResultCreditRequestOutcome.
+const (
+	GetCreditRequestResultCreditRequestOutcomeCredited       GetCreditRequestResultCreditRequestOutcome = "credited"
+	GetCreditRequestResultCreditRequestOutcomeDeclined       GetCreditRequestResultCreditRequestOutcome = "declined"
+	GetCreditRequestResultCreditRequestOutcomePartlyCredited GetCreditRequestResultCreditRequestOutcome = "partly_credited"
+	GetCreditRequestResultCreditRequestOutcomeWithdrawn      GetCreditRequestResultCreditRequestOutcome = "withdrawn"
+)
+
+// Defines values for GetCreditRequestResultCreditRequestSource.
+const (
+	GetCreditRequestResultCreditRequestSourceAudit   GetCreditRequestResultCreditRequestSource = "audit"
+	GetCreditRequestResultCreditRequestSourceInvoice GetCreditRequestResultCreditRequestSource = "invoice"
+)
+
+// Defines values for GetCreditRequestResultCreditRequestStatus.
+const (
+	GetCreditRequestResultCreditRequestStatusClosed    GetCreditRequestResultCreditRequestStatus = "closed"
+	GetCreditRequestResultCreditRequestStatusDraft     GetCreditRequestResultCreditRequestStatus = "draft"
+	GetCreditRequestResultCreditRequestStatusRequested GetCreditRequestResultCreditRequestStatus = "requested"
 )
 
 // Defines values for GetCreditSettlementResultCreditSettlement.
@@ -3581,42 +4249,42 @@ const (
 
 // Defines values for InvoiceControlFindingCode.
 const (
-	InvoiceControlFindingCodeAiBatchDiscountMissing         InvoiceControlFindingCode = "ai_batch_discount_missing"
-	InvoiceControlFindingCodeAiCacheDiscountMissing         InvoiceControlFindingCode = "ai_cache_discount_missing"
-	InvoiceControlFindingCodeAiCapacityUnderused            InvoiceControlFindingCode = "ai_capacity_underused"
-	InvoiceControlFindingCodeAiCommitmentExceeded           InvoiceControlFindingCode = "ai_commitment_exceeded"
-	InvoiceControlFindingCodeAiDoubleBilled                 InvoiceControlFindingCode = "ai_double_billed"
-	InvoiceControlFindingCodeAiPriceCutNotApplied           InvoiceControlFindingCode = "ai_price_cut_not_applied"
-	InvoiceControlFindingCodeAiRateAboveContract            InvoiceControlFindingCode = "ai_rate_above_contract"
-	InvoiceControlFindingCodeAiRateAboveList                InvoiceControlFindingCode = "ai_rate_above_list"
-	InvoiceControlFindingCodeAiSeatsAboveActive             InvoiceControlFindingCode = "ai_seats_above_active"
-	InvoiceControlFindingCodeAiTokensMismatch               InvoiceControlFindingCode = "ai_tokens_mismatch"
-	InvoiceControlFindingCodeCommitmentShortfallOverbilled  InvoiceControlFindingCode = "commitment_shortfall_overbilled"
-	InvoiceControlFindingCodeContractCapExceeded            InvoiceControlFindingCode = "contract_cap_exceeded"
-	InvoiceControlFindingCodeContractCheckFailed            InvoiceControlFindingCode = "contract_check_failed"
-	InvoiceControlFindingCodeContractDiscountMissing        InvoiceControlFindingCode = "contract_discount_missing"
-	InvoiceControlFindingCodeContractMaxUnitPriceExceeded   InvoiceControlFindingCode = "contract_max_unit_price_exceeded"
-	InvoiceControlFindingCodeContractMilestoneAlreadyBilled InvoiceControlFindingCode = "contract_milestone_already_billed"
-	InvoiceControlFindingCodeContractMilestoneExceeded      InvoiceControlFindingCode = "contract_milestone_exceeded"
-	InvoiceControlFindingCodeContractMilestoneUnconfirmed   InvoiceControlFindingCode = "contract_milestone_unconfirmed"
-	InvoiceControlFindingCodeContractMilestoneUnknown       InvoiceControlFindingCode = "contract_milestone_unknown"
-	InvoiceControlFindingCodeContractNotActive              InvoiceControlFindingCode = "contract_not_active"
-	InvoiceControlFindingCodeContractOutsideTerm            InvoiceControlFindingCode = "contract_outside_term"
-	InvoiceControlFindingCodeContractRateExceeded           InvoiceControlFindingCode = "contract_rate_exceeded"
-	InvoiceControlFindingCodeContractRateNotChecked         InvoiceControlFindingCode = "contract_rate_not_checked"
-	InvoiceControlFindingCodeFixedDiscountMissing           InvoiceControlFindingCode = "fixed_discount_missing"
-	InvoiceControlFindingCodePoBalanceExceeded              InvoiceControlFindingCode = "po_balance_exceeded"
-	InvoiceControlFindingCodePoLineAmountExceeded           InvoiceControlFindingCode = "po_line_amount_exceeded"
-	InvoiceControlFindingCodePoLineMissing                  InvoiceControlFindingCode = "po_line_missing"
-	InvoiceControlFindingCodePoLinePriceExceeded            InvoiceControlFindingCode = "po_line_price_exceeded"
-	InvoiceControlFindingCodePoLineQtyExceeded              InvoiceControlFindingCode = "po_line_qty_exceeded"
-	InvoiceControlFindingCodePoLineUnassigned               InvoiceControlFindingCode = "po_line_unassigned"
-	InvoiceControlFindingCodeReceiptAmountExceeded          InvoiceControlFindingCode = "receipt_amount_exceeded"
-	InvoiceControlFindingCodeReceiptMissing                 InvoiceControlFindingCode = "receipt_missing"
-	InvoiceControlFindingCodeReceiptQtyExceeded             InvoiceControlFindingCode = "receipt_qty_exceeded"
-	InvoiceControlFindingCodeTierPriceExceeded              InvoiceControlFindingCode = "tier_price_exceeded"
-	InvoiceControlFindingCodeUsageBilledMismatch            InvoiceControlFindingCode = "usage_billed_mismatch"
-	InvoiceControlFindingCodeUsageGrew                      InvoiceControlFindingCode = "usage_grew"
+	AiBatchDiscountMissing         InvoiceControlFindingCode = "ai_batch_discount_missing"
+	AiCacheDiscountMissing         InvoiceControlFindingCode = "ai_cache_discount_missing"
+	AiCapacityUnderused            InvoiceControlFindingCode = "ai_capacity_underused"
+	AiCommitmentExceeded           InvoiceControlFindingCode = "ai_commitment_exceeded"
+	AiDoubleBilled                 InvoiceControlFindingCode = "ai_double_billed"
+	AiPriceCutNotApplied           InvoiceControlFindingCode = "ai_price_cut_not_applied"
+	AiRateAboveContract            InvoiceControlFindingCode = "ai_rate_above_contract"
+	AiRateAboveList                InvoiceControlFindingCode = "ai_rate_above_list"
+	AiSeatsAboveActive             InvoiceControlFindingCode = "ai_seats_above_active"
+	AiTokensMismatch               InvoiceControlFindingCode = "ai_tokens_mismatch"
+	CommitmentShortfallOverbilled  InvoiceControlFindingCode = "commitment_shortfall_overbilled"
+	ContractCapExceeded            InvoiceControlFindingCode = "contract_cap_exceeded"
+	ContractCheckFailed            InvoiceControlFindingCode = "contract_check_failed"
+	ContractDiscountMissing        InvoiceControlFindingCode = "contract_discount_missing"
+	ContractMaxUnitPriceExceeded   InvoiceControlFindingCode = "contract_max_unit_price_exceeded"
+	ContractMilestoneAlreadyBilled InvoiceControlFindingCode = "contract_milestone_already_billed"
+	ContractMilestoneExceeded      InvoiceControlFindingCode = "contract_milestone_exceeded"
+	ContractMilestoneUnconfirmed   InvoiceControlFindingCode = "contract_milestone_unconfirmed"
+	ContractMilestoneUnknown       InvoiceControlFindingCode = "contract_milestone_unknown"
+	ContractNotActive              InvoiceControlFindingCode = "contract_not_active"
+	ContractOutsideTerm            InvoiceControlFindingCode = "contract_outside_term"
+	ContractRateExceeded           InvoiceControlFindingCode = "contract_rate_exceeded"
+	ContractRateNotChecked         InvoiceControlFindingCode = "contract_rate_not_checked"
+	FixedDiscountMissing           InvoiceControlFindingCode = "fixed_discount_missing"
+	PoBalanceExceeded              InvoiceControlFindingCode = "po_balance_exceeded"
+	PoLineAmountExceeded           InvoiceControlFindingCode = "po_line_amount_exceeded"
+	PoLineMissing                  InvoiceControlFindingCode = "po_line_missing"
+	PoLinePriceExceeded            InvoiceControlFindingCode = "po_line_price_exceeded"
+	PoLineQtyExceeded              InvoiceControlFindingCode = "po_line_qty_exceeded"
+	PoLineUnassigned               InvoiceControlFindingCode = "po_line_unassigned"
+	ReceiptAmountExceeded          InvoiceControlFindingCode = "receipt_amount_exceeded"
+	ReceiptMissing                 InvoiceControlFindingCode = "receipt_missing"
+	ReceiptQtyExceeded             InvoiceControlFindingCode = "receipt_qty_exceeded"
+	TierPriceExceeded              InvoiceControlFindingCode = "tier_price_exceeded"
+	UsageBilledMismatch            InvoiceControlFindingCode = "usage_billed_mismatch"
+	UsageGrew                      InvoiceControlFindingCode = "usage_grew"
 )
 
 // Defines values for InvoiceCounterpartyCloudProvider.
@@ -3639,12 +4307,12 @@ const (
 
 // Defines values for InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule0From.
 const (
-	EndOfMonth InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule0From = "end_of_month"
+	InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule0FromEndOfMonth InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule0From = "end_of_month"
 )
 
 // Defines values for InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule1From.
 const (
-	NextMonthDay InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule1From = "next_month_day"
+	InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule1FromNextMonthDay InvoiceCounterpartyOpenPurchaseOrdersDefaultDueRule1From = "next_month_day"
 )
 
 // Defines values for InvoiceDeductionKind.
@@ -4005,6 +4673,27 @@ const (
 	InvoiceSupplierViewWithdrawnPayment1StatusStripe InvoiceSupplierViewWithdrawnPayment1Status = "stripe"
 )
 
+// Defines values for KeepCreditRequestFindingsResultOutcome.
+const (
+	KeepCreditRequestFindingsResultOutcomeCredited       KeepCreditRequestFindingsResultOutcome = "credited"
+	KeepCreditRequestFindingsResultOutcomeDeclined       KeepCreditRequestFindingsResultOutcome = "declined"
+	KeepCreditRequestFindingsResultOutcomePartlyCredited KeepCreditRequestFindingsResultOutcome = "partly_credited"
+	KeepCreditRequestFindingsResultOutcomeWithdrawn      KeepCreditRequestFindingsResultOutcome = "withdrawn"
+)
+
+// Defines values for KeepCreditRequestFindingsResultSource.
+const (
+	KeepCreditRequestFindingsResultSourceAudit   KeepCreditRequestFindingsResultSource = "audit"
+	KeepCreditRequestFindingsResultSourceInvoice KeepCreditRequestFindingsResultSource = "invoice"
+)
+
+// Defines values for KeepCreditRequestFindingsResultStatus.
+const (
+	KeepCreditRequestFindingsResultStatusClosed    KeepCreditRequestFindingsResultStatus = "closed"
+	KeepCreditRequestFindingsResultStatusDraft     KeepCreditRequestFindingsResultStatus = "draft"
+	KeepCreditRequestFindingsResultStatusRequested KeepCreditRequestFindingsResultStatus = "requested"
+)
+
 // Defines values for LateFeeTermsBasis.
 const (
 	Contractual LateFeeTermsBasis = "contractual"
@@ -4068,6 +4757,27 @@ const (
 	LineItemInputScopeTypeCustom  LineItemInputScopeType = "custom"
 	LineItemInputScopeTypeService LineItemInputScopeType = "service"
 	LineItemInputScopeTypeSku     LineItemInputScopeType = "sku"
+)
+
+// Defines values for LinkCreditRequestCreditNoteResultOutcome.
+const (
+	LinkCreditRequestCreditNoteResultOutcomeCredited       LinkCreditRequestCreditNoteResultOutcome = "credited"
+	LinkCreditRequestCreditNoteResultOutcomeDeclined       LinkCreditRequestCreditNoteResultOutcome = "declined"
+	LinkCreditRequestCreditNoteResultOutcomePartlyCredited LinkCreditRequestCreditNoteResultOutcome = "partly_credited"
+	LinkCreditRequestCreditNoteResultOutcomeWithdrawn      LinkCreditRequestCreditNoteResultOutcome = "withdrawn"
+)
+
+// Defines values for LinkCreditRequestCreditNoteResultSource.
+const (
+	LinkCreditRequestCreditNoteResultSourceAudit   LinkCreditRequestCreditNoteResultSource = "audit"
+	LinkCreditRequestCreditNoteResultSourceInvoice LinkCreditRequestCreditNoteResultSource = "invoice"
+)
+
+// Defines values for LinkCreditRequestCreditNoteResultStatus.
+const (
+	LinkCreditRequestCreditNoteResultStatusClosed    LinkCreditRequestCreditNoteResultStatus = "closed"
+	LinkCreditRequestCreditNoteResultStatusDraft     LinkCreditRequestCreditNoteResultStatus = "draft"
+	LinkCreditRequestCreditNoteResultStatusRequested LinkCreditRequestCreditNoteResultStatus = "requested"
 )
 
 // Defines values for ListAiInvoicersItemBilling.
@@ -4167,6 +4877,27 @@ const (
 	ListAvailableCreditsResultPendingReasonRebate               ListAvailableCreditsResultPendingReason = "rebate"
 	ListAvailableCreditsResultPendingReasonReturnedGoods        ListAvailableCreditsResultPendingReason = "returned_goods"
 	ListAvailableCreditsResultPendingReasonServiceCredit        ListAvailableCreditsResultPendingReason = "service_credit"
+)
+
+// Defines values for ListCreditRequestsResultCreditRequestsOutcome.
+const (
+	ListCreditRequestsResultCreditRequestsOutcomeCredited       ListCreditRequestsResultCreditRequestsOutcome = "credited"
+	ListCreditRequestsResultCreditRequestsOutcomeDeclined       ListCreditRequestsResultCreditRequestsOutcome = "declined"
+	ListCreditRequestsResultCreditRequestsOutcomePartlyCredited ListCreditRequestsResultCreditRequestsOutcome = "partly_credited"
+	ListCreditRequestsResultCreditRequestsOutcomeWithdrawn      ListCreditRequestsResultCreditRequestsOutcome = "withdrawn"
+)
+
+// Defines values for ListCreditRequestsResultCreditRequestsSource.
+const (
+	ListCreditRequestsResultCreditRequestsSourceAudit   ListCreditRequestsResultCreditRequestsSource = "audit"
+	ListCreditRequestsResultCreditRequestsSourceInvoice ListCreditRequestsResultCreditRequestsSource = "invoice"
+)
+
+// Defines values for ListCreditRequestsResultCreditRequestsStatus.
+const (
+	ListCreditRequestsResultCreditRequestsStatusClosed    ListCreditRequestsResultCreditRequestsStatus = "closed"
+	ListCreditRequestsResultCreditRequestsStatusDraft     ListCreditRequestsResultCreditRequestsStatus = "draft"
+	ListCreditRequestsResultCreditRequestsStatusRequested ListCreditRequestsResultCreditRequestsStatus = "requested"
 )
 
 // Defines values for ListInvoicesItemBuyerCreditNoteCloudProvider.
@@ -4573,6 +5304,13 @@ const (
 	ListInvoicesItemSupplierInvoiceWithdrawnPayment1StatusStripe ListInvoicesItemSupplierInvoiceWithdrawnPayment1Status = "stripe"
 )
 
+// Defines values for ListPriceIndexesResultIndexesIndex.
+const (
+	ListPriceIndexesResultIndexesIndexEuHicp ListPriceIndexesResultIndexesIndex = "eu_hicp"
+	ListPriceIndexesResultIndexesIndexUkCpi  ListPriceIndexesResultIndexesIndex = "uk_cpi"
+	ListPriceIndexesResultIndexesIndexUsCpiU ListPriceIndexesResultIndexesIndex = "us_cpi_u"
+)
+
 // Defines values for ListWebhooksResultEventTypes.
 const (
 	ListWebhooksResultEventTypesCreditNoteAccepted      ListWebhooksResultEventTypes = "credit_note.accepted"
@@ -4596,6 +5334,27 @@ const (
 	ListWebhooksResultEventTypesPurchaseOrderUpdated    ListWebhooksResultEventTypes = "purchase_order.updated"
 )
 
+// Defines values for MarkCreditRequestSentResultOutcome.
+const (
+	MarkCreditRequestSentResultOutcomeCredited       MarkCreditRequestSentResultOutcome = "credited"
+	MarkCreditRequestSentResultOutcomeDeclined       MarkCreditRequestSentResultOutcome = "declined"
+	MarkCreditRequestSentResultOutcomePartlyCredited MarkCreditRequestSentResultOutcome = "partly_credited"
+	MarkCreditRequestSentResultOutcomeWithdrawn      MarkCreditRequestSentResultOutcome = "withdrawn"
+)
+
+// Defines values for MarkCreditRequestSentResultSource.
+const (
+	MarkCreditRequestSentResultSourceAudit   MarkCreditRequestSentResultSource = "audit"
+	MarkCreditRequestSentResultSourceInvoice MarkCreditRequestSentResultSource = "invoice"
+)
+
+// Defines values for MarkCreditRequestSentResultStatus.
+const (
+	MarkCreditRequestSentResultStatusClosed    MarkCreditRequestSentResultStatus = "closed"
+	MarkCreditRequestSentResultStatusDraft     MarkCreditRequestSentResultStatus = "draft"
+	MarkCreditRequestSentResultStatusRequested MarkCreditRequestSentResultStatus = "requested"
+)
+
 // Defines values for ModuleOfferItem.
 const (
 	ModuleOfferItemAiSpend      ModuleOfferItem = "aiSpend"
@@ -4614,9 +5373,9 @@ const (
 
 // Defines values for ModuleOfferKind.
 const (
-	ModuleOfferKindGroup  ModuleOfferKind = "group"
-	ModuleOfferKindModule ModuleOfferKind = "module"
-	ModuleOfferKindSuite  ModuleOfferKind = "suite"
+	Group  ModuleOfferKind = "group"
+	Module ModuleOfferKind = "module"
+	Suite  ModuleOfferKind = "suite"
 )
 
 // Defines values for ModuleOfferModules.
@@ -4669,6 +5428,7 @@ const (
 	NotificationTypeCreditRequestAnswered            NotificationType = "credit_request_answered"
 	NotificationTypeCreditRequestAttention           NotificationType = "credit_request_attention"
 	NotificationTypeCreditRequestReceived            NotificationType = "credit_request_received"
+	NotificationTypeDirectorySponsorshipEnding       NotificationType = "directory_sponsorship_ending"
 	NotificationTypeInvoiceApprovalRequested         NotificationType = "invoice_approval_requested"
 	NotificationTypeInvoiceApproved                  NotificationType = "invoice_approved"
 	NotificationTypeInvoiceBankAccountToApprove      NotificationType = "invoice_bank_account_to_approve"
@@ -4747,6 +5507,7 @@ const (
 	NotificationTypeSupplierConnectionRejected       NotificationType = "supplier_connection_rejected"
 	NotificationTypeSupplierConnectionSubmitted      NotificationType = "supplier_connection_submitted"
 	NotificationTypeSupplierEarlyPaymentOfferChanged NotificationType = "supplier_early_payment_offer_changed"
+	NotificationTypeSupplierInviteBounced            NotificationType = "supplier_invite_bounced"
 	NotificationTypeSupplierLateFeeTermsChanged      NotificationType = "supplier_late_fee_terms_changed"
 	NotificationTypeSupplierScreeningMatch           NotificationType = "supplier_screening_match"
 	NotificationTypeSupportCaseOpened                NotificationType = "support_case_opened"
@@ -4932,24 +5693,45 @@ const (
 	Pace PaceFindingType = "pace"
 )
 
+// Defines values for PayCreditRequestUnderProtestResultOutcome.
+const (
+	PayCreditRequestUnderProtestResultOutcomeCredited       PayCreditRequestUnderProtestResultOutcome = "credited"
+	PayCreditRequestUnderProtestResultOutcomeDeclined       PayCreditRequestUnderProtestResultOutcome = "declined"
+	PayCreditRequestUnderProtestResultOutcomePartlyCredited PayCreditRequestUnderProtestResultOutcome = "partly_credited"
+	PayCreditRequestUnderProtestResultOutcomeWithdrawn      PayCreditRequestUnderProtestResultOutcome = "withdrawn"
+)
+
+// Defines values for PayCreditRequestUnderProtestResultSource.
+const (
+	PayCreditRequestUnderProtestResultSourceAudit   PayCreditRequestUnderProtestResultSource = "audit"
+	PayCreditRequestUnderProtestResultSourceInvoice PayCreditRequestUnderProtestResultSource = "invoice"
+)
+
+// Defines values for PayCreditRequestUnderProtestResultStatus.
+const (
+	PayCreditRequestUnderProtestResultStatusClosed    PayCreditRequestUnderProtestResultStatus = "closed"
+	PayCreditRequestUnderProtestResultStatusDraft     PayCreditRequestUnderProtestResultStatus = "draft"
+	PayCreditRequestUnderProtestResultStatusRequested PayCreditRequestUnderProtestResultStatus = "requested"
+)
+
 // Defines values for PaymentHistoryEntryAction.
 const (
-	CreditApplied    PaymentHistoryEntryAction = "credit_applied"
-	CreditRemoved    PaymentHistoryEntryAction = "credit_removed"
-	ExportWithdrawn  PaymentHistoryEntryAction = "export_withdrawn"
-	Exported         PaymentHistoryEntryAction = "exported"
-	HeldBackPaid     PaymentHistoryEntryAction = "held_back_paid"
-	ProblemAnswered  PaymentHistoryEntryAction = "problem_answered"
-	ProblemReported  PaymentHistoryEntryAction = "problem_reported"
-	RecordWithdrawn  PaymentHistoryEntryAction = "record_withdrawn"
-	Recorded         PaymentHistoryEntryAction = "recorded"
-	RemittanceSent   PaymentHistoryEntryAction = "remittance_sent"
-	Settled          PaymentHistoryEntryAction = "settled"
-	SettlementUndone PaymentHistoryEntryAction = "settlement_undone"
-	StripeFailed     PaymentHistoryEntryAction = "stripe_failed"
-	StripeReleased   PaymentHistoryEntryAction = "stripe_released"
-	StripeStarted    PaymentHistoryEntryAction = "stripe_started"
-	StripeSucceeded  PaymentHistoryEntryAction = "stripe_succeeded"
+	PaymentHistoryEntryActionCreditApplied    PaymentHistoryEntryAction = "credit_applied"
+	PaymentHistoryEntryActionCreditRemoved    PaymentHistoryEntryAction = "credit_removed"
+	PaymentHistoryEntryActionExportWithdrawn  PaymentHistoryEntryAction = "export_withdrawn"
+	PaymentHistoryEntryActionExported         PaymentHistoryEntryAction = "exported"
+	PaymentHistoryEntryActionHeldBackPaid     PaymentHistoryEntryAction = "held_back_paid"
+	PaymentHistoryEntryActionProblemAnswered  PaymentHistoryEntryAction = "problem_answered"
+	PaymentHistoryEntryActionProblemReported  PaymentHistoryEntryAction = "problem_reported"
+	PaymentHistoryEntryActionRecordWithdrawn  PaymentHistoryEntryAction = "record_withdrawn"
+	PaymentHistoryEntryActionRecorded         PaymentHistoryEntryAction = "recorded"
+	PaymentHistoryEntryActionRemittanceSent   PaymentHistoryEntryAction = "remittance_sent"
+	PaymentHistoryEntryActionSettled          PaymentHistoryEntryAction = "settled"
+	PaymentHistoryEntryActionSettlementUndone PaymentHistoryEntryAction = "settlement_undone"
+	PaymentHistoryEntryActionStripeFailed     PaymentHistoryEntryAction = "stripe_failed"
+	PaymentHistoryEntryActionStripeReleased   PaymentHistoryEntryAction = "stripe_released"
+	PaymentHistoryEntryActionStripeStarted    PaymentHistoryEntryAction = "stripe_started"
+	PaymentHistoryEntryActionStripeSucceeded  PaymentHistoryEntryAction = "stripe_succeeded"
 )
 
 // Defines values for PaymentHistoryEntryRecordMethod.
@@ -4967,6 +5749,20 @@ const (
 const (
 	PriceAmountIntervalMonth PriceAmountInterval = "month"
 	PriceAmountIntervalYear  PriceAmountInterval = "year"
+)
+
+// Defines values for PriceIncreaseFindingIndex.
+const (
+	PriceIncreaseFindingIndexEuHicp PriceIncreaseFindingIndex = "eu_hicp"
+	PriceIncreaseFindingIndexUkCpi  PriceIncreaseFindingIndex = "uk_cpi"
+	PriceIncreaseFindingIndexUsCpiU PriceIncreaseFindingIndex = "us_cpi_u"
+)
+
+// Defines values for PriceIndexValueIndex.
+const (
+	EuHicp PriceIndexValueIndex = "eu_hicp"
+	UkCpi  PriceIndexValueIndex = "uk_cpi"
+	UsCpiU PriceIndexValueIndex = "us_cpi_u"
 )
 
 // Defines values for PunchoutLineOriginKind.
@@ -5228,8 +6024,8 @@ const (
 
 // Defines values for ReceiptKind.
 const (
-	GoodsReceipt      ReceiptKind = "goods_receipt"
-	ServiceEntrySheet ReceiptKind = "service_entry_sheet"
+	ReceiptKindGoodsReceipt      ReceiptKind = "goods_receipt"
+	ReceiptKindServiceEntrySheet ReceiptKind = "service_entry_sheet"
 )
 
 // Defines values for ReceiptSource.
@@ -5596,7 +6392,7 @@ const (
 
 // Defines values for RemoveInvoiceReplacementLinkResultInvoiceKind.
 const (
-	RemoveInvoiceReplacementLinkResultInvoiceKindPrepayment RemoveInvoiceReplacementLinkResultInvoiceKind = "prepayment"
+	Prepayment RemoveInvoiceReplacementLinkResultInvoiceKind = "prepayment"
 )
 
 // Defines values for RemoveInvoiceReplacementLinkResultMatchBasis.
@@ -5654,12 +6450,12 @@ const (
 
 // Defines values for RemoveInvoiceReplacementLinkResultUnverifiedReason.
 const (
-	DebitNote           RemoveInvoiceReplacementLinkResultUnverifiedReason = "debit_note"
-	NoBillingConnection RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_billing_connection"
-	NoPoFirstInvoice    RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_po_first_invoice"
-	NoPurchaseOrder     RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_purchase_order"
-	NoUsageFigure       RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_usage_figure"
-	PayerAccountUnclear RemoveInvoiceReplacementLinkResultUnverifiedReason = "payer_account_unclear"
+	RemoveInvoiceReplacementLinkResultUnverifiedReasonDebitNote           RemoveInvoiceReplacementLinkResultUnverifiedReason = "debit_note"
+	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoBillingConnection RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_billing_connection"
+	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoPoFirstInvoice    RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_po_first_invoice"
+	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoPurchaseOrder     RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_purchase_order"
+	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoUsageFigure       RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_usage_figure"
+	RemoveInvoiceReplacementLinkResultUnverifiedReasonPayerAccountUnclear RemoveInvoiceReplacementLinkResultUnverifiedReason = "payer_account_unclear"
 )
 
 // Defines values for RemoveInvoiceReplacementLinkResultUsageSource.
@@ -5672,6 +6468,27 @@ const (
 	RemoveInvoiceReplacementLinkResultUsageSourceMcaInvoice          RemoveInvoiceReplacementLinkResultUsageSource = "mca_invoice"
 	RemoveInvoiceReplacementLinkResultUsageSourceOspInvoice          RemoveInvoiceReplacementLinkResultUsageSource = "osp_invoice"
 	RemoveInvoiceReplacementLinkResultUsageSourceUsageApiClosedMonth RemoveInvoiceReplacementLinkResultUsageSource = "usage_api_closed_month"
+)
+
+// Defines values for ReopenCreditRequestResultOutcome.
+const (
+	ReopenCreditRequestResultOutcomeCredited       ReopenCreditRequestResultOutcome = "credited"
+	ReopenCreditRequestResultOutcomeDeclined       ReopenCreditRequestResultOutcome = "declined"
+	ReopenCreditRequestResultOutcomePartlyCredited ReopenCreditRequestResultOutcome = "partly_credited"
+	ReopenCreditRequestResultOutcomeWithdrawn      ReopenCreditRequestResultOutcome = "withdrawn"
+)
+
+// Defines values for ReopenCreditRequestResultSource.
+const (
+	ReopenCreditRequestResultSourceAudit   ReopenCreditRequestResultSource = "audit"
+	ReopenCreditRequestResultSourceInvoice ReopenCreditRequestResultSource = "invoice"
+)
+
+// Defines values for ReopenCreditRequestResultStatus.
+const (
+	ReopenCreditRequestResultStatusClosed    ReopenCreditRequestResultStatus = "closed"
+	ReopenCreditRequestResultStatusDraft     ReopenCreditRequestResultStatus = "draft"
+	ReopenCreditRequestResultStatusRequested ReopenCreditRequestResultStatus = "requested"
 )
 
 // Defines values for RequestFileUploadInputContentType.
@@ -5687,6 +6504,13 @@ const (
 	RequestFileUploadInputContentTypeTextplain                                                          RequestFileUploadInputContentType = "text/plain"
 )
 
+// Defines values for RequestReceiptUploadInputContentType.
+const (
+	RequestReceiptUploadInputContentTypeApplicationpdf RequestReceiptUploadInputContentType = "application/pdf"
+	RequestReceiptUploadInputContentTypeImagejpeg      RequestReceiptUploadInputContentType = "image/jpeg"
+	RequestReceiptUploadInputContentTypeImagepng       RequestReceiptUploadInputContentType = "image/png"
+)
+
 // Defines values for RequestRemittanceUploadInputContentType.
 const (
 	RequestRemittanceUploadInputContentTypeApplicationpdf RequestRemittanceUploadInputContentType = "application/pdf"
@@ -5698,6 +6522,13 @@ const (
 const (
 	RequestTypeDefaultsLineTypeGoods   RequestTypeDefaultsLineType = "goods"
 	RequestTypeDefaultsLineTypeService RequestTypeDefaultsLineType = "service"
+)
+
+// Defines values for ReturnReceiptInputWant.
+const (
+	ReturnReceiptInputWantCreditNote  ReturnReceiptInputWant = "credit_note"
+	ReturnReceiptInputWantNone        ReturnReceiptInputWant = "none"
+	ReturnReceiptInputWantReplacement ReturnReceiptInputWant = "replacement"
 )
 
 // Defines values for RotateWebhookSecretResultEvents.
@@ -5784,6 +6615,27 @@ const (
 	SpendLimitReview       SelfApprovalRecordWaivedExclusion = "spend-limit review"
 )
 
+// Defines values for SendCreditRequestResultOutcome.
+const (
+	SendCreditRequestResultOutcomeCredited       SendCreditRequestResultOutcome = "credited"
+	SendCreditRequestResultOutcomeDeclined       SendCreditRequestResultOutcome = "declined"
+	SendCreditRequestResultOutcomePartlyCredited SendCreditRequestResultOutcome = "partly_credited"
+	SendCreditRequestResultOutcomeWithdrawn      SendCreditRequestResultOutcome = "withdrawn"
+)
+
+// Defines values for SendCreditRequestResultSource.
+const (
+	SendCreditRequestResultSourceAudit   SendCreditRequestResultSource = "audit"
+	SendCreditRequestResultSourceInvoice SendCreditRequestResultSource = "invoice"
+)
+
+// Defines values for SendCreditRequestResultStatus.
+const (
+	SendCreditRequestResultStatusClosed    SendCreditRequestResultStatus = "closed"
+	SendCreditRequestResultStatusDraft     SendCreditRequestResultStatus = "draft"
+	SendCreditRequestResultStatusRequested SendCreditRequestResultStatus = "requested"
+)
+
 // Defines values for SetAiSeatCountInputInvoicer.
 const (
 	SetAiSeatCountInputInvoicerAnthropic  SetAiSeatCountInputInvoicer = "anthropic"
@@ -5821,8 +6673,8 @@ const (
 
 // Defines values for SetCreditSettlementResultCreditSettlement.
 const (
-	SetCreditSettlementResultCreditSettlementAccountingSystem SetCreditSettlementResultCreditSettlement = "accounting_system"
-	SetCreditSettlementResultCreditSettlementPleaxy           SetCreditSettlementResultCreditSettlement = "pleaxy"
+	AccountingSystem SetCreditSettlementResultCreditSettlement = "accounting_system"
+	Pleaxy           SetCreditSettlementResultCreditSettlement = "pleaxy"
 )
 
 // Defines values for SetInvoiceFeedResult0AiProvider.
@@ -6101,9 +6953,9 @@ const (
 
 // Defines values for SourcingAwardOutcome.
 const (
-	Both     SourcingAwardOutcome = "both"
-	Contract SourcingAwardOutcome = "contract"
-	Order    SourcingAwardOutcome = "order"
+	SourcingAwardOutcomeBoth     SourcingAwardOutcome = "both"
+	SourcingAwardOutcomeContract SourcingAwardOutcome = "contract"
+	SourcingAwardOutcomeOrder    SourcingAwardOutcome = "order"
 )
 
 // Defines values for SourcingComparisonStatus.
@@ -6135,7 +6987,7 @@ const (
 
 // Defines values for SourcingComparisonResponderAnsweredVia.
 const (
-	SourcingComparisonResponderAnsweredViaLink SourcingComparisonResponderAnsweredVia = "link"
+	Link SourcingComparisonResponderAnsweredVia = "link"
 )
 
 // Defines values for SourcingComparisonResponderOnboarding.
@@ -6171,7 +7023,7 @@ const (
 
 // Defines values for SourcingRoundFeedbackBySupplier0Kind.
 const (
-	SourcingRoundFeedbackBySupplier0KindRank SourcingRoundFeedbackBySupplier0Kind = "rank"
+	Rank SourcingRoundFeedbackBySupplier0Kind = "rank"
 )
 
 // Defines values for SourcingRoundFeedbackBySupplier1Kind.
@@ -6400,11 +7252,11 @@ const (
 
 // Defines values for SupplierBankAccountHistoryEntryEvent.
 const (
-	Approved       SupplierBankAccountHistoryEntryEvent = "approved"
-	ChangeProposed SupplierBankAccountHistoryEntryEvent = "change_proposed"
-	ChangeRejected SupplierBankAccountHistoryEntryEvent = "change_rejected"
-	Learned        SupplierBankAccountHistoryEntryEvent = "learned"
-	Seeded         SupplierBankAccountHistoryEntryEvent = "seeded"
+	SupplierBankAccountHistoryEntryEventApproved       SupplierBankAccountHistoryEntryEvent = "approved"
+	SupplierBankAccountHistoryEntryEventChangeProposed SupplierBankAccountHistoryEntryEvent = "change_proposed"
+	SupplierBankAccountHistoryEntryEventChangeRejected SupplierBankAccountHistoryEntryEvent = "change_rejected"
+	SupplierBankAccountHistoryEntryEventLearned        SupplierBankAccountHistoryEntryEvent = "learned"
+	SupplierBankAccountHistoryEntryEventSeeded         SupplierBankAccountHistoryEntryEvent = "seeded"
 )
 
 // Defines values for SupplierBankAccountHistoryEntryVerification.
@@ -6473,7 +7325,7 @@ const (
 
 // Defines values for SupplierCreditNoteViewPoEffect0Kind.
 const (
-	SupplierCreditNoteViewPoEffect0KindRelease SupplierCreditNoteViewPoEffect0Kind = "release"
+	Release SupplierCreditNoteViewPoEffect0Kind = "release"
 )
 
 // Defines values for SupplierCreditNoteViewPoEffect1Kind.
@@ -6506,10 +7358,10 @@ const (
 
 // Defines values for SupplierCreditNoteViewStatus.
 const (
-	Accepted          SupplierCreditNoteViewStatus = "accepted"
-	PendingAcceptance SupplierCreditNoteViewStatus = "pending_acceptance"
-	Rejected          SupplierCreditNoteViewStatus = "rejected"
-	Void              SupplierCreditNoteViewStatus = "void"
+	SupplierCreditNoteViewStatusAccepted          SupplierCreditNoteViewStatus = "accepted"
+	SupplierCreditNoteViewStatusPendingAcceptance SupplierCreditNoteViewStatus = "pending_acceptance"
+	SupplierCreditNoteViewStatusRejected          SupplierCreditNoteViewStatus = "rejected"
+	SupplierCreditNoteViewStatusVoid              SupplierCreditNoteViewStatus = "void"
 )
 
 // Defines values for SupplierCreditNoteViewSubmittedFormat.
@@ -6537,6 +7389,36 @@ const (
 const (
 	SupplierPaymentProblemViewKindAmountDiffers SupplierPaymentProblemViewKind = "amount_differs"
 	SupplierPaymentProblemViewKindNotReceived   SupplierPaymentProblemViewKind = "not_received"
+)
+
+// Defines values for SupplierReceiptViewKind.
+const (
+	SupplierReceiptViewKindGoodsReceipt      SupplierReceiptViewKind = "goods_receipt"
+	SupplierReceiptViewKindServiceEntrySheet SupplierReceiptViewKind = "service_entry_sheet"
+)
+
+// Defines values for SupplierReceiptViewReturnsWant.
+const (
+	SupplierReceiptViewReturnsWantCreditNote  SupplierReceiptViewReturnsWant = "credit_note"
+	SupplierReceiptViewReturnsWantNone        SupplierReceiptViewReturnsWant = "none"
+	SupplierReceiptViewReturnsWantReplacement SupplierReceiptViewReturnsWant = "replacement"
+)
+
+// Defines values for SupplierReceiptViewSource.
+const (
+	SupplierReceiptViewSourceApi       SupplierReceiptViewSource = "api"
+	SupplierReceiptViewSourceApp       SupplierReceiptViewSource = "app"
+	SupplierReceiptViewSourceAssistant SupplierReceiptViewSource = "assistant"
+	SupplierReceiptViewSourceImport    SupplierReceiptViewSource = "import"
+	SupplierReceiptViewSourceSupplier  SupplierReceiptViewSource = "supplier"
+)
+
+// Defines values for SupplierReceiptViewStatus.
+const (
+	SupplierReceiptViewStatusApproved        SupplierReceiptViewStatus = "approved"
+	SupplierReceiptViewStatusPendingApproval SupplierReceiptViewStatus = "pending_approval"
+	SupplierReceiptViewStatusRejected        SupplierReceiptViewStatus = "rejected"
+	SupplierReceiptViewStatusReversed        SupplierReceiptViewStatus = "reversed"
 )
 
 // Defines values for SupplierRemittanceViewFileContentType.
@@ -6587,10 +7469,10 @@ const (
 
 // Defines values for SupplierRiskScreeningState.
 const (
-	Attention SupplierRiskScreeningState = "attention"
-	Blocked   SupplierRiskScreeningState = "blocked"
-	None      SupplierRiskScreeningState = "none"
-	Ok        SupplierRiskScreeningState = "ok"
+	SupplierRiskScreeningStateAttention SupplierRiskScreeningState = "attention"
+	SupplierRiskScreeningStateBlocked   SupplierRiskScreeningState = "blocked"
+	SupplierRiskScreeningStateNone      SupplierRiskScreeningState = "none"
+	SupplierRiskScreeningStateOk        SupplierRiskScreeningState = "ok"
 )
 
 // Defines values for SupplierRiskScreeningStatus.
@@ -6680,6 +7562,27 @@ const (
 	ContractTier TierFindingType = "contract_tier"
 )
 
+// Defines values for UnlinkCreditRequestCreditNoteResultOutcome.
+const (
+	Credited       UnlinkCreditRequestCreditNoteResultOutcome = "credited"
+	Declined       UnlinkCreditRequestCreditNoteResultOutcome = "declined"
+	PartlyCredited UnlinkCreditRequestCreditNoteResultOutcome = "partly_credited"
+	Withdrawn      UnlinkCreditRequestCreditNoteResultOutcome = "withdrawn"
+)
+
+// Defines values for UnlinkCreditRequestCreditNoteResultSource.
+const (
+	Audit   UnlinkCreditRequestCreditNoteResultSource = "audit"
+	Invoice UnlinkCreditRequestCreditNoteResultSource = "invoice"
+)
+
+// Defines values for UnlinkCreditRequestCreditNoteResultStatus.
+const (
+	UnlinkCreditRequestCreditNoteResultStatusClosed    UnlinkCreditRequestCreditNoteResultStatus = "closed"
+	UnlinkCreditRequestCreditNoteResultStatusDraft     UnlinkCreditRequestCreditNoteResultStatus = "draft"
+	UnlinkCreditRequestCreditNoteResultStatusRequested UnlinkCreditRequestCreditNoteResultStatus = "requested"
+)
+
 // Defines values for UpdateApprovalChainInputLinkedTo.
 const (
 	UpdateApprovalChainInputLinkedToInvoicePayment UpdateApprovalChainInputLinkedTo = "invoice_payment"
@@ -6703,6 +7606,14 @@ const (
 	Month   UpdateBudgetControlInputPeriod = "month"
 	Quarter UpdateBudgetControlInputPeriod = "quarter"
 	Year    UpdateBudgetControlInputPeriod = "year"
+)
+
+// Defines values for UpdateContractInputStatus.
+const (
+	UpdateContractInputStatusActive     UpdateContractInputStatus = "active"
+	UpdateContractInputStatusDraft      UpdateContractInputStatus = "draft"
+	UpdateContractInputStatusExpired    UpdateContractInputStatus = "expired"
+	UpdateContractInputStatusTerminated UpdateContractInputStatus = "terminated"
 )
 
 // Defines values for UpdateOrgProfileInputGeographyPresetId.
@@ -6980,8 +7891,8 @@ const (
 
 // Defines values for MarkAllNotificationsReadParamsAudience.
 const (
-	Buyer    MarkAllNotificationsReadParamsAudience = "buyer"
-	Supplier MarkAllNotificationsReadParamsAudience = "supplier"
+	MarkAllNotificationsReadParamsAudienceBuyer    MarkAllNotificationsReadParamsAudience = "buyer"
+	MarkAllNotificationsReadParamsAudienceSupplier MarkAllNotificationsReadParamsAudience = "supplier"
 )
 
 // Defines values for GetPurchaseOrderDocumentParamsFormat.
@@ -7010,6 +7921,12 @@ const (
 	ListSourcingEventsParamsStatusOpen     ListSourcingEventsParamsStatus = "open"
 )
 
+// AcknowledgeContractInput defines model for AcknowledgeContractInput.
+type AcknowledgeContractInput struct {
+	// Version The contract version being acknowledged - the `acknowledgement.version` the contract showed. Any other version is refused (409): the terms changed, reload them.
+	Version float64 `json:"version"`
+}
+
 // AddAiProviderSupplierResult defines model for AddAiProviderSupplierResult.
 type AddAiProviderSupplierResult struct {
 	AcceptedRegionMatchesRequest   *bool                                     `json:"acceptedRegionMatchesRequest,omitempty"`
@@ -7033,6 +7950,7 @@ type AddAiProviderSupplierResult struct {
 	FeedValidCount                 *float64                                  `json:"feedValidCount,omitempty"`
 	Fields                         *[]QuestionnaireFieldDef                  `json:"fields,omitempty"`
 	Id                             string                                    `json:"id"`
+	InviteBounce                   *InviteBounce                             `json:"inviteBounce,omitempty"`
 	InvitedAsName                  *string                                   `json:"invitedAsName,omitempty"`
 	InvitedAt                      *string                                   `json:"invitedAt,omitempty"`
 	InvoiceFeedEnabled             *bool                                     `json:"invoiceFeedEnabled,omitempty"`
@@ -7095,6 +8013,7 @@ type AddCloudProviderAsSupplierResult struct {
 	FeedValidCount                 *float64                                       `json:"feedValidCount,omitempty"`
 	Fields                         *[]QuestionnaireFieldDef                       `json:"fields,omitempty"`
 	Id                             string                                         `json:"id"`
+	InviteBounce                   *InviteBounce                                  `json:"inviteBounce,omitempty"`
 	InvitedAsName                  *string                                        `json:"invitedAsName,omitempty"`
 	InvitedAt                      *string                                        `json:"invitedAt,omitempty"`
 	InvoiceFeedEnabled             *bool                                          `json:"invoiceFeedEnabled,omitempty"`
@@ -7133,6 +8052,83 @@ type AddCloudProviderAsSupplierResultOrigin string
 
 // AddCloudProviderAsSupplierResultStatus defines model for AddCloudProviderAsSupplierResult.Status.
 type AddCloudProviderAsSupplierResultStatus string
+
+// AddContractClauseInput defines model for AddContractClauseInput.
+type AddContractClauseInput struct {
+	// Amount A minimum commitment's amount, or a fixed discount or credit's, in the contract's currency.
+	Amount *float64 `json:"amount,omitempty"`
+
+	// AppliesTo A percentage discount or tiers covering only part of what is billed: what they cover.
+	AppliesTo *[]string `json:"appliesTo,omitempty"`
+
+	// AutoRenews A renewal clause: the contract renews by itself unless notice is given.
+	AutoRenews *bool `json:"autoRenews,omitempty"`
+
+	// CapPercent A price increase clause: the most rates may rise in a year, in percent (5 for 5%; 0 for none). With `index`, the cap on the rise the index allows.
+	CapPercent *float64 `json:"capPercent,omitempty"`
+
+	// ConvenienceWindows A termination clause: the windows a termination for convenience may take effect in.
+	ConvenienceWindows *[]TerminationWindowInput `json:"convenienceWindows,omitempty"`
+
+	// Excludes A percentage discount: what it doesn't apply to, in the words an invoice line uses.
+	Excludes *[]string `json:"excludes,omitempty"`
+
+	// FloorPercent An index-linked increase: the least the rates may rise in a year, in percent, whatever the index does.
+	FloorPercent *float64 `json:"floorPercent,omitempty"`
+
+	// Graduated Each tier's price applies only within it (true), or reaching a tier prices everything at it (false).
+	Graduated *bool `json:"graduated,omitempty"`
+
+	// Index A price increase clause tied to an index: the index rates follow (US CPI-U, euro area HICP, UK CPI).
+	Index *AddContractClauseInputIndex `json:"index,omitempty"`
+	Kind  AddContractClauseInputKind   `json:"kind"`
+
+	// Milestones Payment terms by milestone: each milestone, in order.
+	Milestones *[]ContractMilestoneInput `json:"milestones,omitempty"`
+
+	// MilestonesNeedConfirmation Payment terms by milestone: an invoice may bill a milestone only once the buyer confirmed it.
+	MilestonesNeedConfirmation *bool `json:"milestonesNeedConfirmation,omitempty"`
+
+	// NoticeDays A renewal or termination clause: how many days notice must be given (0 to 730) - before the end date, or a termination window's last day.
+	NoticeDays *float64 `json:"noticeDays,omitempty"`
+
+	// PayBy An early-payment discount: what a payment must be made by to earn `percent` off.
+	PayBy *DueRuleInput `json:"payBy,omitempty"`
+
+	// Per The period the amount or tiers count over; `invoice` for a fixed discount only.
+	Per *AddContractClauseInputPer `json:"per,omitempty"`
+
+	// Percent A discount: the percentage off what is billed (9 for 9%).
+	Percent *float64 `json:"percent,omitempty"`
+
+	// PlusPercent An index-linked increase: the margin over the index's change, in percent (2 for "CPI + 2%").
+	PlusPercent *float64 `json:"plusPercent,omitempty"`
+
+	// ReviewMonth An index-linked increase: the month prices are reviewed in, 1 to 12. The index's year to the month before it is measured.
+	ReviewMonth *float64 `json:"reviewMonth,omitempty"`
+
+	// Summary What the clause says, in a line: shown with it, and to whoever confirms a billing audit.
+	Summary   string                           `json:"summary"`
+	TierBasis *AddContractClauseInputTierBasis `json:"tierBasis,omitempty"`
+
+	// TierUnit Quantity tiers: the unit volume and prices are in (GB, TB, hour).
+	TierUnit *string `json:"tierUnit,omitempty"`
+
+	// Tiers Tiered pricing: each tier, in order.
+	Tiers *[]PriceTierInput `json:"tiers,omitempty"`
+}
+
+// AddContractClauseInputIndex A price increase clause tied to an index: the index rates follow (US CPI-U, euro area HICP, UK CPI).
+type AddContractClauseInputIndex string
+
+// AddContractClauseInputKind defines model for AddContractClauseInput.Kind.
+type AddContractClauseInputKind string
+
+// AddContractClauseInputPer The period the amount or tiers count over; `invoice` for a fixed discount only.
+type AddContractClauseInputPer string
+
+// AddContractClauseInputTierBasis defines model for AddContractClauseInput.TierBasis.
+type AddContractClauseInputTierBasis string
 
 // AddInvoiceReplacementLinksResult defines model for AddInvoiceReplacementLinksResult.
 type AddInvoiceReplacementLinksResult struct {
@@ -7365,6 +8361,21 @@ type AiAttributionRuleView struct {
 	Value *string `json:"value,omitempty"`
 }
 
+// AiCommitment defines model for AiCommitment.
+type AiCommitment struct {
+	Amount       *float64          `json:"amount,omitempty"`
+	Kind         *AiCommitmentKind `json:"kind,omitempty"`
+	OveragePrice *float64          `json:"overagePrice,omitempty"`
+	Price        *float64          `json:"price,omitempty"`
+	TermEnd      *string           `json:"termEnd,omitempty"`
+	TermStart    *string           `json:"termStart,omitempty"`
+	Unit         *string           `json:"unit,omitempty"`
+	Units        *float64          `json:"units,omitempty"`
+}
+
+// AiCommitmentKind defines model for AiCommitment.Kind.
+type AiCommitmentKind string
+
 // AiCommitmentFinding defines model for AiCommitmentFinding.
 type AiCommitmentFinding struct {
 	Committed     *float64                 `json:"committed,omitempty"`
@@ -7383,6 +8394,36 @@ type AiCommitmentFinding struct {
 
 // AiCommitmentFindingType defines model for AiCommitmentFinding.Type.
 type AiCommitmentFindingType string
+
+// AiCommitmentInput defines model for AiCommitmentInput.
+type AiCommitmentInput struct {
+	// Amount Committed spend, in the term's currency.
+	Amount *float64 `json:"amount,omitempty"`
+
+	// Kind seats: `units` seats a month for the term.
+	Kind AiCommitmentInputKind `json:"kind"`
+
+	// OveragePrice The rate per meter unit past the commitment.
+	OveragePrice *float64 `json:"overagePrice,omitempty"`
+
+	// Price For capacity: the price per unit-hour.
+	Price *float64 `json:"price,omitempty"`
+
+	// TermEnd YYYY-MM-DD
+	TermEnd string `json:"termEnd"`
+
+	// TermStart YYYY-MM-DD
+	TermStart string `json:"termStart"`
+
+	// Unit What a unit is, e.g. H100 GPU, PTU.
+	Unit *string `json:"unit,omitempty"`
+
+	// Units Reserved units (GPUs, PTUs, model units) for a capacity commitment.
+	Units *float64 `json:"units,omitempty"`
+}
+
+// AiCommitmentInputKind seats: `units` seats a month for the term.
+type AiCommitmentInputKind string
 
 // AiCommitmentView defines model for AiCommitmentView.
 type AiCommitmentView struct {
@@ -8416,6 +9457,11 @@ type ApprovedByOthersRecord struct {
 	ApproverKeys *[]string `json:"approverKeys,omitempty"`
 }
 
+// AskContractRecheckResult defines model for AskContractRecheckResult.
+type AskContractRecheckResult struct {
+	RequestedAt *string `json:"requestedAt,omitempty"`
+}
+
 // AssistantReadCite defines model for AssistantReadCite.
 type AssistantReadCite struct {
 	Field       *AssistantReadCiteField `json:"field,omitempty"`
@@ -8610,6 +9656,88 @@ type BillToPartyInput struct {
 	// TaxId That company's tax id (VAT number, CUIT, EIN...). None when left out.
 	TaxId *string `json:"taxId,omitempty"`
 }
+
+// BillingAuditClause defines model for BillingAuditClause.
+type BillingAuditClause struct {
+	Checked        *bool                   `json:"checked,omitempty"`
+	CheckedPercent *float64                `json:"checkedPercent,omitempty"`
+	ContractId     *string                 `json:"contractId,omitempty"`
+	ContractTitle  *string                 `json:"contractTitle,omitempty"`
+	Kind           *BillingAuditClauseKind `json:"kind,omitempty"`
+	Page           *float64                `json:"page,omitempty"`
+	Quote          *string                 `json:"quote,omitempty"`
+	Summary        *string                 `json:"summary,omitempty"`
+	Supplier       *string                 `json:"supplier,omitempty"`
+	Tracked        *bool                   `json:"tracked,omitempty"`
+}
+
+// BillingAuditClauseKind defines model for BillingAuditClause.Kind.
+type BillingAuditClauseKind string
+
+// BillingAuditFinding defines model for BillingAuditFinding.
+type BillingAuditFinding struct {
+	Allowed       *float64                 `json:"allowed,omitempty"`
+	Amount        *float64                 `json:"amount,omitempty"`
+	Billed        *float64                 `json:"billed,omitempty"`
+	Code          *BillingAuditFindingCode `json:"code,omitempty"`
+	ContractId    *string                  `json:"contractId,omitempty"`
+	ContractTitle *string                  `json:"contractTitle,omitempty"`
+	Discount      *struct {
+		Applied   *float64  `json:"applied,omitempty"`
+		AppliesTo *[]string `json:"appliesTo,omitempty"`
+		Excluded  *float64  `json:"excluded,omitempty"`
+		Excludes  *[]string `json:"excludes,omitempty"`
+		Expected  *float64  `json:"expected,omitempty"`
+		FixedOwed *float64  `json:"fixedOwed,omitempty"`
+		Percent   *float64  `json:"percent,omitempty"`
+		Tiered    *bool     `json:"tiered,omitempty"`
+	} `json:"discount,omitempty"`
+	DuplicateOf *struct {
+		InvoiceId     *string `json:"invoiceId,omitempty"`
+		InvoiceNumber *string `json:"invoiceNumber,omitempty"`
+	} `json:"duplicateOf,omitempty"`
+	FixedDiscount *struct {
+		Applied     *float64                             `json:"applied,omitempty"`
+		End         *string                              `json:"end,omitempty"`
+		Given       *float64                             `json:"given,omitempty"`
+		Owed        *float64                             `json:"owed,omitempty"`
+		Per         *BillingAuditFindingFixedDiscountPer `json:"per,omitempty"`
+		PercentOwed *float64                             `json:"percentOwed,omitempty"`
+		Start       *string                              `json:"start,omitempty"`
+	} `json:"fixedDiscount,omitempty"`
+	InvoiceDate     *string                  `json:"invoiceDate,omitempty"`
+	InvoiceId       *string                  `json:"invoiceId,omitempty"`
+	InvoiceLine     *float64                 `json:"invoiceLine,omitempty"`
+	InvoiceNumber   *string                  `json:"invoiceNumber,omitempty"`
+	Kind            *BillingAuditFindingKind `json:"kind,omitempty"`
+	LineDescription *string                  `json:"lineDescription,omitempty"`
+	Message         *string                  `json:"message,omitempty"`
+	MessageId       *string                  `json:"messageId,omitempty"`
+	OwnAmount       *float64                 `json:"ownAmount,omitempty"`
+	Params          *ServerMessageParams     `json:"params,omitempty"`
+	ShortfallCharge *struct {
+		Committed *float64 `json:"committed,omitempty"`
+		End       *string  `json:"end,omitempty"`
+		Spend     *float64 `json:"spend,omitempty"`
+		Start     *string  `json:"start,omitempty"`
+	} `json:"shortfallCharge,omitempty"`
+	Supplier  *string `json:"supplier,omitempty"`
+	TierLines *[]struct {
+		Allowed     *float64 `json:"allowed,omitempty"`
+		Billed      *float64 `json:"billed,omitempty"`
+		InvoiceLine *float64 `json:"invoiceLine,omitempty"`
+	} `json:"tierLines,omitempty"`
+	UsageAmount *float64 `json:"usageAmount,omitempty"`
+}
+
+// BillingAuditFindingCode defines model for BillingAuditFinding.Code.
+type BillingAuditFindingCode string
+
+// BillingAuditFindingFixedDiscountPer defines model for BillingAuditFinding.FixedDiscount.Per.
+type BillingAuditFindingFixedDiscountPer string
+
+// BillingAuditFindingKind defines model for BillingAuditFinding.Kind.
+type BillingAuditFindingKind string
 
 // BillingSummary defines model for BillingSummary.
 type BillingSummary struct {
@@ -9066,6 +10194,80 @@ type CheckAiSpendInput struct {
 	PoId       *string `json:"poId,omitempty"`
 }
 
+// ClaimFiling defines model for ClaimFiling.
+type ClaimFiling struct {
+	BlockedBy *ClaimFilingBlockedBy `json:"blockedBy,omitempty"`
+	CanSend   *bool                 `json:"canSend,omitempty"`
+	Email     *string               `json:"email,omitempty"`
+	OnPleaxy  *bool                 `json:"onPleaxy,omitempty"`
+}
+
+// ClaimFilingBlockedBy defines model for ClaimFiling.BlockedBy.
+type ClaimFilingBlockedBy string
+
+// CloseCreditRequestInput defines model for CloseCreditRequestInput.
+type CloseCreditRequestInput struct {
+	// DebitNoteId Only for a request that stands for an amount held back on an invoice already paid without it: the supplier's debit note against that invoice that pays what is still held back (hold.debitNotes on GetCreditRequest).
+	DebitNoteId *string `json:"debitNoteId,omitempty"`
+
+	// Outcome credited needs a linked credit note, and is recorded as partly_credited when they cover less than asked. declined needs reason.
+	Outcome CloseCreditRequestInputOutcome `json:"outcome"`
+
+	// Payment Only for a request that stands for an amount held back on an invoice already paid without it, in place of debitNoteId: the second payment you made for what is still held back. Pleaxy records it; it moves no money.
+	Payment *HeldBackPaymentInput `json:"payment,omitempty"`
+
+	// Reason declined: the supplier's reason, up to 1000 characters.
+	Reason *string `json:"reason,omitempty"`
+}
+
+// CloseCreditRequestInputOutcome credited needs a linked credit note, and is recorded as partly_credited when they cover less than asked. declined needs reason.
+type CloseCreditRequestInputOutcome string
+
+// CloseCreditRequestResult defines model for CloseCreditRequestResult.
+type CloseCreditRequestResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause            `json:"clauses,omitempty"`
+	CreatedAt     *string                          `json:"createdAt,omitempty"`
+	CreatedBy     *string                          `json:"createdBy,omitempty"`
+	CreatedByName *string                          `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote       `json:"creditNotes,omitempty"`
+	Credited      *float64                         `json:"credited,omitempty"`
+	Currency      *string                          `json:"currency,omitempty"`
+	DeclineReason *string                          `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery           `json:"delivery,omitempty"`
+	FindingKeys   *[]string                        `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding           `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp           `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry     `json:"history,omitempty"`
+	Id            string                           `json:"id"`
+	InvoiceId     *string                          `json:"invoiceId,omitempty"`
+	Outcome       *CloseCreditRequestResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest            `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply            `json:"replies,omitempty"`
+	ReportId      *string                          `json:"reportId,omitempty"`
+	RequestedOn   *string                          `json:"requestedOn,omitempty"`
+	Source        *CloseCreditRequestResultSource  `json:"source,omitempty"`
+	Status        *CloseCreditRequestResultStatus  `json:"status,omitempty"`
+	Supplier      *string                          `json:"supplier,omitempty"`
+	Tax           *float64                         `json:"tax,omitempty"`
+	UpdatedAt     *string                          `json:"updatedAt,omitempty"`
+	Version       *float64                         `json:"version,omitempty"`
+}
+
+// CloseCreditRequestResultOutcome defines model for CloseCreditRequestResult.Outcome.
+type CloseCreditRequestResultOutcome string
+
+// CloseCreditRequestResultSource defines model for CloseCreditRequestResult.Source.
+type CloseCreditRequestResultSource string
+
+// CloseCreditRequestResultStatus defines model for CloseCreditRequestResult.Status.
+type CloseCreditRequestResultStatus string
+
 // CloudAiSyncState defines model for CloudAiSyncState.
 type CloudAiSyncState struct {
 	Code     *CloudAiSyncStateCode   `json:"code,omitempty"`
@@ -9331,6 +10533,498 @@ type ConfluentConnectionInput struct {
 	KeyId string `json:"keyId"`
 }
 
+// Contract defines model for Contract.
+type Contract struct {
+	AcceptedVersion *float64                        `json:"acceptedVersion,omitempty"`
+	Acknowledgement *ContractVersionAcknowledgement `json:"acknowledgement,omitempty"`
+	BuyerName       *string                         `json:"buyerName,omitempty"`
+	BuyerOrgId      *string                         `json:"buyerOrgId,omitempty"`
+	BuyerRegionName *string                         `json:"buyerRegionName,omitempty"`
+	Clauses         *[]ContractClause               `json:"clauses,omitempty"`
+	ClausesReread   *struct {
+		Documents  *float64                     `json:"documents,omitempty"`
+		FinishedAt *string                      `json:"finishedAt,omitempty"`
+		Of         *float64                     `json:"of,omitempty"`
+		StartedAt  *string                      `json:"startedAt,omitempty"`
+		Status     *ContractClausesRereadStatus `json:"status,omitempty"`
+	} `json:"clausesReread,omitempty"`
+	ClausesRev              *float64            `json:"clausesRev,omitempty"`
+	CreatedAt               *string             `json:"createdAt,omitempty"`
+	Currency                *string             `json:"currency,omitempty"`
+	DefaultPaymentTermsDays *float64            `json:"defaultPaymentTermsDays,omitempty"`
+	Documents               *[]ContractDocument `json:"documents,omitempty"`
+	EndDate                 *string             `json:"endDate,omitempty"`
+	Id                      string              `json:"id"`
+	MilestoneConfirmations  *map[string]struct {
+		At *string `json:"at,omitempty"`
+		By *string `json:"by,omitempty"`
+	} `json:"milestoneConfirmations,omitempty"`
+	Notes                           *string                    `json:"notes,omitempty"`
+	PaymentTermsRule                *Contract_PaymentTermsRule `json:"paymentTermsRule,omitempty"`
+	RequireSupplierAcceptance       *bool                      `json:"requireSupplierAcceptance,omitempty"`
+	RequireSupplierAcceptanceOnJoin *bool                      `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+	SourceEventId                   *string                    `json:"sourceEventId,omitempty"`
+	SourceQuote                     *struct {
+		AddedAt       *string `json:"addedAt,omitempty"`
+		FileName      *string `json:"fileName,omitempty"`
+		QuoteImportId *string `json:"quoteImportId,omitempty"`
+	} `json:"sourceQuote,omitempty"`
+	StartDate            *string                      `json:"startDate,omitempty"`
+	Status               *ContractStatus              `json:"status,omitempty"`
+	SupplierConnectionId *string                      `json:"supplierConnectionId,omitempty"`
+	SupplierContactEmail *string                      `json:"supplierContactEmail,omitempty"`
+	SupplierInvite       *PurchaseOrderSupplierInvite `json:"supplierInvite,omitempty"`
+	SupplierName         *string                      `json:"supplierName,omitempty"`
+	SupplierOrgId        *string                      `json:"supplierOrgId,omitempty"`
+	SupplierRegionName   *string                      `json:"supplierRegionName,omitempty"`
+	Terms                *[]ContractTerm              `json:"terms,omitempty"`
+	Title                *string                      `json:"title,omitempty"`
+	TolerancePct         *float64                     `json:"tolerancePct,omitempty"`
+	TotalCapAmount       *float64                     `json:"totalCapAmount,omitempty"`
+	Version              *float64                     `json:"version,omitempty"`
+}
+
+// ContractClausesRereadStatus defines model for Contract.ClausesReread.Status.
+type ContractClausesRereadStatus string
+
+// ContractPaymentTermsRule0 defines model for .
+type ContractPaymentTermsRule0 struct {
+	Days *float64                       `json:"days,omitempty"`
+	From *ContractPaymentTermsRule0From `json:"from,omitempty"`
+}
+
+// ContractPaymentTermsRule0From defines model for Contract.PaymentTermsRule.0.From.
+type ContractPaymentTermsRule0From string
+
+// ContractPaymentTermsRule1 defines model for .
+type ContractPaymentTermsRule1 struct {
+	Day  *float64                       `json:"day,omitempty"`
+	From *ContractPaymentTermsRule1From `json:"from,omitempty"`
+}
+
+// ContractPaymentTermsRule1From defines model for Contract.PaymentTermsRule.1.From.
+type ContractPaymentTermsRule1From string
+
+// Contract_PaymentTermsRule defines model for Contract.PaymentTermsRule.
+type Contract_PaymentTermsRule struct {
+	union json.RawMessage
+}
+
+// ContractStatus defines model for Contract.Status.
+type ContractStatus string
+
+// ContractAcknowledgement defines model for ContractAcknowledgement.
+type ContractAcknowledgement struct {
+	AnsweredAt  *string                        `json:"answeredAt,omitempty"`
+	AnsweredBy  *string                        `json:"answeredBy,omitempty"`
+	Reason      *string                        `json:"reason,omitempty"`
+	RequestedAt *string                        `json:"requestedAt,omitempty"`
+	Status      *ContractAcknowledgementStatus `json:"status,omitempty"`
+}
+
+// ContractAcknowledgementStatus defines model for ContractAcknowledgement.Status.
+type ContractAcknowledgementStatus string
+
+// ContractActivity defines model for ContractActivity.
+type ContractActivity struct {
+	ContractId *string `json:"contractId,omitempty"`
+	Invoices   *[]struct {
+		Amount       *float64                             `json:"amount,omitempty"`
+		Currency     *string                              `json:"currency,omitempty"`
+		FindingCount *float64                             `json:"findingCount,omitempty"`
+		Id           string                               `json:"id"`
+		InvoiceDate  *string                              `json:"invoiceDate,omitempty"`
+		Linked       *bool                                `json:"linked,omitempty"`
+		MatchStatus  *ContractActivityInvoicesMatchStatus `json:"matchStatus,omitempty"`
+		Paid         *bool                                `json:"paid,omitempty"`
+		Po           *string                              `json:"po,omitempty"`
+		Rejected     *bool                                `json:"rejected,omitempty"`
+	} `json:"invoices,omitempty"`
+	PurchaseOrders *[]struct {
+		Amount         *float64                              `json:"amount,omitempty"`
+		CreatedAt      *string                               `json:"createdAt,omitempty"`
+		Currency       *string                               `json:"currency,omitempty"`
+		Id             string                                `json:"id"`
+		InvoicedAmount *float64                              `json:"invoicedAmount,omitempty"`
+		Label          *string                               `json:"label,omitempty"`
+		Status         *ContractActivityPurchaseOrdersStatus `json:"status,omitempty"`
+	} `json:"purchaseOrders,omitempty"`
+	Spend *struct {
+		Cap                *float64 `json:"cap,omitempty"`
+		Currency           *string  `json:"currency,omitempty"`
+		Invoiced           *float64 `json:"invoiced,omitempty"`
+		OtherCurrencyCount *float64 `json:"otherCurrencyCount,omitempty"`
+		TolerancePct       *float64 `json:"tolerancePct,omitempty"`
+	} `json:"spend,omitempty"`
+}
+
+// ContractActivityInvoicesMatchStatus defines model for ContractActivity.Invoices.MatchStatus.
+type ContractActivityInvoicesMatchStatus string
+
+// ContractActivityPurchaseOrdersStatus defines model for ContractActivity.PurchaseOrders.Status.
+type ContractActivityPurchaseOrdersStatus string
+
+// ContractAiScopeInput defines model for ContractAiScopeInput.
+type ContractAiScopeInput struct {
+	Invoicer *ContractAiScopeInputInvoicer `json:"invoicer,omitempty"`
+	Meter    ContractAiScopeInputMeter     `json:"meter"`
+	Model    string                        `json:"model"`
+	Region   *string                       `json:"region,omitempty"`
+	Vendor   ContractAiScopeInputVendor    `json:"vendor"`
+}
+
+// ContractAiScopeInputInvoicer defines model for ContractAiScopeInput.Invoicer.
+type ContractAiScopeInputInvoicer string
+
+// ContractAiScopeInputMeter defines model for ContractAiScopeInput.Meter.
+type ContractAiScopeInputMeter string
+
+// ContractAiScopeInputVendor defines model for ContractAiScopeInput.Vendor.
+type ContractAiScopeInputVendor string
+
+// ContractClause defines model for ContractClause.
+type ContractClause struct {
+	Amount             *float64             `json:"amount,omitempty"`
+	AppliesTo          *[]string            `json:"appliesTo,omitempty"`
+	AutoRenews         *bool                `json:"autoRenews,omitempty"`
+	CapPercent         *float64             `json:"capPercent,omitempty"`
+	ConvenienceWindows *[]TerminationWindow `json:"convenienceWindows,omitempty"`
+	Edited             *struct {
+		At *string `json:"at,omitempty"`
+		By *string `json:"by,omitempty"`
+	} `json:"edited,omitempty"`
+	Excludes                   *[]string                `json:"excludes,omitempty"`
+	FloorPercent               *float64                 `json:"floorPercent,omitempty"`
+	Graduated                  *bool                    `json:"graduated,omitempty"`
+	ImportId                   *string                  `json:"importId,omitempty"`
+	Index                      *ContractClauseIndex     `json:"index,omitempty"`
+	Kind                       *ContractClauseKind      `json:"kind,omitempty"`
+	Milestones                 *[]ContractMilestone     `json:"milestones,omitempty"`
+	MilestonesNeedConfirmation *bool                    `json:"milestonesNeedConfirmation,omitempty"`
+	NoticeDays                 *float64                 `json:"noticeDays,omitempty"`
+	Page                       *float64                 `json:"page,omitempty"`
+	PayBy                      *ContractClause_PayBy    `json:"payBy,omitempty"`
+	Per                        *ContractClausePer       `json:"per,omitempty"`
+	Percent                    *float64                 `json:"percent,omitempty"`
+	PlusPercent                *float64                 `json:"plusPercent,omitempty"`
+	Quote                      *string                  `json:"quote,omitempty"`
+	RemovedInVersion           *float64                 `json:"removedInVersion,omitempty"`
+	ReviewMonth                *float64                 `json:"reviewMonth,omitempty"`
+	Summary                    *string                  `json:"summary,omitempty"`
+	TierBasis                  *ContractClauseTierBasis `json:"tierBasis,omitempty"`
+	TierUnit                   *string                  `json:"tierUnit,omitempty"`
+	Tiers                      *[]PriceTier             `json:"tiers,omitempty"`
+	Version                    *float64                 `json:"version,omitempty"`
+}
+
+// ContractClauseIndex defines model for ContractClause.Index.
+type ContractClauseIndex string
+
+// ContractClauseKind defines model for ContractClause.Kind.
+type ContractClauseKind string
+
+// ContractClausePayBy0 defines model for .
+type ContractClausePayBy0 struct {
+	Days *float64                  `json:"days,omitempty"`
+	From *ContractClausePayBy0From `json:"from,omitempty"`
+}
+
+// ContractClausePayBy0From defines model for ContractClause.PayBy.0.From.
+type ContractClausePayBy0From string
+
+// ContractClausePayBy1 defines model for .
+type ContractClausePayBy1 struct {
+	Days *float64                  `json:"days,omitempty"`
+	From *ContractClausePayBy1From `json:"from,omitempty"`
+}
+
+// ContractClausePayBy1From defines model for ContractClause.PayBy.1.From.
+type ContractClausePayBy1From string
+
+// ContractClausePayBy2 defines model for .
+type ContractClausePayBy2 struct {
+	Day  *float64                  `json:"day,omitempty"`
+	From *ContractClausePayBy2From `json:"from,omitempty"`
+}
+
+// ContractClausePayBy2From defines model for ContractClause.PayBy.2.From.
+type ContractClausePayBy2From string
+
+// ContractClause_PayBy defines model for ContractClause.PayBy.
+type ContractClause_PayBy struct {
+	union json.RawMessage
+}
+
+// ContractClausePer defines model for ContractClause.Per.
+type ContractClausePer string
+
+// ContractClauseTierBasis defines model for ContractClause.TierBasis.
+type ContractClauseTierBasis string
+
+// ContractComplianceCheck defines model for ContractComplianceCheck.
+type ContractComplianceCheck struct {
+	CheckedAt            *string                                      `json:"checkedAt,omitempty"`
+	ContractId           *string                                      `json:"contractId,omitempty"`
+	ContractVersion      *float64                                     `json:"contractVersion,omitempty"`
+	FindingMessages      *[]ServerMessage                             `json:"findingMessages,omitempty"`
+	Findings             *[]string                                    `json:"findings,omitempty"`
+	History              *[]ContractComplianceResult                  `json:"history,omitempty"`
+	Id                   string                                       `json:"id"`
+	InvoiceId            *string                                      `json:"invoiceId,omitempty"`
+	Status               *ContractComplianceCheckStatus               `json:"status,omitempty"`
+	TermsAcknowledgement *ContractComplianceCheckTermsAcknowledgement `json:"termsAcknowledgement,omitempty"`
+}
+
+// ContractComplianceCheckStatus defines model for ContractComplianceCheck.Status.
+type ContractComplianceCheckStatus string
+
+// ContractComplianceCheckTermsAcknowledgement defines model for ContractComplianceCheck.TermsAcknowledgement.
+type ContractComplianceCheckTermsAcknowledgement string
+
+// ContractComplianceResult defines model for ContractComplianceResult.
+type ContractComplianceResult struct {
+	CheckedAt            *string                                       `json:"checkedAt,omitempty"`
+	ContractVersion      *float64                                      `json:"contractVersion,omitempty"`
+	FindingMessages      *[]ServerMessage                              `json:"findingMessages,omitempty"`
+	Findings             *[]string                                     `json:"findings,omitempty"`
+	Status               *ContractComplianceResultStatus               `json:"status,omitempty"`
+	TermsAcknowledgement *ContractComplianceResultTermsAcknowledgement `json:"termsAcknowledgement,omitempty"`
+}
+
+// ContractComplianceResultStatus defines model for ContractComplianceResult.Status.
+type ContractComplianceResultStatus string
+
+// ContractComplianceResultTermsAcknowledgement defines model for ContractComplianceResult.TermsAcknowledgement.
+type ContractComplianceResultTermsAcknowledgement string
+
+// ContractDocument defines model for ContractDocument.
+type ContractDocument struct {
+	AddedAt     *string                      `json:"addedAt,omitempty"`
+	ContentType *ContractDocumentContentType `json:"contentType,omitempty"`
+	FileName    *string                      `json:"fileName,omitempty"`
+	ImportId    *string                      `json:"importId,omitempty"`
+	Sha256      *string                      `json:"sha256,omitempty"`
+	Version     *float64                     `json:"version,omitempty"`
+}
+
+// ContractDocumentContentType defines model for ContractDocument.ContentType.
+type ContractDocumentContentType string
+
+// ContractMilestone defines model for ContractMilestone.
+type ContractMilestone struct {
+	Amount  *float64 `json:"amount,omitempty"`
+	DueDate *string  `json:"dueDate,omitempty"`
+	Id      string   `json:"id"`
+	Name    *string  `json:"name,omitempty"`
+	Percent *float64 `json:"percent,omitempty"`
+}
+
+// ContractMilestoneInput defines model for ContractMilestoneInput.
+type ContractMilestoneInput struct {
+	// Amount What it may bill, in the contract's currency.
+	Amount *float64 `json:"amount,omitempty"`
+
+	// DueDate When it falls due, YYYY-MM-DD.
+	DueDate *string `json:"dueDate,omitempty"`
+
+	// Name What the milestone is, as an invoice line names it ("Go-live", "Phase 2 acceptance").
+	Name string `json:"name"`
+
+	// Percent Or what it may bill as a percentage of the contract's value (its cap): 30 for 30%.
+	Percent *float64 `json:"percent,omitempty"`
+}
+
+// ContractSettingsView defines model for ContractSettingsView.
+type ContractSettingsView struct {
+	AcknowledgementRequired *bool    `json:"acknowledgementRequired,omitempty"`
+	DefaultTolerancePct     *float64 `json:"defaultTolerancePct,omitempty"`
+	UpdatedAt               *string  `json:"updatedAt,omitempty"`
+	UpdatedBy               *string  `json:"updatedBy,omitempty"`
+	Version                 *float64 `json:"version,omitempty"`
+}
+
+// ContractSupplierView defines model for ContractSupplierView.
+type ContractSupplierView struct {
+	AcceptedVersion *float64                        `json:"acceptedVersion,omitempty"`
+	Acknowledgement *ContractVersionAcknowledgement `json:"acknowledgement,omitempty"`
+	BuyerName       *string                         `json:"buyerName,omitempty"`
+	BuyerOrgId      *string                         `json:"buyerOrgId,omitempty"`
+	BuyerRegionName *string                         `json:"buyerRegionName,omitempty"`
+	Clauses         *[]ContractClause               `json:"clauses,omitempty"`
+	ClausesReread   *struct {
+		Documents  *float64                                 `json:"documents,omitempty"`
+		FinishedAt *string                                  `json:"finishedAt,omitempty"`
+		Of         *float64                                 `json:"of,omitempty"`
+		StartedAt  *string                                  `json:"startedAt,omitempty"`
+		Status     *ContractSupplierViewClausesRereadStatus `json:"status,omitempty"`
+	} `json:"clausesReread,omitempty"`
+	ClausesRev              *float64 `json:"clausesRev,omitempty"`
+	CreatedAt               *string  `json:"createdAt,omitempty"`
+	Currency                *string  `json:"currency,omitempty"`
+	DefaultPaymentTermsDays *float64 `json:"defaultPaymentTermsDays,omitempty"`
+	EndDate                 *string  `json:"endDate,omitempty"`
+	Id                      string   `json:"id"`
+	MilestoneConfirmations  *map[string]struct {
+		At *string `json:"at,omitempty"`
+		By *string `json:"by,omitempty"`
+	} `json:"milestoneConfirmations,omitempty"`
+	PaymentTermsRule                *ContractSupplierView_PaymentTermsRule `json:"paymentTermsRule,omitempty"`
+	RequireSupplierAcceptance       *bool                                  `json:"requireSupplierAcceptance,omitempty"`
+	RequireSupplierAcceptanceOnJoin *bool                                  `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+	SourceEventId                   *string                                `json:"sourceEventId,omitempty"`
+	SourceQuote                     *struct {
+		AddedAt       *string `json:"addedAt,omitempty"`
+		FileName      *string `json:"fileName,omitempty"`
+		QuoteImportId *string `json:"quoteImportId,omitempty"`
+	} `json:"sourceQuote,omitempty"`
+	StartDate          *string                     `json:"startDate,omitempty"`
+	Status             *ContractSupplierViewStatus `json:"status,omitempty"`
+	SupplierName       *string                     `json:"supplierName,omitempty"`
+	SupplierOrgId      *string                     `json:"supplierOrgId,omitempty"`
+	SupplierRegionName *string                     `json:"supplierRegionName,omitempty"`
+	Terms              *[]ContractTerm             `json:"terms,omitempty"`
+	Title              *string                     `json:"title,omitempty"`
+	TolerancePct       *float64                    `json:"tolerancePct,omitempty"`
+	TotalCapAmount     *float64                    `json:"totalCapAmount,omitempty"`
+	Version            *float64                    `json:"version,omitempty"`
+}
+
+// ContractSupplierViewClausesRereadStatus defines model for ContractSupplierView.ClausesReread.Status.
+type ContractSupplierViewClausesRereadStatus string
+
+// ContractSupplierViewPaymentTermsRule0 defines model for .
+type ContractSupplierViewPaymentTermsRule0 struct {
+	Days *float64                                   `json:"days,omitempty"`
+	From *ContractSupplierViewPaymentTermsRule0From `json:"from,omitempty"`
+}
+
+// ContractSupplierViewPaymentTermsRule0From defines model for ContractSupplierView.PaymentTermsRule.0.From.
+type ContractSupplierViewPaymentTermsRule0From string
+
+// ContractSupplierViewPaymentTermsRule1 defines model for .
+type ContractSupplierViewPaymentTermsRule1 struct {
+	Day  *float64                                   `json:"day,omitempty"`
+	From *ContractSupplierViewPaymentTermsRule1From `json:"from,omitempty"`
+}
+
+// ContractSupplierViewPaymentTermsRule1From defines model for ContractSupplierView.PaymentTermsRule.1.From.
+type ContractSupplierViewPaymentTermsRule1From string
+
+// ContractSupplierView_PaymentTermsRule defines model for ContractSupplierView.PaymentTermsRule.
+type ContractSupplierView_PaymentTermsRule struct {
+	union json.RawMessage
+}
+
+// ContractSupplierViewStatus defines model for ContractSupplierView.Status.
+type ContractSupplierViewStatus string
+
+// ContractTerm defines model for ContractTerm.
+type ContractTerm struct {
+	Ai *struct {
+		Invoicer *ContractTermAiInvoicer `json:"invoicer,omitempty"`
+		Meter    *ContractTermAiMeter    `json:"meter,omitempty"`
+		Model    *string                 `json:"model,omitempty"`
+		Region   *string                 `json:"region,omitempty"`
+		Vendor   *ContractTermAiVendor   `json:"vendor,omitempty"`
+	} `json:"ai,omitempty"`
+	CatalogItemId *string       `json:"catalogItemId,omitempty"`
+	Commitment    *AiCommitment `json:"commitment,omitempty"`
+	CreditPrice   *struct {
+		Amount   *float64                     `json:"amount,omitempty"`
+		Currency *string                      `json:"currency,omitempty"`
+		Kind     *ContractTermCreditPriceKind `json:"kind,omitempty"`
+	} `json:"creditPrice,omitempty"`
+	Currency            *string  `json:"currency,omitempty"`
+	Description         *string  `json:"description,omitempty"`
+	DiscountPct         *float64 `json:"discountPct,omitempty"`
+	Id                  string   `json:"id"`
+	MaxAmount           *float64 `json:"maxAmount,omitempty"`
+	MaxUnitPrice        *float64 `json:"maxUnitPrice,omitempty"`
+	NegotiatedUnitPrice *float64 `json:"negotiatedUnitPrice,omitempty"`
+}
+
+// ContractTermAiInvoicer defines model for ContractTerm.Ai.Invoicer.
+type ContractTermAiInvoicer string
+
+// ContractTermAiMeter defines model for ContractTerm.Ai.Meter.
+type ContractTermAiMeter string
+
+// ContractTermAiVendor defines model for ContractTerm.Ai.Vendor.
+type ContractTermAiVendor string
+
+// ContractTermCreditPriceKind defines model for ContractTerm.CreditPrice.Kind.
+type ContractTermCreditPriceKind string
+
+// ContractTermInput defines model for ContractTermInput.
+type ContractTermInput struct {
+	// Ai An AI term: the model and meter it prices, at negotiatedUnitPrice per meter unit or discountPct off the rate card.
+	Ai *ContractAiScopeInput `json:"ai,omitempty"`
+
+	// CatalogItemId The supplier catalog item this term prices - an id from GET /catalog/browse/items for this contract's supplier.
+	CatalogItemId *string `json:"catalogItemId,omitempty"`
+
+	// Commitment Committed spend or capacity over a term.
+	Commitment *AiCommitmentInput `json:"commitment,omitempty"`
+
+	// CreditPrice A credit-metered invoicer's price per credit (Snowflake) or DBCU (Databricks).
+	CreditPrice *CreditPriceInput `json:"creditPrice,omitempty"`
+
+	// Currency ISO 4217, case-insensitive (stored uppercase). Must be the contract's currency.
+	Currency    string `json:"currency"`
+	Description string `json:"description"`
+
+	// DiscountPct Percent off the public rate card for what `ai` covers, e.g. 20 for 20% off list.
+	DiscountPct  *float64 `json:"discountPct,omitempty"`
+	MaxAmount    *float64 `json:"maxAmount,omitempty"`
+	MaxUnitPrice *float64 `json:"maxUnitPrice,omitempty"`
+
+	// NegotiatedUnitPrice The agreed per-unit rate for `catalogItemId`, in this term's currency. A price, not a ceiling - requesters see it instead of the supplier's list price.
+	NegotiatedUnitPrice *float64 `json:"negotiatedUnitPrice,omitempty"`
+}
+
+// ContractVersion defines model for ContractVersion.
+type ContractVersion struct {
+	ChangedFields          *[]string `json:"changedFields,omitempty"`
+	ContractId             *string   `json:"contractId,omitempty"`
+	CreatedAt              *string   `json:"createdAt,omitempty"`
+	CreatedBy              *string   `json:"createdBy,omitempty"`
+	Currency               *string   `json:"currency,omitempty"`
+	EffectiveFrom          *string   `json:"effectiveFrom,omitempty"`
+	EndDate                *string   `json:"endDate,omitempty"`
+	PriceIncreaseUnchecked *struct {
+		Index *ContractVersionPriceIncreaseUncheckedIndex `json:"index,omitempty"`
+		Month *string                                     `json:"month,omitempty"`
+	} `json:"priceIncreaseUnchecked,omitempty"`
+	PriceIncreases          *[]PriceIncreaseFinding  `json:"priceIncreases,omitempty"`
+	SourceImportId          *string                  `json:"sourceImportId,omitempty"`
+	StartDate               *string                  `json:"startDate,omitempty"`
+	Status                  *ContractVersionStatus   `json:"status,omitempty"`
+	SupplierAcknowledgement *ContractAcknowledgement `json:"supplierAcknowledgement,omitempty"`
+	Terms                   *[]ContractTerm          `json:"terms,omitempty"`
+	TolerancePct            *float64                 `json:"tolerancePct,omitempty"`
+	TotalCapAmount          *float64                 `json:"totalCapAmount,omitempty"`
+	Version                 *float64                 `json:"version,omitempty"`
+}
+
+// ContractVersionPriceIncreaseUncheckedIndex defines model for ContractVersion.PriceIncreaseUnchecked.Index.
+type ContractVersionPriceIncreaseUncheckedIndex string
+
+// ContractVersionStatus defines model for ContractVersion.Status.
+type ContractVersionStatus string
+
+// ContractVersionAcknowledgement defines model for ContractVersionAcknowledgement.
+type ContractVersionAcknowledgement struct {
+	AnsweredAt  *string                               `json:"answeredAt,omitempty"`
+	AnsweredBy  *string                               `json:"answeredBy,omitempty"`
+	Reason      *string                               `json:"reason,omitempty"`
+	RequestedAt *string                               `json:"requestedAt,omitempty"`
+	Status      *ContractVersionAcknowledgementStatus `json:"status,omitempty"`
+	Version     *float64                              `json:"version,omitempty"`
+}
+
+// ContractVersionAcknowledgementStatus defines model for ContractVersionAcknowledgement.Status.
+type ContractVersionAcknowledgementStatus string
+
 // ConvertPurchaseRequestInput defines model for ConvertPurchaseRequestInput.
 type ConvertPurchaseRequestInput struct {
 	// BillTo Use `billToParty`. A one-line bill-to address for the buyer's company, kept as typed; ignored when `billToParty` is sent.
@@ -9562,6 +11256,52 @@ type CreateCommentInput struct {
 // CreateCommentInputVisibility internal: your own team only. shared: the other side of the relationship reads and answers it too. A supplier's comments are always shared.
 type CreateCommentInputVisibility string
 
+// CreateContractInput defines model for CreateContractInput.
+type CreateContractInput struct {
+	// Currency ISO 4217, case-insensitive (stored uppercase). May differ from the region's currency; every term must match it.
+	Currency string `json:"currency"`
+
+	// DefaultPaymentTermsDays Default payment terms, Net N days (0 = due on receipt, at most 365). Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those POs; each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
+	DefaultPaymentTermsDays *float64 `json:"defaultPaymentTermsDays,omitempty"`
+	EndDate                 string   `json:"endDate"`
+	Notes                   *string  `json:"notes,omitempty"`
+
+	// PaymentTermsRule Default payment terms that aren't Net N days from the invoice date: `{ from: "end_of_month", days }` (so many days after the end of the invoice's month) or `{ from: "next_month_day", day }` (that day of the month after it). In place of defaultPaymentTermsDays - send one or the other. Prefills the same PO lines and invoices.
+	PaymentTermsRule *DueRuleInput `json:"paymentTermsRule,omitempty"`
+
+	// RequireSupplierAcceptance Whether the supplier must accept the terms before they apply (default for a supplier on Pleaxy: the workspace's contract settings, true unless changed). Until it accepts, invoices aren't checked against the contract, its rates don't price the catalog, and no PO can be raised under it. Only for a supplier on Pleaxy: true on a contract without a supplier account is a 400, and such a contract never requires it.
+	RequireSupplierAcceptance *bool `json:"requireSupplierAcceptance,omitempty"`
+
+	// RequireSupplierAcceptanceOnJoin For a supplier not on Pleaxy yet: once it joins and the contract is linked to its account, require its acceptance before the terms apply. Default false - a contract with a supplier off Pleaxy was usually agreed outside it, so by default it keeps applying when the supplier joins (the supplier is still asked to acknowledge it). Only for a contract without a supplier account (400 otherwise).
+	RequireSupplierAcceptanceOnJoin *bool `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+
+	// SourceImportId The contract import (an uploaded PDF, scan or photo, read and reviewed) this was saved from: the document is kept with the contract and the version it creates.
+	SourceImportId *string                    `json:"sourceImportId,omitempty"`
+	StartDate      string                     `json:"startDate"`
+	Status         *CreateContractInputStatus `json:"status,omitempty"`
+
+	// SupplierConnectionId The id of a supplier on your Suppliers list (not rejected) this contract is with - see GET .../suppliers. Invoices recorded for that supplier are checked against this contract by id. Not with supplierRegionId or supplierContactEmail.
+	SupplierConnectionId *string `json:"supplierConnectionId,omitempty"`
+
+	// SupplierContactEmail Contact email of a supplier that isn't on Pleaxy yet (no supplierRegionId). The supplier is invited with it when the contract is created, as an Other supplier on a PO is; the outcome is returned as supplierInvite.
+	SupplierContactEmail *string `json:"supplierContactEmail,omitempty"`
+
+	// SupplierName Supplier / counterparty name. With supplierConnectionId, the supplier record's name is used instead. Compliance matches invoices by the supplier's workspace or supplier record, and by this name only when the contract has neither.
+	SupplierName string `json:"supplierName"`
+
+	// SupplierRegionId regionId of the onboarded supplier org this contract is with, if known. You must have a supplier connection to it that you haven't rejected; any other region is refused (400).
+	SupplierRegionId *string             `json:"supplierRegionId,omitempty"`
+	Terms            []ContractTermInput `json:"terms"`
+	Title            string              `json:"title"`
+
+	// TolerancePct The price tolerance, in percent. Left out: the workspace's contract settings' default (5% unless changed).
+	TolerancePct   *float64 `json:"tolerancePct,omitempty"`
+	TotalCapAmount *float64 `json:"totalCapAmount,omitempty"`
+}
+
+// CreateContractInputStatus defines model for CreateContractInput.Status.
+type CreateContractInputStatus string
+
 // CreateCreditNoteInput defines model for CreateCreditNoteInput.
 type CreateCreditNoteInput struct {
 	// ConnectionId The counterparty it's for, when it corrects no one invoice - see GET .../invoices/counterparties.
@@ -9614,6 +11354,60 @@ type CreateCreditNoteInputReason string
 type CreateCreditNoteResult struct {
 	union json.RawMessage
 }
+
+// CreateCreditRequestInput defines model for CreateCreditRequestInput.
+type CreateCreditRequestInput struct {
+	// ReportId The saved billing audit to take the findings from (BuildBillingAudit, or a report from ListReports with kind audit).
+	ReportId string `json:"reportId"`
+
+	// Supplier The supplier, as the audit names it in suppliers[].name and findings[].supplier.
+	Supplier string `json:"supplier"`
+}
+
+// CreateCreditRequestResult defines model for CreateCreditRequestResult.
+type CreateCreditRequestResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause             `json:"clauses,omitempty"`
+	CreatedAt     *string                           `json:"createdAt,omitempty"`
+	CreatedBy     *string                           `json:"createdBy,omitempty"`
+	CreatedByName *string                           `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote        `json:"creditNotes,omitempty"`
+	Credited      *float64                          `json:"credited,omitempty"`
+	Currency      *string                           `json:"currency,omitempty"`
+	DeclineReason *string                           `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery            `json:"delivery,omitempty"`
+	FindingKeys   *[]string                         `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding            `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp            `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry      `json:"history,omitempty"`
+	Id            string                            `json:"id"`
+	InvoiceId     *string                           `json:"invoiceId,omitempty"`
+	Outcome       *CreateCreditRequestResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest             `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply             `json:"replies,omitempty"`
+	ReportId      *string                           `json:"reportId,omitempty"`
+	RequestedOn   *string                           `json:"requestedOn,omitempty"`
+	Source        *CreateCreditRequestResultSource  `json:"source,omitempty"`
+	Status        *CreateCreditRequestResultStatus  `json:"status,omitempty"`
+	Supplier      *string                           `json:"supplier,omitempty"`
+	Tax           *float64                          `json:"tax,omitempty"`
+	UpdatedAt     *string                           `json:"updatedAt,omitempty"`
+	Version       *float64                          `json:"version,omitempty"`
+}
+
+// CreateCreditRequestResultOutcome defines model for CreateCreditRequestResult.Outcome.
+type CreateCreditRequestResultOutcome string
+
+// CreateCreditRequestResultSource defines model for CreateCreditRequestResult.Source.
+type CreateCreditRequestResultSource string
+
+// CreateCreditRequestResultStatus defines model for CreateCreditRequestResult.Status.
+type CreateCreditRequestResultStatus string
 
 // CreateFeedInvoiceInput defines model for CreateFeedInvoiceInput.
 type CreateFeedInvoiceInput struct {
@@ -10571,6 +12365,47 @@ type CreatePurchaseRequestInput struct {
 	Title string `json:"title"`
 }
 
+// CreateReceiptInput defines model for CreateReceiptInput.
+type CreateReceiptInput struct {
+	// Attachment A delivery note or signed timesheet, uploaded first through POST .../receipts/uploads.
+	Attachment *ReceiptAttachmentInput `json:"attachment,omitempty"`
+
+	// Lines What was received, per PO line. Goods and service lines go on separate receipts.
+	Lines []ReceiptLineInput `json:"lines"`
+
+	// Note A note, e.g. what the timesheet covers.
+	Note *string `json:"note,omitempty"`
+
+	// PeriodFrom For work: the period it covers, from (YYYY-MM-DD).
+	PeriodFrom *string `json:"periodFrom,omitempty"`
+
+	// PeriodTo For work: the period it covers, to (YYYY-MM-DD).
+	PeriodTo *string `json:"periodTo,omitempty"`
+
+	// ReceivedAt The day the goods arrived or the work was done up to (YYYY-MM-DD), in the workspace's time zone. Not in the future.
+	ReceivedAt string `json:"receivedAt"`
+
+	// ShipmentId Goods receipts only: the supplier's shipment this receipt is for (a ship notice on the order).
+	ShipmentId *string `json:"shipmentId,omitempty"`
+}
+
+// CreateReceiptResult defines model for CreateReceiptResult.
+type CreateReceiptResult struct {
+	union json.RawMessage
+}
+
+// CreateReceiptResult0 defines model for .
+type CreateReceiptResult0 struct {
+	PurchaseOrder *PurchaseOrderSupplierView `json:"purchaseOrder,omitempty"`
+	Receipt       *SupplierReceiptView       `json:"receipt,omitempty"`
+}
+
+// CreateReceiptResult1 defines model for .
+type CreateReceiptResult1 struct {
+	PurchaseOrder *PurchaseOrder `json:"purchaseOrder,omitempty"`
+	Receipt       *Receipt       `json:"receipt,omitempty"`
+}
+
 // CreateShipNoticeInput defines model for CreateShipNoticeInput.
 type CreateShipNoticeInput struct {
 	Carrier        *string                      `json:"carrier,omitempty"`
@@ -10694,6 +12529,152 @@ type CreditPriceInput struct {
 // CreditPriceInputKind defines model for CreditPriceInput.Kind.
 type CreditPriceInputKind string
 
+// CreditRequestAnswer defines model for CreditRequestAnswer.
+type CreditRequestAnswer struct {
+	At      *string                  `json:"at,omitempty"`
+	ByEmail *string                  `json:"byEmail,omitempty"`
+	ByName  *string                  `json:"byName,omitempty"`
+	Kind    *CreditRequestAnswerKind `json:"kind,omitempty"`
+	Reason  *string                  `json:"reason,omitempty"`
+	Via     *CreditRequestAnswerVia  `json:"via,omitempty"`
+}
+
+// CreditRequestAnswerKind defines model for CreditRequestAnswer.Kind.
+type CreditRequestAnswerKind string
+
+// CreditRequestAnswerVia defines model for CreditRequestAnswer.Via.
+type CreditRequestAnswerVia string
+
+// CreditRequestCreditNote defines model for CreditRequestCreditNote.
+type CreditRequestCreditNote struct {
+	Amount       *float64 `json:"amount,omitempty"`
+	Answered     *float64 `json:"answered,omitempty"`
+	CreditNoteId *string  `json:"creditNoteId,omitempty"`
+	IssueDate    *string  `json:"issueDate,omitempty"`
+	LinkedAt     *string  `json:"linkedAt,omitempty"`
+	LinkedByName *string  `json:"linkedByName,omitempty"`
+	Number       *string  `json:"number,omitempty"`
+}
+
+// CreditRequestDelivery defines model for CreditRequestDelivery.
+type CreditRequestDelivery struct {
+	Attempts      *float64                     `json:"attempts,omitempty"`
+	ByKey         *string                      `json:"byKey,omitempty"`
+	ByName        *string                      `json:"byName,omitempty"`
+	Email         *string                      `json:"email,omitempty"`
+	Error         *CreditRequestDeliveryError  `json:"error,omitempty"`
+	LastAttemptAt *string                      `json:"lastAttemptAt,omitempty"`
+	Locale        *string                      `json:"locale,omitempty"`
+	QueuedAt      *string                      `json:"queuedAt,omitempty"`
+	SentAt        *string                      `json:"sentAt,omitempty"`
+	Status        *CreditRequestDeliveryStatus `json:"status,omitempty"`
+	SupplierOrgId *string                      `json:"supplierOrgId,omitempty"`
+}
+
+// CreditRequestDeliveryError defines model for CreditRequestDelivery.Error.
+type CreditRequestDeliveryError string
+
+// CreditRequestDeliveryStatus defines model for CreditRequestDelivery.Status.
+type CreditRequestDeliveryStatus string
+
+// CreditRequestFollowUp defines model for CreditRequestFollowUp.
+type CreditRequestFollowUp struct {
+	DueGuardAt *string `json:"dueGuardAt,omitempty"`
+	DueGuardOn *string `json:"dueGuardOn,omitempty"`
+	Escalated  *struct {
+		At     *string                               `json:"at,omitempty"`
+		Reason *CreditRequestFollowUpEscalatedReason `json:"reason,omitempty"`
+	} `json:"escalated,omitempty"`
+	Reminders  *[]string `json:"reminders,omitempty"`
+	RespondBy  *string   `json:"respondBy,omitempty"`
+	WindowDays *float64  `json:"windowDays,omitempty"`
+}
+
+// CreditRequestFollowUpEscalatedReason defines model for CreditRequestFollowUp.Escalated.Reason.
+type CreditRequestFollowUpEscalatedReason string
+
+// CreditRequestHistoryEntry defines model for CreditRequestHistoryEntry.
+type CreditRequestHistoryEntry struct {
+	Action           *CreditRequestHistoryEntryAction           `json:"action,omitempty"`
+	Answer           *CreditRequestHistoryEntryAnswer           `json:"answer,omitempty"`
+	At               *string                                    `json:"at,omitempty"`
+	ByKey            *string                                    `json:"byKey,omitempty"`
+	ByName           *string                                    `json:"byName,omitempty"`
+	Count            *float64                                   `json:"count,omitempty"`
+	CreditNoteId     *string                                    `json:"creditNoteId,omitempty"`
+	CreditNoteStatus *CreditRequestHistoryEntryCreditNoteStatus `json:"creditNoteStatus,omitempty"`
+	Outcome          *CreditRequestHistoryEntryOutcome          `json:"outcome,omitempty"`
+	Reason           *CreditRequestHistoryEntryReason           `json:"reason,omitempty"`
+	Via              *CreditRequestHistoryEntryVia              `json:"via,omitempty"`
+}
+
+// CreditRequestHistoryEntryAction defines model for CreditRequestHistoryEntry.Action.
+type CreditRequestHistoryEntryAction string
+
+// CreditRequestHistoryEntryAnswer defines model for CreditRequestHistoryEntry.Answer.
+type CreditRequestHistoryEntryAnswer string
+
+// CreditRequestHistoryEntryCreditNoteStatus defines model for CreditRequestHistoryEntry.CreditNoteStatus.
+type CreditRequestHistoryEntryCreditNoteStatus string
+
+// CreditRequestHistoryEntryOutcome defines model for CreditRequestHistoryEntry.Outcome.
+type CreditRequestHistoryEntryOutcome string
+
+// CreditRequestHistoryEntryReason defines model for CreditRequestHistoryEntry.Reason.
+type CreditRequestHistoryEntryReason string
+
+// CreditRequestHistoryEntryVia defines model for CreditRequestHistoryEntry.Via.
+type CreditRequestHistoryEntryVia string
+
+// CreditRequestHold defines model for CreditRequestHold.
+type CreditRequestHold struct {
+	Amount     *float64 `json:"amount,omitempty"`
+	Currency   *string  `json:"currency,omitempty"`
+	DebitNotes *[]struct {
+		Amount                *float64 `json:"amount,omitempty"`
+		ExternalInvoiceNumber *string  `json:"externalInvoiceNumber,omitempty"`
+		Id                    string   `json:"id"`
+	} `json:"debitNotes,omitempty"`
+	Ending                *CreditRequestHoldEnding `json:"ending,omitempty"`
+	ExternalInvoiceNumber *string                  `json:"externalInvoiceNumber,omitempty"`
+	Held                  *float64                 `json:"held,omitempty"`
+	InvoiceId             *string                  `json:"invoiceId,omitempty"`
+	State                 *CreditRequestHoldState  `json:"state,omitempty"`
+}
+
+// CreditRequestHoldEnding defines model for CreditRequestHold.Ending.
+type CreditRequestHoldEnding string
+
+// CreditRequestHoldState defines model for CreditRequestHold.State.
+type CreditRequestHoldState string
+
+// CreditRequestProtest defines model for CreditRequestProtest.
+type CreditRequestProtest struct {
+	Amount      *float64 `json:"amount,omitempty"`
+	At          *string  `json:"at,omitempty"`
+	ByKey       *string  `json:"byKey,omitempty"`
+	ByName      *string  `json:"byName,omitempty"`
+	PaymentDate *string  `json:"paymentDate,omitempty"`
+	Reference   *string  `json:"reference,omitempty"`
+}
+
+// CreditRequestReply defines model for CreditRequestReply.
+type CreditRequestReply struct {
+	At          *string `json:"at,omitempty"`
+	Attachments *[]struct {
+		ContentType *string  `json:"contentType,omitempty"`
+		Name        *string  `json:"name,omitempty"`
+		Size        *float64 `json:"size,omitempty"`
+	} `json:"attachments,omitempty"`
+	From  *string                  `json:"from,omitempty"`
+	Id    string                   `json:"id"`
+	Text  *string                  `json:"text,omitempty"`
+	Trust *CreditRequestReplyTrust `json:"trust,omitempty"`
+}
+
+// CreditRequestReplyTrust defines model for CreditRequestReply.Trust.
+type CreditRequestReplyTrust string
+
 // CreditSettlementInput defines model for CreditSettlementInput.
 type CreditSettlementInput struct {
 	// CreditSettlement pleaxy: accepted credits are applied to invoices here. accounting_system: they go out in the payment export for your ERP to clear.
@@ -10785,6 +12766,15 @@ type DiscoverAzureScopesInput struct {
 	AzureTenantId string `json:"azureTenantId"`
 }
 
+// DisputeContractInput defines model for DisputeContractInput.
+type DisputeContractInput struct {
+	// Reason Why, for the buyer: shown on the contract and in the buyer's notification. 1-500 characters.
+	Reason string `json:"reason"`
+
+	// Version The contract version being disputed - the `acknowledgement.version` the contract showed. Any other version is refused (409).
+	Version float64 `json:"version"`
+}
+
 // DocumentCommentView defines model for DocumentCommentView.
 type DocumentCommentView struct {
 	AuthorKey      *string                          `json:"authorKey,omitempty"`
@@ -10826,6 +12816,19 @@ type DraftAiOrdersInput struct {
 
 // DraftAiOrdersInputScope ai (default): lines per model and meter for the AI usage. account: one amount line for everything the cloud account bills, for a cloud account recommendations lists under accounts.
 type DraftAiOrdersInputScope string
+
+// DueRuleInput defines model for DueRuleInput.
+type DueRuleInput struct {
+	// Day `next_month_day`: the day of the month after the invoice's (1 to 31; a shorter month's last day).
+	Day *float64 `json:"day,omitempty"`
+
+	// Days `invoice_date` and `end_of_month`: how many days after (0 to 365).
+	Days *float64         `json:"days,omitempty"`
+	From DueRuleInputFrom `json:"from"`
+}
+
+// DueRuleInputFrom defines model for DueRuleInput.From.
+type DueRuleInputFrom string
 
 // EInvoiceSummary defines model for EInvoiceSummary.
 type EInvoiceSummary struct {
@@ -10911,6 +12914,79 @@ type EarlyPaymentStandingOffer struct {
 	Percent       *float64 `json:"percent,omitempty"`
 	UpdatedAt     *string  `json:"updatedAt,omitempty"`
 }
+
+// EditContractClauseInput defines model for EditContractClauseInput.
+type EditContractClauseInput struct {
+	// Amount A minimum commitment's amount, or a fixed discount or credit's, in the contract's currency.
+	Amount *float64 `json:"amount,omitempty"`
+
+	// AppliesTo A percentage discount or tiers covering only part of what is billed: what they cover.
+	AppliesTo *[]string `json:"appliesTo,omitempty"`
+
+	// AutoRenews A renewal clause: the contract renews by itself unless notice is given.
+	AutoRenews *bool `json:"autoRenews,omitempty"`
+
+	// CapPercent A price increase clause: the most rates may rise in a year, in percent (5 for 5%; 0 for none). With `index`, the cap on the rise the index allows.
+	CapPercent *float64 `json:"capPercent,omitempty"`
+
+	// ConvenienceWindows A termination clause: the windows a termination for convenience may take effect in.
+	ConvenienceWindows *[]TerminationWindowInput `json:"convenienceWindows,omitempty"`
+
+	// Excludes A percentage discount: what it doesn't apply to, in the words an invoice line uses.
+	Excludes *[]string `json:"excludes,omitempty"`
+
+	// FloorPercent An index-linked increase: the least the rates may rise in a year, in percent, whatever the index does.
+	FloorPercent *float64 `json:"floorPercent,omitempty"`
+
+	// Graduated Each tier's price applies only within it (true), or reaching a tier prices everything at it (false).
+	Graduated *bool `json:"graduated,omitempty"`
+
+	// Index A price increase clause tied to an index: the index rates follow (US CPI-U, euro area HICP, UK CPI).
+	Index *EditContractClauseInputIndex `json:"index,omitempty"`
+
+	// Milestones Payment terms by milestone: each milestone, in order.
+	Milestones *[]ContractMilestoneInput `json:"milestones,omitempty"`
+
+	// MilestonesNeedConfirmation Payment terms by milestone: an invoice may bill a milestone only once the buyer confirmed it.
+	MilestonesNeedConfirmation *bool `json:"milestonesNeedConfirmation,omitempty"`
+
+	// NoticeDays A renewal or termination clause: how many days notice must be given (0 to 730) - before the end date, or a termination window's last day.
+	NoticeDays *float64 `json:"noticeDays,omitempty"`
+
+	// PayBy An early-payment discount: what a payment must be made by to earn `percent` off.
+	PayBy *DueRuleInput `json:"payBy,omitempty"`
+
+	// Per The period the amount or tiers count over; `invoice` for a fixed discount only.
+	Per *EditContractClauseInputPer `json:"per,omitempty"`
+
+	// Percent A discount: the percentage off what is billed (9 for 9%).
+	Percent *float64 `json:"percent,omitempty"`
+
+	// PlusPercent An index-linked increase: the margin over the index's change, in percent (2 for "CPI + 2%").
+	PlusPercent *float64 `json:"plusPercent,omitempty"`
+
+	// ReviewMonth An index-linked increase: the month prices are reviewed in, 1 to 12. The index's year to the month before it is measured.
+	ReviewMonth *float64 `json:"reviewMonth,omitempty"`
+
+	// Summary The clause's summary as you last saw it: if the clauses changed since (a reading finished), the edit is refused (409) rather than landing on another clause.
+	Summary   string                            `json:"summary"`
+	TierBasis *EditContractClauseInputTierBasis `json:"tierBasis,omitempty"`
+
+	// TierUnit Quantity tiers: the unit volume and prices are in (GB, TB, hour).
+	TierUnit *string `json:"tierUnit,omitempty"`
+
+	// Tiers Tiered pricing: each tier, in order.
+	Tiers *[]PriceTierInput `json:"tiers,omitempty"`
+}
+
+// EditContractClauseInputIndex A price increase clause tied to an index: the index rates follow (US CPI-U, euro area HICP, UK CPI).
+type EditContractClauseInputIndex string
+
+// EditContractClauseInputPer The period the amount or tiers count over; `invoice` for a fixed discount only.
+type EditContractClauseInputPer string
+
+// EditContractClauseInputTierBasis defines model for EditContractClauseInput.TierBasis.
+type EditContractClauseInputTierBasis string
 
 // ElectronicAddressInput defines model for ElectronicAddressInput.
 type ElectronicAddressInput struct {
@@ -11528,10 +13604,65 @@ type GetBuyerWorkspaceResult_RecentPurchaseOrders_Item struct {
 	union json.RawMessage
 }
 
+// GetContractResult defines model for GetContractResult.
+type GetContractResult struct {
+	union json.RawMessage
+}
+
 // GetCreditNoteResult defines model for GetCreditNoteResult.
 type GetCreditNoteResult struct {
 	union json.RawMessage
 }
+
+// GetCreditRequestResult defines model for GetCreditRequestResult.
+type GetCreditRequestResult struct {
+	CreditRequest *struct {
+		Amount      *float64             `json:"amount,omitempty"`
+		Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+		AuditPeriod *struct {
+			End   *string `json:"end,omitempty"`
+			Start *string `json:"start,omitempty"`
+		} `json:"auditPeriod,omitempty"`
+		Clauses       *[]BillingAuditClause                       `json:"clauses,omitempty"`
+		CreatedAt     *string                                     `json:"createdAt,omitempty"`
+		CreatedBy     *string                                     `json:"createdBy,omitempty"`
+		CreatedByName *string                                     `json:"createdByName,omitempty"`
+		CreditNotes   *[]CreditRequestCreditNote                  `json:"creditNotes,omitempty"`
+		Credited      *float64                                    `json:"credited,omitempty"`
+		Currency      *string                                     `json:"currency,omitempty"`
+		DeclineReason *string                                     `json:"declineReason,omitempty"`
+		Delivery      *CreditRequestDelivery                      `json:"delivery,omitempty"`
+		FindingKeys   *[]string                                   `json:"findingKeys,omitempty"`
+		Findings      *[]BillingAuditFinding                      `json:"findings,omitempty"`
+		FollowUp      *CreditRequestFollowUp                      `json:"followUp,omitempty"`
+		History       *[]CreditRequestHistoryEntry                `json:"history,omitempty"`
+		Id            string                                      `json:"id"`
+		InvoiceId     *string                                     `json:"invoiceId,omitempty"`
+		Outcome       *GetCreditRequestResultCreditRequestOutcome `json:"outcome,omitempty"`
+		Protest       *CreditRequestProtest                       `json:"protest,omitempty"`
+		Replies       *[]CreditRequestReply                       `json:"replies,omitempty"`
+		ReportId      *string                                     `json:"reportId,omitempty"`
+		RequestedOn   *string                                     `json:"requestedOn,omitempty"`
+		Source        *GetCreditRequestResultCreditRequestSource  `json:"source,omitempty"`
+		Status        *GetCreditRequestResultCreditRequestStatus  `json:"status,omitempty"`
+		Supplier      *string                                     `json:"supplier,omitempty"`
+		Tax           *float64                                    `json:"tax,omitempty"`
+		UpdatedAt     *string                                     `json:"updatedAt,omitempty"`
+		Version       *float64                                    `json:"version,omitempty"`
+	} `json:"creditRequest,omitempty"`
+	Filing               *ClaimFiling           `json:"filing,omitempty"`
+	Hold                 *CreditRequestHold     `json:"hold,omitempty"`
+	SuggestedCreditNotes *[]BuyerCreditNoteView `json:"suggestedCreditNotes,omitempty"`
+}
+
+// GetCreditRequestResultCreditRequestOutcome defines model for GetCreditRequestResult.CreditRequest.Outcome.
+type GetCreditRequestResultCreditRequestOutcome string
+
+// GetCreditRequestResultCreditRequestSource defines model for GetCreditRequestResult.CreditRequest.Source.
+type GetCreditRequestResultCreditRequestSource string
+
+// GetCreditRequestResultCreditRequestStatus defines model for GetCreditRequestResult.CreditRequest.Status.
+type GetCreditRequestResultCreditRequestStatus string
 
 // GetCreditSettlementResult defines model for GetCreditSettlementResult.
 type GetCreditSettlementResult struct {
@@ -12243,6 +14374,11 @@ type GetPurchaseRequestFileResult struct {
 	Url *string `json:"url,omitempty"`
 }
 
+// GetReceiptAttachmentResult defines model for GetReceiptAttachmentResult.
+type GetReceiptAttachmentResult struct {
+	Url *string `json:"url,omitempty"`
+}
+
 // GetReferenceRateResult defines model for GetReferenceRateResult.
 type GetReferenceRateResult struct {
 	Reference *ReferenceRate `json:"reference,omitempty"`
@@ -12294,6 +14430,15 @@ type GitHubConnectionInput struct {
 	Org string `json:"org"`
 }
 
+// HeldBackPaymentInput defines model for HeldBackPaymentInput.
+type HeldBackPaymentInput struct {
+	// PaymentDate YYYY-MM-DD the amount was paid. Today at the latest.
+	PaymentDate string `json:"paymentDate"`
+
+	// Reference The payment's reference, as your bank or ledger shows it. Up to 140 characters.
+	Reference *string `json:"reference,omitempty"`
+}
+
 // ImageRef defines model for ImageRef.
 type ImageRef struct {
 	ExpiresAt *string `json:"expiresAt,omitempty"`
@@ -12325,6 +14470,7 @@ type InboundEmail struct {
 	ReasonCode      *InboundEmailReasonCode `json:"reasonCode,omitempty"`
 	ReasonMessageId *string                 `json:"reasonMessageId,omitempty"`
 	ReasonParams    *map[string]interface{} `json:"reasonParams,omitempty"`
+	ReceiptFiles    *[]ReceiptAttachment    `json:"receiptFiles,omitempty"`
 	ReceivedAt      *string                 `json:"receivedAt,omitempty"`
 	Result          *struct {
 		ConfirmationId *string `json:"confirmationId,omitempty"`
@@ -12401,6 +14547,12 @@ type InboundEmailDraftKind string
 
 // InboundEmailDraftShipNoticeStatus defines model for InboundEmailDraft.ShipNotice.Status.
 type InboundEmailDraftShipNoticeStatus string
+
+// InviteBounce defines model for InviteBounce.
+type InviteBounce struct {
+	At        *string `json:"at,omitempty"`
+	Recipient *string `json:"recipient,omitempty"`
+}
 
 // InvoiceAccessRegrant defines model for InvoiceAccessRegrant.
 type InvoiceAccessRegrant struct {
@@ -13392,6 +15544,57 @@ type InvoiceUsageLine struct {
 	UsageAmount *float64 `json:"usageAmount,omitempty"`
 }
 
+// KeepCreditRequestFindingsResult defines model for KeepCreditRequestFindingsResult.
+type KeepCreditRequestFindingsResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause                   `json:"clauses,omitempty"`
+	CreatedAt     *string                                 `json:"createdAt,omitempty"`
+	CreatedBy     *string                                 `json:"createdBy,omitempty"`
+	CreatedByName *string                                 `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote              `json:"creditNotes,omitempty"`
+	Credited      *float64                                `json:"credited,omitempty"`
+	Currency      *string                                 `json:"currency,omitempty"`
+	DeclineReason *string                                 `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery                  `json:"delivery,omitempty"`
+	FindingKeys   *[]string                               `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding                  `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp                  `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry            `json:"history,omitempty"`
+	Id            string                                  `json:"id"`
+	InvoiceId     *string                                 `json:"invoiceId,omitempty"`
+	Outcome       *KeepCreditRequestFindingsResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest                   `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply                   `json:"replies,omitempty"`
+	ReportId      *string                                 `json:"reportId,omitempty"`
+	RequestedOn   *string                                 `json:"requestedOn,omitempty"`
+	Source        *KeepCreditRequestFindingsResultSource  `json:"source,omitempty"`
+	Status        *KeepCreditRequestFindingsResultStatus  `json:"status,omitempty"`
+	Supplier      *string                                 `json:"supplier,omitempty"`
+	Tax           *float64                                `json:"tax,omitempty"`
+	UpdatedAt     *string                                 `json:"updatedAt,omitempty"`
+	Version       *float64                                `json:"version,omitempty"`
+}
+
+// KeepCreditRequestFindingsResultOutcome defines model for KeepCreditRequestFindingsResult.Outcome.
+type KeepCreditRequestFindingsResultOutcome string
+
+// KeepCreditRequestFindingsResultSource defines model for KeepCreditRequestFindingsResult.Source.
+type KeepCreditRequestFindingsResultSource string
+
+// KeepCreditRequestFindingsResultStatus defines model for KeepCreditRequestFindingsResult.Status.
+type KeepCreditRequestFindingsResultStatus string
+
+// KeepFindingsInput defines model for KeepFindingsInput.
+type KeepFindingsInput struct {
+	// Keep The findings to keep, by key (invoiceId|code|invoiceLine|contractId, as findingKeys on the request). At least one.
+	Keep []string `json:"keep"`
+}
+
 // LateFeeTerms defines model for LateFeeTerms.
 type LateFeeTerms struct {
 	Basis       *LateFeeTermsBasis `json:"basis,omitempty"`
@@ -13508,6 +15711,57 @@ type LineItemInputRuleType string
 // LineItemInputScopeType defines model for LineItemInput.ScopeType.
 type LineItemInputScopeType string
 
+// LinkCreditNoteInput defines model for LinkCreditNoteInput.
+type LinkCreditNoteInput struct {
+	// CreditNoteId A credit note from the same supplier, in the same currency, not rejected or void (suggestedCreditNotes on GetCreditRequest).
+	CreditNoteId string `json:"creditNoteId"`
+}
+
+// LinkCreditRequestCreditNoteResult defines model for LinkCreditRequestCreditNoteResult.
+type LinkCreditRequestCreditNoteResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause                     `json:"clauses,omitempty"`
+	CreatedAt     *string                                   `json:"createdAt,omitempty"`
+	CreatedBy     *string                                   `json:"createdBy,omitempty"`
+	CreatedByName *string                                   `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote                `json:"creditNotes,omitempty"`
+	Credited      *float64                                  `json:"credited,omitempty"`
+	Currency      *string                                   `json:"currency,omitempty"`
+	DeclineReason *string                                   `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery                    `json:"delivery,omitempty"`
+	FindingKeys   *[]string                                 `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding                    `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp                    `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry              `json:"history,omitempty"`
+	Id            string                                    `json:"id"`
+	InvoiceId     *string                                   `json:"invoiceId,omitempty"`
+	Outcome       *LinkCreditRequestCreditNoteResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest                     `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply                     `json:"replies,omitempty"`
+	ReportId      *string                                   `json:"reportId,omitempty"`
+	RequestedOn   *string                                   `json:"requestedOn,omitempty"`
+	Source        *LinkCreditRequestCreditNoteResultSource  `json:"source,omitempty"`
+	Status        *LinkCreditRequestCreditNoteResultStatus  `json:"status,omitempty"`
+	Supplier      *string                                   `json:"supplier,omitempty"`
+	Tax           *float64                                  `json:"tax,omitempty"`
+	UpdatedAt     *string                                   `json:"updatedAt,omitempty"`
+	Version       *float64                                  `json:"version,omitempty"`
+}
+
+// LinkCreditRequestCreditNoteResultOutcome defines model for LinkCreditRequestCreditNoteResult.Outcome.
+type LinkCreditRequestCreditNoteResultOutcome string
+
+// LinkCreditRequestCreditNoteResultSource defines model for LinkCreditRequestCreditNoteResult.Source.
+type LinkCreditRequestCreditNoteResultSource string
+
+// LinkCreditRequestCreditNoteResultStatus defines model for LinkCreditRequestCreditNoteResult.Status.
+type LinkCreditRequestCreditNoteResultStatus string
+
 // ListAiInvoicersItem defines model for ListAiInvoicersItem.
 type ListAiInvoicersItem struct {
 	Billing                    *[]ListAiInvoicersItemBilling  `json:"billing,omitempty"`
@@ -13602,6 +15856,11 @@ type ListCloudConnectionsResult struct {
 // ListCloudConnectionsResult1 defines model for .
 type ListCloudConnectionsResult1 = []CloudConnection
 
+// ListContractsItem defines model for ListContractsItem.
+type ListContractsItem struct {
+	union json.RawMessage
+}
+
 // ListCreditNotesResult defines model for ListCreditNotesResult.
 type ListCreditNotesResult struct {
 	CreditNotes *[]ListCreditNotesResult_CreditNotes_Item `json:"creditNotes,omitempty"`
@@ -13611,6 +15870,53 @@ type ListCreditNotesResult struct {
 type ListCreditNotesResult_CreditNotes_Item struct {
 	union json.RawMessage
 }
+
+// ListCreditRequestsResult defines model for ListCreditRequestsResult.
+type ListCreditRequestsResult struct {
+	CreditRequests *[]struct {
+		Amount      *float64             `json:"amount,omitempty"`
+		Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+		AuditPeriod *struct {
+			End   *string `json:"end,omitempty"`
+			Start *string `json:"start,omitempty"`
+		} `json:"auditPeriod,omitempty"`
+		Clauses       *[]BillingAuditClause                          `json:"clauses,omitempty"`
+		CreatedAt     *string                                        `json:"createdAt,omitempty"`
+		CreatedBy     *string                                        `json:"createdBy,omitempty"`
+		CreatedByName *string                                        `json:"createdByName,omitempty"`
+		CreditNotes   *[]CreditRequestCreditNote                     `json:"creditNotes,omitempty"`
+		Credited      *float64                                       `json:"credited,omitempty"`
+		Currency      *string                                        `json:"currency,omitempty"`
+		DeclineReason *string                                        `json:"declineReason,omitempty"`
+		Delivery      *CreditRequestDelivery                         `json:"delivery,omitempty"`
+		FindingKeys   *[]string                                      `json:"findingKeys,omitempty"`
+		Findings      *[]BillingAuditFinding                         `json:"findings,omitempty"`
+		FollowUp      *CreditRequestFollowUp                         `json:"followUp,omitempty"`
+		History       *[]CreditRequestHistoryEntry                   `json:"history,omitempty"`
+		Id            string                                         `json:"id"`
+		InvoiceId     *string                                        `json:"invoiceId,omitempty"`
+		Outcome       *ListCreditRequestsResultCreditRequestsOutcome `json:"outcome,omitempty"`
+		Protest       *CreditRequestProtest                          `json:"protest,omitempty"`
+		Replies       *[]CreditRequestReply                          `json:"replies,omitempty"`
+		ReportId      *string                                        `json:"reportId,omitempty"`
+		RequestedOn   *string                                        `json:"requestedOn,omitempty"`
+		Source        *ListCreditRequestsResultCreditRequestsSource  `json:"source,omitempty"`
+		Status        *ListCreditRequestsResultCreditRequestsStatus  `json:"status,omitempty"`
+		Supplier      *string                                        `json:"supplier,omitempty"`
+		Tax           *float64                                       `json:"tax,omitempty"`
+		UpdatedAt     *string                                        `json:"updatedAt,omitempty"`
+		Version       *float64                                       `json:"version,omitempty"`
+	} `json:"creditRequests,omitempty"`
+}
+
+// ListCreditRequestsResultCreditRequestsOutcome defines model for ListCreditRequestsResult.CreditRequests.Outcome.
+type ListCreditRequestsResultCreditRequestsOutcome string
+
+// ListCreditRequestsResultCreditRequestsSource defines model for ListCreditRequestsResult.CreditRequests.Source.
+type ListCreditRequestsResultCreditRequestsSource string
+
+// ListCreditRequestsResultCreditRequestsStatus defines model for ListCreditRequestsResult.CreditRequests.Status.
+type ListCreditRequestsResultCreditRequestsStatus string
 
 // ListFocusSourcesResult defines model for ListFocusSourcesResult.
 type ListFocusSourcesResult struct {
@@ -14227,6 +16533,17 @@ type ListInvoicesItemSupplierInvoice_WithdrawnPayment struct {
 	union json.RawMessage
 }
 
+// ListPriceIndexesResult defines model for ListPriceIndexesResult.
+type ListPriceIndexesResult struct {
+	Indexes *[]struct {
+		Index  *ListPriceIndexesResultIndexesIndex `json:"index,omitempty"`
+		Values *[]PriceIndexValue                  `json:"values,omitempty"`
+	} `json:"indexes,omitempty"`
+}
+
+// ListPriceIndexesResultIndexesIndex defines model for ListPriceIndexesResult.Indexes.Index.
+type ListPriceIndexesResultIndexesIndex string
+
 // ListPurchaseOrderCommentsResult defines model for ListPurchaseOrderCommentsResult.
 type ListPurchaseOrderCommentsResult struct {
 	AwaitingReply   *bool                  `json:"awaitingReply,omitempty"`
@@ -14237,6 +16554,11 @@ type ListPurchaseOrderCommentsResult struct {
 
 // ListPurchaseOrdersItem defines model for ListPurchaseOrdersItem.
 type ListPurchaseOrdersItem struct {
+	union json.RawMessage
+}
+
+// ListReceiptsItem defines model for ListReceiptsItem.
+type ListReceiptsItem struct {
 	union json.RawMessage
 }
 
@@ -14264,6 +16586,57 @@ type MarkAllNotificationsReadResult struct {
 	NextCursor *string  `json:"nextCursor,omitempty"`
 	Remaining  *bool    `json:"remaining,omitempty"`
 	Updated    *float64 `json:"updated,omitempty"`
+}
+
+// MarkCreditRequestSentResult defines model for MarkCreditRequestSentResult.
+type MarkCreditRequestSentResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause               `json:"clauses,omitempty"`
+	CreatedAt     *string                             `json:"createdAt,omitempty"`
+	CreatedBy     *string                             `json:"createdBy,omitempty"`
+	CreatedByName *string                             `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote          `json:"creditNotes,omitempty"`
+	Credited      *float64                            `json:"credited,omitempty"`
+	Currency      *string                             `json:"currency,omitempty"`
+	DeclineReason *string                             `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery              `json:"delivery,omitempty"`
+	FindingKeys   *[]string                           `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding              `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp              `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry        `json:"history,omitempty"`
+	Id            string                              `json:"id"`
+	InvoiceId     *string                             `json:"invoiceId,omitempty"`
+	Outcome       *MarkCreditRequestSentResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest               `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply               `json:"replies,omitempty"`
+	ReportId      *string                             `json:"reportId,omitempty"`
+	RequestedOn   *string                             `json:"requestedOn,omitempty"`
+	Source        *MarkCreditRequestSentResultSource  `json:"source,omitempty"`
+	Status        *MarkCreditRequestSentResultStatus  `json:"status,omitempty"`
+	Supplier      *string                             `json:"supplier,omitempty"`
+	Tax           *float64                            `json:"tax,omitempty"`
+	UpdatedAt     *string                             `json:"updatedAt,omitempty"`
+	Version       *float64                            `json:"version,omitempty"`
+}
+
+// MarkCreditRequestSentResultOutcome defines model for MarkCreditRequestSentResult.Outcome.
+type MarkCreditRequestSentResultOutcome string
+
+// MarkCreditRequestSentResultSource defines model for MarkCreditRequestSentResult.Source.
+type MarkCreditRequestSentResultSource string
+
+// MarkCreditRequestSentResultStatus defines model for MarkCreditRequestSentResult.Status.
+type MarkCreditRequestSentResultStatus string
+
+// MarkRequestedInput defines model for MarkRequestedInput.
+type MarkRequestedInput struct {
+	// RequestedOn YYYY-MM-DD you sent it. Today when left out.
+	RequestedOn *string `json:"requestedOn,omitempty"`
 }
 
 // ModuleOffer defines model for ModuleOffer.
@@ -14567,6 +16940,57 @@ type PaceFinding_Subject struct {
 // PaceFindingType defines model for PaceFinding.Type.
 type PaceFindingType string
 
+// PayCreditRequestUnderProtestResult defines model for PayCreditRequestUnderProtestResult.
+type PayCreditRequestUnderProtestResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause                      `json:"clauses,omitempty"`
+	CreatedAt     *string                                    `json:"createdAt,omitempty"`
+	CreatedBy     *string                                    `json:"createdBy,omitempty"`
+	CreatedByName *string                                    `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote                 `json:"creditNotes,omitempty"`
+	Credited      *float64                                   `json:"credited,omitempty"`
+	Currency      *string                                    `json:"currency,omitempty"`
+	DeclineReason *string                                    `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery                     `json:"delivery,omitempty"`
+	FindingKeys   *[]string                                  `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding                     `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp                     `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry               `json:"history,omitempty"`
+	Id            string                                     `json:"id"`
+	InvoiceId     *string                                    `json:"invoiceId,omitempty"`
+	Outcome       *PayCreditRequestUnderProtestResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest                      `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply                      `json:"replies,omitempty"`
+	ReportId      *string                                    `json:"reportId,omitempty"`
+	RequestedOn   *string                                    `json:"requestedOn,omitempty"`
+	Source        *PayCreditRequestUnderProtestResultSource  `json:"source,omitempty"`
+	Status        *PayCreditRequestUnderProtestResultStatus  `json:"status,omitempty"`
+	Supplier      *string                                    `json:"supplier,omitempty"`
+	Tax           *float64                                   `json:"tax,omitempty"`
+	UpdatedAt     *string                                    `json:"updatedAt,omitempty"`
+	Version       *float64                                   `json:"version,omitempty"`
+}
+
+// PayCreditRequestUnderProtestResultOutcome defines model for PayCreditRequestUnderProtestResult.Outcome.
+type PayCreditRequestUnderProtestResultOutcome string
+
+// PayCreditRequestUnderProtestResultSource defines model for PayCreditRequestUnderProtestResult.Source.
+type PayCreditRequestUnderProtestResultSource string
+
+// PayCreditRequestUnderProtestResultStatus defines model for PayCreditRequestUnderProtestResult.Status.
+type PayCreditRequestUnderProtestResultStatus string
+
+// PayUnderProtestInput defines model for PayUnderProtestInput.
+type PayUnderProtestInput struct {
+	// Payment Only when the invoice was already paid without the amount held back (hold.ending is debit_note): the second payment you made for that amount.
+	Payment *HeldBackPaymentInput `json:"payment,omitempty"`
+}
+
 // PayerAccountRef defines model for PayerAccountRef.
 type PayerAccountRef struct {
 	Detail *string `json:"detail,omitempty"`
@@ -14655,6 +17079,57 @@ type PriceAmount struct {
 
 // PriceAmountInterval defines model for PriceAmount.Interval.
 type PriceAmountInterval string
+
+// PriceIncreaseFinding defines model for PriceIncreaseFinding.
+type PriceIncreaseFinding struct {
+	CapPercent         *float64                   `json:"capPercent,omitempty"`
+	From               *float64                   `json:"from,omitempty"`
+	Index              *PriceIncreaseFindingIndex `json:"index,omitempty"`
+	IndexChangePercent *float64                   `json:"indexChangePercent,omitempty"`
+	IndexMonth         *string                    `json:"indexMonth,omitempty"`
+	RisePercent        *float64                   `json:"risePercent,omitempty"`
+	SinceVersion       *float64                   `json:"sinceVersion,omitempty"`
+	TermDescription    *string                    `json:"termDescription,omitempty"`
+	To                 *float64                   `json:"to,omitempty"`
+}
+
+// PriceIncreaseFindingIndex defines model for PriceIncreaseFinding.Index.
+type PriceIncreaseFindingIndex string
+
+// PriceIndexValue defines model for PriceIndexValue.
+type PriceIndexValue struct {
+	EnteredAt *string               `json:"enteredAt,omitempty"`
+	EnteredBy *string               `json:"enteredBy,omitempty"`
+	Index     *PriceIndexValueIndex `json:"index,omitempty"`
+	Month     *string               `json:"month,omitempty"`
+	Value     *float64              `json:"value,omitempty"`
+}
+
+// PriceIndexValueIndex defines model for PriceIndexValue.Index.
+type PriceIndexValueIndex string
+
+// PriceTier defines model for PriceTier.
+type PriceTier struct {
+	From      *float64 `json:"from,omitempty"`
+	Percent   *float64 `json:"percent,omitempty"`
+	UnitPrice *float64 `json:"unitPrice,omitempty"`
+	UpTo      *float64 `json:"upTo,omitempty"`
+}
+
+// PriceTierInput defines model for PriceTierInput.
+type PriceTierInput struct {
+	// From Where the tier starts: volume in tierUnit (quantity tiers) or spend in the contract's currency (spend tiers). 0 for the first.
+	From float64 `json:"from"`
+
+	// Percent Spend tiers: the discount percentage in this tier (5 for 5%).
+	Percent *float64 `json:"percent,omitempty"`
+
+	// UnitPrice Quantity tiers: the price per tierUnit in this tier.
+	UnitPrice *float64 `json:"unitPrice,omitempty"`
+
+	// UpTo Where it ends; absent for the last, open-ended tier.
+	UpTo *float64 `json:"upTo,omitempty"`
+}
 
 // ProfileImages defines model for ProfileImages.
 type ProfileImages struct {
@@ -15293,11 +17768,32 @@ type ReceiptAttachment struct {
 // ReceiptAttachmentContentType defines model for ReceiptAttachment.ContentType.
 type ReceiptAttachmentContentType string
 
+// ReceiptAttachmentInput defines model for ReceiptAttachmentInput.
+type ReceiptAttachmentInput struct {
+	// FileId The fileId POST .../receipts/uploads returned, once the file is uploaded to its uploadUrl.
+	FileId string `json:"fileId"`
+
+	// FileName The file's name, as shown.
+	FileName string `json:"fileName"`
+}
+
 // ReceiptLine defines model for ReceiptLine.
 type ReceiptLine struct {
 	Amount *float64 `json:"amount,omitempty"`
 	LineNo *float64 `json:"lineNo,omitempty"`
 	Qty    *float64 `json:"qty,omitempty"`
+}
+
+// ReceiptLineInput defines model for ReceiptLineInput.
+type ReceiptLineInput struct {
+	// Amount For a line ordered by amount (not to exceed): the amount received, before tax, in the order's currency.
+	Amount *float64 `json:"amount,omitempty"`
+
+	// LineNo The PO line received on.
+	LineNo float64 `json:"lineNo"`
+
+	// Qty For a line ordered by quantity: how many, in the line's unit.
+	Qty *float64 `json:"qty,omitempty"`
 }
 
 // ReceiptReturn defines model for ReceiptReturn.
@@ -15316,6 +17812,13 @@ type ReceiptReturn struct {
 
 // ReceiptReturnWant defines model for ReceiptReturn.Want.
 type ReceiptReturnWant string
+
+// RecheckContractInvoicesResult defines model for RecheckContractInvoicesResult.
+type RecheckContractInvoicesResult struct {
+	Checks    *[]ContractComplianceCheck `json:"checks,omitempty"`
+	Failed    *float64                   `json:"failed,omitempty"`
+	Rechecked *float64                   `json:"rechecked,omitempty"`
+}
 
 // ReconciliationFailure defines model for ReconciliationFailure.
 type ReconciliationFailure struct {
@@ -15632,6 +18135,12 @@ type RecordPaymentsResult struct {
 // RecordPaymentsResultResultsOutcome defines model for RecordPaymentsResult.Results.Outcome.
 type RecordPaymentsResultResultsOutcome string
 
+// RecordReceiptReturnResult defines model for RecordReceiptReturnResult.
+type RecordReceiptReturnResult struct {
+	PurchaseOrder *PurchaseOrder `json:"purchaseOrder,omitempty"`
+	Receipt       *Receipt       `json:"receipt,omitempty"`
+}
+
 // ReferenceRate defines model for ReferenceRate.
 type ReferenceRate struct {
 	Attribution *struct {
@@ -15815,6 +18324,11 @@ type RemoveAiLimitCredentialResult struct {
 	InvoicerId *string `json:"invoicerId,omitempty"`
 }
 
+// RemoveContractClauseInput defines model for RemoveContractClauseInput.
+type RemoveContractClauseInput struct {
+	Summary string `json:"summary"`
+}
+
 // RemoveCreditApplicationResult defines model for RemoveCreditApplicationResult.
 type RemoveCreditApplicationResult struct {
 	union json.RawMessage
@@ -15990,6 +18504,51 @@ type RemoveInvoiceReplacementLinkResultUnverifiedReason string
 // RemoveInvoiceReplacementLinkResultUsageSource defines model for RemoveInvoiceReplacementLinkResult.UsageSource.
 type RemoveInvoiceReplacementLinkResultUsageSource string
 
+// ReopenCreditRequestResult defines model for ReopenCreditRequestResult.
+type ReopenCreditRequestResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause             `json:"clauses,omitempty"`
+	CreatedAt     *string                           `json:"createdAt,omitempty"`
+	CreatedBy     *string                           `json:"createdBy,omitempty"`
+	CreatedByName *string                           `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote        `json:"creditNotes,omitempty"`
+	Credited      *float64                          `json:"credited,omitempty"`
+	Currency      *string                           `json:"currency,omitempty"`
+	DeclineReason *string                           `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery            `json:"delivery,omitempty"`
+	FindingKeys   *[]string                         `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding            `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp            `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry      `json:"history,omitempty"`
+	Id            string                            `json:"id"`
+	InvoiceId     *string                           `json:"invoiceId,omitempty"`
+	Outcome       *ReopenCreditRequestResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest             `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply             `json:"replies,omitempty"`
+	ReportId      *string                           `json:"reportId,omitempty"`
+	RequestedOn   *string                           `json:"requestedOn,omitempty"`
+	Source        *ReopenCreditRequestResultSource  `json:"source,omitempty"`
+	Status        *ReopenCreditRequestResultStatus  `json:"status,omitempty"`
+	Supplier      *string                           `json:"supplier,omitempty"`
+	Tax           *float64                          `json:"tax,omitempty"`
+	UpdatedAt     *string                           `json:"updatedAt,omitempty"`
+	Version       *float64                          `json:"version,omitempty"`
+}
+
+// ReopenCreditRequestResultOutcome defines model for ReopenCreditRequestResult.Outcome.
+type ReopenCreditRequestResultOutcome string
+
+// ReopenCreditRequestResultSource defines model for ReopenCreditRequestResult.Source.
+type ReopenCreditRequestResultSource string
+
+// ReopenCreditRequestResultStatus defines model for ReopenCreditRequestResult.Status.
+type ReopenCreditRequestResultStatus string
+
 // RequestAnswer defines model for RequestAnswer.
 type RequestAnswer struct {
 	FieldId           *string                  `json:"fieldId,omitempty"`
@@ -16010,6 +18569,22 @@ type RequestFileUploadInputContentType string
 
 // RequestPurchaseRequestFileUploadResult defines model for RequestPurchaseRequestFileUploadResult.
 type RequestPurchaseRequestFileUploadResult struct {
+	FileId    *string  `json:"fileId,omitempty"`
+	MaxBytes  *float64 `json:"maxBytes,omitempty"`
+	UploadUrl *string  `json:"uploadUrl,omitempty"`
+}
+
+// RequestReceiptUploadInput defines model for RequestReceiptUploadInput.
+type RequestReceiptUploadInput struct {
+	// ContentType A PDF, PNG or JPEG of at most 10 MB.
+	ContentType RequestReceiptUploadInputContentType `json:"contentType"`
+}
+
+// RequestReceiptUploadInputContentType A PDF, PNG or JPEG of at most 10 MB.
+type RequestReceiptUploadInputContentType string
+
+// RequestReceiptUploadResult defines model for RequestReceiptUploadResult.
+type RequestReceiptUploadResult struct {
 	FileId    *string  `json:"fileId,omitempty"`
 	MaxBytes  *float64 `json:"maxBytes,omitempty"`
 	UploadUrl *string  `json:"uploadUrl,omitempty"`
@@ -16052,6 +18627,39 @@ type RequestType struct {
 
 // RequestTypeDefaultsLineType defines model for RequestType.Defaults.LineType.
 type RequestTypeDefaultsLineType string
+
+// ReturnReceiptInput defines model for ReturnReceiptInput.
+type ReturnReceiptInput struct {
+	// Attachment A return slip or photos, uploaded first through POST .../receipts/uploads.
+	Attachment *ReceiptAttachmentInput `json:"attachment,omitempty"`
+
+	// Lines What goes back, per line of the receipt: qty on a line ordered by quantity, amount on one ordered by amount.
+	Lines []ReceiptLineInput `json:"lines"`
+
+	// Reason Why, e.g. damaged on arrival. The supplier sees it.
+	Reason string `json:"reason"`
+
+	// ReturnedAt The day the goods were sent back (YYYY-MM-DD). Not in the future.
+	ReturnedAt string `json:"returnedAt"`
+
+	// Want What the buyer asks the supplier for.
+	Want ReturnReceiptInputWant `json:"want"`
+}
+
+// ReturnReceiptInputWant What the buyer asks the supplier for.
+type ReturnReceiptInputWant string
+
+// ReverseReceiptInput defines model for ReverseReceiptInput.
+type ReverseReceiptInput struct {
+	// Reason Why it is reversed, e.g. the wrong hours were entered.
+	Reason string `json:"reason"`
+}
+
+// ReverseReceiptResult defines model for ReverseReceiptResult.
+type ReverseReceiptResult struct {
+	PurchaseOrder *PurchaseOrder `json:"purchaseOrder,omitempty"`
+	Receipt       *Receipt       `json:"receipt,omitempty"`
+}
 
 // RotateWebhookSecretResult defines model for RotateWebhookSecretResult.
 type RotateWebhookSecretResult struct {
@@ -16153,6 +18761,51 @@ type SelfApprovalRecordBasis string
 // SelfApprovalRecordWaivedExclusion defines model for SelfApprovalRecord.WaivedExclusion.
 type SelfApprovalRecordWaivedExclusion string
 
+// SendCreditRequestResult defines model for SendCreditRequestResult.
+type SendCreditRequestResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause           `json:"clauses,omitempty"`
+	CreatedAt     *string                         `json:"createdAt,omitempty"`
+	CreatedBy     *string                         `json:"createdBy,omitempty"`
+	CreatedByName *string                         `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote      `json:"creditNotes,omitempty"`
+	Credited      *float64                        `json:"credited,omitempty"`
+	Currency      *string                         `json:"currency,omitempty"`
+	DeclineReason *string                         `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery          `json:"delivery,omitempty"`
+	FindingKeys   *[]string                       `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding          `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp          `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry    `json:"history,omitempty"`
+	Id            string                          `json:"id"`
+	InvoiceId     *string                         `json:"invoiceId,omitempty"`
+	Outcome       *SendCreditRequestResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest           `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply           `json:"replies,omitempty"`
+	ReportId      *string                         `json:"reportId,omitempty"`
+	RequestedOn   *string                         `json:"requestedOn,omitempty"`
+	Source        *SendCreditRequestResultSource  `json:"source,omitempty"`
+	Status        *SendCreditRequestResultStatus  `json:"status,omitempty"`
+	Supplier      *string                         `json:"supplier,omitempty"`
+	Tax           *float64                        `json:"tax,omitempty"`
+	UpdatedAt     *string                         `json:"updatedAt,omitempty"`
+	Version       *float64                        `json:"version,omitempty"`
+}
+
+// SendCreditRequestResultOutcome defines model for SendCreditRequestResult.Outcome.
+type SendCreditRequestResultOutcome string
+
+// SendCreditRequestResultSource defines model for SendCreditRequestResult.Source.
+type SendCreditRequestResultSource string
+
+// SendCreditRequestResultStatus defines model for SendCreditRequestResult.Status.
+type SendCreditRequestResultStatus string
+
 // SendRemittanceInput defines model for SendRemittanceInput.
 type SendRemittanceInput struct {
 	File *RemittanceFileInput `json:"file,omitempty"`
@@ -16253,7 +18906,7 @@ type SetAiRenewalRuleInput struct {
 
 // SetAiSeatCountInput defines model for SetAiSeatCountInput.
 type SetAiSeatCountInput struct {
-	// ActiveUsers Active users in the identity provider that month: those holding a seat who signed in.
+	// ActiveUsers Active users that month: those holding a seat who signed in, as the identity provider or the provider's admin console reports them.
 	ActiveUsers float64 `json:"activeUsers"`
 
 	// Invoicer Who bills the seats.
@@ -16343,6 +18996,7 @@ type SetInvoiceFeedResult0 struct {
 	FeedValidCount                 *float64                            `json:"feedValidCount,omitempty"`
 	Fields                         *[]QuestionnaireFieldDef            `json:"fields,omitempty"`
 	Id                             string                              `json:"id"`
+	InviteBounce                   *InviteBounce                       `json:"inviteBounce,omitempty"`
 	InvitedAsName                  *string                             `json:"invitedAsName,omitempty"`
 	InvitedAt                      *string                             `json:"invitedAt,omitempty"`
 	InvoiceFeedEnabled             *bool                               `json:"invoiceFeedEnabled,omitempty"`
@@ -16408,6 +19062,7 @@ type SetInvoiceFeedResult1 struct {
 	FeedReadiness                  *SetInvoiceFeedResult1FeedReadiness `json:"feedReadiness,omitempty"`
 	FeedValidCount                 *float64                            `json:"feedValidCount,omitempty"`
 	Id                             string                              `json:"id"`
+	InviteBounce                   *InviteBounce                       `json:"inviteBounce,omitempty"`
 	InvitedAsName                  *string                             `json:"invitedAsName,omitempty"`
 	InvitedAt                      *string                             `json:"invitedAt,omitempty"`
 	InvoiceFeedEnabled             *bool                               `json:"invoiceFeedEnabled,omitempty"`
@@ -16478,6 +19133,7 @@ type SetSupplierCurrenciesResult0 struct {
 	FeedValidCount                 *float64                                   `json:"feedValidCount,omitempty"`
 	Fields                         *[]QuestionnaireFieldDef                   `json:"fields,omitempty"`
 	Id                             string                                     `json:"id"`
+	InviteBounce                   *InviteBounce                              `json:"inviteBounce,omitempty"`
 	InvitedAsName                  *string                                    `json:"invitedAsName,omitempty"`
 	InvitedAt                      *string                                    `json:"invitedAt,omitempty"`
 	InvoiceFeedEnabled             *bool                                      `json:"invoiceFeedEnabled,omitempty"`
@@ -16539,6 +19195,7 @@ type SetSupplierCurrenciesResult1 struct {
 	FeedLastValidAt                *string                                    `json:"feedLastValidAt,omitempty"`
 	FeedValidCount                 *float64                                   `json:"feedValidCount,omitempty"`
 	Id                             string                                     `json:"id"`
+	InviteBounce                   *InviteBounce                              `json:"inviteBounce,omitempty"`
 	InvitedAsName                  *string                                    `json:"invitedAsName,omitempty"`
 	InvitedAt                      *string                                    `json:"invitedAt,omitempty"`
 	InvoiceFeedEnabled             *bool                                      `json:"invoiceFeedEnabled,omitempty"`
@@ -17486,6 +20143,7 @@ type SupplierDirectoryListing struct {
 	Categories   *[]string `json:"categories,omitempty"`
 	CompanyName  *string   `json:"companyName,omitempty"`
 	ConnectionId *string   `json:"connectionId,omitempty"`
+	Countries    *[]string `json:"countries,omitempty"`
 	Regions      *[]struct {
 		DirectoryId *string `json:"directoryId,omitempty"`
 		RegionName  *string `json:"regionName,omitempty"`
@@ -17536,6 +20194,56 @@ type SupplierPaymentProblemView struct {
 
 // SupplierPaymentProblemViewKind defines model for SupplierPaymentProblemView.Kind.
 type SupplierPaymentProblemViewKind string
+
+// SupplierReceiptView defines model for SupplierReceiptView.
+type SupplierReceiptView struct {
+	Amount     *float64                 `json:"amount,omitempty"`
+	ApprovedAt *string                  `json:"approvedAt,omitempty"`
+	Attachment *ReceiptAttachment       `json:"attachment,omitempty"`
+	CreatedAt  *string                  `json:"createdAt,omitempty"`
+	Currency   *string                  `json:"currency,omitempty"`
+	Id         string                   `json:"id"`
+	Kind       *SupplierReceiptViewKind `json:"kind,omitempty"`
+	Lines      *[]ReceiptLine           `json:"lines,omitempty"`
+	Note       *string                  `json:"note,omitempty"`
+	PeriodFrom *string                  `json:"periodFrom,omitempty"`
+	PeriodTo   *string                  `json:"periodTo,omitempty"`
+	PoId       *string                  `json:"poId,omitempty"`
+	ReceivedAt *string                  `json:"receivedAt,omitempty"`
+	Rejection  *struct {
+		At     *string `json:"at,omitempty"`
+		Reason *string `json:"reason,omitempty"`
+	} `json:"rejection,omitempty"`
+	Returns *[]struct {
+		Amount     *float64                        `json:"amount,omitempty"`
+		At         *string                         `json:"at,omitempty"`
+		Attachment *ReceiptAttachment              `json:"attachment,omitempty"`
+		Id         string                          `json:"id"`
+		Lines      *[]ReceiptLine                  `json:"lines,omitempty"`
+		Reason     *string                         `json:"reason,omitempty"`
+		ReturnedAt *string                         `json:"returnedAt,omitempty"`
+		Want       *SupplierReceiptViewReturnsWant `json:"want,omitempty"`
+	} `json:"returns,omitempty"`
+	Reversal *struct {
+		At     *string `json:"at,omitempty"`
+		Reason *string `json:"reason,omitempty"`
+	} `json:"reversal,omitempty"`
+	ShipmentId *string                    `json:"shipmentId,omitempty"`
+	Source     *SupplierReceiptViewSource `json:"source,omitempty"`
+	Status     *SupplierReceiptViewStatus `json:"status,omitempty"`
+}
+
+// SupplierReceiptViewKind defines model for SupplierReceiptView.Kind.
+type SupplierReceiptViewKind string
+
+// SupplierReceiptViewReturnsWant defines model for SupplierReceiptView.Returns.Want.
+type SupplierReceiptViewReturnsWant string
+
+// SupplierReceiptViewSource defines model for SupplierReceiptView.Source.
+type SupplierReceiptViewSource string
+
+// SupplierReceiptViewStatus defines model for SupplierReceiptView.Status.
+type SupplierReceiptViewStatus string
 
 // SupplierRegionRequest defines model for SupplierRegionRequest.
 type SupplierRegionRequest struct {
@@ -17669,6 +20377,21 @@ type SyncEventPage struct {
 	NextCursor *string      `json:"nextCursor,omitempty"`
 }
 
+// TerminationWindow defines model for TerminationWindow.
+type TerminationWindow struct {
+	From *string `json:"from,omitempty"`
+	To   *string `json:"to,omitempty"`
+}
+
+// TerminationWindowInput defines model for TerminationWindowInput.
+type TerminationWindowInput struct {
+	// From The window's first day, YYYY-MM-DD.
+	From string `json:"from"`
+
+	// To Its last day, YYYY-MM-DD.
+	To string `json:"to"`
+}
+
 // TestWebhookResult defines model for TestWebhookResult.
 type TestWebhookResult struct {
 	DurationMs *float64                    `json:"durationMs,omitempty"`
@@ -17716,6 +20439,51 @@ type UncreditedOriginal struct {
 	InvoiceId             *string  `json:"invoiceId,omitempty"`
 	Uncredited            *float64 `json:"uncredited,omitempty"`
 }
+
+// UnlinkCreditRequestCreditNoteResult defines model for UnlinkCreditRequestCreditNoteResult.
+type UnlinkCreditRequestCreditNoteResult struct {
+	Amount      *float64             `json:"amount,omitempty"`
+	Answer      *CreditRequestAnswer `json:"answer,omitempty"`
+	AuditPeriod *struct {
+		End   *string `json:"end,omitempty"`
+		Start *string `json:"start,omitempty"`
+	} `json:"auditPeriod,omitempty"`
+	Clauses       *[]BillingAuditClause                       `json:"clauses,omitempty"`
+	CreatedAt     *string                                     `json:"createdAt,omitempty"`
+	CreatedBy     *string                                     `json:"createdBy,omitempty"`
+	CreatedByName *string                                     `json:"createdByName,omitempty"`
+	CreditNotes   *[]CreditRequestCreditNote                  `json:"creditNotes,omitempty"`
+	Credited      *float64                                    `json:"credited,omitempty"`
+	Currency      *string                                     `json:"currency,omitempty"`
+	DeclineReason *string                                     `json:"declineReason,omitempty"`
+	Delivery      *CreditRequestDelivery                      `json:"delivery,omitempty"`
+	FindingKeys   *[]string                                   `json:"findingKeys,omitempty"`
+	Findings      *[]BillingAuditFinding                      `json:"findings,omitempty"`
+	FollowUp      *CreditRequestFollowUp                      `json:"followUp,omitempty"`
+	History       *[]CreditRequestHistoryEntry                `json:"history,omitempty"`
+	Id            string                                      `json:"id"`
+	InvoiceId     *string                                     `json:"invoiceId,omitempty"`
+	Outcome       *UnlinkCreditRequestCreditNoteResultOutcome `json:"outcome,omitempty"`
+	Protest       *CreditRequestProtest                       `json:"protest,omitempty"`
+	Replies       *[]CreditRequestReply                       `json:"replies,omitempty"`
+	ReportId      *string                                     `json:"reportId,omitempty"`
+	RequestedOn   *string                                     `json:"requestedOn,omitempty"`
+	Source        *UnlinkCreditRequestCreditNoteResultSource  `json:"source,omitempty"`
+	Status        *UnlinkCreditRequestCreditNoteResultStatus  `json:"status,omitempty"`
+	Supplier      *string                                     `json:"supplier,omitempty"`
+	Tax           *float64                                    `json:"tax,omitempty"`
+	UpdatedAt     *string                                     `json:"updatedAt,omitempty"`
+	Version       *float64                                    `json:"version,omitempty"`
+}
+
+// UnlinkCreditRequestCreditNoteResultOutcome defines model for UnlinkCreditRequestCreditNoteResult.Outcome.
+type UnlinkCreditRequestCreditNoteResultOutcome string
+
+// UnlinkCreditRequestCreditNoteResultSource defines model for UnlinkCreditRequestCreditNoteResult.Source.
+type UnlinkCreditRequestCreditNoteResultSource string
+
+// UnlinkCreditRequestCreditNoteResultStatus defines model for UnlinkCreditRequestCreditNoteResult.Status.
+type UnlinkCreditRequestCreditNoteResultStatus string
 
 // UpdateApprovalChainInput defines model for UpdateApprovalChainInput.
 type UpdateApprovalChainInput struct {
@@ -17765,6 +20533,44 @@ type UpdateBudgetControlInputMode string
 
 // UpdateBudgetControlInputPeriod The budget period a check uses: the fiscal month, quarter or year containing the day it runs.
 type UpdateBudgetControlInputPeriod string
+
+// UpdateContractInput defines model for UpdateContractInput.
+type UpdateContractInput struct {
+	// Currency ISO 4217, case-insensitive (stored uppercase). Every term must match it - send `terms` too when changing it.
+	Currency *string `json:"currency,omitempty"`
+
+	// DefaultPaymentTermsDays Default payment terms, Net N days (0–365); null clears them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs and invoices already recorded keep their terms.
+	DefaultPaymentTermsDays *float64 `json:"defaultPaymentTermsDays"`
+
+	// EffectiveFrom YYYY-MM-DD: the first day a change to the terms, cap, tolerance, dates, status or currency applies - it's recorded as a new contract version, and invoices dated before it are still checked against the version before. Default today. Not for a change to the title or notes only.
+	EffectiveFrom *string `json:"effectiveFrom,omitempty"`
+	EndDate       *string `json:"endDate,omitempty"`
+	Notes         *string `json:"notes,omitempty"`
+
+	// PaymentTermsRule Default payment terms that aren't Net N days: `{ from: "end_of_month", days }` or `{ from: "next_month_day", day }`; null clears them. Setting a rule clears defaultPaymentTermsDays, and setting those days clears the rule: a contract carries one or the other. Edited in place, like defaultPaymentTermsDays.
+	PaymentTermsRule *DueRuleInput `json:"paymentTermsRule"`
+
+	// RequireSupplierAcceptance Whether the supplier must accept each version of the terms before it applies. Edited in place (no new version). Switching it on keeps in force what the supplier already acknowledged, and sends terms it was never asked about. Only for a contract linked to a supplier account (400 otherwise).
+	RequireSupplierAcceptance *bool `json:"requireSupplierAcceptance,omitempty"`
+
+	// RequireSupplierAcceptanceOnJoin For a contract not linked to a supplier account yet: whether linking it - when the invited supplier joins, or by hand - requires the supplier's acceptance from then on. 400 on a linked contract, or with supplierRegionId in the same request.
+	RequireSupplierAcceptanceOnJoin *bool `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+
+	// SourceImportId The contract import (an amendment PDF, scan or photo, read and reviewed) this change was saved from: kept with the contract and the version it creates.
+	SourceImportId *string                    `json:"sourceImportId,omitempty"`
+	StartDate      *string                    `json:"startDate,omitempty"`
+	Status         *UpdateContractInputStatus `json:"status,omitempty"`
+
+	// SupplierRegionId regionId of the onboarded supplier org to link a not-yet-linked contract to. Compliance matches invoices to contracts by supplier account, so an unlinked contract only ever covers a supplier that isn't on Pleaxy. A linked contract can't be moved to another supplier, and a supplier you have no live connection to is refused (400).
+	SupplierRegionId *string              `json:"supplierRegionId,omitempty"`
+	Terms            *[]ContractTermInput `json:"terms,omitempty"`
+	Title            *string              `json:"title,omitempty"`
+	TolerancePct     *float64             `json:"tolerancePct,omitempty"`
+	TotalCapAmount   *float64             `json:"totalCapAmount,omitempty"`
+}
+
+// UpdateContractInputStatus defines model for UpdateContractInput.Status.
+type UpdateContractInputStatus string
 
 // UpdateOrgProfileInput defines model for UpdateOrgProfileInput.
 type UpdateOrgProfileInput struct {
@@ -18145,6 +20951,24 @@ type ListCloudConnectionsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
+// CreateContractParams defines parameters for CreateContract.
+type CreateContractParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CreateCreditNoteParams defines parameters for CreateCreditNote.
+type CreateCreditNoteParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CreateCreditRequestParams defines parameters for CreateCreditRequest.
+type CreateCreditRequestParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // ListEmployeesParams defines parameters for ListEmployees.
 type ListEmployeesParams struct {
 	Role ListEmployeesParamsRole `form:"role" json:"role"`
@@ -18166,6 +20990,12 @@ type ListInvoicesParams struct {
 	// To ISO 8601 date/timestamp - only items created on or before this are returned.
 	To           *string `form:"to,omitempty" json:"to,omitempty"`
 	DocumentType *string `form:"documentType,omitempty" json:"documentType,omitempty"`
+}
+
+// CreateInvoiceParams defines parameters for CreateInvoice.
+type CreateInvoiceParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ListInvoiceCounterpartiesParams defines parameters for ListInvoiceCounterparties.
@@ -18196,11 +21026,20 @@ type ListInvoiceCommentsParams struct {
 // AddInvoiceCommentParams defines parameters for AddInvoiceComment.
 type AddInvoiceCommentParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // DeleteInvoiceCommentParams defines parameters for DeleteInvoiceComment.
 type DeleteInvoiceCommentParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
+// ApplyCreditsParams defines parameters for ApplyCredits.
+type ApplyCreditsParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetInvoiceDocumentParams defines parameters for GetInvoiceDocument.
@@ -18304,6 +21143,12 @@ type ListPurchaseOrdersParams struct {
 	To *string `form:"to,omitempty" json:"to,omitempty"`
 }
 
+// CreatePurchaseOrderParams defines parameters for CreatePurchaseOrder.
+type CreatePurchaseOrderParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // GetPurchaseOrderParams defines parameters for GetPurchaseOrder.
 type GetPurchaseOrderParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
@@ -18317,6 +21162,9 @@ type ListPurchaseOrderCommentsParams struct {
 // AddPurchaseOrderCommentParams defines parameters for AddPurchaseOrderComment.
 type AddPurchaseOrderCommentParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // DeletePurchaseOrderCommentParams defines parameters for DeletePurchaseOrderComment.
@@ -18368,6 +21216,34 @@ type GetPurchaseOrderPdfParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
 }
 
+// ListReceiptsParams defines parameters for ListReceipts.
+type ListReceiptsParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
+// CreateReceiptParams defines parameters for CreateReceipt.
+type CreateReceiptParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// RequestReceiptUploadParams defines parameters for RequestReceiptUpload.
+type RequestReceiptUploadParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
+// GetReceiptAcceptanceRecordParams defines parameters for GetReceiptAcceptanceRecord.
+type GetReceiptAcceptanceRecordParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
+// GetReceiptAttachmentParams defines parameters for GetReceiptAttachment.
+type GetReceiptAttachmentParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
 // SendShipNoticeParams defines parameters for SendShipNotice.
 type SendShipNoticeParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
@@ -18408,6 +21284,12 @@ type ListSourcingEventsParams struct {
 // ListSourcingEventsParamsStatus defines parameters for ListSourcingEvents.
 type ListSourcingEventsParamsStatus string
 
+// CreateSourcingEventParams defines parameters for CreateSourcingEvent.
+type CreateSourcingEventParams struct {
+	// IdempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // GetSourcingComparisonParams defines parameters for GetSourcingComparison.
 type GetSourcingComparisonParams struct {
 	// Round Phase 4 §1: the round to show, from 1. Default: the latest.
@@ -18429,13 +21311,19 @@ type BrowseSupplierDirectoryParams struct {
 	// Offset Where the page starts: the nextOffset of the page before. Default 0.
 	Offset *string `form:"offset,omitempty" json:"offset,omitempty"`
 
+	// Verified true: only suppliers Pleaxy confirmed are who they say they are.
+	Verified *string `form:"verified,omitempty" json:"verified,omitempty"`
+
+	// Country An ISO 3166-1 alpha-2 country code one of its listed regions covers, e.g. SE.
+	Country *string `form:"country,omitempty" json:"country,omitempty"`
+
 	// Segment A two-digit UN standard (UNSPSC) segment code, e.g. 43.
 	Segment *string `form:"segment,omitempty" json:"segment,omitempty"`
 
 	// Category A Pleaxy supplier category id, e.g. software.
 	Category *string `form:"category,omitempty" json:"category,omitempty"`
 
-	// Q Part of a company name, 2 to 200 characters.
+	// Q Part of a company name or of what it sells (in English, e.g. steel or chemicals), 2 to 200 characters.
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
 }
 
@@ -18495,6 +21383,27 @@ type CreateCloudConnectionJSONRequestBody = CreateCloudConnectionInput
 // DiscoverAzureBillingScopesJSONRequestBody defines body for DiscoverAzureBillingScopes for application/json ContentType.
 type DiscoverAzureBillingScopesJSONRequestBody = DiscoverAzureScopesInput
 
+// CreateContractJSONRequestBody defines body for CreateContract for application/json ContentType.
+type CreateContractJSONRequestBody = CreateContractInput
+
+// UpdateContractJSONRequestBody defines body for UpdateContract for application/json ContentType.
+type UpdateContractJSONRequestBody = UpdateContractInput
+
+// AcknowledgeContractJSONRequestBody defines body for AcknowledgeContract for application/json ContentType.
+type AcknowledgeContractJSONRequestBody = AcknowledgeContractInput
+
+// AddContractClauseJSONRequestBody defines body for AddContractClause for application/json ContentType.
+type AddContractClauseJSONRequestBody = AddContractClauseInput
+
+// RemoveContractClauseJSONRequestBody defines body for RemoveContractClause for application/json ContentType.
+type RemoveContractClauseJSONRequestBody = RemoveContractClauseInput
+
+// EditContractClauseJSONRequestBody defines body for EditContractClause for application/json ContentType.
+type EditContractClauseJSONRequestBody = EditContractClauseInput
+
+// DisputeContractJSONRequestBody defines body for DisputeContract for application/json ContentType.
+type DisputeContractJSONRequestBody = DisputeContractInput
+
 // CreateCreditNoteJSONRequestBody defines body for CreateCreditNote for application/json ContentType.
 type CreateCreditNoteJSONRequestBody = CreateCreditNoteInput
 
@@ -18503,6 +21412,24 @@ type SetCreditSettlementJSONRequestBody = CreditSettlementInput
 
 // RejectCreditNoteJSONRequestBody defines body for RejectCreditNote for application/json ContentType.
 type RejectCreditNoteJSONRequestBody = RejectCreditNoteInput
+
+// CreateCreditRequestJSONRequestBody defines body for CreateCreditRequest for application/json ContentType.
+type CreateCreditRequestJSONRequestBody = CreateCreditRequestInput
+
+// CloseCreditRequestJSONRequestBody defines body for CloseCreditRequest for application/json ContentType.
+type CloseCreditRequestJSONRequestBody = CloseCreditRequestInput
+
+// LinkCreditRequestCreditNoteJSONRequestBody defines body for LinkCreditRequestCreditNote for application/json ContentType.
+type LinkCreditRequestCreditNoteJSONRequestBody = LinkCreditNoteInput
+
+// KeepCreditRequestFindingsJSONRequestBody defines body for KeepCreditRequestFindings for application/json ContentType.
+type KeepCreditRequestFindingsJSONRequestBody = KeepFindingsInput
+
+// PayCreditRequestUnderProtestJSONRequestBody defines body for PayCreditRequestUnderProtest for application/json ContentType.
+type PayCreditRequestUnderProtestJSONRequestBody = PayUnderProtestInput
+
+// MarkCreditRequestSentJSONRequestBody defines body for MarkCreditRequestSent for application/json ContentType.
+type MarkCreditRequestSentJSONRequestBody = MarkRequestedInput
 
 // SetExchangeRateWarningJSONRequestBody defines body for SetExchangeRateWarning for application/json ContentType.
 type SetExchangeRateWarningJSONRequestBody = SetWarningPctInput
@@ -18587,6 +21514,18 @@ type DeclineConfirmationChangesJSONRequestBody = DeclineConfirmationChangesInput
 
 // ChangeFinishedPurchaseOrderCostCenterJSONRequestBody defines body for ChangeFinishedPurchaseOrderCostCenter for application/json ContentType.
 type ChangeFinishedPurchaseOrderCostCenterJSONRequestBody = ChangeFinishedCostCenterInput
+
+// CreateReceiptJSONRequestBody defines body for CreateReceipt for application/json ContentType.
+type CreateReceiptJSONRequestBody = CreateReceiptInput
+
+// RequestReceiptUploadJSONRequestBody defines body for RequestReceiptUpload for application/json ContentType.
+type RequestReceiptUploadJSONRequestBody = RequestReceiptUploadInput
+
+// RecordReceiptReturnJSONRequestBody defines body for RecordReceiptReturn for application/json ContentType.
+type RecordReceiptReturnJSONRequestBody = ReturnReceiptInput
+
+// ReverseReceiptJSONRequestBody defines body for ReverseReceipt for application/json ContentType.
+type ReverseReceiptJSONRequestBody = ReverseReceiptInput
 
 // SendShipNoticeJSONRequestBody defines body for SendShipNotice for application/json ContentType.
 type SendShipNoticeJSONRequestBody = CreateShipNoticeInput
@@ -18936,6 +21875,218 @@ func (t BuyerCreditNoteView_PoEffect) MarshalJSON() ([]byte, error) {
 }
 
 func (t *BuyerCreditNoteView_PoEffect) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsContractPaymentTermsRule0 returns the union data inside the Contract_PaymentTermsRule as a ContractPaymentTermsRule0
+func (t Contract_PaymentTermsRule) AsContractPaymentTermsRule0() (ContractPaymentTermsRule0, error) {
+	var body ContractPaymentTermsRule0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractPaymentTermsRule0 overwrites any union data inside the Contract_PaymentTermsRule as the provided ContractPaymentTermsRule0
+func (t *Contract_PaymentTermsRule) FromContractPaymentTermsRule0(v ContractPaymentTermsRule0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractPaymentTermsRule0 performs a merge with any union data inside the Contract_PaymentTermsRule, using the provided ContractPaymentTermsRule0
+func (t *Contract_PaymentTermsRule) MergeContractPaymentTermsRule0(v ContractPaymentTermsRule0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContractPaymentTermsRule1 returns the union data inside the Contract_PaymentTermsRule as a ContractPaymentTermsRule1
+func (t Contract_PaymentTermsRule) AsContractPaymentTermsRule1() (ContractPaymentTermsRule1, error) {
+	var body ContractPaymentTermsRule1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractPaymentTermsRule1 overwrites any union data inside the Contract_PaymentTermsRule as the provided ContractPaymentTermsRule1
+func (t *Contract_PaymentTermsRule) FromContractPaymentTermsRule1(v ContractPaymentTermsRule1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractPaymentTermsRule1 performs a merge with any union data inside the Contract_PaymentTermsRule, using the provided ContractPaymentTermsRule1
+func (t *Contract_PaymentTermsRule) MergeContractPaymentTermsRule1(v ContractPaymentTermsRule1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Contract_PaymentTermsRule) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Contract_PaymentTermsRule) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsContractClausePayBy0 returns the union data inside the ContractClause_PayBy as a ContractClausePayBy0
+func (t ContractClause_PayBy) AsContractClausePayBy0() (ContractClausePayBy0, error) {
+	var body ContractClausePayBy0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractClausePayBy0 overwrites any union data inside the ContractClause_PayBy as the provided ContractClausePayBy0
+func (t *ContractClause_PayBy) FromContractClausePayBy0(v ContractClausePayBy0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractClausePayBy0 performs a merge with any union data inside the ContractClause_PayBy, using the provided ContractClausePayBy0
+func (t *ContractClause_PayBy) MergeContractClausePayBy0(v ContractClausePayBy0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContractClausePayBy1 returns the union data inside the ContractClause_PayBy as a ContractClausePayBy1
+func (t ContractClause_PayBy) AsContractClausePayBy1() (ContractClausePayBy1, error) {
+	var body ContractClausePayBy1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractClausePayBy1 overwrites any union data inside the ContractClause_PayBy as the provided ContractClausePayBy1
+func (t *ContractClause_PayBy) FromContractClausePayBy1(v ContractClausePayBy1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractClausePayBy1 performs a merge with any union data inside the ContractClause_PayBy, using the provided ContractClausePayBy1
+func (t *ContractClause_PayBy) MergeContractClausePayBy1(v ContractClausePayBy1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContractClausePayBy2 returns the union data inside the ContractClause_PayBy as a ContractClausePayBy2
+func (t ContractClause_PayBy) AsContractClausePayBy2() (ContractClausePayBy2, error) {
+	var body ContractClausePayBy2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractClausePayBy2 overwrites any union data inside the ContractClause_PayBy as the provided ContractClausePayBy2
+func (t *ContractClause_PayBy) FromContractClausePayBy2(v ContractClausePayBy2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractClausePayBy2 performs a merge with any union data inside the ContractClause_PayBy, using the provided ContractClausePayBy2
+func (t *ContractClause_PayBy) MergeContractClausePayBy2(v ContractClausePayBy2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ContractClause_PayBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ContractClause_PayBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsContractSupplierViewPaymentTermsRule0 returns the union data inside the ContractSupplierView_PaymentTermsRule as a ContractSupplierViewPaymentTermsRule0
+func (t ContractSupplierView_PaymentTermsRule) AsContractSupplierViewPaymentTermsRule0() (ContractSupplierViewPaymentTermsRule0, error) {
+	var body ContractSupplierViewPaymentTermsRule0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractSupplierViewPaymentTermsRule0 overwrites any union data inside the ContractSupplierView_PaymentTermsRule as the provided ContractSupplierViewPaymentTermsRule0
+func (t *ContractSupplierView_PaymentTermsRule) FromContractSupplierViewPaymentTermsRule0(v ContractSupplierViewPaymentTermsRule0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractSupplierViewPaymentTermsRule0 performs a merge with any union data inside the ContractSupplierView_PaymentTermsRule, using the provided ContractSupplierViewPaymentTermsRule0
+func (t *ContractSupplierView_PaymentTermsRule) MergeContractSupplierViewPaymentTermsRule0(v ContractSupplierViewPaymentTermsRule0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContractSupplierViewPaymentTermsRule1 returns the union data inside the ContractSupplierView_PaymentTermsRule as a ContractSupplierViewPaymentTermsRule1
+func (t ContractSupplierView_PaymentTermsRule) AsContractSupplierViewPaymentTermsRule1() (ContractSupplierViewPaymentTermsRule1, error) {
+	var body ContractSupplierViewPaymentTermsRule1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractSupplierViewPaymentTermsRule1 overwrites any union data inside the ContractSupplierView_PaymentTermsRule as the provided ContractSupplierViewPaymentTermsRule1
+func (t *ContractSupplierView_PaymentTermsRule) FromContractSupplierViewPaymentTermsRule1(v ContractSupplierViewPaymentTermsRule1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractSupplierViewPaymentTermsRule1 performs a merge with any union data inside the ContractSupplierView_PaymentTermsRule, using the provided ContractSupplierViewPaymentTermsRule1
+func (t *ContractSupplierView_PaymentTermsRule) MergeContractSupplierViewPaymentTermsRule1(v ContractSupplierViewPaymentTermsRule1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ContractSupplierView_PaymentTermsRule) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ContractSupplierView_PaymentTermsRule) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -19360,6 +22511,68 @@ func (t CreateInvoiceResultSupplierInvoice_WithdrawnPayment) MarshalJSON() ([]by
 }
 
 func (t *CreateInvoiceResultSupplierInvoice_WithdrawnPayment) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateReceiptResult0 returns the union data inside the CreateReceiptResult as a CreateReceiptResult0
+func (t CreateReceiptResult) AsCreateReceiptResult0() (CreateReceiptResult0, error) {
+	var body CreateReceiptResult0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateReceiptResult0 overwrites any union data inside the CreateReceiptResult as the provided CreateReceiptResult0
+func (t *CreateReceiptResult) FromCreateReceiptResult0(v CreateReceiptResult0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateReceiptResult0 performs a merge with any union data inside the CreateReceiptResult, using the provided CreateReceiptResult0
+func (t *CreateReceiptResult) MergeCreateReceiptResult0(v CreateReceiptResult0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateReceiptResult1 returns the union data inside the CreateReceiptResult as a CreateReceiptResult1
+func (t CreateReceiptResult) AsCreateReceiptResult1() (CreateReceiptResult1, error) {
+	var body CreateReceiptResult1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateReceiptResult1 overwrites any union data inside the CreateReceiptResult as the provided CreateReceiptResult1
+func (t *CreateReceiptResult) FromCreateReceiptResult1(v CreateReceiptResult1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateReceiptResult1 performs a merge with any union data inside the CreateReceiptResult, using the provided CreateReceiptResult1
+func (t *CreateReceiptResult) MergeCreateReceiptResult1(v CreateReceiptResult1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateReceiptResult) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateReceiptResult) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -19908,6 +23121,68 @@ func (t GetBuyerWorkspaceResult_RecentPurchaseOrders_Item) MarshalJSON() ([]byte
 }
 
 func (t *GetBuyerWorkspaceResult_RecentPurchaseOrders_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsContract returns the union data inside the GetContractResult as a Contract
+func (t GetContractResult) AsContract() (Contract, error) {
+	var body Contract
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContract overwrites any union data inside the GetContractResult as the provided Contract
+func (t *GetContractResult) FromContract(v Contract) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContract performs a merge with any union data inside the GetContractResult, using the provided Contract
+func (t *GetContractResult) MergeContract(v Contract) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContractSupplierView returns the union data inside the GetContractResult as a ContractSupplierView
+func (t GetContractResult) AsContractSupplierView() (ContractSupplierView, error) {
+	var body ContractSupplierView
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractSupplierView overwrites any union data inside the GetContractResult as the provided ContractSupplierView
+func (t *GetContractResult) FromContractSupplierView(v ContractSupplierView) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractSupplierView performs a merge with any union data inside the GetContractResult, using the provided ContractSupplierView
+func (t *GetContractResult) MergeContractSupplierView(v ContractSupplierView) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetContractResult) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetContractResult) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -21008,6 +24283,68 @@ func (t *ListCloudConnectionsResult) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsContract returns the union data inside the ListContractsItem as a Contract
+func (t ListContractsItem) AsContract() (Contract, error) {
+	var body Contract
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContract overwrites any union data inside the ListContractsItem as the provided Contract
+func (t *ListContractsItem) FromContract(v Contract) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContract performs a merge with any union data inside the ListContractsItem, using the provided Contract
+func (t *ListContractsItem) MergeContract(v Contract) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContractSupplierView returns the union data inside the ListContractsItem as a ContractSupplierView
+func (t ListContractsItem) AsContractSupplierView() (ContractSupplierView, error) {
+	var body ContractSupplierView
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContractSupplierView overwrites any union data inside the ListContractsItem as the provided ContractSupplierView
+func (t *ListContractsItem) FromContractSupplierView(v ContractSupplierView) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContractSupplierView performs a merge with any union data inside the ListContractsItem, using the provided ContractSupplierView
+func (t *ListContractsItem) MergeContractSupplierView(v ContractSupplierView) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListContractsItem) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListContractsItem) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSupplierCreditNoteView returns the union data inside the ListCreditNotesResult_CreditNotes_Item as a SupplierCreditNoteView
 func (t ListCreditNotesResult_CreditNotes_Item) AsSupplierCreditNoteView() (SupplierCreditNoteView, error) {
 	var body SupplierCreditNoteView
@@ -21490,6 +24827,68 @@ func (t ListPurchaseOrdersItem) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ListPurchaseOrdersItem) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsReceipt returns the union data inside the ListReceiptsItem as a Receipt
+func (t ListReceiptsItem) AsReceipt() (Receipt, error) {
+	var body Receipt
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromReceipt overwrites any union data inside the ListReceiptsItem as the provided Receipt
+func (t *ListReceiptsItem) FromReceipt(v Receipt) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeReceipt performs a merge with any union data inside the ListReceiptsItem, using the provided Receipt
+func (t *ListReceiptsItem) MergeReceipt(v Receipt) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSupplierReceiptView returns the union data inside the ListReceiptsItem as a SupplierReceiptView
+func (t ListReceiptsItem) AsSupplierReceiptView() (SupplierReceiptView, error) {
+	var body SupplierReceiptView
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSupplierReceiptView overwrites any union data inside the ListReceiptsItem as the provided SupplierReceiptView
+func (t *ListReceiptsItem) FromSupplierReceiptView(v SupplierReceiptView) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSupplierReceiptView performs a merge with any union data inside the ListReceiptsItem, using the provided SupplierReceiptView
+func (t *ListReceiptsItem) MergeSupplierReceiptView(v SupplierReceiptView) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListReceiptsItem) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListReceiptsItem) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -22777,13 +26176,90 @@ type ClientInterface interface {
 	// AddCloudProviderAsSupplier request
 	AddCloudProviderAsSupplier(ctx context.Context, provider string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetContractSettings request
+	GetContractSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContracts request
+	ListContracts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContractWithBody request with any body
+	CreateContractWithBody(ctx context.Context, params *CreateContractParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateContract(ctx context.Context, params *CreateContractParams, body CreateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetContract request
+	GetContract(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateContractWithBody request with any body
+	UpdateContractWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateContract(ctx context.Context, contractId string, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcknowledgeContractWithBody request with any body
+	AcknowledgeContractWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AcknowledgeContract(ctx context.Context, contractId string, body AcknowledgeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetContractActivity request
+	GetContractActivity(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AskContractRecheck request
+	AskContractRecheck(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddContractClauseWithBody request with any body
+	AddContractClauseWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AddContractClause(ctx context.Context, contractId string, body AddContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveContractClauseWithBody request with any body
+	RemoveContractClauseWithBody(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RemoveContractClause(ctx context.Context, contractId string, index float64, body RemoveContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditContractClauseWithBody request with any body
+	EditContractClauseWithBody(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	EditContractClause(ctx context.Context, contractId string, index float64, body EditContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractCompliance request
+	ListContractCompliance(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DisputeContractWithBody request with any body
+	DisputeContractWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	DisputeContract(ctx context.Context, contractId string, body DisputeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnconfirmContractMilestone request
+	UnconfirmContractMilestone(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConfirmContractMilestone request
+	ConfirmContractMilestone(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RecheckContractInvoices request
+	RecheckContractInvoices(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RecheckContractInvoice request
+	RecheckContractInvoice(ctx context.Context, contractId string, invoiceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RereadContractClauses request
+	RereadContractClauses(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendContractToSupplier request
+	SendContractToSupplier(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TerminateContract request
+	TerminateContract(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractVersions request
+	ListContractVersions(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListCreditNotes request
 	ListCreditNotes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCreditNoteWithBody request with any body
-	CreateCreditNoteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCreditNoteWithBody(ctx context.Context, params *CreateCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreateCreditNote(ctx context.Context, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCreditNote(ctx context.Context, params *CreateCreditNoteParams, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCreditSettlement request
 	GetCreditSettlement(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -22809,6 +26285,54 @@ type ClientInterface interface {
 
 	// VoidCreditNote request
 	VoidCreditNote(ctx context.Context, creditNoteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListCreditRequests request
+	ListCreditRequests(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateCreditRequestWithBody request with any body
+	CreateCreditRequestWithBody(ctx context.Context, params *CreateCreditRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateCreditRequest(ctx context.Context, params *CreateCreditRequestParams, body CreateCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteCreditRequest request
+	DeleteCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCreditRequest request
+	GetCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CloseCreditRequestWithBody request with any body
+	CloseCreditRequestWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CloseCreditRequest(ctx context.Context, creditRequestId string, body CloseCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// LinkCreditRequestCreditNoteWithBody request with any body
+	LinkCreditRequestCreditNoteWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	LinkCreditRequestCreditNote(ctx context.Context, creditRequestId string, body LinkCreditRequestCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnlinkCreditRequestCreditNote request
+	UnlinkCreditRequestCreditNote(ctx context.Context, creditRequestId string, creditNoteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KeepCreditRequestFindingsWithBody request with any body
+	KeepCreditRequestFindingsWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KeepCreditRequestFindings(ctx context.Context, creditRequestId string, body KeepCreditRequestFindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PayCreditRequestUnderProtestWithBody request with any body
+	PayCreditRequestUnderProtestWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PayCreditRequestUnderProtest(ctx context.Context, creditRequestId string, body PayCreditRequestUnderProtestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReopenCreditRequest request
+	ReopenCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkCreditRequestSentWithBody request with any body
+	MarkCreditRequestSentWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	MarkCreditRequestSent(ctx context.Context, creditRequestId string, body MarkCreditRequestSentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendCreditRequest request
+	SendCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListEmployees request
 	ListEmployees(ctx context.Context, params *ListEmployeesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -22872,9 +26396,9 @@ type ClientInterface interface {
 	ListInvoices(ctx context.Context, params *ListInvoicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateInvoiceWithBody request with any body
-	CreateInvoiceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateInvoiceWithBody(ctx context.Context, params *CreateInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreateInvoice(ctx context.Context, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateInvoice(ctx context.Context, params *CreateInvoiceParams, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SubmitFeedInvoiceWithBody request with any body
 	SubmitFeedInvoiceWithBody(ctx context.Context, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -22934,9 +26458,9 @@ type ClientInterface interface {
 	DeleteInvoiceComment(ctx context.Context, invoiceId string, commentId string, params *DeleteInvoiceCommentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyCreditsWithBody request with any body
-	ApplyCreditsWithBody(ctx context.Context, invoiceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyCreditsWithBody(ctx context.Context, invoiceId string, params *ApplyCreditsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApplyCredits(ctx context.Context, invoiceId string, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyCredits(ctx context.Context, invoiceId string, params *ApplyCreditsParams, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RemoveCreditApplication request
 	RemoveCreditApplication(ctx context.Context, invoiceId string, applicationId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23034,6 +26558,9 @@ type ClientInterface interface {
 	// MarkNotificationRead request
 	MarkNotificationRead(ctx context.Context, notificationId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListPriceIndexes request
+	ListPriceIndexes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetOrgProfile request
 	GetOrgProfile(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -23046,9 +26573,9 @@ type ClientInterface interface {
 	ListPurchaseOrders(ctx context.Context, params *ListPurchaseOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePurchaseOrderWithBody request with any body
-	CreatePurchaseOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePurchaseOrderWithBody(ctx context.Context, params *CreatePurchaseOrderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreatePurchaseOrder(ctx context.Context, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePurchaseOrder(ctx context.Context, params *CreatePurchaseOrderParams, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPurchaseOrder request
 	GetPurchaseOrder(ctx context.Context, poId string, params *GetPurchaseOrderParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23123,6 +26650,35 @@ type ClientInterface interface {
 
 	// GetPurchaseOrderPdf request
 	GetPurchaseOrderPdf(ctx context.Context, poId string, params *GetPurchaseOrderPdfParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListReceipts request
+	ListReceipts(ctx context.Context, poId string, params *ListReceiptsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateReceiptWithBody request with any body
+	CreateReceiptWithBody(ctx context.Context, poId string, params *CreateReceiptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateReceipt(ctx context.Context, poId string, params *CreateReceiptParams, body CreateReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RequestReceiptUploadWithBody request with any body
+	RequestReceiptUploadWithBody(ctx context.Context, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RequestReceiptUpload(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReceiptAcceptanceRecord request
+	GetReceiptAcceptanceRecord(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReceiptAttachment request
+	GetReceiptAttachment(ctx context.Context, poId string, receiptId string, params *GetReceiptAttachmentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RecordReceiptReturnWithBody request with any body
+	RecordReceiptReturnWithBody(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RecordReceiptReturn(ctx context.Context, poId string, receiptId string, body RecordReceiptReturnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReverseReceiptWithBody request with any body
+	ReverseReceiptWithBody(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ReverseReceipt(ctx context.Context, poId string, receiptId string, body ReverseReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RejectPurchaseOrder request
 	RejectPurchaseOrder(ctx context.Context, poId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23210,9 +26766,9 @@ type ClientInterface interface {
 	ListSourcingEvents(ctx context.Context, params *ListSourcingEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSourcingEventWithBody request with any body
-	CreateSourcingEventWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateSourcingEventWithBody(ctx context.Context, params *CreateSourcingEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreateSourcingEvent(ctx context.Context, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateSourcingEvent(ctx context.Context, params *CreateSourcingEventParams, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSourcingEvent request
 	GetSourcingEvent(ctx context.Context, rfqId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -24062,6 +27618,342 @@ func (c *RawClient) AddCloudProviderAsSupplier(ctx context.Context, provider str
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) GetContractSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractSettingsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ListContracts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateContractWithBody(ctx context.Context, params *CreateContractParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateContract(ctx context.Context, params *CreateContractParams, body CreateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetContract(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) UpdateContractWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContractRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) UpdateContract(ctx context.Context, contractId string, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContractRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AcknowledgeContractWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcknowledgeContractRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AcknowledgeContract(ctx context.Context, contractId string, body AcknowledgeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcknowledgeContractRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetContractActivity(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractActivityRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AskContractRecheck(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAskContractRecheckRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AddContractClauseWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddContractClauseRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AddContractClause(ctx context.Context, contractId string, body AddContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddContractClauseRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RemoveContractClauseWithBody(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveContractClauseRequestWithBody(c.Server, contractId, index, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RemoveContractClause(ctx context.Context, contractId string, index float64, body RemoveContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveContractClauseRequest(c.Server, contractId, index, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) EditContractClauseWithBody(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditContractClauseRequestWithBody(c.Server, contractId, index, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) EditContractClause(ctx context.Context, contractId string, index float64, body EditContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditContractClauseRequest(c.Server, contractId, index, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ListContractCompliance(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractComplianceRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) DisputeContractWithBody(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisputeContractRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) DisputeContract(ctx context.Context, contractId string, body DisputeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisputeContractRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) UnconfirmContractMilestone(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnconfirmContractMilestoneRequest(c.Server, contractId, milestoneId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ConfirmContractMilestone(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmContractMilestoneRequest(c.Server, contractId, milestoneId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RecheckContractInvoices(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRecheckContractInvoicesRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RecheckContractInvoice(ctx context.Context, contractId string, invoiceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRecheckContractInvoiceRequest(c.Server, contractId, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RereadContractClauses(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRereadContractClausesRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) SendContractToSupplier(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendContractToSupplierRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) TerminateContract(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTerminateContractRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ListContractVersions(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractVersionsRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) ListCreditNotes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListCreditNotesRequest(c.Server)
 	if err != nil {
@@ -24074,8 +27966,8 @@ func (c *RawClient) ListCreditNotes(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreateCreditNoteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCreditNoteRequestWithBody(c.Server, contentType, body)
+func (c *RawClient) CreateCreditNoteWithBody(ctx context.Context, params *CreateCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCreditNoteRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24086,8 +27978,8 @@ func (c *RawClient) CreateCreditNoteWithBody(ctx context.Context, contentType st
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreateCreditNote(ctx context.Context, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCreditNoteRequest(c.Server, body)
+func (c *RawClient) CreateCreditNote(ctx context.Context, params *CreateCreditNoteParams, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCreditNoteRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24196,6 +28088,222 @@ func (c *RawClient) RejectCreditNote(ctx context.Context, creditNoteId string, b
 
 func (c *RawClient) VoidCreditNote(ctx context.Context, creditNoteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVoidCreditNoteRequest(c.Server, creditNoteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ListCreditRequests(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListCreditRequestsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateCreditRequestWithBody(ctx context.Context, params *CreateCreditRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCreditRequestRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateCreditRequest(ctx context.Context, params *CreateCreditRequestParams, body CreateCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCreditRequestRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) DeleteCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCreditRequestRequest(c.Server, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCreditRequestRequest(c.Server, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CloseCreditRequestWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCloseCreditRequestRequestWithBody(c.Server, creditRequestId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CloseCreditRequest(ctx context.Context, creditRequestId string, body CloseCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCloseCreditRequestRequest(c.Server, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) LinkCreditRequestCreditNoteWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLinkCreditRequestCreditNoteRequestWithBody(c.Server, creditRequestId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) LinkCreditRequestCreditNote(ctx context.Context, creditRequestId string, body LinkCreditRequestCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLinkCreditRequestCreditNoteRequest(c.Server, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) UnlinkCreditRequestCreditNote(ctx context.Context, creditRequestId string, creditNoteId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnlinkCreditRequestCreditNoteRequest(c.Server, creditRequestId, creditNoteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) KeepCreditRequestFindingsWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKeepCreditRequestFindingsRequestWithBody(c.Server, creditRequestId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) KeepCreditRequestFindings(ctx context.Context, creditRequestId string, body KeepCreditRequestFindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKeepCreditRequestFindingsRequest(c.Server, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) PayCreditRequestUnderProtestWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPayCreditRequestUnderProtestRequestWithBody(c.Server, creditRequestId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) PayCreditRequestUnderProtest(ctx context.Context, creditRequestId string, body PayCreditRequestUnderProtestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPayCreditRequestUnderProtestRequest(c.Server, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ReopenCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReopenCreditRequestRequest(c.Server, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) MarkCreditRequestSentWithBody(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkCreditRequestSentRequestWithBody(c.Server, creditRequestId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) MarkCreditRequestSent(ctx context.Context, creditRequestId string, body MarkCreditRequestSentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkCreditRequestSentRequest(c.Server, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) SendCreditRequest(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendCreditRequestRequest(c.Server, creditRequestId)
 	if err != nil {
 		return nil, err
 	}
@@ -24470,8 +28578,8 @@ func (c *RawClient) ListInvoices(ctx context.Context, params *ListInvoicesParams
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreateInvoiceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateInvoiceRequestWithBody(c.Server, contentType, body)
+func (c *RawClient) CreateInvoiceWithBody(ctx context.Context, params *CreateInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateInvoiceRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24482,8 +28590,8 @@ func (c *RawClient) CreateInvoiceWithBody(ctx context.Context, contentType strin
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreateInvoice(ctx context.Context, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateInvoiceRequest(c.Server, body)
+func (c *RawClient) CreateInvoice(ctx context.Context, params *CreateInvoiceParams, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateInvoiceRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24746,8 +28854,8 @@ func (c *RawClient) DeleteInvoiceComment(ctx context.Context, invoiceId string, 
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) ApplyCreditsWithBody(ctx context.Context, invoiceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyCreditsRequestWithBody(c.Server, invoiceId, contentType, body)
+func (c *RawClient) ApplyCreditsWithBody(ctx context.Context, invoiceId string, params *ApplyCreditsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyCreditsRequestWithBody(c.Server, invoiceId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24758,8 +28866,8 @@ func (c *RawClient) ApplyCreditsWithBody(ctx context.Context, invoiceId string, 
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) ApplyCredits(ctx context.Context, invoiceId string, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyCreditsRequest(c.Server, invoiceId, body)
+func (c *RawClient) ApplyCredits(ctx context.Context, invoiceId string, params *ApplyCreditsParams, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyCreditsRequest(c.Server, invoiceId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25178,6 +29286,18 @@ func (c *RawClient) MarkNotificationRead(ctx context.Context, notificationId str
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) ListPriceIndexes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPriceIndexesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) GetOrgProfile(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOrgProfileRequest(c.Server)
 	if err != nil {
@@ -25226,8 +29346,8 @@ func (c *RawClient) ListPurchaseOrders(ctx context.Context, params *ListPurchase
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreatePurchaseOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreatePurchaseOrderRequestWithBody(c.Server, contentType, body)
+func (c *RawClient) CreatePurchaseOrderWithBody(ctx context.Context, params *CreatePurchaseOrderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePurchaseOrderRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25238,8 +29358,8 @@ func (c *RawClient) CreatePurchaseOrderWithBody(ctx context.Context, contentType
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreatePurchaseOrder(ctx context.Context, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreatePurchaseOrderRequest(c.Server, body)
+func (c *RawClient) CreatePurchaseOrder(ctx context.Context, params *CreatePurchaseOrderParams, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePurchaseOrderRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25564,6 +29684,138 @@ func (c *RawClient) GetPurchaseOrderFulfillment(ctx context.Context, poId string
 
 func (c *RawClient) GetPurchaseOrderPdf(ctx context.Context, poId string, params *GetPurchaseOrderPdfParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPurchaseOrderPdfRequest(c.Server, poId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ListReceipts(ctx context.Context, poId string, params *ListReceiptsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListReceiptsRequest(c.Server, poId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateReceiptWithBody(ctx context.Context, poId string, params *CreateReceiptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateReceiptRequestWithBody(c.Server, poId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateReceipt(ctx context.Context, poId string, params *CreateReceiptParams, body CreateReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateReceiptRequest(c.Server, poId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RequestReceiptUploadWithBody(ctx context.Context, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestReceiptUploadRequestWithBody(c.Server, poId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RequestReceiptUpload(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestReceiptUploadRequest(c.Server, poId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetReceiptAcceptanceRecord(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReceiptAcceptanceRecordRequest(c.Server, poId, receiptId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetReceiptAttachment(ctx context.Context, poId string, receiptId string, params *GetReceiptAttachmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReceiptAttachmentRequest(c.Server, poId, receiptId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RecordReceiptReturnWithBody(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRecordReceiptReturnRequestWithBody(c.Server, poId, receiptId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RecordReceiptReturn(ctx context.Context, poId string, receiptId string, body RecordReceiptReturnJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRecordReceiptReturnRequest(c.Server, poId, receiptId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ReverseReceiptWithBody(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReverseReceiptRequestWithBody(c.Server, poId, receiptId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ReverseReceipt(ctx context.Context, poId string, receiptId string, body ReverseReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReverseReceiptRequest(c.Server, poId, receiptId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25946,8 +30198,8 @@ func (c *RawClient) ListSourcingEvents(ctx context.Context, params *ListSourcing
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreateSourcingEventWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSourcingEventRequestWithBody(c.Server, contentType, body)
+func (c *RawClient) CreateSourcingEventWithBody(ctx context.Context, params *CreateSourcingEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSourcingEventRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -25958,8 +30210,8 @@ func (c *RawClient) CreateSourcingEventWithBody(ctx context.Context, contentType
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CreateSourcingEvent(ctx context.Context, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSourcingEventRequest(c.Server, body)
+func (c *RawClient) CreateSourcingEvent(ctx context.Context, params *CreateSourcingEventParams, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSourcingEventRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -28425,6 +32677,840 @@ func NewAddCloudProviderAsSupplierRequest(server string, provider string) (*http
 	return req, nil
 }
 
+// NewGetContractSettingsRequest generates requests for GetContractSettings
+func NewGetContractSettingsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contract-settings")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListContractsRequest generates requests for ListContracts
+func NewListContractsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateContractRequest calls the generic CreateContract builder with application/json body
+func NewCreateContractRequest(server string, params *CreateContractParams, body CreateContractJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateContractRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateContractRequestWithBody generates requests for CreateContract with any type of body
+func NewCreateContractRequestWithBody(server string, params *CreateContractParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetContractRequest generates requests for GetContract
+func NewGetContractRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateContractRequest calls the generic UpdateContract builder with application/json body
+func NewUpdateContractRequest(server string, contractId string, body UpdateContractJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateContractRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewUpdateContractRequestWithBody generates requests for UpdateContract with any type of body
+func NewUpdateContractRequestWithBody(server string, contractId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAcknowledgeContractRequest calls the generic AcknowledgeContract builder with application/json body
+func NewAcknowledgeContractRequest(server string, contractId string, body AcknowledgeContractJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcknowledgeContractRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewAcknowledgeContractRequestWithBody generates requests for AcknowledgeContract with any type of body
+func NewAcknowledgeContractRequestWithBody(server string, contractId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/acknowledge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetContractActivityRequest generates requests for GetContractActivity
+func NewGetContractActivityRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/activity", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAskContractRecheckRequest generates requests for AskContractRecheck
+func NewAskContractRecheckRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/ask-recheck", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAddContractClauseRequest calls the generic AddContractClause builder with application/json body
+func NewAddContractClauseRequest(server string, contractId string, body AddContractClauseJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddContractClauseRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewAddContractClauseRequestWithBody generates requests for AddContractClause with any type of body
+func NewAddContractClauseRequestWithBody(server string, contractId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/clauses", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemoveContractClauseRequest calls the generic RemoveContractClause builder with application/json body
+func NewRemoveContractClauseRequest(server string, contractId string, index float64, body RemoveContractClauseJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRemoveContractClauseRequestWithBody(server, contractId, index, "application/json", bodyReader)
+}
+
+// NewRemoveContractClauseRequestWithBody generates requests for RemoveContractClause with any type of body
+func NewRemoveContractClauseRequestWithBody(server string, contractId string, index float64, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "index", runtime.ParamLocationPath, index)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/clauses/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEditContractClauseRequest calls the generic EditContractClause builder with application/json body
+func NewEditContractClauseRequest(server string, contractId string, index float64, body EditContractClauseJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEditContractClauseRequestWithBody(server, contractId, index, "application/json", bodyReader)
+}
+
+// NewEditContractClauseRequestWithBody generates requests for EditContractClause with any type of body
+func NewEditContractClauseRequestWithBody(server string, contractId string, index float64, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "index", runtime.ParamLocationPath, index)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/clauses/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListContractComplianceRequest generates requests for ListContractCompliance
+func NewListContractComplianceRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/compliance", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDisputeContractRequest calls the generic DisputeContract builder with application/json body
+func NewDisputeContractRequest(server string, contractId string, body DisputeContractJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDisputeContractRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewDisputeContractRequestWithBody generates requests for DisputeContract with any type of body
+func NewDisputeContractRequestWithBody(server string, contractId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/dispute", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUnconfirmContractMilestoneRequest generates requests for UnconfirmContractMilestone
+func NewUnconfirmContractMilestoneRequest(server string, contractId string, milestoneId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "milestoneId", runtime.ParamLocationPath, milestoneId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/milestones/%s/confirm", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewConfirmContractMilestoneRequest generates requests for ConfirmContractMilestone
+func NewConfirmContractMilestoneRequest(server string, contractId string, milestoneId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "milestoneId", runtime.ParamLocationPath, milestoneId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/milestones/%s/confirm", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRecheckContractInvoicesRequest generates requests for RecheckContractInvoices
+func NewRecheckContractInvoicesRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/recheck", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRecheckContractInvoiceRequest generates requests for RecheckContractInvoice
+func NewRecheckContractInvoiceRequest(server string, contractId string, invoiceId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "invoiceId", runtime.ParamLocationPath, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/recheck/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRereadContractClausesRequest generates requests for RereadContractClauses
+func NewRereadContractClausesRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/reread-clauses", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSendContractToSupplierRequest generates requests for SendContractToSupplier
+func NewSendContractToSupplierRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/send-to-supplier", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTerminateContractRequest generates requests for TerminateContract
+func NewTerminateContractRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/terminate", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListContractVersionsRequest generates requests for ListContractVersions
+func NewListContractVersionsRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/versions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListCreditNotesRequest generates requests for ListCreditNotes
 func NewListCreditNotesRequest(server string) (*http.Request, error) {
 	var err error
@@ -28453,18 +33539,18 @@ func NewListCreditNotesRequest(server string) (*http.Request, error) {
 }
 
 // NewCreateCreditNoteRequest calls the generic CreateCreditNote builder with application/json body
-func NewCreateCreditNoteRequest(server string, body CreateCreditNoteJSONRequestBody) (*http.Request, error) {
+func NewCreateCreditNoteRequest(server string, params *CreateCreditNoteParams, body CreateCreditNoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateCreditNoteRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateCreditNoteRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreateCreditNoteRequestWithBody generates requests for CreateCreditNote with any type of body
-func NewCreateCreditNoteRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateCreditNoteRequestWithBody(server string, params *CreateCreditNoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -28488,6 +33574,21 @@ func NewCreateCreditNoteRequestWithBody(server string, contentType string, body 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -28725,6 +33826,500 @@ func NewVoidCreditNoteRequest(server string, creditNoteId string) (*http.Request
 	}
 
 	operationPath := fmt.Sprintf("/credit-notes/%s/void", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListCreditRequestsRequest generates requests for ListCreditRequests
+func NewListCreditRequestsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateCreditRequestRequest calls the generic CreateCreditRequest builder with application/json body
+func NewCreateCreditRequestRequest(server string, params *CreateCreditRequestParams, body CreateCreditRequestJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateCreditRequestRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateCreditRequestRequestWithBody generates requests for CreateCreditRequest with any type of body
+func NewCreateCreditRequestRequestWithBody(server string, params *CreateCreditRequestParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteCreditRequestRequest generates requests for DeleteCreditRequest
+func NewDeleteCreditRequestRequest(server string, creditRequestId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetCreditRequestRequest generates requests for GetCreditRequest
+func NewGetCreditRequestRequest(server string, creditRequestId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCloseCreditRequestRequest calls the generic CloseCreditRequest builder with application/json body
+func NewCloseCreditRequestRequest(server string, creditRequestId string, body CloseCreditRequestJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCloseCreditRequestRequestWithBody(server, creditRequestId, "application/json", bodyReader)
+}
+
+// NewCloseCreditRequestRequestWithBody generates requests for CloseCreditRequest with any type of body
+func NewCloseCreditRequestRequestWithBody(server string, creditRequestId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/close", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewLinkCreditRequestCreditNoteRequest calls the generic LinkCreditRequestCreditNote builder with application/json body
+func NewLinkCreditRequestCreditNoteRequest(server string, creditRequestId string, body LinkCreditRequestCreditNoteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewLinkCreditRequestCreditNoteRequestWithBody(server, creditRequestId, "application/json", bodyReader)
+}
+
+// NewLinkCreditRequestCreditNoteRequestWithBody generates requests for LinkCreditRequestCreditNote with any type of body
+func NewLinkCreditRequestCreditNoteRequestWithBody(server string, creditRequestId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/credit-notes", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUnlinkCreditRequestCreditNoteRequest generates requests for UnlinkCreditRequestCreditNote
+func NewUnlinkCreditRequestCreditNoteRequest(server string, creditRequestId string, creditNoteId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "creditNoteId", runtime.ParamLocationPath, creditNoteId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/credit-notes/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKeepCreditRequestFindingsRequest calls the generic KeepCreditRequestFindings builder with application/json body
+func NewKeepCreditRequestFindingsRequest(server string, creditRequestId string, body KeepCreditRequestFindingsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKeepCreditRequestFindingsRequestWithBody(server, creditRequestId, "application/json", bodyReader)
+}
+
+// NewKeepCreditRequestFindingsRequestWithBody generates requests for KeepCreditRequestFindings with any type of body
+func NewKeepCreditRequestFindingsRequestWithBody(server string, creditRequestId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/findings", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPayCreditRequestUnderProtestRequest calls the generic PayCreditRequestUnderProtest builder with application/json body
+func NewPayCreditRequestUnderProtestRequest(server string, creditRequestId string, body PayCreditRequestUnderProtestJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPayCreditRequestUnderProtestRequestWithBody(server, creditRequestId, "application/json", bodyReader)
+}
+
+// NewPayCreditRequestUnderProtestRequestWithBody generates requests for PayCreditRequestUnderProtest with any type of body
+func NewPayCreditRequestUnderProtestRequestWithBody(server string, creditRequestId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/pay-under-protest", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReopenCreditRequestRequest generates requests for ReopenCreditRequest
+func NewReopenCreditRequestRequest(server string, creditRequestId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/reopen", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarkCreditRequestSentRequest calls the generic MarkCreditRequestSent builder with application/json body
+func NewMarkCreditRequestSentRequest(server string, creditRequestId string, body MarkCreditRequestSentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarkCreditRequestSentRequestWithBody(server, creditRequestId, "application/json", bodyReader)
+}
+
+// NewMarkCreditRequestSentRequestWithBody generates requests for MarkCreditRequestSent with any type of body
+func NewMarkCreditRequestSentRequestWithBody(server string, creditRequestId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/requested", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSendCreditRequestRequest generates requests for SendCreditRequest
+func NewSendCreditRequestRequest(server string, creditRequestId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "creditRequestId", runtime.ParamLocationPath, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/credit-requests/%s/send", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -29417,18 +35012,18 @@ func NewListInvoicesRequest(server string, params *ListInvoicesParams) (*http.Re
 }
 
 // NewCreateInvoiceRequest calls the generic CreateInvoice builder with application/json body
-func NewCreateInvoiceRequest(server string, body CreateInvoiceJSONRequestBody) (*http.Request, error) {
+func NewCreateInvoiceRequest(server string, params *CreateInvoiceParams, body CreateInvoiceJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateInvoiceRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateInvoiceRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreateInvoiceRequestWithBody generates requests for CreateInvoice with any type of body
-func NewCreateInvoiceRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateInvoiceRequestWithBody(server string, params *CreateInvoiceParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -29452,6 +35047,21 @@ func NewCreateInvoiceRequestWithBody(server string, contentType string, body io.
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -30118,6 +35728,21 @@ func NewAddInvoiceCommentRequestWithBody(server string, invoiceId string, params
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
@@ -30185,18 +35810,18 @@ func NewDeleteInvoiceCommentRequest(server string, invoiceId string, commentId s
 }
 
 // NewApplyCreditsRequest calls the generic ApplyCredits builder with application/json body
-func NewApplyCreditsRequest(server string, invoiceId string, body ApplyCreditsJSONRequestBody) (*http.Request, error) {
+func NewApplyCreditsRequest(server string, invoiceId string, params *ApplyCreditsParams, body ApplyCreditsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApplyCreditsRequestWithBody(server, invoiceId, "application/json", bodyReader)
+	return NewApplyCreditsRequestWithBody(server, invoiceId, params, "application/json", bodyReader)
 }
 
 // NewApplyCreditsRequestWithBody generates requests for ApplyCredits with any type of body
-func NewApplyCreditsRequestWithBody(server string, invoiceId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewApplyCreditsRequestWithBody(server string, invoiceId string, params *ApplyCreditsParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30227,6 +35852,21 @@ func NewApplyCreditsRequestWithBody(server string, invoiceId string, contentType
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -31611,6 +37251,33 @@ func NewMarkNotificationReadRequest(server string, notificationId string) (*http
 	return req, nil
 }
 
+// NewListPriceIndexesRequest generates requests for ListPriceIndexes
+func NewListPriceIndexesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/price-indexes")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetOrgProfileRequest generates requests for GetOrgProfile
 func NewGetOrgProfileRequest(server string) (*http.Request, error) {
 	var err error
@@ -31744,18 +37411,18 @@ func NewListPurchaseOrdersRequest(server string, params *ListPurchaseOrdersParam
 }
 
 // NewCreatePurchaseOrderRequest calls the generic CreatePurchaseOrder builder with application/json body
-func NewCreatePurchaseOrderRequest(server string, body CreatePurchaseOrderJSONRequestBody) (*http.Request, error) {
+func NewCreatePurchaseOrderRequest(server string, params *CreatePurchaseOrderParams, body CreatePurchaseOrderJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreatePurchaseOrderRequestWithBody(server, "application/json", bodyReader)
+	return NewCreatePurchaseOrderRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreatePurchaseOrderRequestWithBody generates requests for CreatePurchaseOrder with any type of body
-func NewCreatePurchaseOrderRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreatePurchaseOrderRequestWithBody(server string, params *CreatePurchaseOrderParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -31779,6 +37446,21 @@ func NewCreatePurchaseOrderRequestWithBody(server string, contentType string, bo
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -32169,6 +37851,21 @@ func NewAddPurchaseOrderCommentRequestWithBody(server string, poId string, param
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -32865,6 +38562,449 @@ func NewGetPurchaseOrderPdfRequest(server string, poId string, params *GetPurcha
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewListReceiptsRequest generates requests for ListReceipts
+func NewListReceiptsRequest(server string, poId string, params *ListReceiptsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateReceiptRequest calls the generic CreateReceipt builder with application/json body
+func NewCreateReceiptRequest(server string, poId string, params *CreateReceiptParams, body CreateReceiptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateReceiptRequestWithBody(server, poId, params, "application/json", bodyReader)
+}
+
+// NewCreateReceiptRequestWithBody generates requests for CreateReceipt with any type of body
+func NewCreateReceiptRequestWithBody(server string, poId string, params *CreateReceiptParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRequestReceiptUploadRequest calls the generic RequestReceiptUpload builder with application/json body
+func NewRequestReceiptUploadRequest(server string, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRequestReceiptUploadRequestWithBody(server, poId, params, "application/json", bodyReader)
+}
+
+// NewRequestReceiptUploadRequestWithBody generates requests for RequestReceiptUpload with any type of body
+func NewRequestReceiptUploadRequestWithBody(server string, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/uploads", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetReceiptAcceptanceRecordRequest generates requests for GetReceiptAcceptanceRecord
+func NewGetReceiptAcceptanceRecordRequest(server string, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "receiptId", runtime.ParamLocationPath, receiptId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/%s/acceptance-record", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetReceiptAttachmentRequest generates requests for GetReceiptAttachment
+func NewGetReceiptAttachmentRequest(server string, poId string, receiptId string, params *GetReceiptAttachmentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "receiptId", runtime.ParamLocationPath, receiptId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/%s/attachment", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRecordReceiptReturnRequest calls the generic RecordReceiptReturn builder with application/json body
+func NewRecordReceiptReturnRequest(server string, poId string, receiptId string, body RecordReceiptReturnJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRecordReceiptReturnRequestWithBody(server, poId, receiptId, "application/json", bodyReader)
+}
+
+// NewRecordReceiptReturnRequestWithBody generates requests for RecordReceiptReturn with any type of body
+func NewRecordReceiptReturnRequestWithBody(server string, poId string, receiptId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "receiptId", runtime.ParamLocationPath, receiptId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/%s/returns", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReverseReceiptRequest calls the generic ReverseReceipt builder with application/json body
+func NewReverseReceiptRequest(server string, poId string, receiptId string, body ReverseReceiptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReverseReceiptRequestWithBody(server, poId, receiptId, "application/json", bodyReader)
+}
+
+// NewReverseReceiptRequestWithBody generates requests for ReverseReceipt with any type of body
+func NewReverseReceiptRequestWithBody(server string, poId string, receiptId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "receiptId", runtime.ParamLocationPath, receiptId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/%s/reverse", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -33867,18 +40007,18 @@ func NewListSourcingEventsRequest(server string, params *ListSourcingEventsParam
 }
 
 // NewCreateSourcingEventRequest calls the generic CreateSourcingEvent builder with application/json body
-func NewCreateSourcingEventRequest(server string, body CreateSourcingEventJSONRequestBody) (*http.Request, error) {
+func NewCreateSourcingEventRequest(server string, params *CreateSourcingEventParams, body CreateSourcingEventJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateSourcingEventRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateSourcingEventRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreateSourcingEventRequestWithBody generates requests for CreateSourcingEvent with any type of body
-func NewCreateSourcingEventRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateSourcingEventRequestWithBody(server string, params *CreateSourcingEventParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -33902,6 +40042,21 @@ func NewCreateSourcingEventRequestWithBody(server string, contentType string, bo
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "Idempotency-Key", runtime.ParamLocationHeader, *params.IdempotencyKey)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -34102,6 +40257,38 @@ func NewBrowseSupplierDirectoryRequest(server string, params *BrowseSupplierDire
 		if params.Offset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "offset", runtime.ParamLocationQuery, *params.Offset); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Verified != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "verified", runtime.ParamLocationQuery, *params.Verified); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Country != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "country", runtime.ParamLocationQuery, *params.Country); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -34990,13 +41177,90 @@ type ClientWithResponsesInterface interface {
 	// AddCloudProviderAsSupplierWithResponse request
 	AddCloudProviderAsSupplierWithResponse(ctx context.Context, provider string, reqEditors ...RequestEditorFn) (*AddCloudProviderAsSupplierResponse, error)
 
+	// GetContractSettingsWithResponse request
+	GetContractSettingsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetContractSettingsResponse, error)
+
+	// ListContractsWithResponse request
+	ListContractsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContractsResponse, error)
+
+	// CreateContractWithBodyWithResponse request with any body
+	CreateContractWithBodyWithResponse(ctx context.Context, params *CreateContractParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractResponse, error)
+
+	CreateContractWithResponse(ctx context.Context, params *CreateContractParams, body CreateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContractResponse, error)
+
+	// GetContractWithResponse request
+	GetContractWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*GetContractResponse, error)
+
+	// UpdateContractWithBodyWithResponse request with any body
+	UpdateContractWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContractResponse, error)
+
+	UpdateContractWithResponse(ctx context.Context, contractId string, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContractResponse, error)
+
+	// AcknowledgeContractWithBodyWithResponse request with any body
+	AcknowledgeContractWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcknowledgeContractResponse, error)
+
+	AcknowledgeContractWithResponse(ctx context.Context, contractId string, body AcknowledgeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*AcknowledgeContractResponse, error)
+
+	// GetContractActivityWithResponse request
+	GetContractActivityWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*GetContractActivityResponse, error)
+
+	// AskContractRecheckWithResponse request
+	AskContractRecheckWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*AskContractRecheckResponse, error)
+
+	// AddContractClauseWithBodyWithResponse request with any body
+	AddContractClauseWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddContractClauseResponse, error)
+
+	AddContractClauseWithResponse(ctx context.Context, contractId string, body AddContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*AddContractClauseResponse, error)
+
+	// RemoveContractClauseWithBodyWithResponse request with any body
+	RemoveContractClauseWithBodyWithResponse(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RemoveContractClauseResponse, error)
+
+	RemoveContractClauseWithResponse(ctx context.Context, contractId string, index float64, body RemoveContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveContractClauseResponse, error)
+
+	// EditContractClauseWithBodyWithResponse request with any body
+	EditContractClauseWithBodyWithResponse(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditContractClauseResponse, error)
+
+	EditContractClauseWithResponse(ctx context.Context, contractId string, index float64, body EditContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*EditContractClauseResponse, error)
+
+	// ListContractComplianceWithResponse request
+	ListContractComplianceWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*ListContractComplianceResponse, error)
+
+	// DisputeContractWithBodyWithResponse request with any body
+	DisputeContractWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DisputeContractResponse, error)
+
+	DisputeContractWithResponse(ctx context.Context, contractId string, body DisputeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*DisputeContractResponse, error)
+
+	// UnconfirmContractMilestoneWithResponse request
+	UnconfirmContractMilestoneWithResponse(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*UnconfirmContractMilestoneResponse, error)
+
+	// ConfirmContractMilestoneWithResponse request
+	ConfirmContractMilestoneWithResponse(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*ConfirmContractMilestoneResponse, error)
+
+	// RecheckContractInvoicesWithResponse request
+	RecheckContractInvoicesWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*RecheckContractInvoicesResponse, error)
+
+	// RecheckContractInvoiceWithResponse request
+	RecheckContractInvoiceWithResponse(ctx context.Context, contractId string, invoiceId string, reqEditors ...RequestEditorFn) (*RecheckContractInvoiceResponse, error)
+
+	// RereadContractClausesWithResponse request
+	RereadContractClausesWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*RereadContractClausesResponse, error)
+
+	// SendContractToSupplierWithResponse request
+	SendContractToSupplierWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*SendContractToSupplierResponse, error)
+
+	// TerminateContractWithResponse request
+	TerminateContractWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*TerminateContractResponse, error)
+
+	// ListContractVersionsWithResponse request
+	ListContractVersionsWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*ListContractVersionsResponse, error)
+
 	// ListCreditNotesWithResponse request
 	ListCreditNotesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCreditNotesResponse, error)
 
 	// CreateCreditNoteWithBodyWithResponse request with any body
-	CreateCreditNoteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error)
+	CreateCreditNoteWithBodyWithResponse(ctx context.Context, params *CreateCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error)
 
-	CreateCreditNoteWithResponse(ctx context.Context, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error)
+	CreateCreditNoteWithResponse(ctx context.Context, params *CreateCreditNoteParams, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error)
 
 	// GetCreditSettlementWithResponse request
 	GetCreditSettlementWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCreditSettlementResponse, error)
@@ -35022,6 +41286,54 @@ type ClientWithResponsesInterface interface {
 
 	// VoidCreditNoteWithResponse request
 	VoidCreditNoteWithResponse(ctx context.Context, creditNoteId string, reqEditors ...RequestEditorFn) (*VoidCreditNoteResponse, error)
+
+	// ListCreditRequestsWithResponse request
+	ListCreditRequestsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCreditRequestsResponse, error)
+
+	// CreateCreditRequestWithBodyWithResponse request with any body
+	CreateCreditRequestWithBodyWithResponse(ctx context.Context, params *CreateCreditRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCreditRequestResponse, error)
+
+	CreateCreditRequestWithResponse(ctx context.Context, params *CreateCreditRequestParams, body CreateCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCreditRequestResponse, error)
+
+	// DeleteCreditRequestWithResponse request
+	DeleteCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*DeleteCreditRequestResponse, error)
+
+	// GetCreditRequestWithResponse request
+	GetCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*GetCreditRequestResponse, error)
+
+	// CloseCreditRequestWithBodyWithResponse request with any body
+	CloseCreditRequestWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CloseCreditRequestResponse, error)
+
+	CloseCreditRequestWithResponse(ctx context.Context, creditRequestId string, body CloseCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*CloseCreditRequestResponse, error)
+
+	// LinkCreditRequestCreditNoteWithBodyWithResponse request with any body
+	LinkCreditRequestCreditNoteWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkCreditRequestCreditNoteResponse, error)
+
+	LinkCreditRequestCreditNoteWithResponse(ctx context.Context, creditRequestId string, body LinkCreditRequestCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCreditRequestCreditNoteResponse, error)
+
+	// UnlinkCreditRequestCreditNoteWithResponse request
+	UnlinkCreditRequestCreditNoteWithResponse(ctx context.Context, creditRequestId string, creditNoteId string, reqEditors ...RequestEditorFn) (*UnlinkCreditRequestCreditNoteResponse, error)
+
+	// KeepCreditRequestFindingsWithBodyWithResponse request with any body
+	KeepCreditRequestFindingsWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KeepCreditRequestFindingsResponse, error)
+
+	KeepCreditRequestFindingsWithResponse(ctx context.Context, creditRequestId string, body KeepCreditRequestFindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*KeepCreditRequestFindingsResponse, error)
+
+	// PayCreditRequestUnderProtestWithBodyWithResponse request with any body
+	PayCreditRequestUnderProtestWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PayCreditRequestUnderProtestResponse, error)
+
+	PayCreditRequestUnderProtestWithResponse(ctx context.Context, creditRequestId string, body PayCreditRequestUnderProtestJSONRequestBody, reqEditors ...RequestEditorFn) (*PayCreditRequestUnderProtestResponse, error)
+
+	// ReopenCreditRequestWithResponse request
+	ReopenCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*ReopenCreditRequestResponse, error)
+
+	// MarkCreditRequestSentWithBodyWithResponse request with any body
+	MarkCreditRequestSentWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkCreditRequestSentResponse, error)
+
+	MarkCreditRequestSentWithResponse(ctx context.Context, creditRequestId string, body MarkCreditRequestSentJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkCreditRequestSentResponse, error)
+
+	// SendCreditRequestWithResponse request
+	SendCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*SendCreditRequestResponse, error)
 
 	// ListEmployeesWithResponse request
 	ListEmployeesWithResponse(ctx context.Context, params *ListEmployeesParams, reqEditors ...RequestEditorFn) (*ListEmployeesResponse, error)
@@ -35085,9 +41397,9 @@ type ClientWithResponsesInterface interface {
 	ListInvoicesWithResponse(ctx context.Context, params *ListInvoicesParams, reqEditors ...RequestEditorFn) (*ListInvoicesResponse, error)
 
 	// CreateInvoiceWithBodyWithResponse request with any body
-	CreateInvoiceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error)
+	CreateInvoiceWithBodyWithResponse(ctx context.Context, params *CreateInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error)
 
-	CreateInvoiceWithResponse(ctx context.Context, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error)
+	CreateInvoiceWithResponse(ctx context.Context, params *CreateInvoiceParams, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error)
 
 	// SubmitFeedInvoiceWithBodyWithResponse request with any body
 	SubmitFeedInvoiceWithBodyWithResponse(ctx context.Context, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitFeedInvoiceResponse, error)
@@ -35147,9 +41459,9 @@ type ClientWithResponsesInterface interface {
 	DeleteInvoiceCommentWithResponse(ctx context.Context, invoiceId string, commentId string, params *DeleteInvoiceCommentParams, reqEditors ...RequestEditorFn) (*DeleteInvoiceCommentResponse, error)
 
 	// ApplyCreditsWithBodyWithResponse request with any body
-	ApplyCreditsWithBodyWithResponse(ctx context.Context, invoiceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error)
+	ApplyCreditsWithBodyWithResponse(ctx context.Context, invoiceId string, params *ApplyCreditsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error)
 
-	ApplyCreditsWithResponse(ctx context.Context, invoiceId string, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error)
+	ApplyCreditsWithResponse(ctx context.Context, invoiceId string, params *ApplyCreditsParams, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error)
 
 	// RemoveCreditApplicationWithResponse request
 	RemoveCreditApplicationWithResponse(ctx context.Context, invoiceId string, applicationId string, reqEditors ...RequestEditorFn) (*RemoveCreditApplicationResponse, error)
@@ -35247,6 +41559,9 @@ type ClientWithResponsesInterface interface {
 	// MarkNotificationReadWithResponse request
 	MarkNotificationReadWithResponse(ctx context.Context, notificationId string, reqEditors ...RequestEditorFn) (*MarkNotificationReadResponse, error)
 
+	// ListPriceIndexesWithResponse request
+	ListPriceIndexesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPriceIndexesResponse, error)
+
 	// GetOrgProfileWithResponse request
 	GetOrgProfileWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrgProfileResponse, error)
 
@@ -35259,9 +41574,9 @@ type ClientWithResponsesInterface interface {
 	ListPurchaseOrdersWithResponse(ctx context.Context, params *ListPurchaseOrdersParams, reqEditors ...RequestEditorFn) (*ListPurchaseOrdersResponse, error)
 
 	// CreatePurchaseOrderWithBodyWithResponse request with any body
-	CreatePurchaseOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error)
+	CreatePurchaseOrderWithBodyWithResponse(ctx context.Context, params *CreatePurchaseOrderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error)
 
-	CreatePurchaseOrderWithResponse(ctx context.Context, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error)
+	CreatePurchaseOrderWithResponse(ctx context.Context, params *CreatePurchaseOrderParams, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error)
 
 	// GetPurchaseOrderWithResponse request
 	GetPurchaseOrderWithResponse(ctx context.Context, poId string, params *GetPurchaseOrderParams, reqEditors ...RequestEditorFn) (*GetPurchaseOrderResponse, error)
@@ -35336,6 +41651,35 @@ type ClientWithResponsesInterface interface {
 
 	// GetPurchaseOrderPdfWithResponse request
 	GetPurchaseOrderPdfWithResponse(ctx context.Context, poId string, params *GetPurchaseOrderPdfParams, reqEditors ...RequestEditorFn) (*GetPurchaseOrderPdfResponse, error)
+
+	// ListReceiptsWithResponse request
+	ListReceiptsWithResponse(ctx context.Context, poId string, params *ListReceiptsParams, reqEditors ...RequestEditorFn) (*ListReceiptsResponse, error)
+
+	// CreateReceiptWithBodyWithResponse request with any body
+	CreateReceiptWithBodyWithResponse(ctx context.Context, poId string, params *CreateReceiptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateReceiptResponse, error)
+
+	CreateReceiptWithResponse(ctx context.Context, poId string, params *CreateReceiptParams, body CreateReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateReceiptResponse, error)
+
+	// RequestReceiptUploadWithBodyWithResponse request with any body
+	RequestReceiptUploadWithBodyWithResponse(ctx context.Context, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReceiptUploadResponse, error)
+
+	RequestReceiptUploadWithResponse(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReceiptUploadResponse, error)
+
+	// GetReceiptAcceptanceRecordWithResponse request
+	GetReceiptAcceptanceRecordWithResponse(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams, reqEditors ...RequestEditorFn) (*GetReceiptAcceptanceRecordResponse, error)
+
+	// GetReceiptAttachmentWithResponse request
+	GetReceiptAttachmentWithResponse(ctx context.Context, poId string, receiptId string, params *GetReceiptAttachmentParams, reqEditors ...RequestEditorFn) (*GetReceiptAttachmentResponse, error)
+
+	// RecordReceiptReturnWithBodyWithResponse request with any body
+	RecordReceiptReturnWithBodyWithResponse(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordReceiptReturnResponse, error)
+
+	RecordReceiptReturnWithResponse(ctx context.Context, poId string, receiptId string, body RecordReceiptReturnJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordReceiptReturnResponse, error)
+
+	// ReverseReceiptWithBodyWithResponse request with any body
+	ReverseReceiptWithBodyWithResponse(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReverseReceiptResponse, error)
+
+	ReverseReceiptWithResponse(ctx context.Context, poId string, receiptId string, body ReverseReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*ReverseReceiptResponse, error)
 
 	// RejectPurchaseOrderWithResponse request
 	RejectPurchaseOrderWithResponse(ctx context.Context, poId string, reqEditors ...RequestEditorFn) (*RejectPurchaseOrderResponse, error)
@@ -35423,9 +41767,9 @@ type ClientWithResponsesInterface interface {
 	ListSourcingEventsWithResponse(ctx context.Context, params *ListSourcingEventsParams, reqEditors ...RequestEditorFn) (*ListSourcingEventsResponse, error)
 
 	// CreateSourcingEventWithBodyWithResponse request with any body
-	CreateSourcingEventWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error)
+	CreateSourcingEventWithBodyWithResponse(ctx context.Context, params *CreateSourcingEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error)
 
-	CreateSourcingEventWithResponse(ctx context.Context, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error)
+	CreateSourcingEventWithResponse(ctx context.Context, params *CreateSourcingEventParams, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error)
 
 	// GetSourcingEventWithResponse request
 	GetSourcingEventWithResponse(ctx context.Context, rfqId string, reqEditors ...RequestEditorFn) (*GetSourcingEventResponse, error)
@@ -36644,6 +42988,489 @@ func (r AddCloudProviderAsSupplierResponse) StatusCode() int {
 	return 0
 }
 
+type GetContractSettingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ContractSettingsView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractSettingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractSettingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListContractsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]ListContractsItem
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateContractResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateContractResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateContractResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetContractResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GetContractResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateContractResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateContractResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateContractResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AcknowledgeContractResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ContractSupplierView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r AcknowledgeContractResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcknowledgeContractResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetContractActivityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ContractActivity
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractActivityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractActivityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AskContractRecheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AskContractRecheckResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r AskContractRecheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AskContractRecheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AddContractClauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r AddContractClauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddContractClauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RemoveContractClauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveContractClauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveContractClauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EditContractClauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r EditContractClauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EditContractClauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListContractComplianceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]ContractComplianceCheck
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractComplianceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractComplianceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DisputeContractResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ContractSupplierView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r DisputeContractResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DisputeContractResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UnconfirmContractMilestoneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r UnconfirmContractMilestoneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnconfirmContractMilestoneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ConfirmContractMilestoneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ConfirmContractMilestoneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConfirmContractMilestoneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RecheckContractInvoicesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *RecheckContractInvoicesResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r RecheckContractInvoicesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RecheckContractInvoicesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RecheckContractInvoiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ContractComplianceCheck
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r RecheckContractInvoiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RecheckContractInvoiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RereadContractClausesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r RereadContractClausesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RereadContractClausesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type SendContractToSupplierResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r SendContractToSupplierResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendContractToSupplierResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type TerminateContractResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Contract
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r TerminateContractResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TerminateContractResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListContractVersionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]ContractVersion
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractVersionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractVersionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ListCreditNotesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -36844,6 +43671,281 @@ func (r VoidCreditNoteResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r VoidCreditNoteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListCreditRequestsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ListCreditRequestsResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListCreditRequestsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListCreditRequestsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateCreditRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *CreateCreditRequestResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateCreditRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateCreditRequestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteCreditRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteCreditRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteCreditRequestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetCreditRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GetCreditRequestResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCreditRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCreditRequestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CloseCreditRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *CloseCreditRequestResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r CloseCreditRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CloseCreditRequestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type LinkCreditRequestCreditNoteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *LinkCreditRequestCreditNoteResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r LinkCreditRequestCreditNoteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LinkCreditRequestCreditNoteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UnlinkCreditRequestCreditNoteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *UnlinkCreditRequestCreditNoteResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r UnlinkCreditRequestCreditNoteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnlinkCreditRequestCreditNoteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KeepCreditRequestFindingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KeepCreditRequestFindingsResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r KeepCreditRequestFindingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KeepCreditRequestFindingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type PayCreditRequestUnderProtestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PayCreditRequestUnderProtestResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r PayCreditRequestUnderProtestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PayCreditRequestUnderProtestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ReopenCreditRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ReopenCreditRequestResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ReopenCreditRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReopenCreditRequestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type MarkCreditRequestSentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *MarkCreditRequestSentResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r MarkCreditRequestSentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarkCreditRequestSentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type SendCreditRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *SendCreditRequestResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r SendCreditRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendCreditRequestResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -38272,6 +45374,29 @@ func (r MarkNotificationReadResponse) StatusCode() int {
 	return 0
 }
 
+type ListPriceIndexesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ListPriceIndexesResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPriceIndexesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPriceIndexesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetOrgProfileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -38817,6 +45942,166 @@ func (r GetPurchaseOrderPdfResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetPurchaseOrderPdfResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListReceiptsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]ListReceiptsItem
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListReceiptsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListReceiptsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateReceiptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *CreateReceiptResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateReceiptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateReceiptResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RequestReceiptUploadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *RequestReceiptUploadResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r RequestReceiptUploadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RequestReceiptUploadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetReceiptAcceptanceRecordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReceiptAcceptanceRecordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReceiptAcceptanceRecordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetReceiptAttachmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GetReceiptAttachmentResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReceiptAttachmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReceiptAttachmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RecordReceiptReturnResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *RecordReceiptReturnResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r RecordReceiptReturnResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RecordReceiptReturnResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ReverseReceiptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ReverseReceiptResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ReverseReceiptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReverseReceiptResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -40381,6 +47666,251 @@ func (c *ClientWithResponses) AddCloudProviderAsSupplierWithResponse(ctx context
 	return ParseAddCloudProviderAsSupplierResponse(rsp)
 }
 
+// GetContractSettingsWithResponse request returning *GetContractSettingsResponse
+func (c *ClientWithResponses) GetContractSettingsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetContractSettingsResponse, error) {
+	rsp, err := c.GetContractSettings(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractSettingsResponse(rsp)
+}
+
+// ListContractsWithResponse request returning *ListContractsResponse
+func (c *ClientWithResponses) ListContractsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContractsResponse, error) {
+	rsp, err := c.ListContracts(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractsResponse(rsp)
+}
+
+// CreateContractWithBodyWithResponse request with arbitrary body returning *CreateContractResponse
+func (c *ClientWithResponses) CreateContractWithBodyWithResponse(ctx context.Context, params *CreateContractParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractResponse, error) {
+	rsp, err := c.CreateContractWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateContractWithResponse(ctx context.Context, params *CreateContractParams, body CreateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContractResponse, error) {
+	rsp, err := c.CreateContract(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractResponse(rsp)
+}
+
+// GetContractWithResponse request returning *GetContractResponse
+func (c *ClientWithResponses) GetContractWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*GetContractResponse, error) {
+	rsp, err := c.GetContract(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractResponse(rsp)
+}
+
+// UpdateContractWithBodyWithResponse request with arbitrary body returning *UpdateContractResponse
+func (c *ClientWithResponses) UpdateContractWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContractResponse, error) {
+	rsp, err := c.UpdateContractWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContractResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateContractWithResponse(ctx context.Context, contractId string, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContractResponse, error) {
+	rsp, err := c.UpdateContract(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContractResponse(rsp)
+}
+
+// AcknowledgeContractWithBodyWithResponse request with arbitrary body returning *AcknowledgeContractResponse
+func (c *ClientWithResponses) AcknowledgeContractWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcknowledgeContractResponse, error) {
+	rsp, err := c.AcknowledgeContractWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcknowledgeContractResponse(rsp)
+}
+
+func (c *ClientWithResponses) AcknowledgeContractWithResponse(ctx context.Context, contractId string, body AcknowledgeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*AcknowledgeContractResponse, error) {
+	rsp, err := c.AcknowledgeContract(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcknowledgeContractResponse(rsp)
+}
+
+// GetContractActivityWithResponse request returning *GetContractActivityResponse
+func (c *ClientWithResponses) GetContractActivityWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*GetContractActivityResponse, error) {
+	rsp, err := c.GetContractActivity(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractActivityResponse(rsp)
+}
+
+// AskContractRecheckWithResponse request returning *AskContractRecheckResponse
+func (c *ClientWithResponses) AskContractRecheckWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*AskContractRecheckResponse, error) {
+	rsp, err := c.AskContractRecheck(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAskContractRecheckResponse(rsp)
+}
+
+// AddContractClauseWithBodyWithResponse request with arbitrary body returning *AddContractClauseResponse
+func (c *ClientWithResponses) AddContractClauseWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddContractClauseResponse, error) {
+	rsp, err := c.AddContractClauseWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddContractClauseResponse(rsp)
+}
+
+func (c *ClientWithResponses) AddContractClauseWithResponse(ctx context.Context, contractId string, body AddContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*AddContractClauseResponse, error) {
+	rsp, err := c.AddContractClause(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddContractClauseResponse(rsp)
+}
+
+// RemoveContractClauseWithBodyWithResponse request with arbitrary body returning *RemoveContractClauseResponse
+func (c *ClientWithResponses) RemoveContractClauseWithBodyWithResponse(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RemoveContractClauseResponse, error) {
+	rsp, err := c.RemoveContractClauseWithBody(ctx, contractId, index, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveContractClauseResponse(rsp)
+}
+
+func (c *ClientWithResponses) RemoveContractClauseWithResponse(ctx context.Context, contractId string, index float64, body RemoveContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveContractClauseResponse, error) {
+	rsp, err := c.RemoveContractClause(ctx, contractId, index, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveContractClauseResponse(rsp)
+}
+
+// EditContractClauseWithBodyWithResponse request with arbitrary body returning *EditContractClauseResponse
+func (c *ClientWithResponses) EditContractClauseWithBodyWithResponse(ctx context.Context, contractId string, index float64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditContractClauseResponse, error) {
+	rsp, err := c.EditContractClauseWithBody(ctx, contractId, index, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditContractClauseResponse(rsp)
+}
+
+func (c *ClientWithResponses) EditContractClauseWithResponse(ctx context.Context, contractId string, index float64, body EditContractClauseJSONRequestBody, reqEditors ...RequestEditorFn) (*EditContractClauseResponse, error) {
+	rsp, err := c.EditContractClause(ctx, contractId, index, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditContractClauseResponse(rsp)
+}
+
+// ListContractComplianceWithResponse request returning *ListContractComplianceResponse
+func (c *ClientWithResponses) ListContractComplianceWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*ListContractComplianceResponse, error) {
+	rsp, err := c.ListContractCompliance(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractComplianceResponse(rsp)
+}
+
+// DisputeContractWithBodyWithResponse request with arbitrary body returning *DisputeContractResponse
+func (c *ClientWithResponses) DisputeContractWithBodyWithResponse(ctx context.Context, contractId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DisputeContractResponse, error) {
+	rsp, err := c.DisputeContractWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDisputeContractResponse(rsp)
+}
+
+func (c *ClientWithResponses) DisputeContractWithResponse(ctx context.Context, contractId string, body DisputeContractJSONRequestBody, reqEditors ...RequestEditorFn) (*DisputeContractResponse, error) {
+	rsp, err := c.DisputeContract(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDisputeContractResponse(rsp)
+}
+
+// UnconfirmContractMilestoneWithResponse request returning *UnconfirmContractMilestoneResponse
+func (c *ClientWithResponses) UnconfirmContractMilestoneWithResponse(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*UnconfirmContractMilestoneResponse, error) {
+	rsp, err := c.UnconfirmContractMilestone(ctx, contractId, milestoneId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnconfirmContractMilestoneResponse(rsp)
+}
+
+// ConfirmContractMilestoneWithResponse request returning *ConfirmContractMilestoneResponse
+func (c *ClientWithResponses) ConfirmContractMilestoneWithResponse(ctx context.Context, contractId string, milestoneId string, reqEditors ...RequestEditorFn) (*ConfirmContractMilestoneResponse, error) {
+	rsp, err := c.ConfirmContractMilestone(ctx, contractId, milestoneId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmContractMilestoneResponse(rsp)
+}
+
+// RecheckContractInvoicesWithResponse request returning *RecheckContractInvoicesResponse
+func (c *ClientWithResponses) RecheckContractInvoicesWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*RecheckContractInvoicesResponse, error) {
+	rsp, err := c.RecheckContractInvoices(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecheckContractInvoicesResponse(rsp)
+}
+
+// RecheckContractInvoiceWithResponse request returning *RecheckContractInvoiceResponse
+func (c *ClientWithResponses) RecheckContractInvoiceWithResponse(ctx context.Context, contractId string, invoiceId string, reqEditors ...RequestEditorFn) (*RecheckContractInvoiceResponse, error) {
+	rsp, err := c.RecheckContractInvoice(ctx, contractId, invoiceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecheckContractInvoiceResponse(rsp)
+}
+
+// RereadContractClausesWithResponse request returning *RereadContractClausesResponse
+func (c *ClientWithResponses) RereadContractClausesWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*RereadContractClausesResponse, error) {
+	rsp, err := c.RereadContractClauses(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRereadContractClausesResponse(rsp)
+}
+
+// SendContractToSupplierWithResponse request returning *SendContractToSupplierResponse
+func (c *ClientWithResponses) SendContractToSupplierWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*SendContractToSupplierResponse, error) {
+	rsp, err := c.SendContractToSupplier(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendContractToSupplierResponse(rsp)
+}
+
+// TerminateContractWithResponse request returning *TerminateContractResponse
+func (c *ClientWithResponses) TerminateContractWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*TerminateContractResponse, error) {
+	rsp, err := c.TerminateContract(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTerminateContractResponse(rsp)
+}
+
+// ListContractVersionsWithResponse request returning *ListContractVersionsResponse
+func (c *ClientWithResponses) ListContractVersionsWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*ListContractVersionsResponse, error) {
+	rsp, err := c.ListContractVersions(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractVersionsResponse(rsp)
+}
+
 // ListCreditNotesWithResponse request returning *ListCreditNotesResponse
 func (c *ClientWithResponses) ListCreditNotesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCreditNotesResponse, error) {
 	rsp, err := c.ListCreditNotes(ctx, reqEditors...)
@@ -40391,16 +47921,16 @@ func (c *ClientWithResponses) ListCreditNotesWithResponse(ctx context.Context, r
 }
 
 // CreateCreditNoteWithBodyWithResponse request with arbitrary body returning *CreateCreditNoteResponse
-func (c *ClientWithResponses) CreateCreditNoteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error) {
-	rsp, err := c.CreateCreditNoteWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateCreditNoteWithBodyWithResponse(ctx context.Context, params *CreateCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error) {
+	rsp, err := c.CreateCreditNoteWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateCreditNoteResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreateCreditNoteWithResponse(ctx context.Context, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error) {
-	rsp, err := c.CreateCreditNote(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateCreditNoteWithResponse(ctx context.Context, params *CreateCreditNoteParams, body CreateCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCreditNoteResponse, error) {
+	rsp, err := c.CreateCreditNote(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -40484,6 +48014,162 @@ func (c *ClientWithResponses) VoidCreditNoteWithResponse(ctx context.Context, cr
 		return nil, err
 	}
 	return ParseVoidCreditNoteResponse(rsp)
+}
+
+// ListCreditRequestsWithResponse request returning *ListCreditRequestsResponse
+func (c *ClientWithResponses) ListCreditRequestsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCreditRequestsResponse, error) {
+	rsp, err := c.ListCreditRequests(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCreditRequestsResponse(rsp)
+}
+
+// CreateCreditRequestWithBodyWithResponse request with arbitrary body returning *CreateCreditRequestResponse
+func (c *ClientWithResponses) CreateCreditRequestWithBodyWithResponse(ctx context.Context, params *CreateCreditRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCreditRequestResponse, error) {
+	rsp, err := c.CreateCreditRequestWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCreditRequestResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateCreditRequestWithResponse(ctx context.Context, params *CreateCreditRequestParams, body CreateCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCreditRequestResponse, error) {
+	rsp, err := c.CreateCreditRequest(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCreditRequestResponse(rsp)
+}
+
+// DeleteCreditRequestWithResponse request returning *DeleteCreditRequestResponse
+func (c *ClientWithResponses) DeleteCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*DeleteCreditRequestResponse, error) {
+	rsp, err := c.DeleteCreditRequest(ctx, creditRequestId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCreditRequestResponse(rsp)
+}
+
+// GetCreditRequestWithResponse request returning *GetCreditRequestResponse
+func (c *ClientWithResponses) GetCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*GetCreditRequestResponse, error) {
+	rsp, err := c.GetCreditRequest(ctx, creditRequestId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCreditRequestResponse(rsp)
+}
+
+// CloseCreditRequestWithBodyWithResponse request with arbitrary body returning *CloseCreditRequestResponse
+func (c *ClientWithResponses) CloseCreditRequestWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CloseCreditRequestResponse, error) {
+	rsp, err := c.CloseCreditRequestWithBody(ctx, creditRequestId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCloseCreditRequestResponse(rsp)
+}
+
+func (c *ClientWithResponses) CloseCreditRequestWithResponse(ctx context.Context, creditRequestId string, body CloseCreditRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*CloseCreditRequestResponse, error) {
+	rsp, err := c.CloseCreditRequest(ctx, creditRequestId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCloseCreditRequestResponse(rsp)
+}
+
+// LinkCreditRequestCreditNoteWithBodyWithResponse request with arbitrary body returning *LinkCreditRequestCreditNoteResponse
+func (c *ClientWithResponses) LinkCreditRequestCreditNoteWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkCreditRequestCreditNoteResponse, error) {
+	rsp, err := c.LinkCreditRequestCreditNoteWithBody(ctx, creditRequestId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLinkCreditRequestCreditNoteResponse(rsp)
+}
+
+func (c *ClientWithResponses) LinkCreditRequestCreditNoteWithResponse(ctx context.Context, creditRequestId string, body LinkCreditRequestCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCreditRequestCreditNoteResponse, error) {
+	rsp, err := c.LinkCreditRequestCreditNote(ctx, creditRequestId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLinkCreditRequestCreditNoteResponse(rsp)
+}
+
+// UnlinkCreditRequestCreditNoteWithResponse request returning *UnlinkCreditRequestCreditNoteResponse
+func (c *ClientWithResponses) UnlinkCreditRequestCreditNoteWithResponse(ctx context.Context, creditRequestId string, creditNoteId string, reqEditors ...RequestEditorFn) (*UnlinkCreditRequestCreditNoteResponse, error) {
+	rsp, err := c.UnlinkCreditRequestCreditNote(ctx, creditRequestId, creditNoteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnlinkCreditRequestCreditNoteResponse(rsp)
+}
+
+// KeepCreditRequestFindingsWithBodyWithResponse request with arbitrary body returning *KeepCreditRequestFindingsResponse
+func (c *ClientWithResponses) KeepCreditRequestFindingsWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KeepCreditRequestFindingsResponse, error) {
+	rsp, err := c.KeepCreditRequestFindingsWithBody(ctx, creditRequestId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKeepCreditRequestFindingsResponse(rsp)
+}
+
+func (c *ClientWithResponses) KeepCreditRequestFindingsWithResponse(ctx context.Context, creditRequestId string, body KeepCreditRequestFindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*KeepCreditRequestFindingsResponse, error) {
+	rsp, err := c.KeepCreditRequestFindings(ctx, creditRequestId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKeepCreditRequestFindingsResponse(rsp)
+}
+
+// PayCreditRequestUnderProtestWithBodyWithResponse request with arbitrary body returning *PayCreditRequestUnderProtestResponse
+func (c *ClientWithResponses) PayCreditRequestUnderProtestWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PayCreditRequestUnderProtestResponse, error) {
+	rsp, err := c.PayCreditRequestUnderProtestWithBody(ctx, creditRequestId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePayCreditRequestUnderProtestResponse(rsp)
+}
+
+func (c *ClientWithResponses) PayCreditRequestUnderProtestWithResponse(ctx context.Context, creditRequestId string, body PayCreditRequestUnderProtestJSONRequestBody, reqEditors ...RequestEditorFn) (*PayCreditRequestUnderProtestResponse, error) {
+	rsp, err := c.PayCreditRequestUnderProtest(ctx, creditRequestId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePayCreditRequestUnderProtestResponse(rsp)
+}
+
+// ReopenCreditRequestWithResponse request returning *ReopenCreditRequestResponse
+func (c *ClientWithResponses) ReopenCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*ReopenCreditRequestResponse, error) {
+	rsp, err := c.ReopenCreditRequest(ctx, creditRequestId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReopenCreditRequestResponse(rsp)
+}
+
+// MarkCreditRequestSentWithBodyWithResponse request with arbitrary body returning *MarkCreditRequestSentResponse
+func (c *ClientWithResponses) MarkCreditRequestSentWithBodyWithResponse(ctx context.Context, creditRequestId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkCreditRequestSentResponse, error) {
+	rsp, err := c.MarkCreditRequestSentWithBody(ctx, creditRequestId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkCreditRequestSentResponse(rsp)
+}
+
+func (c *ClientWithResponses) MarkCreditRequestSentWithResponse(ctx context.Context, creditRequestId string, body MarkCreditRequestSentJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkCreditRequestSentResponse, error) {
+	rsp, err := c.MarkCreditRequestSent(ctx, creditRequestId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkCreditRequestSentResponse(rsp)
+}
+
+// SendCreditRequestWithResponse request returning *SendCreditRequestResponse
+func (c *ClientWithResponses) SendCreditRequestWithResponse(ctx context.Context, creditRequestId string, reqEditors ...RequestEditorFn) (*SendCreditRequestResponse, error) {
+	rsp, err := c.SendCreditRequest(ctx, creditRequestId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendCreditRequestResponse(rsp)
 }
 
 // ListEmployeesWithResponse request returning *ListEmployeesResponse
@@ -40680,16 +48366,16 @@ func (c *ClientWithResponses) ListInvoicesWithResponse(ctx context.Context, para
 }
 
 // CreateInvoiceWithBodyWithResponse request with arbitrary body returning *CreateInvoiceResponse
-func (c *ClientWithResponses) CreateInvoiceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error) {
-	rsp, err := c.CreateInvoiceWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateInvoiceWithBodyWithResponse(ctx context.Context, params *CreateInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error) {
+	rsp, err := c.CreateInvoiceWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateInvoiceResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreateInvoiceWithResponse(ctx context.Context, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error) {
-	rsp, err := c.CreateInvoice(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateInvoiceWithResponse(ctx context.Context, params *CreateInvoiceParams, body CreateInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvoiceResponse, error) {
+	rsp, err := c.CreateInvoice(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -40880,16 +48566,16 @@ func (c *ClientWithResponses) DeleteInvoiceCommentWithResponse(ctx context.Conte
 }
 
 // ApplyCreditsWithBodyWithResponse request with arbitrary body returning *ApplyCreditsResponse
-func (c *ClientWithResponses) ApplyCreditsWithBodyWithResponse(ctx context.Context, invoiceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error) {
-	rsp, err := c.ApplyCreditsWithBody(ctx, invoiceId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApplyCreditsWithBodyWithResponse(ctx context.Context, invoiceId string, params *ApplyCreditsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error) {
+	rsp, err := c.ApplyCreditsWithBody(ctx, invoiceId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApplyCreditsResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApplyCreditsWithResponse(ctx context.Context, invoiceId string, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error) {
-	rsp, err := c.ApplyCredits(ctx, invoiceId, body, reqEditors...)
+func (c *ClientWithResponses) ApplyCreditsWithResponse(ctx context.Context, invoiceId string, params *ApplyCreditsParams, body ApplyCreditsJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCreditsResponse, error) {
+	rsp, err := c.ApplyCredits(ctx, invoiceId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -41196,6 +48882,15 @@ func (c *ClientWithResponses) MarkNotificationReadWithResponse(ctx context.Conte
 	return ParseMarkNotificationReadResponse(rsp)
 }
 
+// ListPriceIndexesWithResponse request returning *ListPriceIndexesResponse
+func (c *ClientWithResponses) ListPriceIndexesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPriceIndexesResponse, error) {
+	rsp, err := c.ListPriceIndexes(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPriceIndexesResponse(rsp)
+}
+
 // GetOrgProfileWithResponse request returning *GetOrgProfileResponse
 func (c *ClientWithResponses) GetOrgProfileWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrgProfileResponse, error) {
 	rsp, err := c.GetOrgProfile(ctx, reqEditors...)
@@ -41232,16 +48927,16 @@ func (c *ClientWithResponses) ListPurchaseOrdersWithResponse(ctx context.Context
 }
 
 // CreatePurchaseOrderWithBodyWithResponse request with arbitrary body returning *CreatePurchaseOrderResponse
-func (c *ClientWithResponses) CreatePurchaseOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error) {
-	rsp, err := c.CreatePurchaseOrderWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreatePurchaseOrderWithBodyWithResponse(ctx context.Context, params *CreatePurchaseOrderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error) {
+	rsp, err := c.CreatePurchaseOrderWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreatePurchaseOrderResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreatePurchaseOrderWithResponse(ctx context.Context, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error) {
-	rsp, err := c.CreatePurchaseOrder(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreatePurchaseOrderWithResponse(ctx context.Context, params *CreatePurchaseOrderParams, body CreatePurchaseOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePurchaseOrderResponse, error) {
+	rsp, err := c.CreatePurchaseOrder(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -41482,6 +49177,101 @@ func (c *ClientWithResponses) GetPurchaseOrderPdfWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseGetPurchaseOrderPdfResponse(rsp)
+}
+
+// ListReceiptsWithResponse request returning *ListReceiptsResponse
+func (c *ClientWithResponses) ListReceiptsWithResponse(ctx context.Context, poId string, params *ListReceiptsParams, reqEditors ...RequestEditorFn) (*ListReceiptsResponse, error) {
+	rsp, err := c.ListReceipts(ctx, poId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListReceiptsResponse(rsp)
+}
+
+// CreateReceiptWithBodyWithResponse request with arbitrary body returning *CreateReceiptResponse
+func (c *ClientWithResponses) CreateReceiptWithBodyWithResponse(ctx context.Context, poId string, params *CreateReceiptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateReceiptResponse, error) {
+	rsp, err := c.CreateReceiptWithBody(ctx, poId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateReceiptResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateReceiptWithResponse(ctx context.Context, poId string, params *CreateReceiptParams, body CreateReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateReceiptResponse, error) {
+	rsp, err := c.CreateReceipt(ctx, poId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateReceiptResponse(rsp)
+}
+
+// RequestReceiptUploadWithBodyWithResponse request with arbitrary body returning *RequestReceiptUploadResponse
+func (c *ClientWithResponses) RequestReceiptUploadWithBodyWithResponse(ctx context.Context, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReceiptUploadResponse, error) {
+	rsp, err := c.RequestReceiptUploadWithBody(ctx, poId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestReceiptUploadResponse(rsp)
+}
+
+func (c *ClientWithResponses) RequestReceiptUploadWithResponse(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReceiptUploadResponse, error) {
+	rsp, err := c.RequestReceiptUpload(ctx, poId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestReceiptUploadResponse(rsp)
+}
+
+// GetReceiptAcceptanceRecordWithResponse request returning *GetReceiptAcceptanceRecordResponse
+func (c *ClientWithResponses) GetReceiptAcceptanceRecordWithResponse(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams, reqEditors ...RequestEditorFn) (*GetReceiptAcceptanceRecordResponse, error) {
+	rsp, err := c.GetReceiptAcceptanceRecord(ctx, poId, receiptId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReceiptAcceptanceRecordResponse(rsp)
+}
+
+// GetReceiptAttachmentWithResponse request returning *GetReceiptAttachmentResponse
+func (c *ClientWithResponses) GetReceiptAttachmentWithResponse(ctx context.Context, poId string, receiptId string, params *GetReceiptAttachmentParams, reqEditors ...RequestEditorFn) (*GetReceiptAttachmentResponse, error) {
+	rsp, err := c.GetReceiptAttachment(ctx, poId, receiptId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReceiptAttachmentResponse(rsp)
+}
+
+// RecordReceiptReturnWithBodyWithResponse request with arbitrary body returning *RecordReceiptReturnResponse
+func (c *ClientWithResponses) RecordReceiptReturnWithBodyWithResponse(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordReceiptReturnResponse, error) {
+	rsp, err := c.RecordReceiptReturnWithBody(ctx, poId, receiptId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecordReceiptReturnResponse(rsp)
+}
+
+func (c *ClientWithResponses) RecordReceiptReturnWithResponse(ctx context.Context, poId string, receiptId string, body RecordReceiptReturnJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordReceiptReturnResponse, error) {
+	rsp, err := c.RecordReceiptReturn(ctx, poId, receiptId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecordReceiptReturnResponse(rsp)
+}
+
+// ReverseReceiptWithBodyWithResponse request with arbitrary body returning *ReverseReceiptResponse
+func (c *ClientWithResponses) ReverseReceiptWithBodyWithResponse(ctx context.Context, poId string, receiptId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReverseReceiptResponse, error) {
+	rsp, err := c.ReverseReceiptWithBody(ctx, poId, receiptId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReverseReceiptResponse(rsp)
+}
+
+func (c *ClientWithResponses) ReverseReceiptWithResponse(ctx context.Context, poId string, receiptId string, body ReverseReceiptJSONRequestBody, reqEditors ...RequestEditorFn) (*ReverseReceiptResponse, error) {
+	rsp, err := c.ReverseReceipt(ctx, poId, receiptId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReverseReceiptResponse(rsp)
 }
 
 // RejectPurchaseOrderWithResponse request returning *RejectPurchaseOrderResponse
@@ -41756,16 +49546,16 @@ func (c *ClientWithResponses) ListSourcingEventsWithResponse(ctx context.Context
 }
 
 // CreateSourcingEventWithBodyWithResponse request with arbitrary body returning *CreateSourcingEventResponse
-func (c *ClientWithResponses) CreateSourcingEventWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error) {
-	rsp, err := c.CreateSourcingEventWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateSourcingEventWithBodyWithResponse(ctx context.Context, params *CreateSourcingEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error) {
+	rsp, err := c.CreateSourcingEventWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateSourcingEventResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreateSourcingEventWithResponse(ctx context.Context, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error) {
-	rsp, err := c.CreateSourcingEvent(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateSourcingEventWithResponse(ctx context.Context, params *CreateSourcingEventParams, body CreateSourcingEventJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSourcingEventResponse, error) {
+	rsp, err := c.CreateSourcingEvent(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -43626,6 +51416,699 @@ func ParseAddCloudProviderAsSupplierResponse(rsp *http.Response) (*AddCloudProvi
 	return response, nil
 }
 
+// ParseGetContractSettingsResponse parses an HTTP response from a GetContractSettingsWithResponse call
+func ParseGetContractSettingsResponse(rsp *http.Response) (*GetContractSettingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractSettingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractSettingsView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractsResponse parses an HTTP response from a ListContractsWithResponse call
+func ParseListContractsResponse(rsp *http.Response) (*ListContractsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ListContractsItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateContractResponse parses an HTTP response from a CreateContractWithResponse call
+func ParseCreateContractResponse(rsp *http.Response) (*CreateContractResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateContractResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContractResponse parses an HTTP response from a GetContractWithResponse call
+func ParseGetContractResponse(rsp *http.Response) (*GetContractResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetContractResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateContractResponse parses an HTTP response from a UpdateContractWithResponse call
+func ParseUpdateContractResponse(rsp *http.Response) (*UpdateContractResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateContractResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcknowledgeContractResponse parses an HTTP response from a AcknowledgeContractWithResponse call
+func ParseAcknowledgeContractResponse(rsp *http.Response) (*AcknowledgeContractResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcknowledgeContractResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractSupplierView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContractActivityResponse parses an HTTP response from a GetContractActivityWithResponse call
+func ParseGetContractActivityResponse(rsp *http.Response) (*GetContractActivityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractActivityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractActivity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAskContractRecheckResponse parses an HTTP response from a AskContractRecheckWithResponse call
+func ParseAskContractRecheckResponse(rsp *http.Response) (*AskContractRecheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AskContractRecheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AskContractRecheckResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddContractClauseResponse parses an HTTP response from a AddContractClauseWithResponse call
+func ParseAddContractClauseResponse(rsp *http.Response) (*AddContractClauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddContractClauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveContractClauseResponse parses an HTTP response from a RemoveContractClauseWithResponse call
+func ParseRemoveContractClauseResponse(rsp *http.Response) (*RemoveContractClauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveContractClauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEditContractClauseResponse parses an HTTP response from a EditContractClauseWithResponse call
+func ParseEditContractClauseResponse(rsp *http.Response) (*EditContractClauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EditContractClauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractComplianceResponse parses an HTTP response from a ListContractComplianceWithResponse call
+func ParseListContractComplianceResponse(rsp *http.Response) (*ListContractComplianceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractComplianceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ContractComplianceCheck
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDisputeContractResponse parses an HTTP response from a DisputeContractWithResponse call
+func ParseDisputeContractResponse(rsp *http.Response) (*DisputeContractResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DisputeContractResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractSupplierView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnconfirmContractMilestoneResponse parses an HTTP response from a UnconfirmContractMilestoneWithResponse call
+func ParseUnconfirmContractMilestoneResponse(rsp *http.Response) (*UnconfirmContractMilestoneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnconfirmContractMilestoneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConfirmContractMilestoneResponse parses an HTTP response from a ConfirmContractMilestoneWithResponse call
+func ParseConfirmContractMilestoneResponse(rsp *http.Response) (*ConfirmContractMilestoneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConfirmContractMilestoneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRecheckContractInvoicesResponse parses an HTTP response from a RecheckContractInvoicesWithResponse call
+func ParseRecheckContractInvoicesResponse(rsp *http.Response) (*RecheckContractInvoicesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RecheckContractInvoicesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RecheckContractInvoicesResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRecheckContractInvoiceResponse parses an HTTP response from a RecheckContractInvoiceWithResponse call
+func ParseRecheckContractInvoiceResponse(rsp *http.Response) (*RecheckContractInvoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RecheckContractInvoiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractComplianceCheck
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRereadContractClausesResponse parses an HTTP response from a RereadContractClausesWithResponse call
+func ParseRereadContractClausesResponse(rsp *http.Response) (*RereadContractClausesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RereadContractClausesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendContractToSupplierResponse parses an HTTP response from a SendContractToSupplierWithResponse call
+func ParseSendContractToSupplierResponse(rsp *http.Response) (*SendContractToSupplierResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendContractToSupplierResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTerminateContractResponse parses an HTTP response from a TerminateContractWithResponse call
+func ParseTerminateContractResponse(rsp *http.Response) (*TerminateContractResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TerminateContractResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractVersionsResponse parses an HTTP response from a ListContractVersionsWithResponse call
+func ParseListContractVersionsResponse(rsp *http.Response) (*ListContractVersionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractVersionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ContractVersion
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListCreditNotesResponse parses an HTTP response from a ListCreditNotesWithResponse call
 func ParseListCreditNotesResponse(rsp *http.Response) (*ListCreditNotesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -43903,6 +52386,395 @@ func ParseVoidCreditNoteResponse(rsp *http.Response) (*VoidCreditNoteResponse, e
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListCreditRequestsResponse parses an HTTP response from a ListCreditRequestsWithResponse call
+func ParseListCreditRequestsResponse(rsp *http.Response) (*ListCreditRequestsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListCreditRequestsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListCreditRequestsResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateCreditRequestResponse parses an HTTP response from a CreateCreditRequestWithResponse call
+func ParseCreateCreditRequestResponse(rsp *http.Response) (*CreateCreditRequestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateCreditRequestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CreateCreditRequestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteCreditRequestResponse parses an HTTP response from a DeleteCreditRequestWithResponse call
+func ParseDeleteCreditRequestResponse(rsp *http.Response) (*DeleteCreditRequestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteCreditRequestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCreditRequestResponse parses an HTTP response from a GetCreditRequestWithResponse call
+func ParseGetCreditRequestResponse(rsp *http.Response) (*GetCreditRequestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCreditRequestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetCreditRequestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCloseCreditRequestResponse parses an HTTP response from a CloseCreditRequestWithResponse call
+func ParseCloseCreditRequestResponse(rsp *http.Response) (*CloseCreditRequestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CloseCreditRequestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CloseCreditRequestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseLinkCreditRequestCreditNoteResponse parses an HTTP response from a LinkCreditRequestCreditNoteWithResponse call
+func ParseLinkCreditRequestCreditNoteResponse(rsp *http.Response) (*LinkCreditRequestCreditNoteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LinkCreditRequestCreditNoteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest LinkCreditRequestCreditNoteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnlinkCreditRequestCreditNoteResponse parses an HTTP response from a UnlinkCreditRequestCreditNoteWithResponse call
+func ParseUnlinkCreditRequestCreditNoteResponse(rsp *http.Response) (*UnlinkCreditRequestCreditNoteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnlinkCreditRequestCreditNoteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnlinkCreditRequestCreditNoteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKeepCreditRequestFindingsResponse parses an HTTP response from a KeepCreditRequestFindingsWithResponse call
+func ParseKeepCreditRequestFindingsResponse(rsp *http.Response) (*KeepCreditRequestFindingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KeepCreditRequestFindingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KeepCreditRequestFindingsResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePayCreditRequestUnderProtestResponse parses an HTTP response from a PayCreditRequestUnderProtestWithResponse call
+func ParsePayCreditRequestUnderProtestResponse(rsp *http.Response) (*PayCreditRequestUnderProtestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PayCreditRequestUnderProtestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PayCreditRequestUnderProtestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReopenCreditRequestResponse parses an HTTP response from a ReopenCreditRequestWithResponse call
+func ParseReopenCreditRequestResponse(rsp *http.Response) (*ReopenCreditRequestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReopenCreditRequestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ReopenCreditRequestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarkCreditRequestSentResponse parses an HTTP response from a MarkCreditRequestSentWithResponse call
+func ParseMarkCreditRequestSentResponse(rsp *http.Response) (*MarkCreditRequestSentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarkCreditRequestSentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest MarkCreditRequestSentResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendCreditRequestResponse parses an HTTP response from a SendCreditRequestWithResponse call
+func ParseSendCreditRequestResponse(rsp *http.Response) (*SendCreditRequestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendCreditRequestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SendCreditRequestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ApiError
@@ -45934,6 +54806,39 @@ func ParseMarkNotificationReadResponse(rsp *http.Response) (*MarkNotificationRea
 	return response, nil
 }
 
+// ParseListPriceIndexesResponse parses an HTTP response from a ListPriceIndexesWithResponse call
+func ParseListPriceIndexesResponse(rsp *http.Response) (*ListPriceIndexesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPriceIndexesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListPriceIndexesResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetOrgProfileResponse parses an HTTP response from a GetOrgProfileWithResponse call
 func ParseGetOrgProfileResponse(rsp *http.Response) (*GetOrgProfileResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -46707,6 +55612,230 @@ func ParseGetPurchaseOrderPdfResponse(rsp *http.Response) (*GetPurchaseOrderPdfR
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListReceiptsResponse parses an HTTP response from a ListReceiptsWithResponse call
+func ParseListReceiptsResponse(rsp *http.Response) (*ListReceiptsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListReceiptsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ListReceiptsItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateReceiptResponse parses an HTTP response from a CreateReceiptWithResponse call
+func ParseCreateReceiptResponse(rsp *http.Response) (*CreateReceiptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateReceiptResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CreateReceiptResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRequestReceiptUploadResponse parses an HTTP response from a RequestReceiptUploadWithResponse call
+func ParseRequestReceiptUploadResponse(rsp *http.Response) (*RequestReceiptUploadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RequestReceiptUploadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RequestReceiptUploadResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReceiptAcceptanceRecordResponse parses an HTTP response from a GetReceiptAcceptanceRecordWithResponse call
+func ParseGetReceiptAcceptanceRecordResponse(rsp *http.Response) (*GetReceiptAcceptanceRecordResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReceiptAcceptanceRecordResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReceiptAttachmentResponse parses an HTTP response from a GetReceiptAttachmentWithResponse call
+func ParseGetReceiptAttachmentResponse(rsp *http.Response) (*GetReceiptAttachmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReceiptAttachmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetReceiptAttachmentResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRecordReceiptReturnResponse parses an HTTP response from a RecordReceiptReturnWithResponse call
+func ParseRecordReceiptReturnResponse(rsp *http.Response) (*RecordReceiptReturnResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RecordReceiptReturnResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RecordReceiptReturnResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReverseReceiptResponse parses an HTTP response from a ReverseReceiptWithResponse call
+func ParseReverseReceiptResponse(rsp *http.Response) (*ReverseReceiptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReverseReceiptResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ReverseReceiptResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ApiError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

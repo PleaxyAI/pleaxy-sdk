@@ -12,6 +12,8 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     offset: Union[Unset, str] = UNSET,
+    verified: Union[Unset, str] = UNSET,
+    country: Union[Unset, str] = UNSET,
     segment: Union[Unset, str] = UNSET,
     category: Union[Unset, str] = UNSET,
     q: Union[Unset, str] = UNSET,
@@ -19,6 +21,10 @@ def _get_kwargs(
     params: Dict[str, Any] = {}
 
     params["offset"] = offset
+
+    params["verified"] = verified
+
+    params["country"] = country
 
     params["segment"] = segment
 
@@ -65,21 +71,27 @@ def sync_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     offset: Union[Unset, str] = UNSET,
+    verified: Union[Unset, str] = UNSET,
+    country: Union[Unset, str] = UNSET,
     segment: Union[Unset, str] = UNSET,
     category: Union[Unset, str] = UNSET,
     q: Union[Unset, str] = UNSET,
 ) -> Response[SupplierDirectoryPage]:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
-    UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`,
-    part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what
-    it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown
-    first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that
-    match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every
-    match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
+    UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
+    of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed
+    regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions
+    with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it
+    sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and
+    `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come
+    first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match.
+    Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
         offset (Union[Unset, str]):
+        verified (Union[Unset, str]):
+        country (Union[Unset, str]):
         segment (Union[Unset, str]):
         category (Union[Unset, str]):
         q (Union[Unset, str]):
@@ -94,6 +106,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         offset=offset,
+        verified=verified,
+        country=country,
         segment=segment,
         category=category,
         q=q,
@@ -110,21 +124,27 @@ def sync(
     *,
     client: Union[AuthenticatedClient, Client],
     offset: Union[Unset, str] = UNSET,
+    verified: Union[Unset, str] = UNSET,
+    country: Union[Unset, str] = UNSET,
     segment: Union[Unset, str] = UNSET,
     category: Union[Unset, str] = UNSET,
     q: Union[Unset, str] = UNSET,
 ) -> Optional[SupplierDirectoryPage]:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
-    UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`,
-    part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what
-    it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown
-    first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that
-    match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every
-    match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
+    UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
+    of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed
+    regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions
+    with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it
+    sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and
+    `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come
+    first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match.
+    Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
         offset (Union[Unset, str]):
+        verified (Union[Unset, str]):
+        country (Union[Unset, str]):
         segment (Union[Unset, str]):
         category (Union[Unset, str]):
         q (Union[Unset, str]):
@@ -140,6 +160,8 @@ def sync(
     return sync_detailed(
         client=client,
         offset=offset,
+        verified=verified,
+        country=country,
         segment=segment,
         category=category,
         q=q,
@@ -150,21 +172,27 @@ async def asyncio_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     offset: Union[Unset, str] = UNSET,
+    verified: Union[Unset, str] = UNSET,
+    country: Union[Unset, str] = UNSET,
     segment: Union[Unset, str] = UNSET,
     category: Union[Unset, str] = UNSET,
     q: Union[Unset, str] = UNSET,
 ) -> Response[SupplierDirectoryPage]:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
-    UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`,
-    part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what
-    it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown
-    first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that
-    match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every
-    match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
+    UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
+    of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed
+    regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions
+    with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it
+    sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and
+    `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come
+    first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match.
+    Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
         offset (Union[Unset, str]):
+        verified (Union[Unset, str]):
+        country (Union[Unset, str]):
         segment (Union[Unset, str]):
         category (Union[Unset, str]):
         q (Union[Unset, str]):
@@ -179,6 +207,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         offset=offset,
+        verified=verified,
+        country=country,
         segment=segment,
         category=category,
         q=q,
@@ -193,21 +223,27 @@ async def asyncio(
     *,
     client: Union[AuthenticatedClient, Client],
     offset: Union[Unset, str] = UNSET,
+    verified: Union[Unset, str] = UNSET,
+    country: Union[Unset, str] = UNSET,
     segment: Union[Unset, str] = UNSET,
     category: Union[Unset, str] = UNSET,
     q: Union[Unset, str] = UNSET,
 ) -> Optional[SupplierDirectoryPage]:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
-    UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`,
-    part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what
-    it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown
-    first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that
-    match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every
-    match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
+    UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
+    of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed
+    regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions
+    with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it
+    sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and
+    `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come
+    first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match.
+    Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
         offset (Union[Unset, str]):
+        verified (Union[Unset, str]):
+        country (Union[Unset, str]):
         segment (Union[Unset, str]):
         category (Union[Unset, str]):
         q (Union[Unset, str]):
@@ -224,6 +260,8 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             offset=offset,
+            verified=verified,
+            country=country,
             segment=segment,
             category=category,
             q=q,

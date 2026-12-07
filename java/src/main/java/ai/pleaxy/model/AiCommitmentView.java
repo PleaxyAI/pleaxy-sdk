@@ -63,9 +63,9 @@ public class AiCommitmentView {
     
     PREPAID_CREDIT(String.valueOf("prepaid_credit")),
     
-    CAPACITY(String.valueOf("capacity")),
+    SPEND(String.valueOf("spend")),
     
-    SPEND(String.valueOf("spend"));
+    CAPACITY(String.valueOf("capacity"));
 
     private String value;
 

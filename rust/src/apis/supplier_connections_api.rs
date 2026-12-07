@@ -48,6 +48,8 @@ pub enum SetSupplierCurrenciesError {
 pub async fn browse_supplier_directory(
     configuration: &configuration::Configuration,
     offset: Option<&str>,
+    verified: Option<&str>,
+    country: Option<&str>,
     segment: Option<&str>,
     category: Option<&str>,
     q: Option<&str>,
@@ -66,6 +68,14 @@ pub async fn browse_supplier_directory(
     if let Some(ref local_var_str) = offset {
         local_var_req_builder =
             local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = verified {
+        local_var_req_builder =
+            local_var_req_builder.query(&[("verified", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = country {
+        local_var_req_builder =
+            local_var_req_builder.query(&[("country", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = segment {
         local_var_req_builder =

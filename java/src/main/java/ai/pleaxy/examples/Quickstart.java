@@ -32,7 +32,7 @@ public final class Quickstart {
               .nteAmount(0.0)
               .paymentTerms("Net 30")
               .validFrom("2026-01-01")
-              .validUntil("2026-12-31"))));
+              .validUntil("2026-12-31"))), null);
       System.out.println(po.getId() + " " + po.getStatus());
     } catch (ApiException e) {
       System.err.println(e.getCode() + " " + client.error(e).map(err -> err.getCode() + ": " + err.getMessage()).orElse(e.getMessage()));

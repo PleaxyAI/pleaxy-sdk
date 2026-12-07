@@ -18,14 +18,17 @@ from ...models.create_invoice_result_supplier_invoice import (
     CreateInvoiceResultSupplierInvoice,
 )
 from ...models.create_manual_invoice_input import CreateManualInvoiceInput
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: CreateManualInvoiceInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Dict[str, Any]:
     headers: Dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     _kwargs: Dict[str, Any] = {
         "method": "post",
@@ -130,6 +133,7 @@ def sync_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateManualInvoiceInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[
     Union[
         "CreateInvoiceResultBuyerCreditNote",
@@ -149,6 +153,7 @@ def sync_detailed(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -161,6 +166,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -174,6 +180,7 @@ def sync(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateManualInvoiceInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[
     Union[
         "CreateInvoiceResultBuyerCreditNote",
@@ -193,6 +200,7 @@ def sync(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -206,6 +214,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -213,6 +222,7 @@ async def asyncio_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateManualInvoiceInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[
     Union[
         "CreateInvoiceResultBuyerCreditNote",
@@ -232,6 +242,7 @@ async def asyncio_detailed(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -244,6 +255,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -255,6 +267,7 @@ async def asyncio(
     *,
     client: Union[AuthenticatedClient, Client],
     body: CreateManualInvoiceInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[
     Union[
         "CreateInvoiceResultBuyerCreditNote",
@@ -274,6 +287,7 @@ async def asyncio(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
+        idempotency_key (Union[Unset, str]):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -288,5 +302,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            idempotency_key=idempotency_key,
         )
     ).parsed

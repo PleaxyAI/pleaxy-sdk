@@ -19,15 +19,15 @@ class BuyerSourcingEventSummaryAward:
         supplier_name (Union[Unset, str]):
         currency (Union[Unset, str]):
         order (Union[Unset, BuyerSourcingEventSummaryAwardOrder]):
-        total (Union[Unset, float]):
         po_id (Union[Unset, str]):
+        total (Union[Unset, float]):
     """
 
     supplier_name: Union[Unset, str] = UNSET
     currency: Union[Unset, str] = UNSET
     order: Union[Unset, BuyerSourcingEventSummaryAwardOrder] = UNSET
-    total: Union[Unset, float] = UNSET
     po_id: Union[Unset, str] = UNSET
+    total: Union[Unset, float] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -39,9 +39,9 @@ class BuyerSourcingEventSummaryAward:
         if not isinstance(self.order, Unset):
             order = self.order
 
-        total = self.total
-
         po_id = self.po_id
+
+        total = self.total
 
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,10 +52,10 @@ class BuyerSourcingEventSummaryAward:
             field_dict["currency"] = currency
         if order is not UNSET:
             field_dict["order"] = order
-        if total is not UNSET:
-            field_dict["total"] = total
         if po_id is not UNSET:
             field_dict["poId"] = po_id
+        if total is not UNSET:
+            field_dict["total"] = total
 
         return field_dict
 
@@ -73,16 +73,16 @@ class BuyerSourcingEventSummaryAward:
         else:
             order = check_buyer_sourcing_event_summary_award_order(_order)
 
-        total = d.pop("total", UNSET)
-
         po_id = d.pop("poId", UNSET)
+
+        total = d.pop("total", UNSET)
 
         buyer_sourcing_event_summary_award = cls(
             supplier_name=supplier_name,
             currency=currency,
             order=order,
-            total=total,
             po_id=po_id,
+            total=total,
         )
 
         buyer_sourcing_event_summary_award.additional_properties = d

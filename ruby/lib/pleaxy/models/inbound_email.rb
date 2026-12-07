@@ -47,6 +47,8 @@ module Pleaxy
 
     attr_accessor :attachments
 
+    attr_accessor :receipt_files
+
     attr_accessor :draft
 
     attr_accessor :result
@@ -94,6 +96,7 @@ module Pleaxy
         :'summary' => :'summary',
         :'text' => :'text',
         :'attachments' => :'attachments',
+        :'receipt_files' => :'receiptFiles',
         :'draft' => :'draft',
         :'result' => :'result',
         :'decision' => :'decision'
@@ -123,7 +126,8 @@ module Pleaxy
         :'reason_params' => :'Hash<String, Object>',
         :'summary' => :'String',
         :'text' => :'String',
-        :'attachments' => :'Array<InboundEmailAttachmentsInner>',
+        :'attachments' => :'Array<CreditRequestReplyAttachmentsInner>',
+        :'receipt_files' => :'Array<ReceiptAttachment>',
         :'draft' => :'InboundEmailDraft',
         :'result' => :'InboundEmailResult',
         :'decision' => :'InboundEmailDecision'
@@ -218,6 +222,12 @@ module Pleaxy
       if attributes.key?(:'attachments')
         if (value = attributes[:'attachments']).is_a?(Array)
           self.attachments = value
+        end
+      end
+
+      if attributes.key?(:'receipt_files')
+        if (value = attributes[:'receipt_files']).is_a?(Array)
+          self.receipt_files = value
         end
       end
 
@@ -323,6 +333,7 @@ module Pleaxy
           summary == o.summary &&
           text == o.text &&
           attachments == o.attachments &&
+          receipt_files == o.receipt_files &&
           draft == o.draft &&
           result == o.result &&
           decision == o.decision
@@ -337,7 +348,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, po_id, from, from_name, subject, received_at, trust, kind, outcome, reason_code, reason, reason_message_id, reason_params, summary, text, attachments, draft, result, decision].hash
+      [id, po_id, from, from_name, subject, received_at, trust, kind, outcome, reason_code, reason, reason_message_id, reason_params, summary, text, attachments, receipt_files, draft, result, decision].hash
     end
 
     # Builds the object from hash

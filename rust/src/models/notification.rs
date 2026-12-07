@@ -225,6 +225,8 @@ pub enum Type {
     InvoiceBankDetailsChanged,
     #[serde(rename = "supplier_bank_details_changed")]
     SupplierBankDetailsChanged,
+    #[serde(rename = "directory_sponsorship_ending")]
+    DirectorySponsorshipEnding,
     #[serde(rename = "invoice_needs_approver")]
     InvoiceNeedsApprover,
     #[serde(rename = "ses_approval_requested")]
@@ -267,6 +269,8 @@ pub enum Type {
     SupplierConnectionInvited,
     #[serde(rename = "supplier_connection_submitted")]
     SupplierConnectionSubmitted,
+    #[serde(rename = "supplier_invite_bounced")]
+    SupplierInviteBounced,
     #[serde(rename = "supplier_connection_approved")]
     SupplierConnectionApproved,
     #[serde(rename = "supplier_connection_rejected")]

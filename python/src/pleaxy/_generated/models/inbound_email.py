@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from ..models.inbound_email_draft import InboundEmailDraft
     from ..models.inbound_email_reason_params import InboundEmailReasonParams
     from ..models.inbound_email_result import InboundEmailResult
+    from ..models.receipt_attachment import ReceiptAttachment
 
 
 T = TypeVar("T", bound="InboundEmail")
@@ -46,6 +47,7 @@ class InboundEmail:
         summary (Union[Unset, str]):
         text (Union[Unset, str]):
         attachments (Union[Unset, List['InboundEmailAttachmentsItem']]):
+        receipt_files (Union[Unset, List['ReceiptAttachment']]):
         draft (Union[Unset, InboundEmailDraft]):
         result (Union[Unset, InboundEmailResult]):
         decision (Union[Unset, InboundEmailDecision]):
@@ -67,6 +69,7 @@ class InboundEmail:
     summary: Union[Unset, str] = UNSET
     text: Union[Unset, str] = UNSET
     attachments: Union[Unset, List["InboundEmailAttachmentsItem"]] = UNSET
+    receipt_files: Union[Unset, List["ReceiptAttachment"]] = UNSET
     draft: Union[Unset, "InboundEmailDraft"] = UNSET
     result: Union[Unset, "InboundEmailResult"] = UNSET
     decision: Union[Unset, "InboundEmailDecision"] = UNSET
@@ -120,6 +123,13 @@ class InboundEmail:
                 attachments_item = attachments_item_data.to_dict()
                 attachments.append(attachments_item)
 
+        receipt_files: Union[Unset, List[Dict[str, Any]]] = UNSET
+        if not isinstance(self.receipt_files, Unset):
+            receipt_files = []
+            for receipt_files_item_data in self.receipt_files:
+                receipt_files_item = receipt_files_item_data.to_dict()
+                receipt_files.append(receipt_files_item)
+
         draft: Union[Unset, Dict[str, Any]] = UNSET
         if not isinstance(self.draft, Unset):
             draft = self.draft.to_dict()
@@ -169,6 +179,8 @@ class InboundEmail:
             field_dict["text"] = text
         if attachments is not UNSET:
             field_dict["attachments"] = attachments
+        if receipt_files is not UNSET:
+            field_dict["receiptFiles"] = receipt_files
         if draft is not UNSET:
             field_dict["draft"] = draft
         if result is not UNSET:
@@ -185,6 +197,7 @@ class InboundEmail:
         from ..models.inbound_email_draft import InboundEmailDraft
         from ..models.inbound_email_reason_params import InboundEmailReasonParams
         from ..models.inbound_email_result import InboundEmailResult
+        from ..models.receipt_attachment import ReceiptAttachment
 
         d = src_dict.copy()
         id = d.pop("id")
@@ -251,6 +264,13 @@ class InboundEmail:
 
             attachments.append(attachments_item)
 
+        receipt_files = []
+        _receipt_files = d.pop("receiptFiles", UNSET)
+        for receipt_files_item_data in _receipt_files or []:
+            receipt_files_item = ReceiptAttachment.from_dict(receipt_files_item_data)
+
+            receipt_files.append(receipt_files_item)
+
         _draft = d.pop("draft", UNSET)
         draft: Union[Unset, InboundEmailDraft]
         if isinstance(_draft, Unset):
@@ -289,6 +309,7 @@ class InboundEmail:
             summary=summary,
             text=text,
             attachments=attachments,
+            receipt_files=receipt_files,
             draft=draft,
             result=result,
             decision=decision,

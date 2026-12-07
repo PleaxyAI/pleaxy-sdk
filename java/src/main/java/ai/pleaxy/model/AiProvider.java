@@ -20,7 +20,6 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.pleaxy.model.AiProviderConfluent;
-import ai.pleaxy.model.AiProviderCreditPrice;
 import ai.pleaxy.model.AiProviderDatabricks;
 import ai.pleaxy.model.AiProviderDatadog;
 import ai.pleaxy.model.AiProviderGithub;
@@ -29,6 +28,7 @@ import ai.pleaxy.model.AiProviderSnowflake;
 import ai.pleaxy.model.AiProviderTwilio;
 import ai.pleaxy.model.AiProviderVercel;
 import ai.pleaxy.model.AiProviderZoom;
+import ai.pleaxy.model.ContractTermCreditPrice;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -245,7 +245,7 @@ public class AiProvider {
 
   public static final String JSON_PROPERTY_CREDIT_PRICE = "creditPrice";
   @javax.annotation.Nullable
-  private AiProviderCreditPrice creditPrice;
+  private ContractTermCreditPrice creditPrice;
 
   public static final String JSON_PROPERTY_SUPPLIER_CONNECTION_ID = "supplierConnectionId";
   @javax.annotation.Nullable
@@ -736,7 +736,7 @@ public class AiProvider {
   }
 
 
-  public AiProvider creditPrice(@javax.annotation.Nullable AiProviderCreditPrice creditPrice) {
+  public AiProvider creditPrice(@javax.annotation.Nullable ContractTermCreditPrice creditPrice) {
     this.creditPrice = creditPrice;
     return this;
   }
@@ -748,14 +748,14 @@ public class AiProvider {
   @javax.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_CREDIT_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public AiProviderCreditPrice getCreditPrice() {
+  public ContractTermCreditPrice getCreditPrice() {
     return creditPrice;
   }
 
 
   @JsonProperty(JSON_PROPERTY_CREDIT_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCreditPrice(@javax.annotation.Nullable AiProviderCreditPrice creditPrice) {
+  public void setCreditPrice(@javax.annotation.Nullable ContractTermCreditPrice creditPrice) {
     this.creditPrice = creditPrice;
   }
 

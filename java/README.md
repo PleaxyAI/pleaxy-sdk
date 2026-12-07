@@ -39,7 +39,7 @@ PurchaseOrder po = client.purchaseOrders().createPurchaseOrder(new CreatePurchas
         .nteAmount(0.0)
         .paymentTerms("Net 30")
         .validFrom("2026-01-01")
-        .validUntil("2026-12-31"))));
+        .validUntil("2026-12-31"))), null);
 ```
 
 Operations are grouped by API area (`client.purchaseOrders()`, `client.invoices()`, ...) and named after the operations in the [API Reference](https://pleaxy.ai/api-reference): `CreatePurchaseOrder` is `createPurchaseOrder`. Models are in `ai.pleaxy.model`. A response that is one of several shapes - a buyer's or a supplier's view of an order - is a union class; `getActualInstance()` returns the parsed model. File downloads return a temporary `java.io.File`.

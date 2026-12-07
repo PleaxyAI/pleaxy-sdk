@@ -1548,7 +1548,7 @@ public class AiSpendApi {
   }
 
   /**
-   * [Buyer] Records a seat product&#39;s active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider&#39;s admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. &#39;edit&#39; on invoices.
+   * [Buyer] Records a seat product&#39;s active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider&#39;s admin console reports them - from a person, a script or an agent - replacing that month&#39;s count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn&#39;t write these counts. An invoice billing more seats than that is a finding. &#39;edit&#39; on invoices.
    * 
    * @param setAiSeatCountInput  (required)
    * @return AiSeatCount
@@ -1560,7 +1560,7 @@ public class AiSpendApi {
   }
 
   /**
-   * [Buyer] Records a seat product&#39;s active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider&#39;s admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. &#39;edit&#39; on invoices.
+   * [Buyer] Records a seat product&#39;s active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider&#39;s admin console reports them - from a person, a script or an agent - replacing that month&#39;s count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn&#39;t write these counts. An invoice billing more seats than that is a finding. &#39;edit&#39; on invoices.
    * 
    * @param setAiSeatCountInput  (required)
    * @return ApiResponse&lt;AiSeatCount&gt;

@@ -8,15 +8,18 @@ from ...client import AuthenticatedClient, Client
 from ...models.apply_credits_input import ApplyCreditsInput
 from ...models.invoice_buyer_view import InvoiceBuyerView
 from ...models.invoice_supplier_view import InvoiceSupplierView
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     invoice_id: str,
     *,
     body: ApplyCreditsInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Dict[str, Any]:
     headers: Dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     _kwargs: Dict[str, Any] = {
         "method": "post",
@@ -85,6 +88,7 @@ def sync_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: ApplyCreditsInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[Union["InvoiceBuyerView", "InvoiceSupplierView"]]:
     """[Buyer] Apply accepted credit notes to an invoice, all or none, up to what it owes; an approved
     invoice covered in full is marked paid by credit. 409 when credits are settled in your accounting
@@ -92,6 +96,7 @@ def sync_detailed(
 
     Args:
         invoice_id (str):
+        idempotency_key (Union[Unset, str]):
         body (ApplyCreditsInput):
 
     Raises:
@@ -105,6 +110,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         invoice_id=invoice_id,
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -119,6 +125,7 @@ def sync(
     *,
     client: Union[AuthenticatedClient, Client],
     body: ApplyCreditsInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[Union["InvoiceBuyerView", "InvoiceSupplierView"]]:
     """[Buyer] Apply accepted credit notes to an invoice, all or none, up to what it owes; an approved
     invoice covered in full is marked paid by credit. 409 when credits are settled in your accounting
@@ -126,6 +133,7 @@ def sync(
 
     Args:
         invoice_id (str):
+        idempotency_key (Union[Unset, str]):
         body (ApplyCreditsInput):
 
     Raises:
@@ -140,6 +148,7 @@ def sync(
         invoice_id=invoice_id,
         client=client,
         body=body,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -148,6 +157,7 @@ async def asyncio_detailed(
     *,
     client: Union[AuthenticatedClient, Client],
     body: ApplyCreditsInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Response[Union["InvoiceBuyerView", "InvoiceSupplierView"]]:
     """[Buyer] Apply accepted credit notes to an invoice, all or none, up to what it owes; an approved
     invoice covered in full is marked paid by credit. 409 when credits are settled in your accounting
@@ -155,6 +165,7 @@ async def asyncio_detailed(
 
     Args:
         invoice_id (str):
+        idempotency_key (Union[Unset, str]):
         body (ApplyCreditsInput):
 
     Raises:
@@ -168,6 +179,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         invoice_id=invoice_id,
         body=body,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -180,6 +192,7 @@ async def asyncio(
     *,
     client: Union[AuthenticatedClient, Client],
     body: ApplyCreditsInput,
+    idempotency_key: Union[Unset, str] = UNSET,
 ) -> Optional[Union["InvoiceBuyerView", "InvoiceSupplierView"]]:
     """[Buyer] Apply accepted credit notes to an invoice, all or none, up to what it owes; an approved
     invoice covered in full is marked paid by credit. 409 when credits are settled in your accounting
@@ -187,6 +200,7 @@ async def asyncio(
 
     Args:
         invoice_id (str):
+        idempotency_key (Union[Unset, str]):
         body (ApplyCreditsInput):
 
     Raises:
@@ -202,5 +216,6 @@ async def asyncio(
             invoice_id=invoice_id,
             client=client,
             body=body,
+            idempotency_key=idempotency_key,
         )
     ).parsed

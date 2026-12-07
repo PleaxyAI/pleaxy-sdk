@@ -21,9 +21,9 @@ module Pleaxy
 
     attr_accessor :order
 
-    attr_accessor :total
-
     attr_accessor :po_id
+
+    attr_accessor :total
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -53,8 +53,8 @@ module Pleaxy
         :'supplier_name' => :'supplierName',
         :'currency' => :'currency',
         :'order' => :'order',
-        :'total' => :'total',
-        :'po_id' => :'poId'
+        :'po_id' => :'poId',
+        :'total' => :'total'
       }
     end
 
@@ -69,8 +69,8 @@ module Pleaxy
         :'supplier_name' => :'String',
         :'currency' => :'String',
         :'order' => :'String',
-        :'total' => :'Float',
-        :'po_id' => :'String'
+        :'po_id' => :'String',
+        :'total' => :'Float'
       }
     end
 
@@ -107,12 +107,12 @@ module Pleaxy
         self.order = attributes[:'order']
       end
 
-      if attributes.key?(:'total')
-        self.total = attributes[:'total']
-      end
-
       if attributes.key?(:'po_id')
         self.po_id = attributes[:'po_id']
+      end
+
+      if attributes.key?(:'total')
+        self.total = attributes[:'total']
       end
     end
 
@@ -151,8 +151,8 @@ module Pleaxy
           supplier_name == o.supplier_name &&
           currency == o.currency &&
           order == o.order &&
-          total == o.total &&
-          po_id == o.po_id
+          po_id == o.po_id &&
+          total == o.total
     end
 
     # @see the `==` method
@@ -164,7 +164,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [supplier_name, currency, order, total, po_id].hash
+      [supplier_name, currency, order, po_id, total].hash
     end
 
     # Builds the object from hash

@@ -88,32 +88,36 @@ public class SupplierConnectionsApi {
   }
 
   /**
-   * [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don&#39;t work with yet: all of them, or by &#x60;category&#x60; (a Pleaxy category id such as &#x60;software&#x60;), by &#x60;segment&#x60; (a two-digit UN standard code such as &#x60;43&#x60;; a category&#39;s suppliers are found under its segments too) and by &#x60;q&#x60;, part of a name. Each has its listed regions with the &#x60;directoryId&#x60; it is invited by in Pleaxy, what it says it sells, &#x60;verified&#x60; when Pleaxy confirmed who it is, &#x60;sponsored&#x60; when it pays to be shown first, and &#x60;connectionId&#x60; when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from &#x60;nextOffset&#x60;; &#x60;total&#x60; counts every match. Never a contact email. Everything a supplier lists is its own claim unless &#x60;verified&#x60;
+   * [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don&#39;t work with yet: all of them, or by &#x60;category&#x60; (a Pleaxy category id such as &#x60;software&#x60;), by &#x60;segment&#x60; (a two-digit UN standard code such as &#x60;43&#x60;; a category&#39;s suppliers are found under its segments too) by &#x60;q&#x60;, part of a name or of what it sells (name matches first), by &#x60;country&#x60; (an ISO code one of its listed regions covers) and with &#x60;verified&#x3D;true&#x60; only those Pleaxy confirmed. Each has its listed regions with the &#x60;directoryId&#x60; it is invited by in Pleaxy, the &#x60;countries&#x60; they cover, what it says it sells, &#x60;verified&#x60; when Pleaxy confirmed who it is, &#x60;sponsored&#x60; when it pays to be shown first, and &#x60;connectionId&#x60; when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from &#x60;nextOffset&#x60;; &#x60;total&#x60; counts every match. Never a contact email. Everything a supplier lists is its own claim unless &#x60;verified&#x60;
    * 
    * @param offset Where the page starts: the nextOffset of the page before. Default 0. (optional)
+   * @param verified true: only suppliers Pleaxy confirmed are who they say they are. (optional)
+   * @param country An ISO 3166-1 alpha-2 country code one of its listed regions covers, e.g. SE. (optional)
    * @param segment A two-digit UN standard (UNSPSC) segment code, e.g. 43. (optional)
    * @param category A Pleaxy supplier category id, e.g. software. (optional)
-   * @param q Part of a company name, 2 to 200 characters. (optional)
+   * @param q Part of a company name or of what it sells (in English, e.g. steel or chemicals), 2 to 200 characters. (optional)
    * @return SupplierDirectoryPage
    * @throws ApiException if fails to make API call
    */
-  public SupplierDirectoryPage browseSupplierDirectory(String offset, String segment, String category, String q) throws ApiException {
-    ApiResponse<SupplierDirectoryPage> localVarResponse = browseSupplierDirectoryWithHttpInfo(offset, segment, category, q);
+  public SupplierDirectoryPage browseSupplierDirectory(String offset, String verified, String country, String segment, String category, String q) throws ApiException {
+    ApiResponse<SupplierDirectoryPage> localVarResponse = browseSupplierDirectoryWithHttpInfo(offset, verified, country, segment, category, q);
     return localVarResponse.getData();
   }
 
   /**
-   * [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don&#39;t work with yet: all of them, or by &#x60;category&#x60; (a Pleaxy category id such as &#x60;software&#x60;), by &#x60;segment&#x60; (a two-digit UN standard code such as &#x60;43&#x60;; a category&#39;s suppliers are found under its segments too) and by &#x60;q&#x60;, part of a name. Each has its listed regions with the &#x60;directoryId&#x60; it is invited by in Pleaxy, what it says it sells, &#x60;verified&#x60; when Pleaxy confirmed who it is, &#x60;sponsored&#x60; when it pays to be shown first, and &#x60;connectionId&#x60; when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from &#x60;nextOffset&#x60;; &#x60;total&#x60; counts every match. Never a contact email. Everything a supplier lists is its own claim unless &#x60;verified&#x60;
+   * [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don&#39;t work with yet: all of them, or by &#x60;category&#x60; (a Pleaxy category id such as &#x60;software&#x60;), by &#x60;segment&#x60; (a two-digit UN standard code such as &#x60;43&#x60;; a category&#39;s suppliers are found under its segments too) by &#x60;q&#x60;, part of a name or of what it sells (name matches first), by &#x60;country&#x60; (an ISO code one of its listed regions covers) and with &#x60;verified&#x3D;true&#x60; only those Pleaxy confirmed. Each has its listed regions with the &#x60;directoryId&#x60; it is invited by in Pleaxy, the &#x60;countries&#x60; they cover, what it says it sells, &#x60;verified&#x60; when Pleaxy confirmed who it is, &#x60;sponsored&#x60; when it pays to be shown first, and &#x60;connectionId&#x60; when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from &#x60;nextOffset&#x60;; &#x60;total&#x60; counts every match. Never a contact email. Everything a supplier lists is its own claim unless &#x60;verified&#x60;
    * 
    * @param offset Where the page starts: the nextOffset of the page before. Default 0. (optional)
+   * @param verified true: only suppliers Pleaxy confirmed are who they say they are. (optional)
+   * @param country An ISO 3166-1 alpha-2 country code one of its listed regions covers, e.g. SE. (optional)
    * @param segment A two-digit UN standard (UNSPSC) segment code, e.g. 43. (optional)
    * @param category A Pleaxy supplier category id, e.g. software. (optional)
-   * @param q Part of a company name, 2 to 200 characters. (optional)
+   * @param q Part of a company name or of what it sells (in English, e.g. steel or chemicals), 2 to 200 characters. (optional)
    * @return ApiResponse&lt;SupplierDirectoryPage&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<SupplierDirectoryPage> browseSupplierDirectoryWithHttpInfo(String offset, String segment, String category, String q) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = browseSupplierDirectoryRequestBuilder(offset, segment, category, q);
+  public ApiResponse<SupplierDirectoryPage> browseSupplierDirectoryWithHttpInfo(String offset, String verified, String country, String segment, String category, String q) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = browseSupplierDirectoryRequestBuilder(offset, verified, country, segment, category, q);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -141,7 +145,7 @@ public class SupplierConnectionsApi {
     }
   }
 
-  private HttpRequest.Builder browseSupplierDirectoryRequestBuilder(String offset, String segment, String category, String q) throws ApiException {
+  private HttpRequest.Builder browseSupplierDirectoryRequestBuilder(String offset, String verified, String country, String segment, String category, String q) throws ApiException {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -152,6 +156,10 @@ public class SupplierConnectionsApi {
     String localVarQueryParameterBaseName;
     localVarQueryParameterBaseName = "offset";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("offset", offset));
+    localVarQueryParameterBaseName = "verified";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("verified", verified));
+    localVarQueryParameterBaseName = "country";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("country", country));
     localVarQueryParameterBaseName = "segment";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("segment", segment));
     localVarQueryParameterBaseName = "category";

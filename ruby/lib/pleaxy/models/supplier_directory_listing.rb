@@ -25,6 +25,8 @@ module Pleaxy
 
     attr_accessor :segments
 
+    attr_accessor :countries
+
     attr_accessor :sponsored
 
     attr_accessor :connection_id
@@ -37,6 +39,7 @@ module Pleaxy
         :'regions' => :'regions',
         :'categories' => :'categories',
         :'segments' => :'segments',
+        :'countries' => :'countries',
         :'sponsored' => :'sponsored',
         :'connection_id' => :'connectionId'
       }
@@ -55,6 +58,7 @@ module Pleaxy
         :'regions' => :'Array<SupplierDirectoryListingRegionsInner>',
         :'categories' => :'Array<String>',
         :'segments' => :'Array<String>',
+        :'countries' => :'Array<String>',
         :'sponsored' => :'Boolean',
         :'connection_id' => :'String'
       }
@@ -107,6 +111,12 @@ module Pleaxy
         end
       end
 
+      if attributes.key?(:'countries')
+        if (value = attributes[:'countries']).is_a?(Array)
+          self.countries = value
+        end
+      end
+
       if attributes.key?(:'sponsored')
         self.sponsored = attributes[:'sponsored']
       end
@@ -141,6 +151,7 @@ module Pleaxy
           regions == o.regions &&
           categories == o.categories &&
           segments == o.segments &&
+          countries == o.countries &&
           sponsored == o.sponsored &&
           connection_id == o.connection_id
     end
@@ -154,7 +165,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company_name, verified, regions, categories, segments, sponsored, connection_id].hash
+      [company_name, verified, regions, categories, segments, countries, sponsored, connection_id].hash
     end
 
     # Builds the object from hash

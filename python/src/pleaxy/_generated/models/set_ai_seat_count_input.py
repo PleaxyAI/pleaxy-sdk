@@ -22,7 +22,8 @@ class SetAiSeatCountInput:
         invoicer (SetAiSeatCountInputInvoicer): Who bills the seats.
         product (str): The seat product, as the order line names it (its ai.model), e.g. chatgpt-enterprise.
         period (str): The month, YYYY-MM.
-        active_users (float): Active users in the identity provider that month: those holding a seat who signed in.
+        active_users (float): Active users that month: those holding a seat who signed in, as the identity provider or
+            the provider's admin console reports them.
         source (SetAiSeatCountInputSource):
     """
 

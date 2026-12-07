@@ -20,8 +20,8 @@ class BuyerSourcingEventSummaryAwardsItem:
         currency (Union[Unset, str]):
         contract_id (Union[Unset, str]):
         order (Union[Unset, BuyerSourcingEventSummaryAwardsItemOrder]):
-        total (Union[Unset, float]):
         po_id (Union[Unset, str]):
+        total (Union[Unset, float]):
         supplier_key (Union[Unset, str]):
     """
 
@@ -29,8 +29,8 @@ class BuyerSourcingEventSummaryAwardsItem:
     currency: Union[Unset, str] = UNSET
     contract_id: Union[Unset, str] = UNSET
     order: Union[Unset, BuyerSourcingEventSummaryAwardsItemOrder] = UNSET
-    total: Union[Unset, float] = UNSET
     po_id: Union[Unset, str] = UNSET
+    total: Union[Unset, float] = UNSET
     supplier_key: Union[Unset, str] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,9 +45,9 @@ class BuyerSourcingEventSummaryAwardsItem:
         if not isinstance(self.order, Unset):
             order = self.order
 
-        total = self.total
-
         po_id = self.po_id
+
+        total = self.total
 
         supplier_key = self.supplier_key
 
@@ -62,10 +62,10 @@ class BuyerSourcingEventSummaryAwardsItem:
             field_dict["contractId"] = contract_id
         if order is not UNSET:
             field_dict["order"] = order
-        if total is not UNSET:
-            field_dict["total"] = total
         if po_id is not UNSET:
             field_dict["poId"] = po_id
+        if total is not UNSET:
+            field_dict["total"] = total
         if supplier_key is not UNSET:
             field_dict["supplierKey"] = supplier_key
 
@@ -87,9 +87,9 @@ class BuyerSourcingEventSummaryAwardsItem:
         else:
             order = check_buyer_sourcing_event_summary_awards_item_order(_order)
 
-        total = d.pop("total", UNSET)
-
         po_id = d.pop("poId", UNSET)
+
+        total = d.pop("total", UNSET)
 
         supplier_key = d.pop("supplierKey", UNSET)
 
@@ -98,8 +98,8 @@ class BuyerSourcingEventSummaryAwardsItem:
             currency=currency,
             contract_id=contract_id,
             order=order,
-            total=total,
             po_id=po_id,
+            total=total,
             supplier_key=supplier_key,
         )
 

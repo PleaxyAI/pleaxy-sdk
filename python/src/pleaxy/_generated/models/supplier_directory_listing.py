@@ -23,6 +23,7 @@ class SupplierDirectoryListing:
         regions (Union[Unset, List['SupplierDirectoryListingRegionsItem']]):
         categories (Union[Unset, List[str]]):
         segments (Union[Unset, List[str]]):
+        countries (Union[Unset, List[str]]):
         sponsored (Union[Unset, bool]):
         connection_id (Union[Unset, str]):
     """
@@ -32,6 +33,7 @@ class SupplierDirectoryListing:
     regions: Union[Unset, List["SupplierDirectoryListingRegionsItem"]] = UNSET
     categories: Union[Unset, List[str]] = UNSET
     segments: Union[Unset, List[str]] = UNSET
+    countries: Union[Unset, List[str]] = UNSET
     sponsored: Union[Unset, bool] = UNSET
     connection_id: Union[Unset, str] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,6 +58,10 @@ class SupplierDirectoryListing:
         if not isinstance(self.segments, Unset):
             segments = self.segments
 
+        countries: Union[Unset, List[str]] = UNSET
+        if not isinstance(self.countries, Unset):
+            countries = self.countries
+
         sponsored = self.sponsored
 
         connection_id = self.connection_id
@@ -73,6 +79,8 @@ class SupplierDirectoryListing:
             field_dict["categories"] = categories
         if segments is not UNSET:
             field_dict["segments"] = segments
+        if countries is not UNSET:
+            field_dict["countries"] = countries
         if sponsored is not UNSET:
             field_dict["sponsored"] = sponsored
         if connection_id is not UNSET:
@@ -104,6 +112,8 @@ class SupplierDirectoryListing:
 
         segments = cast(List[str], d.pop("segments", UNSET))
 
+        countries = cast(List[str], d.pop("countries", UNSET))
+
         sponsored = d.pop("sponsored", UNSET)
 
         connection_id = d.pop("connectionId", UNSET)
@@ -114,6 +124,7 @@ class SupplierDirectoryListing:
             regions=regions,
             categories=categories,
             segments=segments,
+            countries=countries,
             sponsored=sponsored,
             connection_id=connection_id,
         )

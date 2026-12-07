@@ -14,6 +14,9 @@ import ai.pleaxy.api.PurchaseRequestsApi;
 import ai.pleaxy.api.RequestTypesApi;
 import ai.pleaxy.api.BankAccountsApi;
 import ai.pleaxy.api.UsageAlertsApi;
+import ai.pleaxy.api.ContractsApi;
+import ai.pleaxy.api.ReceiptsApi;
+import ai.pleaxy.api.CreditRequestsApi;
 import ai.pleaxy.api.ScreeningApi;
 import ai.pleaxy.api.SupplierRiskApi;
 import ai.pleaxy.api.AiProvidersApi;
@@ -90,6 +93,9 @@ public final class PleaxyClient {
   private final ActivityApi activity;
   private final CreditNotesApi creditNotes;
   private final SourcingApi sourcing;
+  private final ContractsApi contracts;
+  private final ReceiptsApi receipts;
+  private final CreditRequestsApi creditRequests;
 
   private PleaxyClient(Builder builder) {
     if (builder.workspaceId == null || builder.workspaceId.isEmpty()) {
@@ -146,6 +152,9 @@ public final class PleaxyClient {
     this.activity = new ActivityApi(apiClient);
     this.creditNotes = new CreditNotesApi(apiClient);
     this.sourcing = new SourcingApi(apiClient);
+    this.contracts = new ContractsApi(apiClient);
+    this.receipts = new ReceiptsApi(apiClient);
+    this.creditRequests = new CreditRequestsApi(apiClient);
   }
 
   public static Builder builder() {
@@ -304,6 +313,21 @@ public final class PleaxyClient {
   /** Requests for quotes (RFQs) and their answers side by side. */
   public SourcingApi sourcing() {
     return sourcing;
+  }
+
+  /** Contracts: their terms and clauses, the supplier's answer, and the checks their invoices get. */
+  public ContractsApi contracts() {
+    return contracts;
+  }
+
+  /** Goods receipts and service entry sheets on a purchase order. */
+  public ReceiptsApi receipts() {
+    return receipts;
+  }
+
+  /** Credit requests: asking a supplier for credit on what a billing audit found. */
+  public CreditRequestsApi creditRequests() {
+    return creditRequests;
   }
 
   /**

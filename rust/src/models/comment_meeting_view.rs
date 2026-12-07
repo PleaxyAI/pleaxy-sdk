@@ -27,6 +27,8 @@ pub struct CommentMeetingView {
     pub updated_at: Option<String>,
     #[serde(rename = "link", skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
+    #[serde(rename = "declineReason", skip_serializing_if = "Option::is_none")]
+    pub decline_reason: Option<String>,
     #[serde(rename = "topic", skip_serializing_if = "Option::is_none")]
     pub topic: Option<String>,
     #[serde(rename = "durationMinutes", skip_serializing_if = "Option::is_none")]
@@ -47,8 +49,6 @@ pub struct CommentMeetingView {
     pub attendee_name: Option<String>,
     #[serde(rename = "attendeeSide", skip_serializing_if = "Option::is_none")]
     pub attendee_side: Option<AttendeeSide>,
-    #[serde(rename = "declineReason", skip_serializing_if = "Option::is_none")]
-    pub decline_reason: Option<String>,
     #[serde(rename = "closedBySide", skip_serializing_if = "Option::is_none")]
     pub closed_by_side: Option<ClosedBySide>,
     #[serde(rename = "closedByName", skip_serializing_if = "Option::is_none")]
@@ -65,6 +65,7 @@ impl CommentMeetingView {
             can_cancel: None,
             updated_at: None,
             link: None,
+            decline_reason: None,
             topic: None,
             duration_minutes: None,
             time_zone: None,
@@ -75,7 +76,6 @@ impl CommentMeetingView {
             accepted_time: None,
             attendee_name: None,
             attendee_side: None,
-            decline_reason: None,
             closed_by_side: None,
             closed_by_name: None,
         }

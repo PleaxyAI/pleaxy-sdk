@@ -27,6 +27,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.early_payment_standing_offer import EarlyPaymentStandingOffer
+    from ..models.invite_bounce import InviteBounce
     from ..models.late_fee_terms import LateFeeTerms
     from ..models.supplier_region_request import SupplierRegionRequest
 
@@ -53,6 +54,7 @@ class SetInvoiceFeedResultType1:
         questionnaire_template_version (Union[Unset, float]):
         created_at (Union[Unset, str]):
         invited_at (Union[Unset, str]):
+        invite_bounce (Union[Unset, InviteBounce]):
         responded_at (Union[Unset, str]):
         reviewed_at (Union[Unset, str]):
         reviewed_by (Union[Unset, str]):
@@ -101,6 +103,7 @@ class SetInvoiceFeedResultType1:
     questionnaire_template_version: Union[Unset, float] = UNSET
     created_at: Union[Unset, str] = UNSET
     invited_at: Union[Unset, str] = UNSET
+    invite_bounce: Union[Unset, "InviteBounce"] = UNSET
     responded_at: Union[Unset, str] = UNSET
     reviewed_at: Union[Unset, str] = UNSET
     reviewed_by: Union[Unset, str] = UNSET
@@ -170,6 +173,10 @@ class SetInvoiceFeedResultType1:
         created_at = self.created_at
 
         invited_at = self.invited_at
+
+        invite_bounce: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.invite_bounce, Unset):
+            invite_bounce = self.invite_bounce.to_dict()
 
         responded_at = self.responded_at
 
@@ -278,6 +285,8 @@ class SetInvoiceFeedResultType1:
             field_dict["createdAt"] = created_at
         if invited_at is not UNSET:
             field_dict["invitedAt"] = invited_at
+        if invite_bounce is not UNSET:
+            field_dict["inviteBounce"] = invite_bounce
         if responded_at is not UNSET:
             field_dict["respondedAt"] = responded_at
         if reviewed_at is not UNSET:
@@ -348,6 +357,7 @@ class SetInvoiceFeedResultType1:
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.early_payment_standing_offer import EarlyPaymentStandingOffer
+        from ..models.invite_bounce import InviteBounce
         from ..models.late_fee_terms import LateFeeTerms
         from ..models.supplier_region_request import SupplierRegionRequest
 
@@ -398,6 +408,13 @@ class SetInvoiceFeedResultType1:
         created_at = d.pop("createdAt", UNSET)
 
         invited_at = d.pop("invitedAt", UNSET)
+
+        _invite_bounce = d.pop("inviteBounce", UNSET)
+        invite_bounce: Union[Unset, InviteBounce]
+        if isinstance(_invite_bounce, Unset):
+            invite_bounce = UNSET
+        else:
+            invite_bounce = InviteBounce.from_dict(_invite_bounce)
 
         responded_at = d.pop("respondedAt", UNSET)
 
@@ -508,6 +525,7 @@ class SetInvoiceFeedResultType1:
             questionnaire_template_version=questionnaire_template_version,
             created_at=created_at,
             invited_at=invited_at,
+            invite_bounce=invite_bounce,
             responded_at=responded_at,
             reviewed_at=reviewed_at,
             reviewed_by=reviewed_by,

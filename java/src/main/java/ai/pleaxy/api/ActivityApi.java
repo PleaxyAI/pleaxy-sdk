@@ -92,11 +92,12 @@ public class ActivityApi {
    * @param invoiceId  (required)
    * @param createCommentInput  (required)
    * @param buyer  (optional)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return DocumentCommentView
    * @throws ApiException if fails to make API call
    */
-  public DocumentCommentView addInvoiceComment(String invoiceId, CreateCommentInput createCommentInput, String buyer) throws ApiException {
-    ApiResponse<DocumentCommentView> localVarResponse = addInvoiceCommentWithHttpInfo(invoiceId, createCommentInput, buyer);
+  public DocumentCommentView addInvoiceComment(String invoiceId, CreateCommentInput createCommentInput, String buyer, String idempotencyKey) throws ApiException {
+    ApiResponse<DocumentCommentView> localVarResponse = addInvoiceCommentWithHttpInfo(invoiceId, createCommentInput, buyer, idempotencyKey);
     return localVarResponse.getData();
   }
 
@@ -106,11 +107,12 @@ public class ActivityApi {
    * @param invoiceId  (required)
    * @param createCommentInput  (required)
    * @param buyer  (optional)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApiResponse&lt;DocumentCommentView&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<DocumentCommentView> addInvoiceCommentWithHttpInfo(String invoiceId, CreateCommentInput createCommentInput, String buyer) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = addInvoiceCommentRequestBuilder(invoiceId, createCommentInput, buyer);
+  public ApiResponse<DocumentCommentView> addInvoiceCommentWithHttpInfo(String invoiceId, CreateCommentInput createCommentInput, String buyer, String idempotencyKey) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = addInvoiceCommentRequestBuilder(invoiceId, createCommentInput, buyer, idempotencyKey);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -138,7 +140,7 @@ public class ActivityApi {
     }
   }
 
-  private HttpRequest.Builder addInvoiceCommentRequestBuilder(String invoiceId, CreateCommentInput createCommentInput, String buyer) throws ApiException {
+  private HttpRequest.Builder addInvoiceCommentRequestBuilder(String invoiceId, CreateCommentInput createCommentInput, String buyer, String idempotencyKey) throws ApiException {
     // verify the required parameter 'invoiceId' is set
     if (invoiceId == null) {
       throw new ApiException(400, "Missing the required parameter 'invoiceId' when calling addInvoiceComment");
@@ -170,6 +172,9 @@ public class ActivityApi {
       localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
     }
 
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
 
@@ -194,11 +199,12 @@ public class ActivityApi {
    * @param poId  (required)
    * @param createCommentInput  (required)
    * @param buyer  (optional)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return DocumentCommentView
    * @throws ApiException if fails to make API call
    */
-  public DocumentCommentView addPurchaseOrderComment(String poId, CreateCommentInput createCommentInput, String buyer) throws ApiException {
-    ApiResponse<DocumentCommentView> localVarResponse = addPurchaseOrderCommentWithHttpInfo(poId, createCommentInput, buyer);
+  public DocumentCommentView addPurchaseOrderComment(String poId, CreateCommentInput createCommentInput, String buyer, String idempotencyKey) throws ApiException {
+    ApiResponse<DocumentCommentView> localVarResponse = addPurchaseOrderCommentWithHttpInfo(poId, createCommentInput, buyer, idempotencyKey);
     return localVarResponse.getData();
   }
 
@@ -208,11 +214,12 @@ public class ActivityApi {
    * @param poId  (required)
    * @param createCommentInput  (required)
    * @param buyer  (optional)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApiResponse&lt;DocumentCommentView&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<DocumentCommentView> addPurchaseOrderCommentWithHttpInfo(String poId, CreateCommentInput createCommentInput, String buyer) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = addPurchaseOrderCommentRequestBuilder(poId, createCommentInput, buyer);
+  public ApiResponse<DocumentCommentView> addPurchaseOrderCommentWithHttpInfo(String poId, CreateCommentInput createCommentInput, String buyer, String idempotencyKey) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = addPurchaseOrderCommentRequestBuilder(poId, createCommentInput, buyer, idempotencyKey);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -240,7 +247,7 @@ public class ActivityApi {
     }
   }
 
-  private HttpRequest.Builder addPurchaseOrderCommentRequestBuilder(String poId, CreateCommentInput createCommentInput, String buyer) throws ApiException {
+  private HttpRequest.Builder addPurchaseOrderCommentRequestBuilder(String poId, CreateCommentInput createCommentInput, String buyer, String idempotencyKey) throws ApiException {
     // verify the required parameter 'poId' is set
     if (poId == null) {
       throw new ApiException(400, "Missing the required parameter 'poId' when calling addPurchaseOrderComment");
@@ -272,6 +279,9 @@ public class ActivityApi {
       localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
     }
 
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
 

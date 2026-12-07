@@ -61,8 +61,10 @@ def sync_detailed(
 ) -> Response[AiSeatCount]:
     """[Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra,
     Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an
-    agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a
-    finding. 'edit' on invoices.
+    agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its
+    own count from the admin console each month (source provider_console), but never over one recorded
+    here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts.
+    An invoice billing more seats than that is a finding. 'edit' on invoices.
 
     Args:
         body (SetAiSeatCountInput):
@@ -93,8 +95,10 @@ def sync(
 ) -> Optional[AiSeatCount]:
     """[Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra,
     Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an
-    agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a
-    finding. 'edit' on invoices.
+    agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its
+    own count from the admin console each month (source provider_console), but never over one recorded
+    here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts.
+    An invoice billing more seats than that is a finding. 'edit' on invoices.
 
     Args:
         body (SetAiSeatCountInput):
@@ -120,8 +124,10 @@ async def asyncio_detailed(
 ) -> Response[AiSeatCount]:
     """[Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra,
     Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an
-    agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a
-    finding. 'edit' on invoices.
+    agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its
+    own count from the admin console each month (source provider_console), but never over one recorded
+    here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts.
+    An invoice billing more seats than that is a finding. 'edit' on invoices.
 
     Args:
         body (SetAiSeatCountInput):
@@ -150,8 +156,10 @@ async def asyncio(
 ) -> Optional[AiSeatCount]:
     """[Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra,
     Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an
-    agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a
-    finding. 'edit' on invoices.
+    agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its
+    own count from the admin console each month (source provider_console), but never over one recorded
+    here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts.
+    An invoice billing more seats than that is a finding. 'edit' on invoices.
 
     Args:
         body (SetAiSeatCountInput):

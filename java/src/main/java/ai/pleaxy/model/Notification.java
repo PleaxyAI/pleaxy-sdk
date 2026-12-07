@@ -243,6 +243,8 @@ public class Notification {
     
     SUPPLIER_BANK_DETAILS_CHANGED(String.valueOf("supplier_bank_details_changed")),
     
+    DIRECTORY_SPONSORSHIP_ENDING(String.valueOf("directory_sponsorship_ending")),
+    
     INVOICE_NEEDS_APPROVER(String.valueOf("invoice_needs_approver")),
     
     SES_APPROVAL_REQUESTED(String.valueOf("ses_approval_requested")),
@@ -284,6 +286,8 @@ public class Notification {
     SUPPLIER_CONNECTION_INVITED(String.valueOf("supplier_connection_invited")),
     
     SUPPLIER_CONNECTION_SUBMITTED(String.valueOf("supplier_connection_submitted")),
+    
+    SUPPLIER_INVITE_BOUNCED(String.valueOf("supplier_invite_bounced")),
     
     SUPPLIER_CONNECTION_APPROVED(String.valueOf("supplier_connection_approved")),
     

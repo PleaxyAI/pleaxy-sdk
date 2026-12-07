@@ -1145,7 +1145,7 @@ module Pleaxy
       return data, status_code, headers
     end
 
-    # [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. 'edit' on invoices.
+    # [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts. An invoice billing more seats than that is a finding. 'edit' on invoices.
     # @param set_ai_seat_count_input [SetAiSeatCountInput] 
     # @param [Hash] opts the optional parameters
     # @return [AiSeatCount]
@@ -1154,7 +1154,7 @@ module Pleaxy
       data
     end
 
-    # [Buyer] Records a seat product&#39;s active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider&#39;s admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. &#39;edit&#39; on invoices.
+    # [Buyer] Records a seat product&#39;s active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider&#39;s admin console reports them - from a person, a script or an agent - replacing that month&#39;s count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn&#39;t write these counts. An invoice billing more seats than that is a finding. &#39;edit&#39; on invoices.
     # @param set_ai_seat_count_input [SetAiSeatCountInput] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AiSeatCount, Integer, Hash)>] AiSeatCount data, response status code and response headers

@@ -46,7 +46,7 @@ pub struct AiProvider {
     #[serde(rename = "vercel", skip_serializing_if = "Option::is_none")]
     pub vercel: Option<models::AiProviderVercel>,
     #[serde(rename = "creditPrice", skip_serializing_if = "Option::is_none")]
-    pub credit_price: Option<models::AiProviderCreditPrice>,
+    pub credit_price: Option<models::ContractTermCreditPrice>,
     #[serde(
         rename = "supplierConnectionId",
         skip_serializing_if = "Option::is_none"

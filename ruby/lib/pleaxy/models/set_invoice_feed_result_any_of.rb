@@ -49,6 +49,8 @@ module Pleaxy
 
     attr_accessor :invited_at
 
+    attr_accessor :invite_bounce
+
     attr_accessor :responded_at
 
     attr_accessor :reviewed_at
@@ -151,6 +153,7 @@ module Pleaxy
         :'responses' => :'responses',
         :'created_at' => :'createdAt',
         :'invited_at' => :'invitedAt',
+        :'invite_bounce' => :'inviteBounce',
         :'responded_at' => :'respondedAt',
         :'reviewed_at' => :'reviewedAt',
         :'reviewed_by' => :'reviewedBy',
@@ -209,6 +212,7 @@ module Pleaxy
         :'responses' => :'Array<QuestionnaireResponseItem>',
         :'created_at' => :'String',
         :'invited_at' => :'String',
+        :'invite_bounce' => :'InviteBounce',
         :'responded_at' => :'String',
         :'reviewed_at' => :'String',
         :'reviewed_by' => :'String',
@@ -335,6 +339,10 @@ module Pleaxy
 
       if attributes.key?(:'invited_at')
         self.invited_at = attributes[:'invited_at']
+      end
+
+      if attributes.key?(:'invite_bounce')
+        self.invite_bounce = attributes[:'invite_bounce']
       end
 
       if attributes.key?(:'responded_at')
@@ -560,6 +568,7 @@ module Pleaxy
           responses == o.responses &&
           created_at == o.created_at &&
           invited_at == o.invited_at &&
+          invite_bounce == o.invite_bounce &&
           responded_at == o.responded_at &&
           reviewed_at == o.reviewed_at &&
           reviewed_by == o.reviewed_by &&
@@ -601,7 +610,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [feed_readiness, id, buyer_org_id, buyer_name, supplier_org_id, supplier_name, invited_as_name, supplier_contact_email, status, origin, questionnaire_requested, questionnaire_template_id, questionnaire_template_version, fields, responses, created_at, invited_at, responded_at, reviewed_at, reviewed_by, rejection_reason, cloud_provider, ai_provider, billing_currency, payment_currency, off_platform_invoices_recorded, supplier_region, accepted_region_name, accepted_region_matches_request, invoice_feed_enabled, invoice_feed_updated_at, invoice_feed_updated_by, comments_muted, comments_muted_at, comments_muted_by, feed_last_attempt_at, feed_last_accepted_at, feed_accepted_count, feed_last_refused_at, feed_last_refused_code, feed_last_valid_at, feed_valid_count, late_fee_terms, late_fee_terms_updated_at, early_payment_standing_offer, late_fee_terms_attested_at, late_fee_terms_attestation_version].hash
+      [feed_readiness, id, buyer_org_id, buyer_name, supplier_org_id, supplier_name, invited_as_name, supplier_contact_email, status, origin, questionnaire_requested, questionnaire_template_id, questionnaire_template_version, fields, responses, created_at, invited_at, invite_bounce, responded_at, reviewed_at, reviewed_by, rejection_reason, cloud_provider, ai_provider, billing_currency, payment_currency, off_platform_invoices_recorded, supplier_region, accepted_region_name, accepted_region_matches_request, invoice_feed_enabled, invoice_feed_updated_at, invoice_feed_updated_by, comments_muted, comments_muted_at, comments_muted_by, feed_last_attempt_at, feed_last_accepted_at, feed_accepted_count, feed_last_refused_at, feed_last_refused_code, feed_last_valid_at, feed_valid_count, late_fee_terms, late_fee_terms_updated_at, early_payment_standing_offer, late_fee_terms_attested_at, late_fee_terms_attestation_version].hash
     end
 
     # Builds the object from hash

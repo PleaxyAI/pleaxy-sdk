@@ -25,7 +25,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut input = CreatePurchaseOrderInput::new("Northgate Steel".into(), vec![line]);
     input.supplier_contact_email = Some("orders@northgate-steel.example".into());
 
-    match client.purchase_orders().create_purchase_order(input).await {
+    match client
+        .purchase_orders()
+        .create_purchase_order(input, None)
+        .await
+    {
         Ok(po) => println!("{} {:?}", po.id, po.status),
         Err(err) => match pleaxy::api_error(&err) {
             Some(api) => eprintln!("{} {:?}: {}", api.status, api.code, api.message),

@@ -23,9 +23,9 @@ module Pleaxy
 
     attr_accessor :order
 
-    attr_accessor :total
-
     attr_accessor :po_id
+
+    attr_accessor :total
 
     attr_accessor :supplier_key
 
@@ -58,8 +58,8 @@ module Pleaxy
         :'currency' => :'currency',
         :'contract_id' => :'contractId',
         :'order' => :'order',
-        :'total' => :'total',
         :'po_id' => :'poId',
+        :'total' => :'total',
         :'supplier_key' => :'supplierKey'
       }
     end
@@ -76,8 +76,8 @@ module Pleaxy
         :'currency' => :'String',
         :'contract_id' => :'String',
         :'order' => :'String',
-        :'total' => :'Float',
         :'po_id' => :'String',
+        :'total' => :'Float',
         :'supplier_key' => :'String'
       }
     end
@@ -119,12 +119,12 @@ module Pleaxy
         self.order = attributes[:'order']
       end
 
-      if attributes.key?(:'total')
-        self.total = attributes[:'total']
-      end
-
       if attributes.key?(:'po_id')
         self.po_id = attributes[:'po_id']
+      end
+
+      if attributes.key?(:'total')
+        self.total = attributes[:'total']
       end
 
       if attributes.key?(:'supplier_key')
@@ -168,8 +168,8 @@ module Pleaxy
           currency == o.currency &&
           contract_id == o.contract_id &&
           order == o.order &&
-          total == o.total &&
           po_id == o.po_id &&
+          total == o.total &&
           supplier_key == o.supplier_key
     end
 
@@ -182,7 +182,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [supplier_name, currency, contract_id, order, total, po_id, supplier_key].hash
+      [supplier_name, currency, contract_id, order, po_id, total, supplier_key].hash
     end
 
     # Builds the object from hash

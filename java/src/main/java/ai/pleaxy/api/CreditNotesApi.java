@@ -174,11 +174,12 @@ public class CreditNotesApi {
    * 
    * @param invoiceId  (required)
    * @param applyCreditsInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApplyCreditsResult
    * @throws ApiException if fails to make API call
    */
-  public ApplyCreditsResult applyCredits(String invoiceId, ApplyCreditsInput applyCreditsInput) throws ApiException {
-    ApiResponse<ApplyCreditsResult> localVarResponse = applyCreditsWithHttpInfo(invoiceId, applyCreditsInput);
+  public ApplyCreditsResult applyCredits(String invoiceId, ApplyCreditsInput applyCreditsInput, String idempotencyKey) throws ApiException {
+    ApiResponse<ApplyCreditsResult> localVarResponse = applyCreditsWithHttpInfo(invoiceId, applyCreditsInput, idempotencyKey);
     return localVarResponse.getData();
   }
 
@@ -187,11 +188,12 @@ public class CreditNotesApi {
    * 
    * @param invoiceId  (required)
    * @param applyCreditsInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApiResponse&lt;ApplyCreditsResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ApplyCreditsResult> applyCreditsWithHttpInfo(String invoiceId, ApplyCreditsInput applyCreditsInput) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = applyCreditsRequestBuilder(invoiceId, applyCreditsInput);
+  public ApiResponse<ApplyCreditsResult> applyCreditsWithHttpInfo(String invoiceId, ApplyCreditsInput applyCreditsInput, String idempotencyKey) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = applyCreditsRequestBuilder(invoiceId, applyCreditsInput, idempotencyKey);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -219,7 +221,7 @@ public class CreditNotesApi {
     }
   }
 
-  private HttpRequest.Builder applyCreditsRequestBuilder(String invoiceId, ApplyCreditsInput applyCreditsInput) throws ApiException {
+  private HttpRequest.Builder applyCreditsRequestBuilder(String invoiceId, ApplyCreditsInput applyCreditsInput, String idempotencyKey) throws ApiException {
     // verify the required parameter 'invoiceId' is set
     if (invoiceId == null) {
       throw new ApiException(400, "Missing the required parameter 'invoiceId' when calling applyCredits");
@@ -236,6 +238,9 @@ public class CreditNotesApi {
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
 
@@ -258,11 +263,12 @@ public class CreditNotesApi {
    * [Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and isn&#39;t for more than it is accepted at once; otherwise the buyer accepts or rejects it.
    * 
    * @param createCreditNoteInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return CreateCreditNoteResult
    * @throws ApiException if fails to make API call
    */
-  public CreateCreditNoteResult createCreditNote(CreateCreditNoteInput createCreditNoteInput) throws ApiException {
-    ApiResponse<CreateCreditNoteResult> localVarResponse = createCreditNoteWithHttpInfo(createCreditNoteInput);
+  public CreateCreditNoteResult createCreditNote(CreateCreditNoteInput createCreditNoteInput, String idempotencyKey) throws ApiException {
+    ApiResponse<CreateCreditNoteResult> localVarResponse = createCreditNoteWithHttpInfo(createCreditNoteInput, idempotencyKey);
     return localVarResponse.getData();
   }
 
@@ -270,11 +276,12 @@ public class CreditNotesApi {
    * [Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and isn&#39;t for more than it is accepted at once; otherwise the buyer accepts or rejects it.
    * 
    * @param createCreditNoteInput  (required)
+   * @param idempotencyKey Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. (optional)
    * @return ApiResponse&lt;CreateCreditNoteResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<CreateCreditNoteResult> createCreditNoteWithHttpInfo(CreateCreditNoteInput createCreditNoteInput) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createCreditNoteRequestBuilder(createCreditNoteInput);
+  public ApiResponse<CreateCreditNoteResult> createCreditNoteWithHttpInfo(CreateCreditNoteInput createCreditNoteInput, String idempotencyKey) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createCreditNoteRequestBuilder(createCreditNoteInput, idempotencyKey);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -302,7 +309,7 @@ public class CreditNotesApi {
     }
   }
 
-  private HttpRequest.Builder createCreditNoteRequestBuilder(CreateCreditNoteInput createCreditNoteInput) throws ApiException {
+  private HttpRequest.Builder createCreditNoteRequestBuilder(CreateCreditNoteInput createCreditNoteInput, String idempotencyKey) throws ApiException {
     // verify the required parameter 'createCreditNoteInput' is set
     if (createCreditNoteInput == null) {
       throw new ApiException(400, "Missing the required parameter 'createCreditNoteInput' when calling createCreditNote");
@@ -314,6 +321,9 @@ public class CreditNotesApi {
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
 

@@ -59,6 +59,8 @@ pub struct SetInvoiceFeedResult {
     pub created_at: Option<String>,
     #[serde(rename = "invitedAt", skip_serializing_if = "Option::is_none")]
     pub invited_at: Option<String>,
+    #[serde(rename = "inviteBounce", skip_serializing_if = "Option::is_none")]
+    pub invite_bounce: Option<models::InviteBounce>,
     #[serde(rename = "respondedAt", skip_serializing_if = "Option::is_none")]
     pub responded_at: Option<String>,
     #[serde(rename = "reviewedAt", skip_serializing_if = "Option::is_none")]
@@ -173,6 +175,7 @@ impl SetInvoiceFeedResult {
             responses: None,
             created_at: None,
             invited_at: None,
+            invite_bounce: None,
             responded_at: None,
             reviewed_at: None,
             reviewed_by: None,

@@ -43,6 +43,7 @@ import ai.pleaxy.client.ApiClient;
   CommentMeetingView.JSON_PROPERTY_CAN_CANCEL,
   CommentMeetingView.JSON_PROPERTY_UPDATED_AT,
   CommentMeetingView.JSON_PROPERTY_LINK,
+  CommentMeetingView.JSON_PROPERTY_DECLINE_REASON,
   CommentMeetingView.JSON_PROPERTY_TOPIC,
   CommentMeetingView.JSON_PROPERTY_DURATION_MINUTES,
   CommentMeetingView.JSON_PROPERTY_TIME_ZONE,
@@ -53,7 +54,6 @@ import ai.pleaxy.client.ApiClient;
   CommentMeetingView.JSON_PROPERTY_ACCEPTED_TIME,
   CommentMeetingView.JSON_PROPERTY_ATTENDEE_NAME,
   CommentMeetingView.JSON_PROPERTY_ATTENDEE_SIDE,
-  CommentMeetingView.JSON_PROPERTY_DECLINE_REASON,
   CommentMeetingView.JSON_PROPERTY_CLOSED_BY_SIDE,
   CommentMeetingView.JSON_PROPERTY_CLOSED_BY_NAME
 })
@@ -127,6 +127,10 @@ public class CommentMeetingView {
   public static final String JSON_PROPERTY_LINK = "link";
   @javax.annotation.Nullable
   private String link;
+
+  public static final String JSON_PROPERTY_DECLINE_REASON = "declineReason";
+  @javax.annotation.Nullable
+  private String declineReason;
 
   public static final String JSON_PROPERTY_TOPIC = "topic";
   @javax.annotation.Nullable
@@ -237,10 +241,6 @@ public class CommentMeetingView {
   public static final String JSON_PROPERTY_ATTENDEE_SIDE = "attendeeSide";
   @javax.annotation.Nullable
   private AttendeeSideEnum attendeeSide;
-
-  public static final String JSON_PROPERTY_DECLINE_REASON = "declineReason";
-  @javax.annotation.Nullable
-  private String declineReason;
 
   /**
    * Gets or Sets closedBySide
@@ -461,6 +461,30 @@ public class CommentMeetingView {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setLink(@javax.annotation.Nullable String link) {
     this.link = link;
+  }
+
+
+  public CommentMeetingView declineReason(@javax.annotation.Nullable String declineReason) {
+    this.declineReason = declineReason;
+    return this;
+  }
+
+  /**
+   * Get declineReason
+   * @return declineReason
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DECLINE_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDeclineReason() {
+    return declineReason;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_DECLINE_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDeclineReason(@javax.annotation.Nullable String declineReason) {
+    this.declineReason = declineReason;
   }
 
 
@@ -712,30 +736,6 @@ public class CommentMeetingView {
   }
 
 
-  public CommentMeetingView declineReason(@javax.annotation.Nullable String declineReason) {
-    this.declineReason = declineReason;
-    return this;
-  }
-
-  /**
-   * Get declineReason
-   * @return declineReason
-   */
-  @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DECLINE_REASON)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getDeclineReason() {
-    return declineReason;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_DECLINE_REASON)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeclineReason(@javax.annotation.Nullable String declineReason) {
-    this.declineReason = declineReason;
-  }
-
-
   public CommentMeetingView closedBySide(@javax.annotation.Nullable ClosedBySideEnum closedBySide) {
     this.closedBySide = closedBySide;
     return this;
@@ -803,6 +803,7 @@ public class CommentMeetingView {
         Objects.equals(this.canCancel, commentMeetingView.canCancel) &&
         Objects.equals(this.updatedAt, commentMeetingView.updatedAt) &&
         Objects.equals(this.link, commentMeetingView.link) &&
+        Objects.equals(this.declineReason, commentMeetingView.declineReason) &&
         Objects.equals(this.topic, commentMeetingView.topic) &&
         Objects.equals(this.durationMinutes, commentMeetingView.durationMinutes) &&
         Objects.equals(this.timeZone, commentMeetingView.timeZone) &&
@@ -813,14 +814,13 @@ public class CommentMeetingView {
         Objects.equals(this.acceptedTime, commentMeetingView.acceptedTime) &&
         Objects.equals(this.attendeeName, commentMeetingView.attendeeName) &&
         Objects.equals(this.attendeeSide, commentMeetingView.attendeeSide) &&
-        Objects.equals(this.declineReason, commentMeetingView.declineReason) &&
         Objects.equals(this.closedBySide, commentMeetingView.closedBySide) &&
         Objects.equals(this.closedByName, commentMeetingView.closedByName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, attendees, canAnswer, canPropose, canCancel, updatedAt, link, topic, durationMinutes, timeZone, times, proposedBy, proposerName, counterProposals, acceptedTime, attendeeName, attendeeSide, declineReason, closedBySide, closedByName);
+    return Objects.hash(status, attendees, canAnswer, canPropose, canCancel, updatedAt, link, declineReason, topic, durationMinutes, timeZone, times, proposedBy, proposerName, counterProposals, acceptedTime, attendeeName, attendeeSide, closedBySide, closedByName);
   }
 
   @Override
@@ -834,6 +834,7 @@ public class CommentMeetingView {
     sb.append("    canCancel: ").append(toIndentedString(canCancel)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    link: ").append(toIndentedString(link)).append("\n");
+    sb.append("    declineReason: ").append(toIndentedString(declineReason)).append("\n");
     sb.append("    topic: ").append(toIndentedString(topic)).append("\n");
     sb.append("    durationMinutes: ").append(toIndentedString(durationMinutes)).append("\n");
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
@@ -844,7 +845,6 @@ public class CommentMeetingView {
     sb.append("    acceptedTime: ").append(toIndentedString(acceptedTime)).append("\n");
     sb.append("    attendeeName: ").append(toIndentedString(attendeeName)).append("\n");
     sb.append("    attendeeSide: ").append(toIndentedString(attendeeSide)).append("\n");
-    sb.append("    declineReason: ").append(toIndentedString(declineReason)).append("\n");
     sb.append("    closedBySide: ").append(toIndentedString(closedBySide)).append("\n");
     sb.append("    closedByName: ").append(toIndentedString(closedByName)).append("\n");
     sb.append("}");
@@ -934,6 +934,11 @@ public class CommentMeetingView {
       joiner.add(String.format("%slink%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getLink()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
+    // add `declineReason` to the URL query string
+    if (getDeclineReason() != null) {
+      joiner.add(String.format("%sdeclineReason%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getDeclineReason()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
     // add `topic` to the URL query string
     if (getTopic() != null) {
       joiner.add(String.format("%stopic%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getTopic()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
@@ -986,11 +991,6 @@ public class CommentMeetingView {
     // add `attendeeSide` to the URL query string
     if (getAttendeeSide() != null) {
       joiner.add(String.format("%sattendeeSide%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getAttendeeSide()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
-    }
-
-    // add `declineReason` to the URL query string
-    if (getDeclineReason() != null) {
-      joiner.add(String.format("%sdeclineReason%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getDeclineReason()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     // add `closedBySide` to the URL query string

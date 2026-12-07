@@ -230,7 +230,7 @@ export class AiSpendResource {
   }
 
   /**
-   * [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. 'edit' on invoices.
+   * [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts. An invoice billing more seats than that is a finding. 'edit' on invoices.
    */
   setAiSeatCount(body: RequestBody<"SetAiSeatCount">, options?: RequestOptions): Promise<ResponseBody<"SetAiSeatCount">> {
     return this.transport.request("put", "/ai-spend/seats", { path: undefined, body, options }) as Promise<ResponseBody<"SetAiSeatCount">>;
@@ -444,6 +444,164 @@ export class CloudConnectionsResource {
   }
 }
 
+export class ContractsResource {
+  constructor(private readonly transport: Transport) {}
+
+  /**
+   * [Supplier] Acknowledge the current version of a contract's terms. Only the version the contract shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting: the version applies from then on.
+   */
+  acknowledgeContract(contractId: string, body: RequestBody<"AcknowledgeContract">, options?: RequestOptions): Promise<ResponseBody<"AcknowledgeContract">> {
+    return this.transport.request("post", "/contracts/{contractId}/acknowledge", { path: { contractId }, body, options }) as Promise<ResponseBody<"AcknowledgeContract">>;
+  }
+
+  /**
+   * [Buyer] Add a clause by hand - a discount, credit, minimum commitment, tiered pricing, an early-payment discount (`percent` off when paid by `payBy`), a cap on price increases (`capPercent` a year, or an `index` such as US CPI-U with `plusPercent`, `floorPercent`, `capPercent` and `reviewMonth`), a renewal's notice (`noticeDays`, `autoRenews`), payment terms by milestone (`milestones`, `milestonesNeedConfirmation`) or a termination clause (`noticeDays`, `convenienceWindows`) - to a contract that wasn't read from a document, or for a term its documents don't state. Takes the kind, a line saying what it is, and the kind's figures. A change of terms: it adds a version and asks the supplier's answer, and on a contract that requires the supplier's acceptance the clause takes effect only once accepted. Returns the contract.
+   */
+  addContractClause(contractId: string, body: RequestBody<"AddContractClause">, options?: RequestOptions): Promise<ResponseBody<"AddContractClause">> {
+    return this.transport.request("post", "/contracts/{contractId}/clauses", { path: { contractId }, body, options }) as Promise<ResponseBody<"AddContractClause">>;
+  }
+
+  /**
+   * [Supplier] Ask the buyer to check this contract's invoices again - a notification; the buyer decides. Only while one of the supplier's invoices breaks the contract (400 otherwise), once a day per contract (429 past that).
+   */
+  askContractRecheck(contractId: string, options?: RequestOptions): Promise<ResponseBody<"AskContractRecheck">> {
+    return this.transport.request("post", "/contracts/{contractId}/ask-recheck", { path: { contractId }, options }) as Promise<ResponseBody<"AskContractRecheck">>;
+  }
+
+  /**
+   * [Buyer] Confirm a milestone of the contract's payment terms was delivered (`milestoneId` from its clause's `milestones`). Where the clause asks for confirmation, an invoice billing the milestone is held until it is; the contract's held invoices are checked again. Not a change of terms. Returns the contract.
+   */
+  confirmContractMilestone(contractId: string, milestoneId: string, options?: RequestOptions): Promise<ResponseBody<"ConfirmContractMilestone">> {
+    return this.transport.request("post", "/contracts/{contractId}/milestones/{milestoneId}/confirm", { path: { contractId, milestoneId }, options }) as Promise<ResponseBody<"ConfirmContractMilestone">>;
+  }
+
+  /**
+   * [Buyer] Create a contract
+   */
+  createContract(body: RequestBody<"CreateContract">, options?: RequestOptions): Promise<ResponseBody<"CreateContract">> {
+    return this.transport.request("post", "/contracts", { path: undefined, body, options }) as Promise<ResponseBody<"CreateContract">>;
+  }
+
+  /**
+   * [Supplier] Dispute the current version of a contract's terms, with a reason the buyer sees. Same version rule as acknowledge.
+   */
+  disputeContract(contractId: string, body: RequestBody<"DisputeContract">, options?: RequestOptions): Promise<ResponseBody<"DisputeContract">> {
+    return this.transport.request("post", "/contracts/{contractId}/dispute", { path: { contractId }, body, options }) as Promise<ResponseBody<"DisputeContract">>;
+  }
+
+  /**
+   * [Buyer] Enter a clause's figures by hand (tiers, a discount's percentage and exclusions, a fixed amount, a commitment's amount and period) - for one the reader missed, e.g. in a schedule or an image. `index` is the clause's place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). Replaces the clause's figures; reading the documents again keeps them. A change of terms: it adds a version and asks the supplier's answer; where the supplier must accept, the figures it agreed to stay in force until it does.
+   */
+  editContractClause(contractId: string, index: string, body: RequestBody<"EditContractClause">, options?: RequestOptions): Promise<ResponseBody<"EditContractClause">> {
+    return this.transport.request("put", "/contracts/{contractId}/clauses/{index}", { path: { contractId, index }, body, options }) as Promise<ResponseBody<"EditContractClause">>;
+  }
+
+  /**
+   * [Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes.
+   */
+  getContract(contractId: string, options?: RequestOptions): Promise<ResponseBody<"GetContract">> {
+    return this.transport.request("get", "/contracts/{contractId}", { path: { contractId }, options }) as Promise<ResponseBody<"GetContract">>;
+  }
+
+  /**
+   * [Buyer] The POs priced from this contract, the invoices under it, and spend against its cap
+   */
+  getContractActivity(contractId: string, options?: RequestOptions): Promise<ResponseBody<"GetContractActivity">> {
+    return this.transport.request("get", "/contracts/{contractId}/activity", { path: { contractId }, options }) as Promise<ResponseBody<"GetContractActivity">>;
+  }
+
+  /**
+   * [Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it
+   */
+  getContractSettings(options?: RequestOptions): Promise<ResponseBody<"GetContractSettings">> {
+    return this.transport.request("get", "/contract-settings", { path: undefined, options }) as Promise<ResponseBody<"GetContractSettings">>;
+  }
+
+  /**
+   * [Both] List the compliance checks run against this contract's invoices. A Supplier caller gets only the checks of invoices it issued.
+   */
+  listContractCompliance(contractId: string, options?: RequestOptions): Promise<ResponseBody<"ListContractCompliance">> {
+    return this.transport.request("get", "/contracts/{contractId}/compliance", { path: { contractId }, options }) as Promise<ResponseBody<"ListContractCompliance">>;
+  }
+
+  /**
+   * [Both] List contracts - a buyer's own, or a supplier's issued to them. A Supplier caller gets a reduced view (see get).
+   */
+  listContracts(options?: RequestOptions): Promise<ResponseBody<"ListContracts">> {
+    return this.transport.request("get", "/contracts", { path: undefined, options }) as Promise<ResponseBody<"ListContracts">>;
+  }
+
+  /**
+   * [Buyer] Every version of this contract's commercial terms, oldest first, each with the date it applies from
+   */
+  listContractVersions(contractId: string, options?: RequestOptions): Promise<ResponseBody<"ListContractVersions">> {
+    return this.transport.request("get", "/contracts/{contractId}/versions", { path: { contractId }, options }) as Promise<ResponseBody<"ListContractVersions">>;
+  }
+
+  /**
+   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first
+   */
+  listPriceIndexes(options?: RequestOptions): Promise<ResponseBody<"ListPriceIndexes">> {
+    return this.transport.request("get", "/price-indexes", { path: undefined, options }) as Promise<ResponseBody<"ListPriceIndexes">>;
+  }
+
+  /**
+   * [Buyer] Manually re-run the compliance check for one invoice
+   */
+  recheckContractInvoice(contractId: string, invoiceId: string, options?: RequestOptions): Promise<ResponseBody<"RecheckContractInvoice">> {
+    return this.transport.request("post", "/contracts/{contractId}/recheck/{invoiceId}", { path: { contractId, invoiceId }, options }) as Promise<ResponseBody<"RecheckContractInvoice">>;
+  }
+
+  /**
+   * [Buyer] Check again every invoice checked against this contract that nobody approved, rejected or paid, against the terms as they now stand - releasing one held only for what no longer breaks. Returns the compliance history and how many invoices were checked again or couldn't be.
+   */
+  recheckContractInvoices(contractId: string, options?: RequestOptions): Promise<ResponseBody<"RecheckContractInvoices">> {
+    return this.transport.request("post", "/contracts/{contractId}/recheck", { path: { contractId }, options }) as Promise<ResponseBody<"RecheckContractInvoices">>;
+  }
+
+  /**
+   * [Buyer] Remove a clause that was added by hand. `index` is its place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). A clause read from a document can't be removed (400): it records what the document says. A change of terms, like adding one: where the supplier must accept, a clause it had agreed to stays in force (`removedInVersion`) until it accepts the removal.
+   */
+  removeContractClause(contractId: string, index: string, body: RequestBody<"RemoveContractClause">, options?: RequestOptions): Promise<ResponseBody<"RemoveContractClause">> {
+    return this.transport.request("delete", "/contracts/{contractId}/clauses/{index}", { path: { contractId, index }, body, options }) as Promise<ResponseBody<"RemoveContractClause">>;
+  }
+
+  /**
+   * [Buyer] Read a contract's documents again for its clauses (discounts, commitments, credits, tiers...) with the current reader. Starts the reading; GET the contract until `clausesReread.status` is `done` or `failed`. Only the clauses change.
+   */
+  rereadContractClauses(contractId: string, options?: RequestOptions): Promise<ResponseBody<"RereadContractClauses">> {
+    return this.transport.request("post", "/contracts/{contractId}/reread-clauses", { path: { contractId }, options }) as Promise<ResponseBody<"RereadContractClauses">>;
+  }
+
+  /**
+   * [Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to the supplier (from before acknowledgements, or linked when an invited supplier joined). While the answer is pending, reminds the supplier instead. A contract without a supplier account, or not active, is a 400; terms already answered are a 409 (amend the contract to put new ones).
+   */
+  sendContractToSupplier(contractId: string, options?: RequestOptions): Promise<ResponseBody<"SendContractToSupplier">> {
+    return this.transport.request("post", "/contracts/{contractId}/send-to-supplier", { path: { contractId }, options }) as Promise<ResponseBody<"SendContractToSupplier">>;
+  }
+
+  /**
+   * [Buyer] Terminate a contract
+   */
+  terminateContract(contractId: string, options?: RequestOptions): Promise<ResponseBody<"TerminateContract">> {
+    return this.transport.request("post", "/contracts/{contractId}/terminate", { path: { contractId }, options }) as Promise<ResponseBody<"TerminateContract">>;
+  }
+
+  /**
+   * [Buyer] Take back a milestone's confirmation. Invoices billing it after this are held again where the clause asks for confirmation. Returns the contract.
+   */
+  unconfirmContractMilestone(contractId: string, milestoneId: string, options?: RequestOptions): Promise<ResponseBody<"UnconfirmContractMilestone">> {
+    return this.transport.request("delete", "/contracts/{contractId}/milestones/{milestoneId}/confirm", { path: { contractId, milestoneId }, options }) as Promise<ResponseBody<"UnconfirmContractMilestone">>;
+  }
+
+  /**
+   * [Buyer] Update a contract's terms/dates/cap/status
+   */
+  updateContract(contractId: string, body: RequestBody<"UpdateContract">, options?: RequestOptions): Promise<ResponseBody<"UpdateContract">> {
+    return this.transport.request("patch", "/contracts/{contractId}", { path: { contractId }, body, options }) as Promise<ResponseBody<"UpdateContract">>;
+  }
+}
+
 export class CreditNotesResource {
   constructor(private readonly transport: Transport) {}
 
@@ -529,6 +687,94 @@ export class CreditNotesResource {
    */
   voidCreditNote(creditNoteId: string, options?: RequestOptions): Promise<ResponseBody<"VoidCreditNote">> {
     return this.transport.request("post", "/credit-notes/{creditNoteId}/void", { path: { creditNoteId }, options }) as Promise<ResponseBody<"VoidCreditNote">>;
+  }
+}
+
+export class CreditRequestsResource {
+  constructor(private readonly transport: Transport) {}
+
+  /**
+   * [Buyer] Close a sent request as credited (needs a linked credit note; partly_credited when they cover less), declined (with the reason) or withdrawn. Closing one that stands for an amount held back releases what is still held: owed again on an unpaid invoice, or, for an invoice already paid without it, paid on the debit note named in debitNoteId or by the second payment recorded in payment.
+   */
+  closeCreditRequest(creditRequestId: string, body: RequestBody<"CloseCreditRequest">, options?: RequestOptions): Promise<ResponseBody<"CloseCreditRequest">> {
+    return this.transport.request("post", "/credit-requests/{creditRequestId}/close", { path: { creditRequestId }, body, options }) as Promise<ResponseBody<"CloseCreditRequest">>;
+  }
+
+  /**
+   * [Buyer] Draft a credit request to one supplier from a saved billing audit: its listed findings to recover, not already in another request, with the contract clauses behind them. 409 when there are none.
+   */
+  createCreditRequest(body: RequestBody<"CreateCreditRequest">, options?: RequestOptions): Promise<ResponseBody<"CreateCreditRequest">> {
+    return this.transport.request("post", "/credit-requests", { path: undefined, body, options }) as Promise<ResponseBody<"CreateCreditRequest">>;
+  }
+
+  /**
+   * [Buyer] Delete a draft. A sent request is closed instead.
+   */
+  deleteCreditRequest(creditRequestId: string, options?: RequestOptions): Promise<ResponseBody<"DeleteCreditRequest">> {
+    return this.transport.request("delete", "/credit-requests/{creditRequestId}", { path: { creditRequestId }, options }) as Promise<ResponseBody<"DeleteCreditRequest">>;
+  }
+
+  /**
+   * [Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest).
+   */
+  getCreditRequest(creditRequestId: string, options?: RequestOptions): Promise<ResponseBody<"GetCreditRequest">> {
+    return this.transport.request("get", "/credit-requests/{creditRequestId}", { path: { creditRequestId }, options }) as Promise<ResponseBody<"GetCreditRequest">>;
+  }
+
+  /**
+   * [Buyer] A draft keeps only the findings named (findingKeys), at least one.
+   */
+  keepCreditRequestFindings(creditRequestId: string, body: RequestBody<"KeepCreditRequestFindings">, options?: RequestOptions): Promise<ResponseBody<"KeepCreditRequestFindings">> {
+    return this.transport.request("put", "/credit-requests/{creditRequestId}/findings", { path: { creditRequestId }, body, options }) as Promise<ResponseBody<"KeepCreditRequestFindings">>;
+  }
+
+  /**
+   * [Buyer] Link a credit note the supplier sent in answer. A credit note answers one request. On a request that stands for an amount held back, the credit note must be accepted, and it takes the place of that amount on the invoice.
+   */
+  linkCreditRequestCreditNote(creditRequestId: string, body: RequestBody<"LinkCreditRequestCreditNote">, options?: RequestOptions): Promise<ResponseBody<"LinkCreditRequestCreditNote">> {
+    return this.transport.request("post", "/credit-requests/{creditRequestId}/credit-notes", { path: { creditRequestId }, body, options }) as Promise<ResponseBody<"LinkCreditRequestCreditNote">>;
+  }
+
+  /**
+   * [Buyer] Credit requests, oldest first: what each asks for, its state, and what the linked credit notes credited.
+   */
+  listCreditRequests(options?: RequestOptions): Promise<ResponseBody<"ListCreditRequests">> {
+    return this.transport.request("get", "/credit-requests", { path: undefined, options }) as Promise<ResponseBody<"ListCreditRequests">>;
+  }
+
+  /**
+   * [Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out).
+   */
+  markCreditRequestSent(creditRequestId: string, body: RequestBody<"MarkCreditRequestSent">, options?: RequestOptions): Promise<ResponseBody<"MarkCreditRequestSent">> {
+    return this.transport.request("post", "/credit-requests/{creditRequestId}/requested", { path: { creditRequestId }, body, options }) as Promise<ResponseBody<"MarkCreditRequestSent">>;
+  }
+
+  /**
+   * [Buyer] Pay what is still held back for a sent request after all, and keep the request open: the invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on, the amount is owed again with the rest. On one already paid without it, send the second payment you made in payment. 409 while the invoice is in a payment export or a payment through Pleaxy is under way.
+   */
+  payCreditRequestUnderProtest(creditRequestId: string, body: RequestBody<"PayCreditRequestUnderProtest">, options?: RequestOptions): Promise<ResponseBody<"PayCreditRequestUnderProtest">> {
+    return this.transport.request("post", "/credit-requests/{creditRequestId}/pay-under-protest", { path: { creditRequestId }, body, options }) as Promise<ResponseBody<"PayCreditRequestUnderProtest">>;
+  }
+
+  /**
+   * [Buyer] Reopen a closed request: back to waiting for the supplier.
+   */
+  reopenCreditRequest(creditRequestId: string, options?: RequestOptions): Promise<ResponseBody<"ReopenCreditRequest">> {
+    return this.transport.request("post", "/credit-requests/{creditRequestId}/reopen", { path: { creditRequestId }, options }) as Promise<ResponseBody<"ReopenCreditRequest">>;
+  }
+
+  /**
+   * [Buyer] Have Pleaxy send a draft: to the supplier's workspace on Pleaxy, to the contact email on its record, or both (filing on GetCreditRequest says which). The supplier sees each charge and answers; Pleaxy reminds it twice, then tells you. 400 when Pleaxy has no way to reach the supplier.
+   */
+  sendCreditRequest(creditRequestId: string, options?: RequestOptions): Promise<ResponseBody<"SendCreditRequest">> {
+    return this.transport.request("post", "/credit-requests/{creditRequestId}/send", { path: { creditRequestId }, options }) as Promise<ResponseBody<"SendCreditRequest">>;
+  }
+
+  /**
+   * [Buyer] Take a linked credit note off the request.
+   */
+  unlinkCreditRequestCreditNote(creditRequestId: string, creditNoteId: string, options?: RequestOptions): Promise<ResponseBody<"UnlinkCreditRequestCreditNote">> {
+    return this.transport.request("delete", "/credit-requests/{creditRequestId}/credit-notes/{creditNoteId}", { path: { creditRequestId, creditNoteId }, options }) as Promise<ResponseBody<"UnlinkCreditRequestCreditNote">>;
   }
 }
 
@@ -1004,7 +1250,7 @@ export class InvoicesResource {
   }
 
   /**
-   * [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day.
+   * [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the buyer's.
    */
   validateFeedInvoice(connectionId: string, body: RequestBody<"ValidateFeedInvoice">, options?: RequestOptions): Promise<ResponseBody<"ValidateFeedInvoice">> {
     return this.transport.request("post", "/invoices/connections/{connectionId}/validate", { path: { connectionId }, body, options }) as Promise<ResponseBody<"ValidateFeedInvoice">>;
@@ -1265,6 +1511,59 @@ export class PurchaseRequestsResource {
   }
 }
 
+export class ReceiptsResource {
+  constructor(private readonly transport: Transport) {}
+
+  /**
+   * [Both] Confirm what was received on the order: a goods receipt for goods lines, a service entry sheet for service lines (one kind per receipt). Each line says how much: qty on a line ordered by quantity, amount on one ordered by amount. A Buyer caller: the order's receiver, whoever raised it, or someone who can edit purchase orders; a goods receipt, or a sheet the receiver enters, is approved as it is saved, any other sheet waits for the receiver. A Supplier caller sends a service entry sheet (service lines only), which waits for the buyer's approval unless the buyer auto-approves sheets that small; ?buyer= as for GetPurchaseOrder. Returns the receipt and the order's received totals.
+   */
+  createReceipt(poId: string, body: RequestBody<"CreateReceipt">, query?: QueryParams<"CreateReceipt">, options?: RequestOptions): Promise<ResponseBody<"CreateReceipt">> {
+    return this.transport.request("post", "/purchase-orders/{poId}/receipts", { path: { poId }, query, body, options }) as Promise<ResponseBody<"CreateReceipt">>;
+  }
+
+  /**
+   * [Both] The acceptance record of an approved goods receipt or service entry sheet, as a PDF: what was received or accepted, for which period, by whom and when (a kenshusho). A Supplier caller qualifies the order with ?buyer=. Send `Accept: application/pdf`, or the deployed API returns the body base64-encoded.
+   */
+  getReceiptAcceptanceRecord(poId: string, receiptId: string, query?: QueryParams<"GetReceiptAcceptanceRecord">, options?: RequestOptions): Promise<ArrayBuffer> {
+    return this.transport.request("get", "/purchase-orders/{poId}/receipts/{receiptId}/acceptance-record", { path: { poId, receiptId }, query, parseAs: "arrayBuffer", options }) as Promise<ArrayBuffer>;
+  }
+
+  /**
+   * [Both] A short-lived link to a receipt's attachment, opened in the browser. A Supplier caller qualifies the order with ?buyer= as for ListReceipts.
+   */
+  getReceiptAttachment(poId: string, receiptId: string, query?: QueryParams<"GetReceiptAttachment">, options?: RequestOptions): Promise<ResponseBody<"GetReceiptAttachment">> {
+    return this.transport.request("get", "/purchase-orders/{poId}/receipts/{receiptId}/attachment", { path: { poId, receiptId }, query, options }) as Promise<ResponseBody<"GetReceiptAttachment">>;
+  }
+
+  /**
+   * [Both] The order's goods receipts and service entry sheets, newest first, reversed and rejected ones included. A Supplier caller sees what was confirmed and when, not who; it qualifies an id two buyers issued with ?buyer=<buyer Workspace ID>.
+   */
+  listReceipts(poId: string, query?: QueryParams<"ListReceipts">, options?: RequestOptions): Promise<ResponseBody<"ListReceipts">> {
+    return this.transport.request("get", "/purchase-orders/{poId}/receipts", { path: { poId }, query, options }) as Promise<ResponseBody<"ListReceipts">>;
+  }
+
+  /**
+   * [Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when, why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received, invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may.
+   */
+  recordReceiptReturn(poId: string, receiptId: string, body: RequestBody<"RecordReceiptReturn">, options?: RequestOptions): Promise<ResponseBody<"RecordReceiptReturn">> {
+    return this.transport.request("post", "/purchase-orders/{poId}/receipts/{receiptId}/returns", { path: { poId, receiptId }, body, options }) as Promise<ResponseBody<"RecordReceiptReturn">>;
+  }
+
+  /**
+   * [Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days. Who may: as for CreateReceipt.
+   */
+  requestReceiptUpload(poId: string, body: RequestBody<"RequestReceiptUpload">, query?: QueryParams<"RequestReceiptUpload">, options?: RequestOptions): Promise<ResponseBody<"RequestReceiptUpload">> {
+    return this.transport.request("post", "/purchase-orders/{poId}/receipts/uploads", { path: { poId }, query, body, options }) as Promise<ResponseBody<"RequestReceiptUpload">>;
+  }
+
+  /**
+   * [Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and stops counting as received. Refused while approved or paid invoices already billed more on a line than would be left.
+   */
+  reverseReceipt(poId: string, receiptId: string, body: RequestBody<"ReverseReceipt">, options?: RequestOptions): Promise<ResponseBody<"ReverseReceipt">> {
+    return this.transport.request("post", "/purchase-orders/{poId}/receipts/{receiptId}/reverse", { path: { poId, receiptId }, body, options }) as Promise<ResponseBody<"ReverseReceipt">>;
+  }
+}
+
 export class RequestTypesResource {
   constructor(private readonly transport: Transport) {}
 
@@ -1355,7 +1654,7 @@ export class SupplierConnectionsResource {
   constructor(private readonly transport: Transport) {}
 
   /**
-   * [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`, part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
+   * [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
    */
   browseSupplierDirectory(query?: QueryParams<"BrowseSupplierDirectory">, options?: RequestOptions): Promise<ResponseBody<"BrowseSupplierDirectory">> {
     return this.transport.request("get", "/supplier-connections/directory/browse", { path: undefined, query, options }) as Promise<ResponseBody<"BrowseSupplierDirectory">>;
@@ -1450,7 +1749,9 @@ export class Resources {
   readonly billing: BillingResource;
   readonly budgetControl: BudgetControlResource;
   readonly cloudConnections: CloudConnectionsResource;
+  readonly contracts: ContractsResource;
   readonly creditNotes: CreditNotesResource;
+  readonly creditRequests: CreditRequestsResource;
   readonly documentSync: DocumentSyncResource;
   readonly employees: EmployeesResource;
   readonly exchangeRates: ExchangeRatesResource;
@@ -1461,6 +1762,7 @@ export class Resources {
   readonly orgProfiles: OrgProfilesResource;
   readonly purchaseOrders: PurchaseOrdersResource;
   readonly purchaseRequests: PurchaseRequestsResource;
+  readonly receipts: ReceiptsResource;
   readonly requestTypes: RequestTypesResource;
   readonly screening: ScreeningResource;
   readonly settlement: SettlementResource;
@@ -1482,7 +1784,9 @@ export class Resources {
     this.billing = new BillingResource(transport);
     this.budgetControl = new BudgetControlResource(transport);
     this.cloudConnections = new CloudConnectionsResource(transport);
+    this.contracts = new ContractsResource(transport);
     this.creditNotes = new CreditNotesResource(transport);
+    this.creditRequests = new CreditRequestsResource(transport);
     this.documentSync = new DocumentSyncResource(transport);
     this.employees = new EmployeesResource(transport);
     this.exchangeRates = new ExchangeRatesResource(transport);
@@ -1493,6 +1797,7 @@ export class Resources {
     this.orgProfiles = new OrgProfilesResource(transport);
     this.purchaseOrders = new PurchaseOrdersResource(transport);
     this.purchaseRequests = new PurchaseRequestsResource(transport);
+    this.receipts = new ReceiptsResource(transport);
     this.requestTypes = new RequestTypesResource(transport);
     this.screening = new ScreeningResource(transport);
     this.settlement = new SettlementResource(transport);

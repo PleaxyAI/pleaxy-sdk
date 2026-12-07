@@ -258,7 +258,7 @@ public class SetAiSeatCountInput {
   }
 
   /**
-   * Active users in the identity provider that month: those holding a seat who signed in.
+   * Active users that month: those holding a seat who signed in, as the identity provider or the provider&#39;s admin console reports them.
    * minimum: 0
    * maximum: 10000000
    * @return activeUsers

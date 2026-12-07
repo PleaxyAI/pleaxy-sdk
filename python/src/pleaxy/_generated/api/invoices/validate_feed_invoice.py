@@ -91,7 +91,10 @@ def sync_detailed(
     """[Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would,
     writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and
     refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per
-    connection per day.
+    connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what
+    was received against it, the contract and public price lists), with receipts compared exactly (no
+    buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the
+    buyer's.
 
     Args:
         connection_id (str):
@@ -126,7 +129,10 @@ def sync(
     """[Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would,
     writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and
     refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per
-    connection per day.
+    connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what
+    was received against it, the contract and public price lists), with receipts compared exactly (no
+    buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the
+    buyer's.
 
     Args:
         connection_id (str):
@@ -156,7 +162,10 @@ async def asyncio_detailed(
     """[Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would,
     writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and
     refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per
-    connection per day.
+    connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what
+    was received against it, the contract and public price lists), with receipts compared exactly (no
+    buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the
+    buyer's.
 
     Args:
         connection_id (str):
@@ -189,7 +198,10 @@ async def asyncio(
     """[Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would,
     writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and
     refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per
-    connection per day.
+    connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what
+    was received against it, the contract and public price lists), with receipts compared exactly (no
+    buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the
+    buyer's.
 
     Args:
         connection_id (str):

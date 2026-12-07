@@ -39,6 +39,7 @@ class CommentMeetingView:
         can_cancel (Union[Unset, bool]):
         updated_at (Union[Unset, str]):
         link (Union[Unset, str]):
+        decline_reason (Union[Unset, str]):
         topic (Union[Unset, str]):
         duration_minutes (Union[Unset, float]):
         time_zone (Union[Unset, str]):
@@ -49,7 +50,6 @@ class CommentMeetingView:
         accepted_time (Union[Unset, str]):
         attendee_name (Union[Unset, str]):
         attendee_side (Union[Unset, CommentMeetingViewAttendeeSide]):
-        decline_reason (Union[Unset, str]):
         closed_by_side (Union[Unset, CommentMeetingViewClosedBySide]):
         closed_by_name (Union[Unset, str]):
     """
@@ -61,6 +61,7 @@ class CommentMeetingView:
     can_cancel: Union[Unset, bool] = UNSET
     updated_at: Union[Unset, str] = UNSET
     link: Union[Unset, str] = UNSET
+    decline_reason: Union[Unset, str] = UNSET
     topic: Union[Unset, str] = UNSET
     duration_minutes: Union[Unset, float] = UNSET
     time_zone: Union[Unset, str] = UNSET
@@ -71,7 +72,6 @@ class CommentMeetingView:
     accepted_time: Union[Unset, str] = UNSET
     attendee_name: Union[Unset, str] = UNSET
     attendee_side: Union[Unset, CommentMeetingViewAttendeeSide] = UNSET
-    decline_reason: Union[Unset, str] = UNSET
     closed_by_side: Union[Unset, CommentMeetingViewClosedBySide] = UNSET
     closed_by_name: Union[Unset, str] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -97,6 +97,8 @@ class CommentMeetingView:
         updated_at = self.updated_at
 
         link = self.link
+
+        decline_reason = self.decline_reason
 
         topic = self.topic
 
@@ -124,8 +126,6 @@ class CommentMeetingView:
         if not isinstance(self.attendee_side, Unset):
             attendee_side = self.attendee_side
 
-        decline_reason = self.decline_reason
-
         closed_by_side: Union[Unset, str] = UNSET
         if not isinstance(self.closed_by_side, Unset):
             closed_by_side = self.closed_by_side
@@ -149,6 +149,8 @@ class CommentMeetingView:
             field_dict["updatedAt"] = updated_at
         if link is not UNSET:
             field_dict["link"] = link
+        if decline_reason is not UNSET:
+            field_dict["declineReason"] = decline_reason
         if topic is not UNSET:
             field_dict["topic"] = topic
         if duration_minutes is not UNSET:
@@ -169,8 +171,6 @@ class CommentMeetingView:
             field_dict["attendeeName"] = attendee_name
         if attendee_side is not UNSET:
             field_dict["attendeeSide"] = attendee_side
-        if decline_reason is not UNSET:
-            field_dict["declineReason"] = decline_reason
         if closed_by_side is not UNSET:
             field_dict["closedBySide"] = closed_by_side
         if closed_by_name is not UNSET:
@@ -207,6 +207,8 @@ class CommentMeetingView:
 
         link = d.pop("link", UNSET)
 
+        decline_reason = d.pop("declineReason", UNSET)
+
         topic = d.pop("topic", UNSET)
 
         duration_minutes = d.pop("durationMinutes", UNSET)
@@ -237,8 +239,6 @@ class CommentMeetingView:
         else:
             attendee_side = check_comment_meeting_view_attendee_side(_attendee_side)
 
-        decline_reason = d.pop("declineReason", UNSET)
-
         _closed_by_side = d.pop("closedBySide", UNSET)
         closed_by_side: Union[Unset, CommentMeetingViewClosedBySide]
         if isinstance(_closed_by_side, Unset):
@@ -256,6 +256,7 @@ class CommentMeetingView:
             can_cancel=can_cancel,
             updated_at=updated_at,
             link=link,
+            decline_reason=decline_reason,
             topic=topic,
             duration_minutes=duration_minutes,
             time_zone=time_zone,
@@ -266,7 +267,6 @@ class CommentMeetingView:
             accepted_time=accepted_time,
             attendee_name=attendee_name,
             attendee_side=attendee_side,
-            decline_reason=decline_reason,
             closed_by_side=closed_by_side,
             closed_by_name=closed_by_name,
         )

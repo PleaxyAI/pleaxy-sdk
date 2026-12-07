@@ -36,8 +36,8 @@ import ai.pleaxy.client.ApiClient;
   BuyerSourcingEventSummaryAward.JSON_PROPERTY_SUPPLIER_NAME,
   BuyerSourcingEventSummaryAward.JSON_PROPERTY_CURRENCY,
   BuyerSourcingEventSummaryAward.JSON_PROPERTY_ORDER,
-  BuyerSourcingEventSummaryAward.JSON_PROPERTY_TOTAL,
-  BuyerSourcingEventSummaryAward.JSON_PROPERTY_PO_ID
+  BuyerSourcingEventSummaryAward.JSON_PROPERTY_PO_ID,
+  BuyerSourcingEventSummaryAward.JSON_PROPERTY_TOTAL
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class BuyerSourcingEventSummaryAward {
@@ -90,13 +90,13 @@ public class BuyerSourcingEventSummaryAward {
   @javax.annotation.Nullable
   private OrderEnum order;
 
-  public static final String JSON_PROPERTY_TOTAL = "total";
-  @javax.annotation.Nullable
-  private Double total;
-
   public static final String JSON_PROPERTY_PO_ID = "poId";
   @javax.annotation.Nullable
   private String poId;
+
+  public static final String JSON_PROPERTY_TOTAL = "total";
+  @javax.annotation.Nullable
+  private Double total;
 
   public BuyerSourcingEventSummaryAward() { 
   }
@@ -173,30 +173,6 @@ public class BuyerSourcingEventSummaryAward {
   }
 
 
-  public BuyerSourcingEventSummaryAward total(@javax.annotation.Nullable Double total) {
-    this.total = total;
-    return this;
-  }
-
-  /**
-   * Get total
-   * @return total
-   */
-  @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TOTAL)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Double getTotal() {
-    return total;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_TOTAL)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTotal(@javax.annotation.Nullable Double total) {
-    this.total = total;
-  }
-
-
   public BuyerSourcingEventSummaryAward poId(@javax.annotation.Nullable String poId) {
     this.poId = poId;
     return this;
@@ -221,6 +197,30 @@ public class BuyerSourcingEventSummaryAward {
   }
 
 
+  public BuyerSourcingEventSummaryAward total(@javax.annotation.Nullable Double total) {
+    this.total = total;
+    return this;
+  }
+
+  /**
+   * Get total
+   * @return total
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TOTAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Double getTotal() {
+    return total;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TOTAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTotal(@javax.annotation.Nullable Double total) {
+    this.total = total;
+  }
+
+
   /**
    * Return true if this BuyerSourcingEventSummary_award object is equal to o.
    */
@@ -236,13 +236,13 @@ public class BuyerSourcingEventSummaryAward {
     return Objects.equals(this.supplierName, buyerSourcingEventSummaryAward.supplierName) &&
         Objects.equals(this.currency, buyerSourcingEventSummaryAward.currency) &&
         Objects.equals(this.order, buyerSourcingEventSummaryAward.order) &&
-        Objects.equals(this.total, buyerSourcingEventSummaryAward.total) &&
-        Objects.equals(this.poId, buyerSourcingEventSummaryAward.poId);
+        Objects.equals(this.poId, buyerSourcingEventSummaryAward.poId) &&
+        Objects.equals(this.total, buyerSourcingEventSummaryAward.total);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(supplierName, currency, order, total, poId);
+    return Objects.hash(supplierName, currency, order, poId, total);
   }
 
   @Override
@@ -252,8 +252,8 @@ public class BuyerSourcingEventSummaryAward {
     sb.append("    supplierName: ").append(toIndentedString(supplierName)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    order: ").append(toIndentedString(order)).append("\n");
-    sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("    poId: ").append(toIndentedString(poId)).append("\n");
+    sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -316,14 +316,14 @@ public class BuyerSourcingEventSummaryAward {
       joiner.add(String.format("%sorder%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getOrder()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
-    // add `total` to the URL query string
-    if (getTotal() != null) {
-      joiner.add(String.format("%stotal%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getTotal()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
-    }
-
     // add `poId` to the URL query string
     if (getPoId() != null) {
       joiner.add(String.format("%spoId%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getPoId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `total` to the URL query string
+    if (getTotal() != null) {
+      joiner.add(String.format("%stotal%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getTotal()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     return joiner.toString();

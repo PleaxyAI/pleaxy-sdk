@@ -16,6 +16,18 @@ func (c *Client) AcceptCreditNote(ctx context.Context, creditNoteId string) (*Bu
 	return resp.JSON201, nil
 }
 
+// AcknowledgeContract - [Supplier] Acknowledge the current version of a contract's terms. Only the version the contract shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting: the version applies from then on.
+func (c *Client) AcknowledgeContract(ctx context.Context, contractId string, body AcknowledgeContractJSONRequestBody) (*ContractSupplierView, error) {
+	resp, err := c.api.AcknowledgeContractWithResponse(ctx, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // AddAiProviderSupplier - [Buyer] Add an AI invoicer (openai, anthropic, mistral, cohere, xai, openrouter, snowflake, databricks, coreweave, lambda, nebius, crusoe, cursor, github, microsoft, slack, zoom) to the suppliers list without connecting: its pre-created supplier row, pending invite. Idempotent; connecting later links to the same row. 409 SUPPLIER_ALREADY_LISTED when a supplier of that name already has a relationship under way. 'create' on suppliers.
 func (c *Client) AddAiProviderSupplier(ctx context.Context, provider string) (*AddAiProviderSupplierResult, error) {
 	resp, err := c.api.AddAiProviderSupplierWithResponse(ctx, provider)
@@ -31,6 +43,18 @@ func (c *Client) AddAiProviderSupplier(ctx context.Context, provider string) (*A
 // AddCloudProviderAsSupplier - [Buyer] Add a cloud provider (aws, gcp, azure, oci) to the suppliers list without connecting an account - nothing is read from the provider, so nothing is billed in the buyer's cloud account. Idempotent: returns the provider's existing supplier row when there is one. Connecting later links to the same row. 409 SUPPLIER_ALREADY_LISTED when a supplier with that name already has an onboarding under way or approved.
 func (c *Client) AddCloudProviderAsSupplier(ctx context.Context, provider string) (*AddCloudProviderAsSupplierResult, error) {
 	resp, err := c.api.AddCloudProviderAsSupplierWithResponse(ctx, provider)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// AddContractClause - [Buyer] Add a clause by hand - a discount, credit, minimum commitment, tiered pricing, an early-payment discount (`percent` off when paid by `payBy`), a cap on price increases (`capPercent` a year, or an `index` such as US CPI-U with `plusPercent`, `floorPercent`, `capPercent` and `reviewMonth`), a renewal's notice (`noticeDays`, `autoRenews`), payment terms by milestone (`milestones`, `milestonesNeedConfirmation`) or a termination clause (`noticeDays`, `convenienceWindows`) - to a contract that wasn't read from a document, or for a term its documents don't state. Takes the kind, a line saying what it is, and the kind's figures. A change of terms: it adds a version and asks the supplier's answer, and on a contract that requires the supplier's acceptance the clause takes effect only once accepted. Returns the contract.
+func (c *Client) AddContractClause(ctx context.Context, contractId string, body AddContractClauseJSONRequestBody) (*Contract, error) {
+	resp, err := c.api.AddContractClauseWithResponse(ctx, contractId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -89,8 +113,8 @@ func (c *Client) ApplyConfirmationChanges(ctx context.Context, poId string, conf
 }
 
 // ApplyCredits - [Buyer] Apply accepted credit notes to an invoice, all or none, up to what it owes; an approved invoice covered in full is marked paid by credit. 409 when credits are settled in your accounting system.
-func (c *Client) ApplyCredits(ctx context.Context, invoiceId string, body ApplyCreditsJSONRequestBody) (*ApplyCreditsResult, error) {
-	resp, err := c.api.ApplyCreditsWithResponse(ctx, invoiceId, body)
+func (c *Client) ApplyCredits(ctx context.Context, invoiceId string, params *ApplyCreditsParams, body ApplyCreditsJSONRequestBody) (*ApplyCreditsResult, error) {
+	resp, err := c.api.ApplyCreditsWithResponse(ctx, invoiceId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -136,7 +160,19 @@ func (c *Client) ApprovePurchaseRequest(ctx context.Context, requestId string, b
 	return resp.JSON200, nil
 }
 
-// BrowseSupplierDirectory - [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`, part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
+// AskContractRecheck - [Supplier] Ask the buyer to check this contract's invoices again - a notification; the buyer decides. Only while one of the supplier's invoices breaks the contract (400 otherwise), once a day per contract (429 past that).
+func (c *Client) AskContractRecheck(ctx context.Context, contractId string) (*AskContractRecheckResult, error) {
+	resp, err := c.api.AskContractRecheckWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// BrowseSupplierDirectory - [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified`
 func (c *Client) BrowseSupplierDirectory(ctx context.Context, params *BrowseSupplierDirectoryParams) (*SupplierDirectoryPage, error) {
 	resp, err := c.api.BrowseSupplierDirectoryWithResponse(ctx, params)
 	if err != nil {
@@ -208,6 +244,18 @@ func (c *Client) CheckBudget(ctx context.Context, body CheckBudgetJSONRequestBod
 	return resp.JSON200, nil
 }
 
+// CloseCreditRequest - [Buyer] Close a sent request as credited (needs a linked credit note; partly_credited when they cover less), declined (with the reason) or withdrawn. Closing one that stands for an amount held back releases what is still held: owed again on an unpaid invoice, or, for an invoice already paid without it, paid on the debit note named in debitNoteId or by the second payment recorded in payment.
+func (c *Client) CloseCreditRequest(ctx context.Context, creditRequestId string, body CloseCreditRequestJSONRequestBody) (*CloseCreditRequestResult, error) {
+	resp, err := c.api.CloseCreditRequestWithResponse(ctx, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // ClosePurchaseOrder - [Buyer] Manually close out a purchase order
 func (c *Client) ClosePurchaseOrder(ctx context.Context, poId string) (*PurchaseOrder, error) {
 	resp, err := c.api.ClosePurchaseOrderWithResponse(ctx, poId)
@@ -230,6 +278,18 @@ func (c *Client) CompleteFocusUpload(ctx context.Context, uploadId string) (*Foc
 		return nil, err
 	}
 	return resp.JSON202, nil
+}
+
+// ConfirmContractMilestone - [Buyer] Confirm a milestone of the contract's payment terms was delivered (`milestoneId` from its clause's `milestones`). Where the clause asks for confirmation, an invoice billing the milestone is held until it is; the contract's held invoices are checked again. Not a change of terms. Returns the contract.
+func (c *Client) ConfirmContractMilestone(ctx context.Context, contractId string, milestoneId string) (*Contract, error) {
+	resp, err := c.api.ConfirmContractMilestoneWithResponse(ctx, contractId, milestoneId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
 }
 
 // ConfirmPurchaseOrder - [Supplier] Confirm an order, as a cXML ConfirmationRequest would: { type: accept|backordered|detail|reject, confirmId?, deliveryDate?, note?, lines?: [{ lineNo, status: accept|backordered|change|reject, qty?, unitPrice?, substitute?: { supplierPartId, name }, shipmentDate?, deliveryDate?, reason? }] }. accept, backordered and reject speak for the whole order; detail names its lines, and a line it leaves out is accepted as ordered. A change offers another quantity (qty, the new total for the line), unit price (in the order's currency) or item (substitute: a part number in your published catalog makes it that catalog item) on a line ordered by quantity; one that matches the order is an acceptance. Answers the stored confirmation with its outcome: accepted, backordered, changed (for the buyer to apply with ApplyConfirmationChanges or decline), partial (some lines refused) or rejected. The buyer's requester and receiver are told when the outcome changes, and the buyer's sync feed gets purchase_order.confirmed. The order itself doesn't change: a refused order is the buyer's to cancel. Only an order still awaiting fulfillment, not one already billed in full; 409 ORDER_NOT_OPEN otherwise. Takes the same ?buyer= as GetPurchaseOrder. An API key needs the orders:fulfill scope.
@@ -292,9 +352,33 @@ func (c *Client) CreateCloudConnection(ctx context.Context, body CreateCloudConn
 	return resp.JSON201, nil
 }
 
+// CreateContract - [Buyer] Create a contract
+func (c *Client) CreateContract(ctx context.Context, params *CreateContractParams, body CreateContractJSONRequestBody) (*Contract, error) {
+	resp, err := c.api.CreateContractWithResponse(ctx, params, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // CreateCreditNote - [Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
-func (c *Client) CreateCreditNote(ctx context.Context, body CreateCreditNoteJSONRequestBody) (*CreateCreditNoteResult, error) {
-	resp, err := c.api.CreateCreditNoteWithResponse(ctx, body)
+func (c *Client) CreateCreditNote(ctx context.Context, params *CreateCreditNoteParams, body CreateCreditNoteJSONRequestBody) (*CreateCreditNoteResult, error) {
+	resp, err := c.api.CreateCreditNoteWithResponse(ctx, params, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// CreateCreditRequest - [Buyer] Draft a credit request to one supplier from a saved billing audit: its listed findings to recover, not already in another request, with the contract clauses behind them. 409 when there are none.
+func (c *Client) CreateCreditRequest(ctx context.Context, params *CreateCreditRequestParams, body CreateCreditRequestJSONRequestBody) (*CreateCreditRequestResult, error) {
+	resp, err := c.api.CreateCreditRequestWithResponse(ctx, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -341,8 +425,8 @@ func (c *Client) CreateFocusUpload(ctx context.Context, body CreateFocusUploadJS
 }
 
 // CreateInvoice - [Both] Record an invoice - or, with "documentType": "credit_note" and the body of CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a buyer for one of its suppliers, including an off-platform cloud provider from GET .../invoices/counterparties; a supplier for one of its buyers, signed-in session only). The server computes the total from the line items, stores it in the buyer's workspace, and whoever entered it can't approve, resolve, export or record payment for it unless a signed-in person is the only one in the workspace who could; paying it through Stripe always takes someone else. cXML or UBL (buyer only): a supplier's document as received. JSON with supplier and amount and no connectionId (buyer only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
-func (c *Client) CreateInvoice(ctx context.Context, body CreateInvoiceJSONRequestBody) (*CreateInvoiceResult, error) {
-	resp, err := c.api.CreateInvoiceWithResponse(ctx, body)
+func (c *Client) CreateInvoice(ctx context.Context, params *CreateInvoiceParams, body CreateInvoiceJSONRequestBody) (*CreateInvoiceResult, error) {
+	resp, err := c.api.CreateInvoiceWithResponse(ctx, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -353,8 +437,8 @@ func (c *Client) CreateInvoice(ctx context.Context, body CreateInvoiceJSONReques
 }
 
 // CreatePurchaseOrder - [Buyer] Create a purchase order
-func (c *Client) CreatePurchaseOrder(ctx context.Context, body CreatePurchaseOrderJSONRequestBody) (*PurchaseOrder, error) {
-	resp, err := c.api.CreatePurchaseOrderWithResponse(ctx, body)
+func (c *Client) CreatePurchaseOrder(ctx context.Context, params *CreatePurchaseOrderParams, body CreatePurchaseOrderJSONRequestBody) (*PurchaseOrder, error) {
+	resp, err := c.api.CreatePurchaseOrderWithResponse(ctx, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -376,9 +460,21 @@ func (c *Client) CreatePurchaseRequest(ctx context.Context, body CreatePurchaseR
 	return resp.JSON201, nil
 }
 
+// CreateReceipt - [Both] Confirm what was received on the order: a goods receipt for goods lines, a service entry sheet for service lines (one kind per receipt). Each line says how much: qty on a line ordered by quantity, amount on one ordered by amount. A Buyer caller: the order's receiver, whoever raised it, or someone who can edit purchase orders; a goods receipt, or a sheet the receiver enters, is approved as it is saved, any other sheet waits for the receiver. A Supplier caller sends a service entry sheet (service lines only), which waits for the buyer's approval unless the buyer auto-approves sheets that small; ?buyer= as for GetPurchaseOrder. Returns the receipt and the order's received totals.
+func (c *Client) CreateReceipt(ctx context.Context, poId string, params *CreateReceiptParams, body CreateReceiptJSONRequestBody) (*CreateReceiptResult, error) {
+	resp, err := c.api.CreateReceiptWithResponse(ctx, poId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // CreateSourcingEvent - [Buyer] Start an RFQ as a draft: blank, or `{ fromRequestId }` from an approved request with no order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to `sourcing`)
-func (c *Client) CreateSourcingEvent(ctx context.Context, body CreateSourcingEventJSONRequestBody) (*BuyerSourcingEventView, error) {
-	resp, err := c.api.CreateSourcingEventWithResponse(ctx, body)
+func (c *Client) CreateSourcingEvent(ctx context.Context, params *CreateSourcingEventParams, body CreateSourcingEventJSONRequestBody) (*BuyerSourcingEventView, error) {
+	resp, err := c.api.CreateSourcingEventWithResponse(ctx, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -422,6 +518,15 @@ func (c *Client) DeleteAiProvider(ctx context.Context, id string) (*DeleteAiProv
 		return nil, err
 	}
 	return resp.JSON200, nil
+}
+
+// DeleteCreditRequest - [Buyer] Delete a draft. A sent request is closed instead.
+func (c *Client) DeleteCreditRequest(ctx context.Context, creditRequestId string) error {
+	resp, err := c.api.DeleteCreditRequestWithResponse(ctx, creditRequestId)
+	if err != nil {
+		return err
+	}
+	return checkStatus(resp.HTTPResponse, resp.Body)
 }
 
 // DeleteFocusSource - [Buyer] Remove a FOCUS source with the months and AI lines it stored; its connection's own AI read resumes. 'edit' on invoices; a signed-in person only.
@@ -505,9 +610,33 @@ func (c *Client) DismissPurchaseOrderEmail(ctx context.Context, poId string, ema
 	return resp.JSON200, nil
 }
 
+// DisputeContract - [Supplier] Dispute the current version of a contract's terms, with a reason the buyer sees. Same version rule as acknowledge.
+func (c *Client) DisputeContract(ctx context.Context, contractId string, body DisputeContractJSONRequestBody) (*ContractSupplierView, error) {
+	resp, err := c.api.DisputeContractWithResponse(ctx, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // DraftAiOrders - [Buyer] Drafts an order for each invoicer named, for the period (default this month): one line per model and meter of last month's usage at the contract rate (else the list price), each quantity the forecast from this month so far, scaled to the gap when open orders already cover part of it. With scope account, a cloud account from accounts gets one amount line instead (everything the account bills, up to the gap, to the month's end). Returns the drafts and, for an invoicer with nothing to base an order on or no supplier on the list, why it was skipped. Drafts go through the usual approval when submitted. 'create' on purchase orders.
 func (c *Client) DraftAiOrders(ctx context.Context, body DraftAiOrdersJSONRequestBody) (*AiDraftOrdersResult, error) {
 	resp, err := c.api.DraftAiOrdersWithResponse(ctx, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// EditContractClause - [Buyer] Enter a clause's figures by hand (tiers, a discount's percentage and exclusions, a fixed amount, a commitment's amount and period) - for one the reader missed, e.g. in a schedule or an image. `index` is the clause's place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). Replaces the clause's figures; reading the documents again keeps them. A change of terms: it adds a version and asks the supplier's answer; where the supplier must accept, the figures it agreed to stay in force until it does.
+func (c *Client) EditContractClause(ctx context.Context, contractId string, index float64, body EditContractClauseJSONRequestBody) (*Contract, error) {
+	resp, err := c.api.EditContractClauseWithResponse(ctx, contractId, index, body)
 	if err != nil {
 		return nil, err
 	}
@@ -673,6 +802,42 @@ func (c *Client) GetBuyerWorkspace(ctx context.Context, params *GetBuyerWorkspac
 	return resp.JSON200, nil
 }
 
+// GetContract - [Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes.
+func (c *Client) GetContract(ctx context.Context, contractId string) (*GetContractResult, error) {
+	resp, err := c.api.GetContractWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// GetContractActivity - [Buyer] The POs priced from this contract, the invoices under it, and spend against its cap
+func (c *Client) GetContractActivity(ctx context.Context, contractId string) (*ContractActivity, error) {
+	resp, err := c.api.GetContractActivityWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// GetContractSettings - [Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it
+func (c *Client) GetContractSettings(ctx context.Context) (*ContractSettingsView, error) {
+	resp, err := c.api.GetContractSettingsWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // GetCreditNote - [Both] One credit note, with what it corrects, the PO balance it gave back, where its money went and what's left of it.
 func (c *Client) GetCreditNote(ctx context.Context, creditNoteId string) (*GetCreditNoteResult, error) {
 	resp, err := c.api.GetCreditNoteWithResponse(ctx, creditNoteId)
@@ -695,6 +860,18 @@ func (c *Client) GetCreditNotePdf(ctx context.Context, creditNoteId string) ([]b
 		return nil, err
 	}
 	return resp.Body, nil
+}
+
+// GetCreditRequest - [Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest).
+func (c *Client) GetCreditRequest(ctx context.Context, creditRequestId string) (*GetCreditRequestResult, error) {
+	resp, err := c.api.GetCreditRequestWithResponse(ctx, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
 }
 
 // GetCreditSettlement - [Buyer] Who settles accepted credits: pleaxy (applied to invoices here) or accounting_system (exported for your ERP to clear). chosen: false when it's the default.
@@ -961,6 +1138,30 @@ func (c *Client) GetPurchaseRequestFile(ctx context.Context, requestId string, f
 	return resp.JSON200, nil
 }
 
+// GetReceiptAcceptanceRecord - [Both] The acceptance record of an approved goods receipt or service entry sheet, as a PDF: what was received or accepted, for which period, by whom and when (a kenshusho). A Supplier caller qualifies the order with ?buyer=. Send `Accept: application/pdf`, or the deployed API returns the body base64-encoded.
+func (c *Client) GetReceiptAcceptanceRecord(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams) ([]byte, error) {
+	resp, err := c.api.GetReceiptAcceptanceRecordWithResponse(ctx, poId, receiptId, params)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.Body, nil
+}
+
+// GetReceiptAttachment - [Both] A short-lived link to a receipt's attachment, opened in the browser. A Supplier caller qualifies the order with ?buyer= as for ListReceipts.
+func (c *Client) GetReceiptAttachment(ctx context.Context, poId string, receiptId string, params *GetReceiptAttachmentParams) (*GetReceiptAttachmentResult, error) {
+	resp, err := c.api.GetReceiptAttachmentWithResponse(ctx, poId, receiptId, params)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // GetReferenceRate - [Buyer, Supplier] The reference rate for 1 `from` in `to` on `date` (YYYY-MM-DD, default today), or the latest of the 3 days before it. Returns `{ reference }`, absent when there's no rate. A suggestion for the New invoice form only; the invoice records whatever rate is submitted. Signed-in session only. Rates By Exchange Rate API.
 func (c *Client) GetReferenceRate(ctx context.Context, params *GetReferenceRateParams) (*GetReferenceRateResult, error) {
 	resp, err := c.api.GetReferenceRateWithResponse(ctx, params)
@@ -1129,6 +1330,30 @@ func (c *Client) InitCloudConnection(ctx context.Context, provider string) (*int
 	return resp.JSON201, nil
 }
 
+// KeepCreditRequestFindings - [Buyer] A draft keeps only the findings named (findingKeys), at least one.
+func (c *Client) KeepCreditRequestFindings(ctx context.Context, creditRequestId string, body KeepCreditRequestFindingsJSONRequestBody) (*KeepCreditRequestFindingsResult, error) {
+	resp, err := c.api.KeepCreditRequestFindingsWithResponse(ctx, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// LinkCreditRequestCreditNote - [Buyer] Link a credit note the supplier sent in answer. A credit note answers one request. On a request that stands for an amount held back, the credit note must be accepted, and it takes the place of that amount on the invoice.
+func (c *Client) LinkCreditRequestCreditNote(ctx context.Context, creditRequestId string, body LinkCreditRequestCreditNoteJSONRequestBody) (*LinkCreditRequestCreditNoteResult, error) {
+	resp, err := c.api.LinkCreditRequestCreditNoteWithResponse(ctx, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // ListAiCommitments - [Buyer] The Commitments tab: each active contract term with a committed spend or reserved capacity, with what the synced AI usage has used of it, what's left and (for spend) the pace to the term's end; and each prepaid credit purchase order line with what its invoices have drawn. 'view' on suppliers or on invoices.
 func (c *Client) ListAiCommitments(ctx context.Context) (*[]AiCommitmentView, error) {
 	resp, err := c.api.ListAiCommitmentsWithResponse(ctx)
@@ -1285,9 +1510,57 @@ func (c *Client) ListCloudConnections(ctx context.Context, params *ListCloudConn
 	return resp.JSON200, nil
 }
 
+// ListContractCompliance - [Both] List the compliance checks run against this contract's invoices. A Supplier caller gets only the checks of invoices it issued.
+func (c *Client) ListContractCompliance(ctx context.Context, contractId string) (*[]ContractComplianceCheck, error) {
+	resp, err := c.api.ListContractComplianceWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// ListContracts - [Both] List contracts - a buyer's own, or a supplier's issued to them. A Supplier caller gets a reduced view (see get).
+func (c *Client) ListContracts(ctx context.Context) (*[]ListContractsItem, error) {
+	resp, err := c.api.ListContractsWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// ListContractVersions - [Buyer] Every version of this contract's commercial terms, oldest first, each with the date it applies from
+func (c *Client) ListContractVersions(ctx context.Context, contractId string) (*[]ContractVersion, error) {
+	resp, err := c.api.ListContractVersionsWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // ListCreditNotes - [Both] List credit notes: a Buyer caller gets the ones it received, a Supplier caller the ones it issued, each with what's left to apply (remaining).
 func (c *Client) ListCreditNotes(ctx context.Context) (*ListCreditNotesResult, error) {
 	resp, err := c.api.ListCreditNotesWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// ListCreditRequests - [Buyer] Credit requests, oldest first: what each asks for, its state, and what the linked credit notes credited.
+func (c *Client) ListCreditRequests(ctx context.Context) (*ListCreditRequestsResult, error) {
+	resp, err := c.api.ListCreditRequestsWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -1417,6 +1690,18 @@ func (c *Client) ListNotificationsPage(ctx context.Context, params *ListNotifica
 	return resp.JSON200, nil
 }
 
+// ListPriceIndexes - [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first
+func (c *Client) ListPriceIndexes(ctx context.Context) (*ListPriceIndexesResult, error) {
+	resp, err := c.api.ListPriceIndexesWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // ListPurchaseOrderComments - [Both] Comments on a purchase order, oldest first: your side's internal ones and every shared one. Takes GetPurchaseOrder's ?buyer=.
 func (c *Client) ListPurchaseOrderComments(ctx context.Context, poId string, params *ListPurchaseOrderCommentsParams) (*ListPurchaseOrderCommentsResult, error) {
 	resp, err := c.api.ListPurchaseOrderCommentsWithResponse(ctx, poId, params)
@@ -1456,6 +1741,18 @@ func (c *Client) ListPurchaseOrders(ctx context.Context, params *ListPurchaseOrd
 // ListPurchaseRequests - [Buyer] Purchase requests the caller can see, newest first: their own, everyone's with purchase order access, and any waiting on them
 func (c *Client) ListPurchaseRequests(ctx context.Context, params *ListPurchaseRequestsParams) (*[]PurchaseRequest, error) {
 	resp, err := c.api.ListPurchaseRequestsWithResponse(ctx, params)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// ListReceipts - [Both] The order's goods receipts and service entry sheets, newest first, reversed and rejected ones included. A Supplier caller sees what was confirmed and when, not who; it qualifies an id two buyers issued with ?buyer=<buyer Workspace ID>.
+func (c *Client) ListReceipts(ctx context.Context, poId string, params *ListReceiptsParams) (*[]ListReceiptsItem, error) {
+	resp, err := c.api.ListReceiptsWithResponse(ctx, poId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1585,6 +1882,18 @@ func (c *Client) MarkAllNotificationsRead(ctx context.Context, params *MarkAllNo
 	return resp.JSON201, nil
 }
 
+// MarkCreditRequestSent - [Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out).
+func (c *Client) MarkCreditRequestSent(ctx context.Context, creditRequestId string, body MarkCreditRequestSentJSONRequestBody) (*MarkCreditRequestSentResult, error) {
+	resp, err := c.api.MarkCreditRequestSentWithResponse(ctx, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // MarkNotificationRead - [Both] Mark a notification as read
 func (c *Client) MarkNotificationRead(ctx context.Context, notificationId string) error {
 	resp, err := c.api.MarkNotificationReadWithResponse(ctx, notificationId)
@@ -1592,6 +1901,18 @@ func (c *Client) MarkNotificationRead(ctx context.Context, notificationId string
 		return err
 	}
 	return checkStatus(resp.HTTPResponse, resp.Body)
+}
+
+// PayCreditRequestUnderProtest - [Buyer] Pay what is still held back for a sent request after all, and keep the request open: the invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on, the amount is owed again with the rest. On one already paid without it, send the second payment you made in payment. 409 while the invoice is in a payment export or a payment through Pleaxy is under way.
+func (c *Client) PayCreditRequestUnderProtest(ctx context.Context, creditRequestId string, body PayCreditRequestUnderProtestJSONRequestBody) (*PayCreditRequestUnderProtestResult, error) {
+	resp, err := c.api.PayCreditRequestUnderProtestWithResponse(ctx, creditRequestId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
 }
 
 // RaiseNextAiPeriod - [Buyer] Drafts the same order for the month after its lines': each AI line's quantity is the forecast from this month's usage so far (its own quantity when there is none yet), every other line as it is. Returns the draft purchase order; submitting it goes through the usual approval. 'create' on purchase orders.
@@ -1621,6 +1942,30 @@ func (c *Client) ReassignInvoiceApprovalStage(ctx context.Context, invoiceId str
 // ReassignPurchaseOrderApprovalStage - [Buyer, administrator] Reassign one pending approval step of this order to a different named employee. An approval step is actionable only by the employee it names, so this is the only way to move a step whose approver is gone or unassigned.
 func (c *Client) ReassignPurchaseOrderApprovalStage(ctx context.Context, poId string, body ReassignPurchaseOrderApprovalStageJSONRequestBody) (*PurchaseOrder, error) {
 	resp, err := c.api.ReassignPurchaseOrderApprovalStageWithResponse(ctx, poId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// RecheckContractInvoice - [Buyer] Manually re-run the compliance check for one invoice
+func (c *Client) RecheckContractInvoice(ctx context.Context, contractId string, invoiceId string) (*ContractComplianceCheck, error) {
+	resp, err := c.api.RecheckContractInvoiceWithResponse(ctx, contractId, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// RecheckContractInvoices - [Buyer] Check again every invoice checked against this contract that nobody approved, rejected or paid, against the terms as they now stand - releasing one held only for what no longer breaks. Returns the compliance history and how many invoices were checked again or couldn't be.
+func (c *Client) RecheckContractInvoices(ctx context.Context, contractId string) (*RecheckContractInvoicesResult, error) {
+	resp, err := c.api.RecheckContractInvoicesWithResponse(ctx, contractId)
 	if err != nil {
 		return nil, err
 	}
@@ -1664,6 +2009,18 @@ func (c *Client) RecordPurchaseOrderEmail(ctx context.Context, poId string, emai
 		return nil, err
 	}
 	return resp.JSON200, nil
+}
+
+// RecordReceiptReturn - [Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when, why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received, invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may.
+func (c *Client) RecordReceiptReturn(ctx context.Context, poId string, receiptId string, body RecordReceiptReturnJSONRequestBody) (*RecordReceiptReturnResult, error) {
+	resp, err := c.api.RecordReceiptReturnWithResponse(ctx, poId, receiptId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
 }
 
 // RejectCreditNote - [Buyer] Reject a credit note waiting for acceptance, with a reason the supplier reads.
@@ -1750,6 +2107,18 @@ func (c *Client) RemoveAiSpendLimit(ctx context.Context, poId string, lineNo flo
 	return resp.JSON200, nil
 }
 
+// RemoveContractClause - [Buyer] Remove a clause that was added by hand. `index` is its place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). A clause read from a document can't be removed (400): it records what the document says. A change of terms, like adding one: where the supplier must accept, a clause it had agreed to stays in force (`removedInVersion`) until it accepts the removal.
+func (c *Client) RemoveContractClause(ctx context.Context, contractId string, index float64, body RemoveContractClauseJSONRequestBody) (*Contract, error) {
+	resp, err := c.api.RemoveContractClauseWithResponse(ctx, contractId, index, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // RemoveCreditApplication - [Buyer] Take a credit back off an invoice that isn't exported or paid. It goes back to its credit note.
 func (c *Client) RemoveCreditApplication(ctx context.Context, invoiceId string, applicationId string) (*RemoveCreditApplicationResult, error) {
 	resp, err := c.api.RemoveCreditApplicationWithResponse(ctx, invoiceId, applicationId)
@@ -1774,6 +2143,18 @@ func (c *Client) RemoveInvoiceReplacementLink(ctx context.Context, invoiceId str
 	return resp.JSON200, nil
 }
 
+// ReopenCreditRequest - [Buyer] Reopen a closed request: back to waiting for the supplier.
+func (c *Client) ReopenCreditRequest(ctx context.Context, creditRequestId string) (*ReopenCreditRequestResult, error) {
+	resp, err := c.api.ReopenCreditRequestWithResponse(ctx, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // RequestPurchaseRequestFileUpload - [Buyer] A presigned URL to upload the answer to a request form's 'file' question (PDF, image, Word, Excel, CSV or text, up to 25 MB). PUT the file there, then save the answer with the returned fileId. Any workspace member, before or after the request exists.
 func (c *Client) RequestPurchaseRequestFileUpload(ctx context.Context, body RequestPurchaseRequestFileUploadJSONRequestBody) (*RequestPurchaseRequestFileUploadResult, error) {
 	resp, err := c.api.RequestPurchaseRequestFileUploadWithResponse(ctx, body)
@@ -1784,6 +2165,18 @@ func (c *Client) RequestPurchaseRequestFileUpload(ctx context.Context, body Requ
 		return nil, err
 	}
 	return resp.JSON200, nil
+}
+
+// RequestReceiptUpload - [Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days. Who may: as for CreateReceipt.
+func (c *Client) RequestReceiptUpload(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody) (*RequestReceiptUploadResult, error) {
+	resp, err := c.api.RequestReceiptUploadWithResponse(ctx, poId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
 }
 
 // RequestRemittanceUpload - [Buyer] A presigned URL to upload a proof of payment (a bank's transfer receipt) for an approved or paid invoice: { contentType: application/pdf|image/png|image/jpeg }. PUT the file to uploadUrl with that Content-Type within 5 minutes, up to maxBytes (10 MB), then send its fileId with SendRemittance or RecordPayment's remittance. An upload nothing attaches is deleted after a couple of days. Human session only.
@@ -1798,9 +2191,33 @@ func (c *Client) RequestRemittanceUpload(ctx context.Context, invoiceId string, 
 	return resp.JSON200, nil
 }
 
+// RereadContractClauses - [Buyer] Read a contract's documents again for its clauses (discounts, commitments, credits, tiers...) with the current reader. Starts the reading; GET the contract until `clausesReread.status` is `done` or `failed`. Only the clauses change.
+func (c *Client) RereadContractClauses(ctx context.Context, contractId string) (*Contract, error) {
+	resp, err := c.api.RereadContractClausesWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // ResolveInvoiceDiscrepancy - [Buyer] Resolve a matching discrepancy - an unverified invoice needs a signed-in person, not an API key
 func (c *Client) ResolveInvoiceDiscrepancy(ctx context.Context, invoiceId string) (*InvoiceBuyerView, error) {
 	resp, err := c.api.ResolveInvoiceDiscrepancyWithResponse(ctx, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// ReverseReceipt - [Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and stops counting as received. Refused while approved or paid invoices already billed more on a line than would be left.
+func (c *Client) ReverseReceipt(ctx context.Context, poId string, receiptId string, body ReverseReceiptJSONRequestBody) (*ReverseReceiptResult, error) {
+	resp, err := c.api.ReverseReceiptWithResponse(ctx, poId, receiptId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1841,6 +2258,30 @@ func (c *Client) RunInvoiceMatch(ctx context.Context, invoiceId string) (*Invoic
 		return nil, err
 	}
 	return resp.JSON201, nil
+}
+
+// SendContractToSupplier - [Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to the supplier (from before acknowledgements, or linked when an invited supplier joined). While the answer is pending, reminds the supplier instead. A contract without a supplier account, or not active, is a 400; terms already answered are a 409 (amend the contract to put new ones).
+func (c *Client) SendContractToSupplier(ctx context.Context, contractId string) (*Contract, error) {
+	resp, err := c.api.SendContractToSupplierWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
+// SendCreditRequest - [Buyer] Have Pleaxy send a draft: to the supplier's workspace on Pleaxy, to the contact email on its record, or both (filing on GetCreditRequest says which). The supplier sees each charge and answers; Pleaxy reminds it twice, then tells you. 400 when Pleaxy has no way to reach the supplier.
+func (c *Client) SendCreditRequest(ctx context.Context, creditRequestId string) (*SendCreditRequestResult, error) {
+	resp, err := c.api.SendCreditRequestWithResponse(ctx, creditRequestId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
 }
 
 // SendRemittance - [Buyer] Send the supplier a remittance for a paid invoice: { note?, file?: { fileId, fileName } }, at least one. The note (up to 1,000 characters) goes in the supplier's notification, which its Slack or Teams channel also gets when routed there; the file is a proof of payment uploaded with RequestRemittanceUpload. Up to 20 per invoice. 409 REMITTANCE_NEEDS_PAYMENT before a payment is recorded. Human session only.
@@ -1903,7 +2344,7 @@ func (c *Client) SetAiRenewalRule(ctx context.Context, body SetAiRenewalRuleJSON
 	return resp.JSON200, nil
 }
 
-// SetAiSeatCount - [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. 'edit' on invoices.
+// SetAiSeatCount - [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts. An invoice billing more seats than that is a finding. 'edit' on invoices.
 func (c *Client) SetAiSeatCount(ctx context.Context, body SetAiSeatCountJSONRequestBody) (*AiSeatCount, error) {
 	resp, err := c.api.SetAiSeatCountWithResponse(ctx, body)
 	if err != nil {
@@ -2071,9 +2512,45 @@ func (c *Client) SyncFocusSource(ctx context.Context, sourceId string) (*FocusSo
 	return resp.JSON202, nil
 }
 
+// TerminateContract - [Buyer] Terminate a contract
+func (c *Client) TerminateContract(ctx context.Context, contractId string) (*Contract, error) {
+	resp, err := c.api.TerminateContractWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // TestWebhook - [Both, admin] Send the endpoint a signed ping now, once: { ok, status?, errorCode?, durationMs }.
 func (c *Client) TestWebhook(ctx context.Context, webhookId string) (*TestWebhookResult, error) {
 	resp, err := c.api.TestWebhookWithResponse(ctx, webhookId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// UnconfirmContractMilestone - [Buyer] Take back a milestone's confirmation. Invoices billing it after this are held again where the clause asks for confirmation. Returns the contract.
+func (c *Client) UnconfirmContractMilestone(ctx context.Context, contractId string, milestoneId string) (*Contract, error) {
+	resp, err := c.api.UnconfirmContractMilestoneWithResponse(ctx, contractId, milestoneId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// UnlinkCreditRequestCreditNote - [Buyer] Take a linked credit note off the request.
+func (c *Client) UnlinkCreditRequestCreditNote(ctx context.Context, creditRequestId string, creditNoteId string) (*UnlinkCreditRequestCreditNoteResult, error) {
+	resp, err := c.api.UnlinkCreditRequestCreditNoteWithResponse(ctx, creditRequestId, creditNoteId)
 	if err != nil {
 		return nil, err
 	}
@@ -2122,6 +2599,18 @@ func (c *Client) UpdateAutonomySettings(ctx context.Context, body UpdateAutonomy
 // UpdateBudgetControl - [Buyer] Change budget control. Applies to orders and requests submitted or approved from now on. Needs a signed-in session.
 func (c *Client) UpdateBudgetControl(ctx context.Context, body UpdateBudgetControlJSONRequestBody) (*BudgetControlSettings, error) {
 	resp, err := c.api.UpdateBudgetControlWithResponse(ctx, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// UpdateContract - [Buyer] Update a contract's terms/dates/cap/status
+func (c *Client) UpdateContract(ctx context.Context, contractId string, body UpdateContractJSONRequestBody) (*Contract, error) {
+	resp, err := c.api.UpdateContractWithResponse(ctx, contractId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2203,7 +2692,7 @@ func (c *Client) UpdateWebhook(ctx context.Context, webhookId string, body Updat
 	return resp.JSON200, nil
 }
 
-// ValidateFeedInvoice - [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day.
+// ValidateFeedInvoice - [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the buyer's.
 func (c *Client) ValidateFeedInvoice(ctx context.Context, connectionId string, body ValidateFeedInvoiceJSONRequestBody) (*ValidateFeedInvoiceResult, error) {
 	resp, err := c.api.ValidateFeedInvoiceWithResponse(ctx, connectionId, body)
 	if err != nil {

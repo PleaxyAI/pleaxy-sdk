@@ -23,6 +23,8 @@ pub struct SupplierDirectoryListing {
     pub categories: Option<Vec<String>>,
     #[serde(rename = "segments", skip_serializing_if = "Option::is_none")]
     pub segments: Option<Vec<String>>,
+    #[serde(rename = "countries", skip_serializing_if = "Option::is_none")]
+    pub countries: Option<Vec<String>>,
     #[serde(rename = "sponsored", skip_serializing_if = "Option::is_none")]
     pub sponsored: Option<bool>,
     #[serde(rename = "connectionId", skip_serializing_if = "Option::is_none")]
@@ -37,6 +39,7 @@ impl SupplierDirectoryListing {
             regions: None,
             categories: None,
             segments: None,
+            countries: None,
             sponsored: None,
             connection_id: None,
         }

@@ -288,7 +288,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) and by `q`, part of a name. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified` */
+        /** [Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified` */
         get: operations["BrowseSupplierDirectory"];
         put?: never;
         post?: never;
@@ -720,7 +720,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. */
+        /** [Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the buyer's. */
         post: operations["ValidateFeedInvoice"];
         delete?: never;
         options?: never;
@@ -1099,6 +1099,316 @@ export interface paths {
         put?: never;
         /** [Supplier] Send a reminder for an invoice waiting on approval, or a payment reminder for an approved, unpaid one. At most one a day per invoice. When two buyers issued the same invoice id, add ?buyer=<buyer Workspace ID> (409 INVOICE_ID_AMBIGUOUS otherwise). */
         post: operations["RemindInvoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Both] List contracts - a buyer's own, or a supplier's issued to them. A Supplier caller gets a reduced view (see get). */
+        get: operations["ListContracts"];
+        put?: never;
+        /** [Buyer] Create a contract */
+        post: operations["CreateContract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes. */
+        get: operations["GetContract"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** [Buyer] Update a contract's terms/dates/cap/status */
+        patch: operations["UpdateContract"];
+        trace?: never;
+    };
+    "/contracts/{contractId}/terminate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Terminate a contract */
+        post: operations["TerminateContract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/send-to-supplier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to the supplier (from before acknowledgements, or linked when an invited supplier joined). While the answer is pending, reminds the supplier instead. A contract without a supplier account, or not active, is a 400; terms already answered are a 409 (amend the contract to put new ones). */
+        post: operations["SendContractToSupplier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Supplier] Acknowledge the current version of a contract's terms. Only the version the contract shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting: the version applies from then on. */
+        post: operations["AcknowledgeContract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/dispute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Supplier] Dispute the current version of a contract's terms, with a reason the buyer sees. Same version rule as acknowledge. */
+        post: operations["DisputeContract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] The POs priced from this contract, the invoices under it, and spend against its cap */
+        get: operations["GetContractActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] Every version of this contract's commercial terms, oldest first, each with the date it applies from */
+        get: operations["ListContractVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/compliance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Both] List the compliance checks run against this contract's invoices. A Supplier caller gets only the checks of invoices it issued. */
+        get: operations["ListContractCompliance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/recheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Check again every invoice checked against this contract that nobody approved, rejected or paid, against the terms as they now stand - releasing one held only for what no longer breaks. Returns the compliance history and how many invoices were checked again or couldn't be. */
+        post: operations["RecheckContractInvoices"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/ask-recheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Supplier] Ask the buyer to check this contract's invoices again - a notification; the buyer decides. Only while one of the supplier's invoices breaks the contract (400 otherwise), once a day per contract (429 past that). */
+        post: operations["AskContractRecheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/recheck/{invoiceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Manually re-run the compliance check for one invoice */
+        post: operations["RecheckContractInvoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/reread-clauses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Read a contract's documents again for its clauses (discounts, commitments, credits, tiers...) with the current reader. Starts the reading; GET the contract until `clausesReread.status` is `done` or `failed`. Only the clauses change. */
+        post: operations["RereadContractClauses"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/clauses/{index}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** [Buyer] Enter a clause's figures by hand (tiers, a discount's percentage and exclusions, a fixed amount, a commitment's amount and period) - for one the reader missed, e.g. in a schedule or an image. `index` is the clause's place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). Replaces the clause's figures; reading the documents again keeps them. A change of terms: it adds a version and asks the supplier's answer; where the supplier must accept, the figures it agreed to stay in force until it does. */
+        put: operations["EditContractClause"];
+        post?: never;
+        /** [Buyer] Remove a clause that was added by hand. `index` is its place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). A clause read from a document can't be removed (400): it records what the document says. A change of terms, like adding one: where the supplier must accept, a clause it had agreed to stays in force (`removedInVersion`) until it accepts the removal. */
+        delete: operations["RemoveContractClause"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/clauses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Add a clause by hand - a discount, credit, minimum commitment, tiered pricing, an early-payment discount (`percent` off when paid by `payBy`), a cap on price increases (`capPercent` a year, or an `index` such as US CPI-U with `plusPercent`, `floorPercent`, `capPercent` and `reviewMonth`), a renewal's notice (`noticeDays`, `autoRenews`), payment terms by milestone (`milestones`, `milestonesNeedConfirmation`) or a termination clause (`noticeDays`, `convenienceWindows`) - to a contract that wasn't read from a document, or for a term its documents don't state. Takes the kind, a line saying what it is, and the kind's figures. A change of terms: it adds a version and asks the supplier's answer, and on a contract that requires the supplier's acceptance the clause takes effect only once accepted. Returns the contract. */
+        post: operations["AddContractClause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/milestones/{milestoneId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Confirm a milestone of the contract's payment terms was delivered (`milestoneId` from its clause's `milestones`). Where the clause asks for confirmation, an invoice billing the milestone is held until it is; the contract's held invoices are checked again. Not a change of terms. Returns the contract. */
+        post: operations["ConfirmContractMilestone"];
+        /** [Buyer] Take back a milestone's confirmation. Invoices billing it after this are held again where the clause asks for confirmation. Returns the contract. */
+        delete: operations["UnconfirmContractMilestone"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contract-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it */
+        get: operations["GetContractSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/price-indexes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first */
+        get: operations["ListPriceIndexes"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1912,6 +2222,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/purchase-orders/{poId}/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Both] The order's goods receipts and service entry sheets, newest first, reversed and rejected ones included. A Supplier caller sees what was confirmed and when, not who; it qualifies an id two buyers issued with ?buyer=<buyer Workspace ID>. */
+        get: operations["ListReceipts"];
+        put?: never;
+        /** [Both] Confirm what was received on the order: a goods receipt for goods lines, a service entry sheet for service lines (one kind per receipt). Each line says how much: qty on a line ordered by quantity, amount on one ordered by amount. A Buyer caller: the order's receiver, whoever raised it, or someone who can edit purchase orders; a goods receipt, or a sheet the receiver enters, is approved as it is saved, any other sheet waits for the receiver. A Supplier caller sends a service entry sheet (service lines only), which waits for the buyer's approval unless the buyer auto-approves sheets that small; ?buyer= as for GetPurchaseOrder. Returns the receipt and the order's received totals. */
+        post: operations["CreateReceipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchase-orders/{poId}/receipts/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days. Who may: as for CreateReceipt. */
+        post: operations["RequestReceiptUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchase-orders/{poId}/receipts/{receiptId}/acceptance-record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Both] The acceptance record of an approved goods receipt or service entry sheet, as a PDF: what was received or accepted, for which period, by whom and when (a kenshusho). A Supplier caller qualifies the order with ?buyer=. Send `Accept: application/pdf`, or the deployed API returns the body base64-encoded. */
+        get: operations["GetReceiptAcceptanceRecord"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchase-orders/{poId}/receipts/{receiptId}/attachment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Both] A short-lived link to a receipt's attachment, opened in the browser. A Supplier caller qualifies the order with ?buyer= as for ListReceipts. */
+        get: operations["GetReceiptAttachment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchase-orders/{poId}/receipts/{receiptId}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and stops counting as received. Refused while approved or paid invoices already billed more on a line than would be left. */
+        post: operations["ReverseReceipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/purchase-orders/{poId}/receipts/{receiptId}/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when, why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received, invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may. */
+        post: operations["RecordReceiptReturn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/approvals": {
         parameters: {
             query?: never;
@@ -2144,7 +2557,7 @@ export interface paths {
         };
         /** [Buyer] The seat products' active users recorded for a month (default this month): what seat invoice lines and seat commitments are held to. 'view' on suppliers or on invoices. */
         get: operations["ListAiSeatCounts"];
-        /** [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent; Pleaxy reads no identity provider itself. An invoice billing more seats than that is a finding. 'edit' on invoices. */
+        /** [Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts. An invoice billing more seats than that is a finding. 'edit' on invoices. */
         put: operations["SetAiSeatCount"];
         post?: never;
         delete?: never;
@@ -2459,6 +2872,178 @@ export interface paths {
         get: operations["GetSupplierRisk"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] Credit requests, oldest first: what each asks for, its state, and what the linked credit notes credited. */
+        get: operations["ListCreditRequests"];
+        put?: never;
+        /** [Buyer] Draft a credit request to one supplier from a saved billing audit: its listed findings to recover, not already in another request, with the contract clauses behind them. 409 when there are none. */
+        post: operations["CreateCreditRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest). */
+        get: operations["GetCreditRequest"];
+        put?: never;
+        post?: never;
+        /** [Buyer] Delete a draft. A sent request is closed instead. */
+        delete: operations["DeleteCreditRequest"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** [Buyer] A draft keeps only the findings named (findingKeys), at least one. */
+        put: operations["KeepCreditRequestFindings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/requested": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out). */
+        post: operations["MarkCreditRequestSent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Have Pleaxy send a draft: to the supplier's workspace on Pleaxy, to the contact email on its record, or both (filing on GetCreditRequest says which). The supplier sees each charge and answers; Pleaxy reminds it twice, then tells you. 400 when Pleaxy has no way to reach the supplier. */
+        post: operations["SendCreditRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Link a credit note the supplier sent in answer. A credit note answers one request. On a request that stands for an amount held back, the credit note must be accepted, and it takes the place of that amount on the invoice. */
+        post: operations["LinkCreditRequestCreditNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/credit-notes/{creditNoteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** [Buyer] Take a linked credit note off the request. */
+        delete: operations["UnlinkCreditRequestCreditNote"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Close a sent request as credited (needs a linked credit note; partly_credited when they cover less), declined (with the reason) or withdrawn. Closing one that stands for an amount held back releases what is still held: owed again on an unpaid invoice, or, for an invoice already paid without it, paid on the debit note named in debitNoteId or by the second payment recorded in payment. */
+        post: operations["CloseCreditRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/pay-under-protest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Pay what is still held back for a sent request after all, and keep the request open: the invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on, the amount is owed again with the rest. On one already paid without it, send the second payment you made in payment. 409 while the invoice is in a payment export or a payment through Pleaxy is under way. */
+        post: operations["PayCreditRequestUnderProtest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/credit-requests/{creditRequestId}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** [Buyer] Reopen a closed request: back to waiting for the supplier. */
+        post: operations["ReopenCreditRequest"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3449,12 +4034,374 @@ export interface components {
             /** @enum {string} */
             contentType: "application/pdf" | "image/png" | "image/jpeg";
         };
+        ContractAiScopeInput: {
+            /** @enum {string} */
+            invoicer?: "aws" | "gcp" | "azure" | "oci" | "openai" | "anthropic" | "openrouter" | "mistral" | "cohere" | "xai" | "snowflake" | "databricks" | "coreweave" | "lambda" | "nebius" | "crusoe" | "cursor" | "github" | "microsoft" | "slack" | "zoom";
+            /** @enum {string} */
+            vendor: "anthropic" | "openai" | "google" | "meta" | "mistral" | "amazon" | "microsoft" | "cohere" | "xai" | "deepseek" | "snowflake" | "databricks" | "nvidia" | "unknown";
+            model: string;
+            /** @enum {string} */
+            meter: "input_tokens" | "output_tokens" | "cached_input_tokens" | "cache_write_tokens" | "batch_input_tokens" | "batch_output_tokens" | "images" | "audio_seconds" | "embeddings_tokens" | "requests" | "gpu_hours" | "ptu_hours" | "model_units_hours" | "cluster_hours" | "other" | "seats" | "prepaid_credit";
+            region?: string;
+        };
+        AiCommitmentInput: {
+            /**
+             * @description seats: `units` seats a month for the term.
+             * @enum {string}
+             */
+            kind: "spend" | "capacity" | "seats";
+            /**
+             * Format: double
+             * @description Committed spend, in the term's currency.
+             */
+            amount?: number;
+            /**
+             * Format: double
+             * @description Reserved units (GPUs, PTUs, model units) for a capacity commitment.
+             */
+            units?: number;
+            /** @description What a unit is, e.g. H100 GPU, PTU. */
+            unit?: string;
+            /** @description YYYY-MM-DD */
+            termStart: string;
+            /** @description YYYY-MM-DD */
+            termEnd: string;
+            /**
+             * Format: double
+             * @description For capacity: the price per unit-hour.
+             */
+            price?: number;
+            /**
+             * Format: double
+             * @description The rate per meter unit past the commitment.
+             */
+            overagePrice?: number;
+        };
         CreditPriceInput: {
             /** Format: double */
             amount: number;
             currency: string;
             /** @enum {string} */
             kind: "on_demand" | "capacity" | "commit";
+        };
+        ContractTermInput: {
+            description: string;
+            /** Format: double */
+            maxUnitPrice?: number;
+            /** Format: double */
+            maxAmount?: number;
+            /** @description ISO 4217, case-insensitive (stored uppercase). Must be the contract's currency. */
+            currency: string;
+            /** @description The supplier catalog item this term prices - an id from GET /catalog/browse/items for this contract's supplier. */
+            catalogItemId?: string;
+            /**
+             * Format: double
+             * @description The agreed per-unit rate for `catalogItemId`, in this term's currency. A price, not a ceiling - requesters see it instead of the supplier's list price.
+             */
+            negotiatedUnitPrice?: number;
+            /** @description An AI term: the model and meter it prices, at negotiatedUnitPrice per meter unit or discountPct off the rate card. */
+            ai?: components["schemas"]["ContractAiScopeInput"];
+            /**
+             * Format: double
+             * @description Percent off the public rate card for what `ai` covers, e.g. 20 for 20% off list.
+             */
+            discountPct?: number;
+            /** @description Committed spend or capacity over a term. */
+            commitment?: components["schemas"]["AiCommitmentInput"];
+            /** @description A credit-metered invoicer's price per credit (Snowflake) or DBCU (Databricks). */
+            creditPrice?: components["schemas"]["CreditPriceInput"];
+        };
+        DueRuleInput: {
+            /** @enum {string} */
+            from: "invoice_date" | "end_of_month" | "next_month_day";
+            /**
+             * Format: double
+             * @description `invoice_date` and `end_of_month`: how many days after (0 to 365).
+             */
+            days?: number;
+            /**
+             * Format: double
+             * @description `next_month_day`: the day of the month after the invoice's (1 to 31; a shorter month's last day).
+             */
+            day?: number;
+        };
+        CreateContractInput: {
+            /** @description Supplier / counterparty name. With supplierConnectionId, the supplier record's name is used instead. Compliance matches invoices by the supplier's workspace or supplier record, and by this name only when the contract has neither. */
+            supplierName: string;
+            /** @description The id of a supplier on your Suppliers list (not rejected) this contract is with - see GET .../suppliers. Invoices recorded for that supplier are checked against this contract by id. Not with supplierRegionId or supplierContactEmail. */
+            supplierConnectionId?: string;
+            /** @description regionId of the onboarded supplier org this contract is with, if known. You must have a supplier connection to it that you haven't rejected; any other region is refused (400). */
+            supplierRegionId?: string;
+            /** @description Contact email of a supplier that isn't on Pleaxy yet (no supplierRegionId). The supplier is invited with it when the contract is created, as an Other supplier on a PO is; the outcome is returned as supplierInvite. */
+            supplierContactEmail?: string;
+            title: string;
+            /** @enum {string} */
+            status?: "draft" | "active" | "expired" | "terminated";
+            startDate: string;
+            endDate: string;
+            /** @description ISO 4217, case-insensitive (stored uppercase). May differ from the region's currency; every term must match it. */
+            currency: string;
+            /** Format: double */
+            totalCapAmount?: number;
+            /**
+             * Format: double
+             * @description The price tolerance, in percent. Left out: the workspace's contract settings' default (5% unless changed).
+             */
+            tolerancePct?: number;
+            terms: components["schemas"]["ContractTermInput"][];
+            /**
+             * Format: double
+             * @description Default payment terms, Net N days (0 = due on receipt, at most 365). Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those POs; each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
+             */
+            defaultPaymentTermsDays?: number;
+            /** @description Default payment terms that aren't Net N days from the invoice date: `{ from: "end_of_month", days }` (so many days after the end of the invoice's month) or `{ from: "next_month_day", day }` (that day of the month after it). In place of defaultPaymentTermsDays - send one or the other. Prefills the same PO lines and invoices. */
+            paymentTermsRule?: components["schemas"]["DueRuleInput"];
+            notes?: string;
+            /** @description Whether the supplier must accept the terms before they apply (default for a supplier on Pleaxy: the workspace's contract settings, true unless changed). Until it accepts, invoices aren't checked against the contract, its rates don't price the catalog, and no PO can be raised under it. Only for a supplier on Pleaxy: true on a contract without a supplier account is a 400, and such a contract never requires it. */
+            requireSupplierAcceptance?: boolean;
+            /** @description For a supplier not on Pleaxy yet: once it joins and the contract is linked to its account, require its acceptance before the terms apply. Default false - a contract with a supplier off Pleaxy was usually agreed outside it, so by default it keeps applying when the supplier joins (the supplier is still asked to acknowledge it). Only for a contract without a supplier account (400 otherwise). */
+            requireSupplierAcceptanceOnJoin?: boolean;
+            /** @description The contract import (an uploaded PDF, scan or photo, read and reviewed) this was saved from: the document is kept with the contract and the version it creates. */
+            sourceImportId?: string;
+        };
+        UpdateContractInput: {
+            /** @description regionId of the onboarded supplier org to link a not-yet-linked contract to. Compliance matches invoices to contracts by supplier account, so an unlinked contract only ever covers a supplier that isn't on Pleaxy. A linked contract can't be moved to another supplier, and a supplier you have no live connection to is refused (400). */
+            supplierRegionId?: string;
+            title?: string;
+            /** @enum {string} */
+            status?: "draft" | "active" | "expired" | "terminated";
+            startDate?: string;
+            endDate?: string;
+            /** @description ISO 4217, case-insensitive (stored uppercase). Every term must match it - send `terms` too when changing it. */
+            currency?: string;
+            /** Format: double */
+            totalCapAmount?: number;
+            /** Format: double */
+            tolerancePct?: number;
+            terms?: components["schemas"]["ContractTermInput"][];
+            /**
+             * Format: double
+             * @description Default payment terms, Net N days (0–365); null clears them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs and invoices already recorded keep their terms.
+             */
+            defaultPaymentTermsDays?: number | null;
+            /** @description Default payment terms that aren't Net N days: `{ from: "end_of_month", days }` or `{ from: "next_month_day", day }`; null clears them. Setting a rule clears defaultPaymentTermsDays, and setting those days clears the rule: a contract carries one or the other. Edited in place, like defaultPaymentTermsDays. */
+            paymentTermsRule?: components["schemas"]["DueRuleInput"] | null;
+            notes?: string;
+            /** @description Whether the supplier must accept each version of the terms before it applies. Edited in place (no new version). Switching it on keeps in force what the supplier already acknowledged, and sends terms it was never asked about. Only for a contract linked to a supplier account (400 otherwise). */
+            requireSupplierAcceptance?: boolean;
+            /** @description For a contract not linked to a supplier account yet: whether linking it - when the invited supplier joins, or by hand - requires the supplier's acceptance from then on. 400 on a linked contract, or with supplierRegionId in the same request. */
+            requireSupplierAcceptanceOnJoin?: boolean;
+            /** @description YYYY-MM-DD: the first day a change to the terms, cap, tolerance, dates, status or currency applies - it's recorded as a new contract version, and invoices dated before it are still checked against the version before. Default today. Not for a change to the title or notes only. */
+            effectiveFrom?: string;
+            /** @description The contract import (an amendment PDF, scan or photo, read and reviewed) this change was saved from: kept with the contract and the version it creates. */
+            sourceImportId?: string;
+        };
+        AcknowledgeContractInput: {
+            /**
+             * Format: double
+             * @description The contract version being acknowledged - the `acknowledgement.version` the contract showed. Any other version is refused (409): the terms changed, reload them.
+             */
+            version: number;
+        };
+        DisputeContractInput: {
+            /**
+             * Format: double
+             * @description The contract version being disputed - the `acknowledgement.version` the contract showed. Any other version is refused (409).
+             */
+            version: number;
+            /** @description Why, for the buyer: shown on the contract and in the buyer's notification. 1-500 characters. */
+            reason: string;
+        };
+        PriceTierInput: {
+            /**
+             * Format: double
+             * @description Where the tier starts: volume in tierUnit (quantity tiers) or spend in the contract's currency (spend tiers). 0 for the first.
+             */
+            from: number;
+            /**
+             * Format: double
+             * @description Where it ends; absent for the last, open-ended tier.
+             */
+            upTo?: number;
+            /**
+             * Format: double
+             * @description Quantity tiers: the price per tierUnit in this tier.
+             */
+            unitPrice?: number;
+            /**
+             * Format: double
+             * @description Spend tiers: the discount percentage in this tier (5 for 5%).
+             */
+            percent?: number;
+        };
+        ContractMilestoneInput: {
+            /** @description What the milestone is, as an invoice line names it ("Go-live", "Phase 2 acceptance"). */
+            name: string;
+            /**
+             * Format: double
+             * @description What it may bill, in the contract's currency.
+             */
+            amount?: number;
+            /**
+             * Format: double
+             * @description Or what it may bill as a percentage of the contract's value (its cap): 30 for 30%.
+             */
+            percent?: number;
+            /** @description When it falls due, YYYY-MM-DD. */
+            dueDate?: string;
+        };
+        TerminationWindowInput: {
+            /** @description The window's first day, YYYY-MM-DD. */
+            from: string;
+            /** @description Its last day, YYYY-MM-DD. */
+            to: string;
+        };
+        EditContractClauseInput: {
+            /** @description The clause's summary as you last saw it: if the clauses changed since (a reading finished), the edit is refused (409) rather than landing on another clause. */
+            summary: string;
+            /**
+             * Format: double
+             * @description A discount: the percentage off what is billed (9 for 9%).
+             */
+            percent?: number;
+            /** @description A percentage discount: what it doesn't apply to, in the words an invoice line uses. */
+            excludes?: string[];
+            /** @description A percentage discount or tiers covering only part of what is billed: what they cover. */
+            appliesTo?: string[];
+            /**
+             * Format: double
+             * @description A minimum commitment's amount, or a fixed discount or credit's, in the contract's currency.
+             */
+            amount?: number;
+            /**
+             * @description The period the amount or tiers count over; `invoice` for a fixed discount only.
+             * @enum {string}
+             */
+            per?: "invoice" | "year" | "quarter" | "month" | "term";
+            /** @description Tiered pricing: each tier, in order. */
+            tiers?: components["schemas"]["PriceTierInput"][];
+            /** @enum {string} */
+            tierBasis?: "quantity" | "spend";
+            /** @description Quantity tiers: the unit volume and prices are in (GB, TB, hour). */
+            tierUnit?: string;
+            /** @description Each tier's price applies only within it (true), or reaching a tier prices everything at it (false). */
+            graduated?: boolean;
+            /** @description An early-payment discount: what a payment must be made by to earn `percent` off. */
+            payBy?: components["schemas"]["DueRuleInput"];
+            /**
+             * Format: double
+             * @description A price increase clause: the most rates may rise in a year, in percent (5 for 5%; 0 for none). With `index`, the cap on the rise the index allows.
+             */
+            capPercent?: number;
+            /**
+             * @description A price increase clause tied to an index: the index rates follow (US CPI-U, euro area HICP, UK CPI).
+             * @enum {string}
+             */
+            index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+            /**
+             * Format: double
+             * @description An index-linked increase: the margin over the index's change, in percent (2 for "CPI + 2%").
+             */
+            plusPercent?: number;
+            /**
+             * Format: double
+             * @description An index-linked increase: the least the rates may rise in a year, in percent, whatever the index does.
+             */
+            floorPercent?: number;
+            /**
+             * Format: double
+             * @description An index-linked increase: the month prices are reviewed in, 1 to 12. The index's year to the month before it is measured.
+             */
+            reviewMonth?: number;
+            /** @description Payment terms by milestone: each milestone, in order. */
+            milestones?: components["schemas"]["ContractMilestoneInput"][];
+            /** @description Payment terms by milestone: an invoice may bill a milestone only once the buyer confirmed it. */
+            milestonesNeedConfirmation?: boolean;
+            /** @description A termination clause: the windows a termination for convenience may take effect in. */
+            convenienceWindows?: components["schemas"]["TerminationWindowInput"][];
+            /**
+             * Format: double
+             * @description A renewal or termination clause: how many days notice must be given (0 to 730) - before the end date, or a termination window's last day.
+             */
+            noticeDays?: number;
+            /** @description A renewal clause: the contract renews by itself unless notice is given. */
+            autoRenews?: boolean;
+        };
+        AddContractClauseInput: {
+            /** @description What the clause says, in a line: shown with it, and to whoever confirms a billing audit. */
+            summary: string;
+            /**
+             * Format: double
+             * @description A discount: the percentage off what is billed (9 for 9%).
+             */
+            percent?: number;
+            /** @description A percentage discount: what it doesn't apply to, in the words an invoice line uses. */
+            excludes?: string[];
+            /** @description A percentage discount or tiers covering only part of what is billed: what they cover. */
+            appliesTo?: string[];
+            /**
+             * Format: double
+             * @description A minimum commitment's amount, or a fixed discount or credit's, in the contract's currency.
+             */
+            amount?: number;
+            /**
+             * @description The period the amount or tiers count over; `invoice` for a fixed discount only.
+             * @enum {string}
+             */
+            per?: "invoice" | "year" | "quarter" | "month" | "term";
+            /** @description Tiered pricing: each tier, in order. */
+            tiers?: components["schemas"]["PriceTierInput"][];
+            /** @enum {string} */
+            tierBasis?: "quantity" | "spend";
+            /** @description Quantity tiers: the unit volume and prices are in (GB, TB, hour). */
+            tierUnit?: string;
+            /** @description Each tier's price applies only within it (true), or reaching a tier prices everything at it (false). */
+            graduated?: boolean;
+            /** @description An early-payment discount: what a payment must be made by to earn `percent` off. */
+            payBy?: components["schemas"]["DueRuleInput"];
+            /**
+             * Format: double
+             * @description A price increase clause: the most rates may rise in a year, in percent (5 for 5%; 0 for none). With `index`, the cap on the rise the index allows.
+             */
+            capPercent?: number;
+            /**
+             * @description A price increase clause tied to an index: the index rates follow (US CPI-U, euro area HICP, UK CPI).
+             * @enum {string}
+             */
+            index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+            /**
+             * Format: double
+             * @description An index-linked increase: the margin over the index's change, in percent (2 for "CPI + 2%").
+             */
+            plusPercent?: number;
+            /**
+             * Format: double
+             * @description An index-linked increase: the least the rates may rise in a year, in percent, whatever the index does.
+             */
+            floorPercent?: number;
+            /**
+             * Format: double
+             * @description An index-linked increase: the month prices are reviewed in, 1 to 12. The index's year to the month before it is measured.
+             */
+            reviewMonth?: number;
+            /** @description Payment terms by milestone: each milestone, in order. */
+            milestones?: components["schemas"]["ContractMilestoneInput"][];
+            /** @description Payment terms by milestone: an invoice may bill a milestone only once the buyer confirmed it. */
+            milestonesNeedConfirmation?: boolean;
+            /** @description A termination clause: the windows a termination for convenience may take effect in. */
+            convenienceWindows?: components["schemas"]["TerminationWindowInput"][];
+            /**
+             * Format: double
+             * @description A renewal or termination clause: how many days notice must be given (0 to 730) - before the end date, or a termination window's last day.
+             */
+            noticeDays?: number;
+            /** @description A renewal clause: the contract renews by itself unless notice is given. */
+            autoRenews?: boolean;
+            /** @enum {string} */
+            kind: "discount" | "credit" | "minimum_commitment" | "tiered_pricing" | "early_payment_discount" | "price_increase" | "renewal" | "payment_terms" | "termination";
+        };
+        RemoveContractClauseInput: {
+            summary: string;
         };
         SnowflakeConnectionInput: {
             account: string;
@@ -3829,6 +4776,71 @@ export interface components {
             draft?: boolean;
             lineItems?: components["schemas"]["LineItemInput"][];
         };
+        ReceiptLineInput: {
+            /**
+             * Format: double
+             * @description The PO line received on.
+             */
+            lineNo: number;
+            /**
+             * Format: double
+             * @description For a line ordered by quantity: how many, in the line's unit.
+             */
+            qty?: number;
+            /**
+             * Format: double
+             * @description For a line ordered by amount (not to exceed): the amount received, before tax, in the order's currency.
+             */
+            amount?: number;
+        };
+        ReceiptAttachmentInput: {
+            /** @description The fileId POST .../receipts/uploads returned, once the file is uploaded to its uploadUrl. */
+            fileId: string;
+            /** @description The file's name, as shown. */
+            fileName: string;
+        };
+        CreateReceiptInput: {
+            /** @description The day the goods arrived or the work was done up to (YYYY-MM-DD), in the workspace's time zone. Not in the future. */
+            receivedAt: string;
+            /** @description For work: the period it covers, from (YYYY-MM-DD). */
+            periodFrom?: string;
+            /** @description For work: the period it covers, to (YYYY-MM-DD). */
+            periodTo?: string;
+            /** @description What was received, per PO line. Goods and service lines go on separate receipts. */
+            lines: components["schemas"]["ReceiptLineInput"][];
+            /** @description A note, e.g. what the timesheet covers. */
+            note?: string;
+            /** @description Goods receipts only: the supplier's shipment this receipt is for (a ship notice on the order). */
+            shipmentId?: string;
+            /** @description A delivery note or signed timesheet, uploaded first through POST .../receipts/uploads. */
+            attachment?: components["schemas"]["ReceiptAttachmentInput"];
+        };
+        RequestReceiptUploadInput: {
+            /**
+             * @description A PDF, PNG or JPEG of at most 10 MB.
+             * @enum {string}
+             */
+            contentType: "application/pdf" | "image/png" | "image/jpeg";
+        };
+        ReverseReceiptInput: {
+            /** @description Why it is reversed, e.g. the wrong hours were entered. */
+            reason: string;
+        };
+        ReturnReceiptInput: {
+            /** @description The day the goods were sent back (YYYY-MM-DD). Not in the future. */
+            returnedAt: string;
+            /** @description What goes back, per line of the receipt: qty on a line ordered by quantity, amount on one ordered by amount. */
+            lines: components["schemas"]["ReceiptLineInput"][];
+            /** @description Why, e.g. damaged on arrival. The supplier sees it. */
+            reason: string;
+            /**
+             * @description What the buyer asks the supplier for.
+             * @enum {string}
+             */
+            want: "replacement" | "credit_note" | "none";
+            /** @description A return slip or photos, uploaded first through POST .../receipts/uploads. */
+            attachment?: components["schemas"]["ReceiptAttachmentInput"];
+        };
         CheckAiSpendInput: {
             invoicerId?: string;
             costCenter?: string;
@@ -3892,7 +4904,7 @@ export interface components {
             period: string;
             /**
              * Format: double
-             * @description Active users in the identity provider that month: those holding a seat who signed in.
+             * @description Active users that month: those holding a seat who signed in, as the identity provider or the provider's admin console reports them.
              */
             activeUsers: number;
             /** @enum {string} */
@@ -4014,6 +5026,47 @@ export interface components {
             lines?: components["schemas"]["SourcingLineInput"][];
             costCenter?: string;
             glCode?: string;
+        };
+        CreateCreditRequestInput: {
+            /** @description The saved billing audit to take the findings from (BuildBillingAudit, or a report from ListReports with kind audit). */
+            reportId: string;
+            /** @description The supplier, as the audit names it in suppliers[].name and findings[].supplier. */
+            supplier: string;
+        };
+        KeepFindingsInput: {
+            /** @description The findings to keep, by key (invoiceId|code|invoiceLine|contractId, as findingKeys on the request). At least one. */
+            keep: string[];
+        };
+        MarkRequestedInput: {
+            /** @description YYYY-MM-DD you sent it. Today when left out. */
+            requestedOn?: string;
+        };
+        LinkCreditNoteInput: {
+            /** @description A credit note from the same supplier, in the same currency, not rejected or void (suggestedCreditNotes on GetCreditRequest). */
+            creditNoteId: string;
+        };
+        HeldBackPaymentInput: {
+            /** @description YYYY-MM-DD the amount was paid. Today at the latest. */
+            paymentDate: string;
+            /** @description The payment's reference, as your bank or ledger shows it. Up to 140 characters. */
+            reference?: string;
+        };
+        CloseCreditRequestInput: {
+            /**
+             * @description credited needs a linked credit note, and is recorded as partly_credited when they cover less than asked. declined needs reason.
+             * @enum {string}
+             */
+            outcome: "credited" | "declined" | "withdrawn";
+            /** @description declined: the supplier's reason, up to 1000 characters. */
+            reason?: string;
+            /** @description Only for a request that stands for an amount held back on an invoice already paid without it: the supplier's debit note against that invoice that pays what is still held back (hold.debitNotes on GetCreditRequest). */
+            debitNoteId?: string;
+            /** @description Only for a request that stands for an amount held back on an invoice already paid without it, in place of debitNoteId: the second payment you made for what is still held back. Pleaxy records it; it moves no money. */
+            payment?: components["schemas"]["HeldBackPaymentInput"];
+        };
+        PayUnderProtestInput: {
+            /** @description Only when the invoice was already paid without the amount held back (hold.ending is debit_note): the second payment you made for that amount. */
+            payment?: components["schemas"]["HeldBackPaymentInput"];
         };
         CommentMeetingInput: {
             /** @description What the meeting is about, on one line. */
@@ -4254,6 +5307,10 @@ export interface components {
             /** Format: double */
             sizeBytes?: number;
         };
+        InviteBounce: {
+            at?: string;
+            recipient?: string;
+        };
         SupplierRegionRequest: {
             label?: string;
             countries?: string[];
@@ -4427,6 +5484,7 @@ export interface components {
             }[];
             categories?: string[];
             segments?: string[];
+            countries?: string[];
             sponsored?: boolean;
             connectionId?: string;
         };
@@ -4436,7 +5494,7 @@ export interface components {
             audience?: "buyer" | "supplier";
             recipientEmployeeKey?: string;
             /** @enum {string} */
-            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
+            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
             title?: string;
             body?: string;
             titleMessageId?: string;
@@ -6621,6 +7679,433 @@ export interface components {
                 };
             }[];
         };
+        Contract: {
+            id: string;
+            buyerOrgId?: string;
+            buyerName?: string;
+            supplierOrgId?: string;
+            supplierName?: string;
+            buyerRegionName?: string;
+            supplierRegionName?: string;
+            title?: string;
+            /** @enum {string} */
+            status?: "active" | "draft" | "expired" | "terminated";
+            startDate?: string;
+            endDate?: string;
+            currency?: string;
+            /** Format: double */
+            totalCapAmount?: number;
+            /** Format: double */
+            tolerancePct?: number;
+            terms?: components["schemas"]["ContractTerm"][];
+            /** Format: double */
+            defaultPaymentTermsDays?: number;
+            paymentTermsRule?: {
+                /** @enum {string} */
+                from?: "end_of_month";
+                /** Format: double */
+                days?: number;
+            } | {
+                /** @enum {string} */
+                from?: "next_month_day";
+                /** Format: double */
+                day?: number;
+            };
+            notes?: string;
+            supplierContactEmail?: string;
+            supplierInvite?: components["schemas"]["PurchaseOrderSupplierInvite"];
+            supplierConnectionId?: string;
+            createdAt?: string;
+            /** Format: double */
+            version?: number;
+            documents?: components["schemas"]["ContractDocument"][];
+            clauses?: components["schemas"]["ContractClause"][];
+            /** Format: double */
+            clausesRev?: number;
+            milestoneConfirmations?: {
+                [key: string]: {
+                    at?: string;
+                    by?: string;
+                };
+            };
+            clausesReread?: {
+                /** @enum {string} */
+                status?: "failed" | "reading" | "done";
+                startedAt?: string;
+                finishedAt?: string;
+                /** Format: double */
+                documents?: number;
+                /** Format: double */
+                of?: number;
+            };
+            acknowledgement?: components["schemas"]["ContractVersionAcknowledgement"];
+            requireSupplierAcceptance?: boolean;
+            requireSupplierAcceptanceOnJoin?: boolean;
+            /** Format: double */
+            acceptedVersion?: number;
+            sourceEventId?: string;
+            sourceQuote?: {
+                quoteImportId?: string;
+                fileName?: string;
+                addedAt?: string;
+            };
+        };
+        ContractTerm: {
+            id: string;
+            description?: string;
+            /** Format: double */
+            maxUnitPrice?: number;
+            /** Format: double */
+            maxAmount?: number;
+            currency?: string;
+            catalogItemId?: string;
+            /** Format: double */
+            negotiatedUnitPrice?: number;
+            ai?: {
+                /** @enum {string} */
+                vendor?: "unknown" | "openai" | "anthropic" | "mistral" | "cohere" | "xai" | "snowflake" | "databricks" | "microsoft" | "google" | "meta" | "amazon" | "deepseek" | "nvidia";
+                model?: string;
+                /** @enum {string} */
+                meter?: "images" | "other" | "input_tokens" | "output_tokens" | "cached_input_tokens" | "cache_write_tokens" | "batch_input_tokens" | "batch_output_tokens" | "audio_seconds" | "embeddings_tokens" | "requests" | "gpu_hours" | "ptu_hours" | "model_units_hours" | "cluster_hours" | "seats" | "prepaid_credit";
+                region?: string;
+                /** @enum {string} */
+                invoicer?: "aws" | "gcp" | "azure" | "oci" | "openai" | "anthropic" | "mistral" | "cohere" | "xai" | "openrouter" | "snowflake" | "databricks" | "coreweave" | "lambda" | "nebius" | "crusoe" | "cursor" | "github" | "microsoft" | "slack" | "zoom";
+            };
+            /** Format: double */
+            discountPct?: number;
+            commitment?: components["schemas"]["AiCommitment"];
+            creditPrice?: {
+                /** Format: double */
+                amount?: number;
+                currency?: string;
+                /** @enum {string} */
+                kind?: "capacity" | "on_demand" | "commit";
+            };
+        };
+        AiCommitment: {
+            /** @enum {string} */
+            kind?: "seats" | "spend" | "capacity";
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            units?: number;
+            unit?: string;
+            termStart?: string;
+            termEnd?: string;
+            /** Format: double */
+            price?: number;
+            /** Format: double */
+            overagePrice?: number;
+        };
+        ContractDocument: {
+            importId?: string;
+            fileName?: string;
+            /** @enum {string} */
+            contentType?: "image/png" | "image/jpeg";
+            /** Format: double */
+            version?: number;
+            addedAt?: string;
+            sha256?: string;
+        };
+        ContractClause: {
+            /** @enum {string} */
+            kind?: "other" | "credit" | "discount" | "early_payment_discount" | "minimum_commitment" | "tiered_pricing" | "payment_terms" | "renewal" | "termination" | "price_increase";
+            summary?: string;
+            /** Format: double */
+            percent?: number;
+            excludes?: string[];
+            appliesTo?: string[];
+            /** Format: double */
+            amount?: number;
+            /** @enum {string} */
+            per?: "month" | "year" | "invoice" | "quarter" | "term";
+            payBy?: {
+                /** @enum {string} */
+                from?: "invoice_date";
+                /** Format: double */
+                days?: number;
+            } | {
+                /** @enum {string} */
+                from?: "end_of_month";
+                /** Format: double */
+                days?: number;
+            } | {
+                /** @enum {string} */
+                from?: "next_month_day";
+                /** Format: double */
+                day?: number;
+            };
+            /** Format: double */
+            capPercent?: number;
+            /** Format: double */
+            noticeDays?: number;
+            autoRenews?: boolean;
+            /** @enum {string} */
+            index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+            /** Format: double */
+            plusPercent?: number;
+            /** Format: double */
+            floorPercent?: number;
+            /** Format: double */
+            reviewMonth?: number;
+            milestones?: components["schemas"]["ContractMilestone"][];
+            milestonesNeedConfirmation?: boolean;
+            convenienceWindows?: components["schemas"]["TerminationWindow"][];
+            /** Format: double */
+            page?: number;
+            quote?: string;
+            importId?: string;
+            /** Format: double */
+            version?: number;
+            /** Format: double */
+            removedInVersion?: number;
+            edited?: {
+                at?: string;
+                by?: string;
+            };
+            tiers?: components["schemas"]["PriceTier"][];
+            /** @enum {string} */
+            tierBasis?: "quantity" | "spend";
+            tierUnit?: string;
+            graduated?: boolean;
+        };
+        ContractMilestone: {
+            id: string;
+            name?: string;
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            percent?: number;
+            dueDate?: string;
+        };
+        TerminationWindow: {
+            from?: string;
+            to?: string;
+        };
+        PriceTier: {
+            /** Format: double */
+            from?: number;
+            /** Format: double */
+            upTo?: number;
+            /** Format: double */
+            unitPrice?: number;
+            /** Format: double */
+            percent?: number;
+        };
+        ContractVersionAcknowledgement: {
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            status?: "pending" | "disputed" | "acknowledged";
+            requestedAt?: string;
+            answeredAt?: string;
+            answeredBy?: string;
+            reason?: string;
+        };
+        ContractSupplierView: {
+            id: string;
+            buyerOrgId?: string;
+            buyerName?: string;
+            supplierOrgId?: string;
+            supplierName?: string;
+            /** @enum {string} */
+            status?: "active" | "draft" | "expired" | "terminated";
+            createdAt?: string;
+            currency?: string;
+            buyerRegionName?: string;
+            supplierRegionName?: string;
+            /** Format: double */
+            version?: number;
+            /** Format: double */
+            tolerancePct?: number;
+            title?: string;
+            startDate?: string;
+            endDate?: string;
+            /** Format: double */
+            totalCapAmount?: number;
+            terms?: components["schemas"]["ContractTerm"][];
+            /** Format: double */
+            defaultPaymentTermsDays?: number;
+            paymentTermsRule?: {
+                /** @enum {string} */
+                from?: "end_of_month";
+                /** Format: double */
+                days?: number;
+            } | {
+                /** @enum {string} */
+                from?: "next_month_day";
+                /** Format: double */
+                day?: number;
+            };
+            clauses?: components["schemas"]["ContractClause"][];
+            /** Format: double */
+            clausesRev?: number;
+            milestoneConfirmations?: {
+                [key: string]: {
+                    at?: string;
+                    by?: string;
+                };
+            };
+            clausesReread?: {
+                /** @enum {string} */
+                status?: "failed" | "reading" | "done";
+                startedAt?: string;
+                finishedAt?: string;
+                /** Format: double */
+                documents?: number;
+                /** Format: double */
+                of?: number;
+            };
+            acknowledgement?: components["schemas"]["ContractVersionAcknowledgement"];
+            requireSupplierAcceptance?: boolean;
+            requireSupplierAcceptanceOnJoin?: boolean;
+            /** Format: double */
+            acceptedVersion?: number;
+            sourceEventId?: string;
+            sourceQuote?: {
+                quoteImportId?: string;
+                fileName?: string;
+                addedAt?: string;
+            };
+        };
+        ContractActivity: {
+            contractId?: string;
+            purchaseOrders?: {
+                id: string;
+                /** Format: double */
+                amount?: number;
+                currency?: string;
+                /** Format: double */
+                invoicedAmount?: number;
+                /** @enum {string} */
+                status?: "rejected" | "paid" | "pending_approval" | "awaiting_fulfillment" | "invoiced" | "draft" | "canceled" | "closed" | "expired";
+                createdAt?: string;
+                label?: string;
+            }[];
+            invoices?: {
+                id: string;
+                po?: string;
+                /** Format: double */
+                amount?: number;
+                currency?: string;
+                invoiceDate?: string;
+                /** @enum {string} */
+                matchStatus?: "pending" | "matched" | "discrepancy" | "unverified";
+                paid?: boolean;
+                rejected?: boolean;
+                linked?: boolean;
+                /** Format: double */
+                findingCount?: number;
+            }[];
+            spend?: {
+                /** Format: double */
+                invoiced?: number;
+                currency?: string;
+                /** Format: double */
+                cap?: number;
+                /** Format: double */
+                tolerancePct?: number;
+                /** Format: double */
+                otherCurrencyCount?: number;
+            };
+        };
+        ContractVersion: {
+            contractId?: string;
+            /** Format: double */
+            version?: number;
+            effectiveFrom?: string;
+            createdAt?: string;
+            createdBy?: string;
+            changedFields?: string[];
+            sourceImportId?: string;
+            supplierAcknowledgement?: components["schemas"]["ContractAcknowledgement"];
+            priceIncreases?: components["schemas"]["PriceIncreaseFinding"][];
+            priceIncreaseUnchecked?: {
+                /** @enum {string} */
+                index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+                month?: string;
+            };
+            /** @enum {string} */
+            status?: "active" | "draft" | "expired" | "terminated";
+            currency?: string;
+            /** Format: double */
+            tolerancePct?: number;
+            startDate?: string;
+            endDate?: string;
+            /** Format: double */
+            totalCapAmount?: number;
+            terms?: components["schemas"]["ContractTerm"][];
+        };
+        ContractAcknowledgement: {
+            /** @enum {string} */
+            status?: "pending" | "disputed" | "acknowledged";
+            requestedAt?: string;
+            answeredAt?: string;
+            answeredBy?: string;
+            reason?: string;
+        };
+        PriceIncreaseFinding: {
+            termDescription?: string;
+            /** Format: double */
+            from?: number;
+            /** Format: double */
+            to?: number;
+            /** Format: double */
+            risePercent?: number;
+            /** Format: double */
+            capPercent?: number;
+            /** @enum {string} */
+            index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+            /** Format: double */
+            indexChangePercent?: number;
+            indexMonth?: string;
+            /** Format: double */
+            sinceVersion?: number;
+        };
+        ContractComplianceCheck: {
+            id: string;
+            contractId?: string;
+            invoiceId?: string;
+            /** @enum {string} */
+            status?: "compliant" | "violation" | "unchecked";
+            findings?: string[];
+            findingMessages?: components["schemas"]["ServerMessage"][];
+            checkedAt?: string;
+            /** Format: double */
+            contractVersion?: number;
+            /** @enum {string} */
+            termsAcknowledgement?: "pending" | "disputed" | "acknowledged";
+            history?: components["schemas"]["ContractComplianceResult"][];
+        };
+        ContractComplianceResult: {
+            /** @enum {string} */
+            status?: "compliant" | "violation" | "unchecked";
+            findings?: string[];
+            findingMessages?: components["schemas"]["ServerMessage"][];
+            checkedAt?: string;
+            /** Format: double */
+            contractVersion?: number;
+            /** @enum {string} */
+            termsAcknowledgement?: "pending" | "disputed" | "acknowledged";
+        };
+        ContractSettingsView: {
+            /** Format: double */
+            defaultTolerancePct?: number;
+            acknowledgementRequired?: boolean;
+            /** Format: double */
+            version?: number;
+            updatedBy?: string;
+            updatedAt?: string;
+        };
+        PriceIndexValue: {
+            /** @enum {string} */
+            index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+            month?: string;
+            /** Format: double */
+            value?: number;
+            enteredAt?: string;
+            enteredBy?: string;
+        };
         BankAccountView: {
             id: string;
             supplierKey?: string;
@@ -6777,7 +8262,7 @@ export interface components {
                 amount?: number;
                 currency?: string;
                 /** @enum {string} */
-                kind?: "on_demand" | "capacity" | "commit";
+                kind?: "capacity" | "on_demand" | "commit";
             };
             supplierConnectionId?: string;
             lastSyncedAt?: string;
@@ -7152,31 +8637,6 @@ export interface components {
             file?: components["schemas"]["QuestionnaireFileAnswer"];
             flagged?: boolean;
         };
-        ApprovalQueue: {
-            purchaseOrders?: components["schemas"]["PurchaseOrder"][];
-            invoices?: components["schemas"]["InvoiceBuyerView"][];
-            serviceEntrySheets?: components["schemas"]["ServiceEntrySheetQueueItem"][];
-            needsAssignment?: {
-                purchaseOrders?: components["schemas"]["PurchaseOrder"][];
-                invoices?: components["schemas"]["InvoiceBuyerView"][];
-            };
-            decided?: {
-                purchaseOrders?: components["schemas"]["PurchaseOrder"][];
-                invoices?: components["schemas"]["InvoiceBuyerView"][];
-            };
-        };
-        ServiceEntrySheetQueueItem: {
-            receipt?: components["schemas"]["Receipt"];
-            supplier?: string;
-            supplierOrgId?: string;
-            releases?: {
-                id: string;
-                invoiceNumber?: string;
-                /** Format: double */
-                amount?: number;
-                currency?: string;
-            }[];
-        };
         Receipt: {
             id: string;
             poId?: string;
@@ -7248,6 +8708,73 @@ export interface components {
             by?: string;
             byName?: string;
             at?: string;
+        };
+        SupplierReceiptView: {
+            id: string;
+            /** @enum {string} */
+            status?: "approved" | "rejected" | "pending_approval" | "reversed";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            currency?: string;
+            /** @enum {string} */
+            source?: "supplier" | "api" | "app" | "assistant" | "import";
+            /** @enum {string} */
+            kind?: "service_entry_sheet" | "goods_receipt";
+            note?: string;
+            poId?: string;
+            receivedAt?: string;
+            periodFrom?: string;
+            periodTo?: string;
+            lines?: components["schemas"]["ReceiptLine"][];
+            shipmentId?: string;
+            attachment?: components["schemas"]["ReceiptAttachment"];
+            approvedAt?: string;
+            reversal?: {
+                at?: string;
+                reason?: string;
+            };
+            rejection?: {
+                at?: string;
+                reason?: string;
+            };
+            returns?: {
+                at?: string;
+                id: string;
+                /** Format: double */
+                amount?: number;
+                reason?: string;
+                lines?: components["schemas"]["ReceiptLine"][];
+                attachment?: components["schemas"]["ReceiptAttachment"];
+                returnedAt?: string;
+                /** @enum {string} */
+                want?: "none" | "credit_note" | "replacement";
+            }[];
+        };
+        ApprovalQueue: {
+            purchaseOrders?: components["schemas"]["PurchaseOrder"][];
+            invoices?: components["schemas"]["InvoiceBuyerView"][];
+            serviceEntrySheets?: components["schemas"]["ServiceEntrySheetQueueItem"][];
+            needsAssignment?: {
+                purchaseOrders?: components["schemas"]["PurchaseOrder"][];
+                invoices?: components["schemas"]["InvoiceBuyerView"][];
+            };
+            decided?: {
+                purchaseOrders?: components["schemas"]["PurchaseOrder"][];
+                invoices?: components["schemas"]["InvoiceBuyerView"][];
+            };
+        };
+        ServiceEntrySheetQueueItem: {
+            receipt?: components["schemas"]["Receipt"];
+            supplier?: string;
+            supplierOrgId?: string;
+            releases?: {
+                id: string;
+                invoiceNumber?: string;
+                /** Format: double */
+                amount?: number;
+                currency?: string;
+            }[];
         };
         AiSpendResponse: {
             period?: string;
@@ -7546,7 +9073,7 @@ export interface components {
         };
         AiCommitmentView: {
             /** @enum {string} */
-            kind?: "seats" | "prepaid_credit" | "capacity" | "spend";
+            kind?: "seats" | "prepaid_credit" | "spend" | "capacity";
             contractId?: string;
             contractTitle?: string;
             termId?: string;
@@ -7941,9 +9468,9 @@ export interface components {
                 currency?: string;
                 /** @enum {string} */
                 order?: "submit" | "none" | "draft";
+                poId?: string;
                 /** Format: double */
                 total?: number;
-                poId?: string;
             };
             awards?: {
                 supplierName?: string;
@@ -7951,9 +9478,9 @@ export interface components {
                 contractId?: string;
                 /** @enum {string} */
                 order?: "submit" | "none" | "draft";
+                poId?: string;
                 /** Format: double */
                 total?: number;
-                poId?: string;
                 supplierKey?: string;
             }[];
             createdAt?: string;
@@ -8396,6 +9923,217 @@ export interface components {
                 fields?: string[];
             };
         };
+        CreditRequestAnswer: {
+            /** @enum {string} */
+            kind?: "accepted" | "contested";
+            at?: string;
+            reason?: string;
+            /** @enum {string} */
+            via?: "app" | "link";
+            byName?: string;
+            byEmail?: string;
+        };
+        CreditRequestHistoryEntry: {
+            /** @enum {string} */
+            action?: "closed" | "queued" | "answered" | "reopened" | "created" | "requested" | "findings_removed" | "credit_note_linked" | "credit_note_unlinked" | "credit_note_withdrawn" | "reminded" | "escalated" | "delivery_failed" | "protested" | "replied";
+            at?: string;
+            byKey?: string;
+            byName?: string;
+            creditNoteId?: string;
+            /** @enum {string} */
+            creditNoteStatus?: "rejected" | "void";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            count?: number;
+            /** @enum {string} */
+            via?: "pleaxy";
+            /** @enum {string} */
+            answer?: "accepted" | "contested";
+            /** @enum {string} */
+            reason?: "contested" | "replied" | "no_answer" | "no_credit_note" | "invoice_due" | "no_channel" | "email_off" | "email_refused";
+        };
+        BillingAuditClause: {
+            contractId?: string;
+            contractTitle?: string;
+            supplier?: string;
+            /** @enum {string} */
+            kind?: "other" | "credit" | "discount" | "early_payment_discount" | "minimum_commitment" | "tiered_pricing" | "payment_terms" | "renewal" | "termination" | "price_increase";
+            summary?: string;
+            /** Format: double */
+            page?: number;
+            quote?: string;
+            /** Format: double */
+            checkedPercent?: number;
+            tracked?: boolean;
+            checked?: boolean;
+        };
+        BillingAuditFinding: {
+            invoiceId?: string;
+            invoiceNumber?: string;
+            supplier?: string;
+            invoiceDate?: string;
+            /** @enum {string} */
+            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_discrepancy" | "possible_duplicate";
+            /** @enum {string} */
+            kind?: "recover" | "review";
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            ownAmount?: number;
+            /** Format: double */
+            invoiceLine?: number;
+            lineDescription?: string;
+            /** Format: double */
+            allowed?: number;
+            /** Format: double */
+            billed?: number;
+            contractId?: string;
+            contractTitle?: string;
+            message?: string;
+            messageId?: string;
+            params?: components["schemas"]["ServerMessageParams"];
+            /** Format: double */
+            usageAmount?: number;
+            duplicateOf?: {
+                invoiceId?: string;
+                invoiceNumber?: string;
+            };
+            discount?: {
+                /** Format: double */
+                percent?: number;
+                /** Format: double */
+                expected?: number;
+                /** Format: double */
+                applied?: number;
+                excludes?: string[];
+                appliesTo?: string[];
+                /** Format: double */
+                excluded?: number;
+                tiered?: boolean;
+                /** Format: double */
+                fixedOwed?: number;
+            };
+            shortfallCharge?: {
+                start?: string;
+                end?: string;
+                /** Format: double */
+                committed?: number;
+                /** Format: double */
+                spend?: number;
+            };
+            tierLines?: {
+                /** Format: double */
+                invoiceLine?: number;
+                /** Format: double */
+                allowed?: number;
+                /** Format: double */
+                billed?: number;
+            }[];
+            fixedDiscount?: {
+                /** Format: double */
+                owed?: number;
+                /** Format: double */
+                given?: number;
+                /** Format: double */
+                percentOwed?: number;
+                /** Format: double */
+                applied?: number;
+                /** @enum {string} */
+                per?: "month" | "year" | "invoice" | "quarter" | "term";
+                start?: string;
+                end?: string;
+            };
+        };
+        CreditRequestCreditNote: {
+            creditNoteId?: string;
+            number?: string;
+            issueDate?: string;
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            answered?: number;
+            linkedAt?: string;
+            linkedByName?: string;
+        };
+        CreditRequestDelivery: {
+            /** @enum {string} */
+            status?: "failed" | "queued" | "sent";
+            queuedAt?: string;
+            byKey?: string;
+            byName?: string;
+            /** Format: double */
+            attempts?: number;
+            lastAttemptAt?: string;
+            email?: string;
+            locale?: string;
+            supplierOrgId?: string;
+            sentAt?: string;
+            /** @enum {string} */
+            error?: "no_channel" | "email_off" | "email_refused";
+        };
+        CreditRequestFollowUp: {
+            respondBy?: string;
+            /** Format: double */
+            windowDays?: number;
+            reminders?: string[];
+            dueGuardOn?: string;
+            dueGuardAt?: string;
+            escalated?: {
+                at?: string;
+                /** @enum {string} */
+                reason?: "contested" | "replied" | "no_answer" | "no_credit_note" | "invoice_due";
+            };
+        };
+        CreditRequestProtest: {
+            at?: string;
+            byKey?: string;
+            byName?: string;
+            /** Format: double */
+            amount?: number;
+            paymentDate?: string;
+            reference?: string;
+        };
+        CreditRequestReply: {
+            id: string;
+            at?: string;
+            from?: string;
+            /** @enum {string} */
+            trust?: "unverified" | "verified";
+            text?: string;
+            attachments?: {
+                name?: string;
+                contentType?: string;
+                /** Format: double */
+                size?: number;
+            }[];
+        };
+        ClaimFiling: {
+            canSend?: boolean;
+            onPleaxy?: boolean;
+            email?: string;
+            /** @enum {string} */
+            blockedBy?: "no_channel" | "email_off";
+        };
+        CreditRequestHold: {
+            invoiceId?: string;
+            externalInvoiceNumber?: string;
+            currency?: string;
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            held?: number;
+            /** @enum {string} */
+            state?: "paid" | "carried" | "open" | "answered" | "released";
+            /** @enum {string} */
+            ending?: "none" | "debit_note" | "release" | "payment_in_progress" | "export_first";
+            debitNotes?: {
+                id: string;
+                externalInvoiceNumber?: string;
+                /** Format: double */
+                amount?: number;
+            }[];
+        };
         PurchaseOrderEmails: {
             address?: string;
             emails?: components["schemas"]["InboundEmail"][];
@@ -8428,6 +10166,7 @@ export interface components {
                 /** Format: double */
                 size?: number;
             }[];
+            receiptFiles?: components["schemas"]["ReceiptAttachment"][];
             draft?: components["schemas"]["InboundEmailDraft"];
             result?: {
                 confirmationId?: string;
@@ -8530,6 +10269,7 @@ export interface components {
             canCancel?: boolean;
             updatedAt?: string;
             link?: string;
+            declineReason?: string;
             topic?: string;
             /** Format: double */
             durationMinutes?: number;
@@ -8544,7 +10284,6 @@ export interface components {
             attendeeName?: string;
             /** @enum {string} */
             attendeeSide?: "buyer" | "supplier";
-            declineReason?: string;
             /** @enum {string} */
             closedBySide?: "buyer" | "supplier";
             closedByName?: string;
@@ -8952,6 +10691,7 @@ export interface components {
             responses?: components["schemas"]["QuestionnaireResponseItem"][];
             createdAt?: string;
             invitedAt?: string;
+            inviteBounce?: components["schemas"]["InviteBounce"];
             respondedAt?: string;
             reviewedAt?: string;
             reviewedBy?: string;
@@ -9007,6 +10747,7 @@ export interface components {
             responses?: components["schemas"]["QuestionnaireResponseItem"][];
             createdAt?: string;
             invitedAt?: string;
+            inviteBounce?: components["schemas"]["InviteBounce"];
             respondedAt?: string;
             reviewedAt?: string;
             reviewedBy?: string;
@@ -9059,6 +10800,7 @@ export interface components {
             questionnaireTemplateVersion?: number;
             createdAt?: string;
             invitedAt?: string;
+            inviteBounce?: components["schemas"]["InviteBounce"];
             respondedAt?: string;
             reviewedAt?: string;
             reviewedBy?: string;
@@ -9117,6 +10859,7 @@ export interface components {
             responses?: components["schemas"]["QuestionnaireResponseItem"][];
             createdAt?: string;
             invitedAt?: string;
+            inviteBounce?: components["schemas"]["InviteBounce"];
             respondedAt?: string;
             reviewedAt?: string;
             reviewedBy?: string;
@@ -9171,6 +10914,7 @@ export interface components {
             questionnaireTemplateVersion?: number;
             createdAt?: string;
             invitedAt?: string;
+            inviteBounce?: components["schemas"]["InviteBounce"];
             respondedAt?: string;
             reviewedAt?: string;
             reviewedBy?: string;
@@ -11236,6 +12980,25 @@ export interface components {
             fileName?: string;
             contentType?: string;
         };
+        ListContractsItem: components["schemas"]["Contract"] | components["schemas"]["ContractSupplierView"];
+        GetContractResult: components["schemas"]["Contract"] | components["schemas"]["ContractSupplierView"];
+        RecheckContractInvoicesResult: {
+            checks?: components["schemas"]["ContractComplianceCheck"][];
+            /** Format: double */
+            rechecked?: number;
+            /** Format: double */
+            failed?: number;
+        };
+        AskContractRecheckResult: {
+            requestedAt?: string;
+        };
+        ListPriceIndexesResult: {
+            indexes?: {
+                /** @enum {string} */
+                index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
+                values?: components["schemas"]["PriceIndexValue"][];
+            }[];
+        };
         GetSupplierScreeningResult: {
             enabled?: boolean;
             screening?: components["schemas"]["SupplierScreening"];
@@ -11264,6 +13027,7 @@ export interface components {
             responses?: components["schemas"]["QuestionnaireResponseItem"][];
             createdAt?: string;
             invitedAt?: string;
+            inviteBounce?: components["schemas"]["InviteBounce"];
             respondedAt?: string;
             reviewedAt?: string;
             reviewedBy?: string;
@@ -11463,6 +13227,31 @@ export interface components {
             request?: components["schemas"]["PurchaseRequest"];
             purchaseOrder?: components["schemas"]["PurchaseOrder"];
         };
+        ListReceiptsItem: components["schemas"]["Receipt"] | components["schemas"]["SupplierReceiptView"];
+        CreateReceiptResult: {
+            receipt?: components["schemas"]["SupplierReceiptView"];
+            purchaseOrder?: components["schemas"]["PurchaseOrderSupplierView"];
+        } | {
+            receipt?: components["schemas"]["Receipt"];
+            purchaseOrder?: components["schemas"]["PurchaseOrder"];
+        };
+        RequestReceiptUploadResult: {
+            fileId?: string;
+            uploadUrl?: string;
+            /** Format: double */
+            maxBytes?: number;
+        };
+        GetReceiptAttachmentResult: {
+            url?: string;
+        };
+        ReverseReceiptResult: {
+            receipt?: components["schemas"]["Receipt"];
+            purchaseOrder?: components["schemas"]["PurchaseOrder"];
+        };
+        RecordReceiptReturnResult: {
+            receipt?: components["schemas"]["Receipt"];
+            purchaseOrder?: components["schemas"]["PurchaseOrder"];
+        };
         ListFocusSourcesResult: {
             enabled?: boolean;
             sources?: components["schemas"]["FocusSourceView"][];
@@ -11513,6 +13302,464 @@ export interface components {
         };
         RemoveAiLimitCredentialResult: {
             invoicerId?: string;
+        };
+        ListCreditRequestsResult: {
+            creditRequests?: {
+                findingKeys?: string[];
+                supplier?: string;
+                id: string;
+                /** @enum {string} */
+                status?: "draft" | "closed" | "requested";
+                createdAt?: string;
+                /** Format: double */
+                amount?: number;
+                answer?: components["schemas"]["CreditRequestAnswer"];
+                updatedAt?: string;
+                currency?: string;
+                invoiceId?: string;
+                /** Format: double */
+                version?: number;
+                /** @enum {string} */
+                source?: "invoice" | "audit";
+                /** @enum {string} */
+                outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+                /** Format: double */
+                tax?: number;
+                history?: components["schemas"]["CreditRequestHistoryEntry"][];
+                clauses?: components["schemas"]["BillingAuditClause"][];
+                createdBy?: string;
+                createdByName?: string;
+                reportId?: string;
+                auditPeriod?: {
+                    start?: string;
+                    end?: string;
+                };
+                findings?: components["schemas"]["BillingAuditFinding"][];
+                declineReason?: string;
+                requestedOn?: string;
+                creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+                /** Format: double */
+                credited?: number;
+                delivery?: components["schemas"]["CreditRequestDelivery"];
+                followUp?: components["schemas"]["CreditRequestFollowUp"];
+                protest?: components["schemas"]["CreditRequestProtest"];
+                replies?: components["schemas"]["CreditRequestReply"][];
+            }[];
+        };
+        CreateCreditRequestResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        GetCreditRequestResult: {
+            filing?: components["schemas"]["ClaimFiling"];
+            hold?: components["schemas"]["CreditRequestHold"];
+            creditRequest?: {
+                findingKeys?: string[];
+                supplier?: string;
+                id: string;
+                /** @enum {string} */
+                status?: "draft" | "closed" | "requested";
+                createdAt?: string;
+                /** Format: double */
+                amount?: number;
+                answer?: components["schemas"]["CreditRequestAnswer"];
+                updatedAt?: string;
+                currency?: string;
+                invoiceId?: string;
+                /** Format: double */
+                version?: number;
+                /** @enum {string} */
+                source?: "invoice" | "audit";
+                /** @enum {string} */
+                outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+                /** Format: double */
+                tax?: number;
+                history?: components["schemas"]["CreditRequestHistoryEntry"][];
+                clauses?: components["schemas"]["BillingAuditClause"][];
+                createdBy?: string;
+                createdByName?: string;
+                reportId?: string;
+                auditPeriod?: {
+                    start?: string;
+                    end?: string;
+                };
+                findings?: components["schemas"]["BillingAuditFinding"][];
+                declineReason?: string;
+                requestedOn?: string;
+                creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+                /** Format: double */
+                credited?: number;
+                delivery?: components["schemas"]["CreditRequestDelivery"];
+                followUp?: components["schemas"]["CreditRequestFollowUp"];
+                protest?: components["schemas"]["CreditRequestProtest"];
+                replies?: components["schemas"]["CreditRequestReply"][];
+            };
+            suggestedCreditNotes?: components["schemas"]["BuyerCreditNoteView"][];
+        };
+        KeepCreditRequestFindingsResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        MarkCreditRequestSentResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        SendCreditRequestResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        LinkCreditRequestCreditNoteResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        UnlinkCreditRequestCreditNoteResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        CloseCreditRequestResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        PayCreditRequestUnderProtestResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
+        };
+        ReopenCreditRequestResult: {
+            findingKeys?: string[];
+            supplier?: string;
+            id: string;
+            /** @enum {string} */
+            status?: "draft" | "closed" | "requested";
+            createdAt?: string;
+            /** Format: double */
+            amount?: number;
+            answer?: components["schemas"]["CreditRequestAnswer"];
+            updatedAt?: string;
+            currency?: string;
+            invoiceId?: string;
+            /** Format: double */
+            version?: number;
+            /** @enum {string} */
+            source?: "invoice" | "audit";
+            /** @enum {string} */
+            outcome?: "withdrawn" | "declined" | "credited" | "partly_credited";
+            /** Format: double */
+            tax?: number;
+            history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            clauses?: components["schemas"]["BillingAuditClause"][];
+            createdBy?: string;
+            createdByName?: string;
+            reportId?: string;
+            auditPeriod?: {
+                start?: string;
+                end?: string;
+            };
+            findings?: components["schemas"]["BillingAuditFinding"][];
+            declineReason?: string;
+            requestedOn?: string;
+            creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
+            /** Format: double */
+            credited?: number;
+            delivery?: components["schemas"]["CreditRequestDelivery"];
+            followUp?: components["schemas"]["CreditRequestFollowUp"];
+            protest?: components["schemas"]["CreditRequestProtest"];
+            replies?: components["schemas"]["CreditRequestReply"][];
         };
         GetInvoiceActivityResult: {
             entries?: components["schemas"]["InvoiceActivityEntry"][];
@@ -12190,11 +14437,15 @@ export interface operations {
             query?: {
                 /** @description Where the page starts: the nextOffset of the page before. Default 0. */
                 offset?: string;
+                /** @description true: only suppliers Pleaxy confirmed are who they say they are. */
+                verified?: string;
+                /** @description An ISO 3166-1 alpha-2 country code one of its listed regions covers, e.g. SE. */
+                country?: string;
                 /** @description A two-digit UN standard (UNSPSC) segment code, e.g. 43. */
                 segment?: string;
                 /** @description A Pleaxy supplier category id, e.g. software. */
                 category?: string;
-                /** @description Part of a company name, 2 to 200 characters. */
+                /** @description Part of a company name or of what it sells (in English, e.g. steel or chemicals), 2 to 200 characters. */
                 q?: string;
             };
             header?: never;
@@ -12640,7 +14891,10 @@ export interface operations {
     CreatePurchaseOrder: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -13220,7 +15474,10 @@ export interface operations {
     CreateInvoice: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -13981,6 +16238,694 @@ export interface operations {
             };
         };
     };
+    ListContracts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListContractsItem"][];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    CreateContract: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateContractInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetContractResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    UpdateContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateContractInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    TerminateContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    SendContractToSupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AcknowledgeContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcknowledgeContractInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractSupplierView"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    DisputeContract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisputeContractInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractSupplierView"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetContractActivity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractActivity"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ListContractVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractVersion"][];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ListContractCompliance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractComplianceCheck"][];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecheckContractInvoices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecheckContractInvoicesResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AskContractRecheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskContractRecheckResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecheckContractInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractComplianceCheck"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RereadContractClauses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    EditContractClause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditContractClauseInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RemoveContractClause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveContractClauseInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AddContractClause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddContractClauseInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ConfirmContractMilestone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+                milestoneId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    UnconfirmContractMilestone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+                milestoneId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contract"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetContractSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractSettingsView"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ListPriceIndexes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListPriceIndexesResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     ListBankAccountsToApprove: {
         parameters: {
             query?: never;
@@ -14431,7 +17376,10 @@ export interface operations {
     CreateCreditNote: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -14707,7 +17655,10 @@ export interface operations {
     ApplyCredits: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 invoiceId: string;
             };
@@ -15688,6 +18639,249 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ConvertPurchaseRequestResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ListReceipts: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                poId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListReceiptsItem"][];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    CreateReceipt: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                poId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReceiptInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateReceiptResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RequestReceiptUpload: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                poId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestReceiptUploadInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestReceiptUploadResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetReceiptAcceptanceRecord: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                poId: string;
+                receiptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetReceiptAttachment: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                poId: string;
+                receiptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetReceiptAttachmentResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ReverseReceipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                poId: string;
+                receiptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseReceiptInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReverseReceiptResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecordReceiptReturn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                poId: string;
+                receiptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReturnReceiptInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordReceiptReturnResult"];
                 };
             };
             /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
@@ -16812,7 +20006,10 @@ export interface operations {
     CreateSourcingEvent: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -16949,6 +20146,388 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SupplierRisk"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ListCreditRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListCreditRequestsResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    CreateCreditRequest: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCreditRequestInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateCreditRequestResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetCreditRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetCreditRequestResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    DeleteCreditRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    KeepCreditRequestFindings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeepFindingsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeepCreditRequestFindingsResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    MarkCreditRequestSent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkRequestedInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarkCreditRequestSentResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    SendCreditRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SendCreditRequestResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    LinkCreditRequestCreditNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkCreditNoteInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkCreditRequestCreditNoteResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    UnlinkCreditRequestCreditNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+                creditNoteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnlinkCreditRequestCreditNoteResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    CloseCreditRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseCreditRequestInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CloseCreditRequestResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PayCreditRequestUnderProtest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayUnderProtestInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayCreditRequestUnderProtestResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ReopenCreditRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                creditRequestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReopenCreditRequestResult"];
                 };
             };
             /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
@@ -17129,7 +20708,10 @@ export interface operations {
             query?: {
                 buyer?: string;
             };
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 invoiceId: string;
             };
@@ -17230,7 +20812,10 @@ export interface operations {
             query?: {
                 buyer?: string;
             };
-            header?: never;
+            header?: {
+                /** @description Retry this create safely: a unique string of up to 255 characters, such as a UUID. The same key within 24 hours returns the first response (Idempotent-Replayed: true) instead of creating it again; with a different request it is 422 IDEMPOTENCY_KEY_REUSED, and while the first is still running 409 IDEMPOTENCY_KEY_IN_PROGRESS. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 poId: string;
             };

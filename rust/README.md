@@ -35,7 +35,7 @@ line.payment_terms = Some("Net 30".into());
 let mut input = CreatePurchaseOrderInput::new("Northgate Steel".into(), vec![line]);
 input.supplier_contact_email = Some("orders@northgate-steel.example".into());
 
-let po = client.purchase_orders().create_purchase_order(input).await?;
+let po = client.purchase_orders().create_purchase_order(input, None).await?;
 println!("{}", po.id);
 ```
 

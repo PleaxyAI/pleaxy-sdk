@@ -1,5 +1,6 @@
 """Contains all the data models used in inputs/outputs"""
 
+from .acknowledge_contract_input import AcknowledgeContractInput
 from .add_ai_provider_supplier_result import AddAiProviderSupplierResult
 from .add_ai_provider_supplier_result_ai_provider import (
     AddAiProviderSupplierResultAiProvider,
@@ -22,6 +23,11 @@ from .add_cloud_provider_as_supplier_result_origin import (
 from .add_cloud_provider_as_supplier_result_status import (
     AddCloudProviderAsSupplierResultStatus,
 )
+from .add_contract_clause_input import AddContractClauseInput
+from .add_contract_clause_input_index import AddContractClauseInputIndex
+from .add_contract_clause_input_kind import AddContractClauseInputKind
+from .add_contract_clause_input_per import AddContractClauseInputPer
+from .add_contract_clause_input_tier_basis import AddContractClauseInputTierBasis
 from .add_invoice_replacement_links_result import AddInvoiceReplacementLinksResult
 from .add_invoice_replacement_links_result_cloud_provider import (
     AddInvoiceReplacementLinksResultCloudProvider,
@@ -92,8 +98,12 @@ from .ai_attribution_rule_input import AiAttributionRuleInput
 from .ai_attribution_rule_input_dimension import AiAttributionRuleInputDimension
 from .ai_attribution_rule_view import AiAttributionRuleView
 from .ai_attribution_rule_view_matched_item import AiAttributionRuleViewMatchedItem
+from .ai_commitment import AiCommitment
 from .ai_commitment_finding import AiCommitmentFinding
 from .ai_commitment_finding_type import AiCommitmentFindingType
+from .ai_commitment_input import AiCommitmentInput
+from .ai_commitment_input_kind import AiCommitmentInputKind
+from .ai_commitment_kind import AiCommitmentKind
 from .ai_commitment_view import AiCommitmentView
 from .ai_commitment_view_ai import AiCommitmentViewAi
 from .ai_commitment_view_ai_invoicer import AiCommitmentViewAiInvoicer
@@ -279,6 +289,7 @@ from .approval_step_condition_input_operator import ApprovalStepConditionInputOp
 from .approval_step_condition_operator import ApprovalStepConditionOperator
 from .approve_purchase_request_input import ApprovePurchaseRequestInput
 from .approved_by_others_record import ApprovedByOthersRecord
+from .ask_contract_recheck_result import AskContractRecheckResult
 from .assistant_read_cite import AssistantReadCite
 from .assistant_read_cite_field import AssistantReadCiteField
 from .assistant_read_sentence import AssistantReadSentence
@@ -314,6 +325,19 @@ from .bank_details_confirmation_phone import BankDetailsConfirmationPhone
 from .bank_details_confirmation_phone_method import BankDetailsConfirmationPhoneMethod
 from .bank_details_confirmation_status import BankDetailsConfirmationStatus
 from .bill_to_party_input import BillToPartyInput
+from .billing_audit_clause import BillingAuditClause
+from .billing_audit_clause_kind import BillingAuditClauseKind
+from .billing_audit_finding import BillingAuditFinding
+from .billing_audit_finding_code import BillingAuditFindingCode
+from .billing_audit_finding_discount import BillingAuditFindingDiscount
+from .billing_audit_finding_duplicate_of import BillingAuditFindingDuplicateOf
+from .billing_audit_finding_fixed_discount import BillingAuditFindingFixedDiscount
+from .billing_audit_finding_fixed_discount_per import (
+    BillingAuditFindingFixedDiscountPer,
+)
+from .billing_audit_finding_kind import BillingAuditFindingKind
+from .billing_audit_finding_shortfall_charge import BillingAuditFindingShortfallCharge
+from .billing_audit_finding_tier_lines_item import BillingAuditFindingTierLinesItem
 from .billing_summary import BillingSummary
 from .billing_summary_available_plans_item import BillingSummaryAvailablePlansItem
 from .billing_summary_available_plans_item_plan import (
@@ -392,6 +416,17 @@ from .cap_finding import CapFinding
 from .cap_finding_type import CapFindingType
 from .change_finished_cost_center_input import ChangeFinishedCostCenterInput
 from .check_ai_spend_input import CheckAiSpendInput
+from .claim_filing import ClaimFiling
+from .claim_filing_blocked_by import ClaimFilingBlockedBy
+from .close_credit_request_input import CloseCreditRequestInput
+from .close_credit_request_input_outcome import CloseCreditRequestInputOutcome
+from .close_credit_request_result import CloseCreditRequestResult
+from .close_credit_request_result_audit_period import (
+    CloseCreditRequestResultAuditPeriod,
+)
+from .close_credit_request_result_outcome import CloseCreditRequestResultOutcome
+from .close_credit_request_result_source import CloseCreditRequestResultSource
+from .close_credit_request_result_status import CloseCreditRequestResultStatus
 from .cloud_ai_sync_state import CloudAiSyncState
 from .cloud_ai_sync_state_code import CloudAiSyncStateCode
 from .cloud_ai_sync_state_status import CloudAiSyncStateStatus
@@ -453,6 +488,107 @@ from .comment_mention import CommentMention
 from .commitment_finding import CommitmentFinding
 from .commitment_finding_type import CommitmentFindingType
 from .confluent_connection_input import ConfluentConnectionInput
+from .contract import Contract
+from .contract_acknowledgement import ContractAcknowledgement
+from .contract_acknowledgement_status import ContractAcknowledgementStatus
+from .contract_activity import ContractActivity
+from .contract_activity_invoices_item import ContractActivityInvoicesItem
+from .contract_activity_invoices_item_match_status import (
+    ContractActivityInvoicesItemMatchStatus,
+)
+from .contract_activity_purchase_orders_item import ContractActivityPurchaseOrdersItem
+from .contract_activity_purchase_orders_item_status import (
+    ContractActivityPurchaseOrdersItemStatus,
+)
+from .contract_activity_spend import ContractActivitySpend
+from .contract_ai_scope_input import ContractAiScopeInput
+from .contract_ai_scope_input_invoicer import ContractAiScopeInputInvoicer
+from .contract_ai_scope_input_meter import ContractAiScopeInputMeter
+from .contract_ai_scope_input_vendor import ContractAiScopeInputVendor
+from .contract_clause import ContractClause
+from .contract_clause_edited import ContractClauseEdited
+from .contract_clause_index import ContractClauseIndex
+from .contract_clause_kind import ContractClauseKind
+from .contract_clause_pay_by_type_0 import ContractClausePayByType0
+from .contract_clause_pay_by_type_0_from import ContractClausePayByType0From
+from .contract_clause_pay_by_type_1 import ContractClausePayByType1
+from .contract_clause_pay_by_type_1_from import ContractClausePayByType1From
+from .contract_clause_pay_by_type_2 import ContractClausePayByType2
+from .contract_clause_pay_by_type_2_from import ContractClausePayByType2From
+from .contract_clause_per import ContractClausePer
+from .contract_clause_tier_basis import ContractClauseTierBasis
+from .contract_clauses_reread import ContractClausesReread
+from .contract_clauses_reread_status import ContractClausesRereadStatus
+from .contract_compliance_check import ContractComplianceCheck
+from .contract_compliance_check_status import ContractComplianceCheckStatus
+from .contract_compliance_check_terms_acknowledgement import (
+    ContractComplianceCheckTermsAcknowledgement,
+)
+from .contract_compliance_result import ContractComplianceResult
+from .contract_compliance_result_status import ContractComplianceResultStatus
+from .contract_compliance_result_terms_acknowledgement import (
+    ContractComplianceResultTermsAcknowledgement,
+)
+from .contract_document import ContractDocument
+from .contract_document_content_type import ContractDocumentContentType
+from .contract_milestone import ContractMilestone
+from .contract_milestone_confirmations import ContractMilestoneConfirmations
+from .contract_milestone_confirmations_additional_property import (
+    ContractMilestoneConfirmationsAdditionalProperty,
+)
+from .contract_milestone_input import ContractMilestoneInput
+from .contract_payment_terms_rule_type_0 import ContractPaymentTermsRuleType0
+from .contract_payment_terms_rule_type_0_from import ContractPaymentTermsRuleType0From
+from .contract_payment_terms_rule_type_1 import ContractPaymentTermsRuleType1
+from .contract_payment_terms_rule_type_1_from import ContractPaymentTermsRuleType1From
+from .contract_settings_view import ContractSettingsView
+from .contract_source_quote import ContractSourceQuote
+from .contract_status import ContractStatus
+from .contract_supplier_view import ContractSupplierView
+from .contract_supplier_view_clauses_reread import ContractSupplierViewClausesReread
+from .contract_supplier_view_clauses_reread_status import (
+    ContractSupplierViewClausesRereadStatus,
+)
+from .contract_supplier_view_milestone_confirmations import (
+    ContractSupplierViewMilestoneConfirmations,
+)
+from .contract_supplier_view_milestone_confirmations_additional_property import (
+    ContractSupplierViewMilestoneConfirmationsAdditionalProperty,
+)
+from .contract_supplier_view_payment_terms_rule_type_0 import (
+    ContractSupplierViewPaymentTermsRuleType0,
+)
+from .contract_supplier_view_payment_terms_rule_type_0_from import (
+    ContractSupplierViewPaymentTermsRuleType0From,
+)
+from .contract_supplier_view_payment_terms_rule_type_1 import (
+    ContractSupplierViewPaymentTermsRuleType1,
+)
+from .contract_supplier_view_payment_terms_rule_type_1_from import (
+    ContractSupplierViewPaymentTermsRuleType1From,
+)
+from .contract_supplier_view_source_quote import ContractSupplierViewSourceQuote
+from .contract_supplier_view_status import ContractSupplierViewStatus
+from .contract_term import ContractTerm
+from .contract_term_ai import ContractTermAi
+from .contract_term_ai_invoicer import ContractTermAiInvoicer
+from .contract_term_ai_meter import ContractTermAiMeter
+from .contract_term_ai_vendor import ContractTermAiVendor
+from .contract_term_credit_price import ContractTermCreditPrice
+from .contract_term_credit_price_kind import ContractTermCreditPriceKind
+from .contract_term_input import ContractTermInput
+from .contract_version import ContractVersion
+from .contract_version_acknowledgement import ContractVersionAcknowledgement
+from .contract_version_acknowledgement_status import (
+    ContractVersionAcknowledgementStatus,
+)
+from .contract_version_price_increase_unchecked import (
+    ContractVersionPriceIncreaseUnchecked,
+)
+from .contract_version_price_increase_unchecked_index import (
+    ContractVersionPriceIncreaseUncheckedIndex,
+)
+from .contract_version_status import ContractVersionStatus
 from .convert_purchase_request_input import ConvertPurchaseRequestInput
 from .convert_purchase_request_input_matching import ConvertPurchaseRequestInputMatching
 from .convert_purchase_request_input_provider import ConvertPurchaseRequestInputProvider
@@ -477,8 +613,18 @@ from .create_cloud_connection_input_oci_home_region import (
 from .create_cloud_connection_input_provider import CreateCloudConnectionInputProvider
 from .create_comment_input import CreateCommentInput
 from .create_comment_input_visibility import CreateCommentInputVisibility
+from .create_contract_input import CreateContractInput
+from .create_contract_input_status import CreateContractInputStatus
 from .create_credit_note_input import CreateCreditNoteInput
 from .create_credit_note_input_reason import CreateCreditNoteInputReason
+from .create_credit_request_input import CreateCreditRequestInput
+from .create_credit_request_result import CreateCreditRequestResult
+from .create_credit_request_result_audit_period import (
+    CreateCreditRequestResultAuditPeriod,
+)
+from .create_credit_request_result_outcome import CreateCreditRequestResultOutcome
+from .create_credit_request_result_source import CreateCreditRequestResultSource
+from .create_credit_request_result_status import CreateCreditRequestResultStatus
 from .create_feed_invoice_input import CreateFeedInvoiceInput
 from .create_feed_invoice_input_document_type import CreateFeedInvoiceInputDocumentType
 from .create_feed_invoice_input_invoice_kind import CreateFeedInvoiceInputInvoiceKind
@@ -735,6 +881,9 @@ from .create_purchase_order_input import CreatePurchaseOrderInput
 from .create_purchase_order_input_matching import CreatePurchaseOrderInputMatching
 from .create_purchase_order_input_provider import CreatePurchaseOrderInputProvider
 from .create_purchase_request_input import CreatePurchaseRequestInput
+from .create_receipt_input import CreateReceiptInput
+from .create_receipt_result_type_0 import CreateReceiptResultType0
+from .create_receipt_result_type_1 import CreateReceiptResultType1
 from .create_ship_notice_input import CreateShipNoticeInput
 from .create_ship_notice_input_status import CreateShipNoticeInputStatus
 from .create_sourcing_event_input import CreateSourcingEventInput
@@ -748,6 +897,35 @@ from .credit_note_history_entry import CreditNoteHistoryEntry
 from .credit_note_history_entry_action import CreditNoteHistoryEntryAction
 from .credit_price_input import CreditPriceInput
 from .credit_price_input_kind import CreditPriceInputKind
+from .credit_request_answer import CreditRequestAnswer
+from .credit_request_answer_kind import CreditRequestAnswerKind
+from .credit_request_answer_via import CreditRequestAnswerVia
+from .credit_request_credit_note import CreditRequestCreditNote
+from .credit_request_delivery import CreditRequestDelivery
+from .credit_request_delivery_error import CreditRequestDeliveryError
+from .credit_request_delivery_status import CreditRequestDeliveryStatus
+from .credit_request_follow_up import CreditRequestFollowUp
+from .credit_request_follow_up_escalated import CreditRequestFollowUpEscalated
+from .credit_request_follow_up_escalated_reason import (
+    CreditRequestFollowUpEscalatedReason,
+)
+from .credit_request_history_entry import CreditRequestHistoryEntry
+from .credit_request_history_entry_action import CreditRequestHistoryEntryAction
+from .credit_request_history_entry_answer import CreditRequestHistoryEntryAnswer
+from .credit_request_history_entry_credit_note_status import (
+    CreditRequestHistoryEntryCreditNoteStatus,
+)
+from .credit_request_history_entry_outcome import CreditRequestHistoryEntryOutcome
+from .credit_request_history_entry_reason import CreditRequestHistoryEntryReason
+from .credit_request_history_entry_via import CreditRequestHistoryEntryVia
+from .credit_request_hold import CreditRequestHold
+from .credit_request_hold_debit_notes_item import CreditRequestHoldDebitNotesItem
+from .credit_request_hold_ending import CreditRequestHoldEnding
+from .credit_request_hold_state import CreditRequestHoldState
+from .credit_request_protest import CreditRequestProtest
+from .credit_request_reply import CreditRequestReply
+from .credit_request_reply_attachments_item import CreditRequestReplyAttachmentsItem
+from .credit_request_reply_trust import CreditRequestReplyTrust
 from .credit_settlement_input import CreditSettlementInput
 from .credit_settlement_input_credit_settlement import (
     CreditSettlementInputCreditSettlement,
@@ -761,12 +939,15 @@ from .decline_confirmation_changes_input import DeclineConfirmationChangesInput
 from .delete_ai_provider_result import DeleteAiProviderResult
 from .delete_focus_source_result import DeleteFocusSourceResult
 from .discover_azure_scopes_input import DiscoverAzureScopesInput
+from .dispute_contract_input import DisputeContractInput
 from .document_comment_view import DocumentCommentView
 from .document_comment_view_author_side import DocumentCommentViewAuthorSide
 from .document_comment_view_document_kind import DocumentCommentViewDocumentKind
 from .document_comment_view_visibility import DocumentCommentViewVisibility
 from .draft_ai_orders_input import DraftAiOrdersInput
 from .draft_ai_orders_input_scope import DraftAiOrdersInputScope
+from .due_rule_input import DueRuleInput
+from .due_rule_input_from import DueRuleInputFrom
 from .e_invoice_summary import EInvoiceSummary
 from .e_invoice_summary_archive import EInvoiceSummaryArchive
 from .e_invoice_summary_container import EInvoiceSummaryContainer
@@ -787,6 +968,10 @@ from .e_invoicing_settings_input import EInvoicingSettingsInput
 from .early_payment_discount_taken import EarlyPaymentDiscountTaken
 from .early_payment_discount_taken_source import EarlyPaymentDiscountTakenSource
 from .early_payment_standing_offer import EarlyPaymentStandingOffer
+from .edit_contract_clause_input import EditContractClauseInput
+from .edit_contract_clause_input_index import EditContractClauseInputIndex
+from .edit_contract_clause_input_per import EditContractClauseInputPer
+from .edit_contract_clause_input_tier_basis import EditContractClauseInputTierBasis
 from .electronic_address_input import ElectronicAddressInput
 from .employee_summary import EmployeeSummary
 from .error_params import ErrorParams
@@ -936,6 +1121,22 @@ from .get_budget_status_result_unassigned_by_currency_item import (
     GetBudgetStatusResultUnassignedByCurrencyItem,
 )
 from .get_buyer_workspace_result import GetBuyerWorkspaceResult
+from .get_credit_request_result import GetCreditRequestResult
+from .get_credit_request_result_credit_request import (
+    GetCreditRequestResultCreditRequest,
+)
+from .get_credit_request_result_credit_request_audit_period import (
+    GetCreditRequestResultCreditRequestAuditPeriod,
+)
+from .get_credit_request_result_credit_request_outcome import (
+    GetCreditRequestResultCreditRequestOutcome,
+)
+from .get_credit_request_result_credit_request_source import (
+    GetCreditRequestResultCreditRequestSource,
+)
+from .get_credit_request_result_credit_request_status import (
+    GetCreditRequestResultCreditRequestStatus,
+)
 from .get_credit_settlement_result import GetCreditSettlementResult
 from .get_credit_settlement_result_credit_settlement import (
     GetCreditSettlementResultCreditSettlement,
@@ -1197,11 +1398,13 @@ from .get_org_profile_result_role import GetOrgProfileResultRole
 from .get_org_profile_result_setup_goal import GetOrgProfileResultSetupGoal
 from .get_purchase_order_document_format import GetPurchaseOrderDocumentFormat
 from .get_purchase_request_file_result import GetPurchaseRequestFileResult
+from .get_receipt_attachment_result import GetReceiptAttachmentResult
 from .get_reference_rate_result import GetReferenceRateResult
 from .get_remittance_file_result import GetRemittanceFileResult
 from .get_supplier_screening_result import GetSupplierScreeningResult
 from .get_supplier_workspace_result import GetSupplierWorkspaceResult
 from .git_hub_connection_input import GitHubConnectionInput
+from .held_back_payment_input import HeldBackPaymentInput
 from .image_ref import ImageRef
 from .inbound_email import InboundEmail
 from .inbound_email_attachments_item import InboundEmailAttachmentsItem
@@ -1228,6 +1431,7 @@ from .inbound_email_reason_code import InboundEmailReasonCode
 from .inbound_email_reason_params import InboundEmailReasonParams
 from .inbound_email_result import InboundEmailResult
 from .inbound_email_trust import InboundEmailTrust
+from .invite_bounce import InviteBounce
 from .invoice_access_regrant import InvoiceAccessRegrant
 from .invoice_access_removal import InvoiceAccessRemoval
 from .invoice_access_removal_action import InvoiceAccessRemovalAction
@@ -1422,6 +1626,20 @@ from .invoice_supplier_view_withdrawn_payment_type_1_status import (
     InvoiceSupplierViewWithdrawnPaymentType1Status,
 )
 from .invoice_usage_line import InvoiceUsageLine
+from .keep_credit_request_findings_result import KeepCreditRequestFindingsResult
+from .keep_credit_request_findings_result_audit_period import (
+    KeepCreditRequestFindingsResultAuditPeriod,
+)
+from .keep_credit_request_findings_result_outcome import (
+    KeepCreditRequestFindingsResultOutcome,
+)
+from .keep_credit_request_findings_result_source import (
+    KeepCreditRequestFindingsResultSource,
+)
+from .keep_credit_request_findings_result_status import (
+    KeepCreditRequestFindingsResultStatus,
+)
+from .keep_findings_input import KeepFindingsInput
 from .late_fee_terms import LateFeeTerms
 from .late_fee_terms_basis import LateFeeTermsBasis
 from .late_fee_terms_interest import LateFeeTermsInterest
@@ -1437,6 +1655,20 @@ from .line_item_price_source import LineItemPriceSource
 from .line_item_punchout_ref import LineItemPunchoutRef
 from .line_item_rule_type import LineItemRuleType
 from .line_item_scope_type import LineItemScopeType
+from .link_credit_note_input import LinkCreditNoteInput
+from .link_credit_request_credit_note_result import LinkCreditRequestCreditNoteResult
+from .link_credit_request_credit_note_result_audit_period import (
+    LinkCreditRequestCreditNoteResultAuditPeriod,
+)
+from .link_credit_request_credit_note_result_outcome import (
+    LinkCreditRequestCreditNoteResultOutcome,
+)
+from .link_credit_request_credit_note_result_source import (
+    LinkCreditRequestCreditNoteResultSource,
+)
+from .link_credit_request_credit_note_result_status import (
+    LinkCreditRequestCreditNoteResultStatus,
+)
 from .list_ai_invoicers_item import ListAiInvoicersItem
 from .list_ai_invoicers_item_billing_item import ListAiInvoicersItemBillingItem
 from .list_ai_invoicers_item_credential import ListAiInvoicersItemCredential
@@ -1471,6 +1703,22 @@ from .list_available_credits_result_pending_item_reason import (
     ListAvailableCreditsResultPendingItemReason,
 )
 from .list_credit_notes_result import ListCreditNotesResult
+from .list_credit_requests_result import ListCreditRequestsResult
+from .list_credit_requests_result_credit_requests_item import (
+    ListCreditRequestsResultCreditRequestsItem,
+)
+from .list_credit_requests_result_credit_requests_item_audit_period import (
+    ListCreditRequestsResultCreditRequestsItemAuditPeriod,
+)
+from .list_credit_requests_result_credit_requests_item_outcome import (
+    ListCreditRequestsResultCreditRequestsItemOutcome,
+)
+from .list_credit_requests_result_credit_requests_item_source import (
+    ListCreditRequestsResultCreditRequestsItemSource,
+)
+from .list_credit_requests_result_credit_requests_item_status import (
+    ListCreditRequestsResultCreditRequestsItemStatus,
+)
 from .list_employees_role import ListEmployeesRole
 from .list_focus_sources_result import ListFocusSourcesResult
 from .list_invoice_comments_result import ListInvoiceCommentsResult
@@ -1704,6 +1952,11 @@ from .list_invoices_item_supplier_invoice_withdrawn_payment_type_1_status import
 )
 from .list_notifications_audience import ListNotificationsAudience
 from .list_notifications_page_audience import ListNotificationsPageAudience
+from .list_price_indexes_result import ListPriceIndexesResult
+from .list_price_indexes_result_indexes_item import ListPriceIndexesResultIndexesItem
+from .list_price_indexes_result_indexes_item_index import (
+    ListPriceIndexesResultIndexesItemIndex,
+)
 from .list_purchase_order_comments_result import ListPurchaseOrderCommentsResult
 from .list_purchase_requests_status import ListPurchaseRequestsStatus
 from .list_sourcing_events_status import ListSourcingEventsStatus
@@ -1713,6 +1966,14 @@ from .list_webhooks_result_event_types_item import ListWebhooksResultEventTypesI
 from .map_focus_issuer_input import MapFocusIssuerInput
 from .mark_all_notifications_read_audience import MarkAllNotificationsReadAudience
 from .mark_all_notifications_read_result import MarkAllNotificationsReadResult
+from .mark_credit_request_sent_result import MarkCreditRequestSentResult
+from .mark_credit_request_sent_result_audit_period import (
+    MarkCreditRequestSentResultAuditPeriod,
+)
+from .mark_credit_request_sent_result_outcome import MarkCreditRequestSentResultOutcome
+from .mark_credit_request_sent_result_source import MarkCreditRequestSentResultSource
+from .mark_credit_request_sent_result_status import MarkCreditRequestSentResultStatus
+from .mark_requested_input import MarkRequestedInput
 from .module_offer import ModuleOffer
 from .module_offer_item import ModuleOfferItem
 from .module_offer_kind import ModuleOfferKind
@@ -1757,6 +2018,20 @@ from .pace_finding_subject_type_3 import PaceFindingSubjectType3
 from .pace_finding_subject_type_3_kind import PaceFindingSubjectType3Kind
 from .pace_finding_subject_type_3_provider import PaceFindingSubjectType3Provider
 from .pace_finding_type import PaceFindingType
+from .pay_credit_request_under_protest_result import PayCreditRequestUnderProtestResult
+from .pay_credit_request_under_protest_result_audit_period import (
+    PayCreditRequestUnderProtestResultAuditPeriod,
+)
+from .pay_credit_request_under_protest_result_outcome import (
+    PayCreditRequestUnderProtestResultOutcome,
+)
+from .pay_credit_request_under_protest_result_source import (
+    PayCreditRequestUnderProtestResultSource,
+)
+from .pay_credit_request_under_protest_result_status import (
+    PayCreditRequestUnderProtestResultStatus,
+)
+from .pay_under_protest_input import PayUnderProtestInput
 from .payer_account_ref import PayerAccountRef
 from .payer_account_ref_input import PayerAccountRefInput
 from .payment_export_input import PaymentExportInput
@@ -1771,6 +2046,12 @@ from .postal_address import PostalAddress
 from .postal_address_input import PostalAddressInput
 from .price_amount import PriceAmount
 from .price_amount_interval import PriceAmountInterval
+from .price_increase_finding import PriceIncreaseFinding
+from .price_increase_finding_index import PriceIncreaseFindingIndex
+from .price_index_value import PriceIndexValue
+from .price_index_value_index import PriceIndexValueIndex
+from .price_tier import PriceTier
+from .price_tier_input import PriceTierInput
 from .profile_images import ProfileImages
 from .provider_commitment import ProviderCommitment
 from .punchout_line_origin import PunchoutLineOrigin
@@ -1888,14 +2169,17 @@ from .reassign_approval_stage_input import ReassignApprovalStageInput
 from .receipt import Receipt
 from .receipt_attachment import ReceiptAttachment
 from .receipt_attachment_content_type import ReceiptAttachmentContentType
+from .receipt_attachment_input import ReceiptAttachmentInput
 from .receipt_kind import ReceiptKind
 from .receipt_line import ReceiptLine
+from .receipt_line_input import ReceiptLineInput
 from .receipt_rejection import ReceiptRejection
 from .receipt_return import ReceiptReturn
 from .receipt_return_want import ReceiptReturnWant
 from .receipt_reversal import ReceiptReversal
 from .receipt_source import ReceiptSource
 from .receipt_status import ReceiptStatus
+from .recheck_contract_invoices_result import RecheckContractInvoicesResult
 from .reconciliation_failure import ReconciliationFailure
 from .reconciliation_failure_check import ReconciliationFailureCheck
 from .reconciliation_result import ReconciliationResult
@@ -1966,6 +2250,7 @@ from .record_payments_result_results_item import RecordPaymentsResultResultsItem
 from .record_payments_result_results_item_outcome import (
     RecordPaymentsResultResultsItemOutcome,
 )
+from .record_receipt_return_result import RecordReceiptReturnResult
 from .reference_rate import ReferenceRate
 from .reference_rate_attribution import ReferenceRateAttribution
 from .region_tier_price import RegionTierPrice
@@ -2000,6 +2285,7 @@ from .remittance_view_remittances_item_file_content_type import (
 )
 from .remittance_view_status import RemittanceViewStatus
 from .remove_ai_limit_credential_result import RemoveAiLimitCredentialResult
+from .remove_contract_clause_input import RemoveContractClauseInput
 from .remove_invoice_replacement_link_result import RemoveInvoiceReplacementLinkResult
 from .remove_invoice_replacement_link_result_cloud_provider import (
     RemoveInvoiceReplacementLinkResultCloudProvider,
@@ -2058,12 +2344,24 @@ from .remove_invoice_replacement_link_result_unverified_reason import (
 from .remove_invoice_replacement_link_result_usage_source import (
     RemoveInvoiceReplacementLinkResultUsageSource,
 )
+from .reopen_credit_request_result import ReopenCreditRequestResult
+from .reopen_credit_request_result_audit_period import (
+    ReopenCreditRequestResultAuditPeriod,
+)
+from .reopen_credit_request_result_outcome import ReopenCreditRequestResultOutcome
+from .reopen_credit_request_result_source import ReopenCreditRequestResultSource
+from .reopen_credit_request_result_status import ReopenCreditRequestResultStatus
 from .request_answer import RequestAnswer
 from .request_file_upload_input import RequestFileUploadInput
 from .request_file_upload_input_content_type import RequestFileUploadInputContentType
 from .request_purchase_request_file_upload_result import (
     RequestPurchaseRequestFileUploadResult,
 )
+from .request_receipt_upload_input import RequestReceiptUploadInput
+from .request_receipt_upload_input_content_type import (
+    RequestReceiptUploadInputContentType,
+)
+from .request_receipt_upload_result import RequestReceiptUploadResult
 from .request_remittance_upload_input import RequestRemittanceUploadInput
 from .request_remittance_upload_input_content_type import (
     RequestRemittanceUploadInputContentType,
@@ -2072,6 +2370,10 @@ from .request_remittance_upload_result import RequestRemittanceUploadResult
 from .request_type import RequestType
 from .request_type_defaults import RequestTypeDefaults
 from .request_type_defaults_line_type import RequestTypeDefaultsLineType
+from .return_receipt_input import ReturnReceiptInput
+from .return_receipt_input_want import ReturnReceiptInputWant
+from .reverse_receipt_input import ReverseReceiptInput
+from .reverse_receipt_result import ReverseReceiptResult
 from .rotate_webhook_secret_result import RotateWebhookSecretResult
 from .rotate_webhook_secret_result_events_item import (
     RotateWebhookSecretResultEventsItem,
@@ -2093,6 +2395,11 @@ from .screening_match_state import ScreeningMatchState
 from .self_approval_record import SelfApprovalRecord
 from .self_approval_record_basis import SelfApprovalRecordBasis
 from .self_approval_record_waived_exclusion import SelfApprovalRecordWaivedExclusion
+from .send_credit_request_result import SendCreditRequestResult
+from .send_credit_request_result_audit_period import SendCreditRequestResultAuditPeriod
+from .send_credit_request_result_outcome import SendCreditRequestResultOutcome
+from .send_credit_request_result_source import SendCreditRequestResultSource
+from .send_credit_request_result_status import SendCreditRequestResultStatus
 from .send_remittance_input import SendRemittanceInput
 from .sensitivity_preset import SensitivityPreset
 from .sensitivity_preset_minimums import SensitivityPresetMinimums
@@ -2381,6 +2688,14 @@ from .supplier_held_back_view_state import SupplierHeldBackViewState
 from .supplier_payment_problem_view import SupplierPaymentProblemView
 from .supplier_payment_problem_view_answer import SupplierPaymentProblemViewAnswer
 from .supplier_payment_problem_view_kind import SupplierPaymentProblemViewKind
+from .supplier_receipt_view import SupplierReceiptView
+from .supplier_receipt_view_kind import SupplierReceiptViewKind
+from .supplier_receipt_view_rejection import SupplierReceiptViewRejection
+from .supplier_receipt_view_returns_item import SupplierReceiptViewReturnsItem
+from .supplier_receipt_view_returns_item_want import SupplierReceiptViewReturnsItemWant
+from .supplier_receipt_view_reversal import SupplierReceiptViewReversal
+from .supplier_receipt_view_source import SupplierReceiptViewSource
+from .supplier_receipt_view_status import SupplierReceiptViewStatus
 from .supplier_region_request import SupplierRegionRequest
 from .supplier_remittance_view import SupplierRemittanceView
 from .supplier_remittance_view_file import SupplierRemittanceViewFile
@@ -2410,6 +2725,8 @@ from .sync_event import SyncEvent
 from .sync_event_document_type import SyncEventDocumentType
 from .sync_event_page import SyncEventPage
 from .sync_event_type import SyncEventType
+from .termination_window import TerminationWindow
+from .termination_window_input import TerminationWindowInput
 from .test_webhook_result import TestWebhookResult
 from .test_webhook_result_error_code import TestWebhookResultErrorCode
 from .tier_finding import TierFinding
@@ -2417,6 +2734,21 @@ from .tier_finding_excess import TierFindingExcess
 from .tier_finding_type import TierFindingType
 from .twilio_connection_input import TwilioConnectionInput
 from .uncredited_original import UncreditedOriginal
+from .unlink_credit_request_credit_note_result import (
+    UnlinkCreditRequestCreditNoteResult,
+)
+from .unlink_credit_request_credit_note_result_audit_period import (
+    UnlinkCreditRequestCreditNoteResultAuditPeriod,
+)
+from .unlink_credit_request_credit_note_result_outcome import (
+    UnlinkCreditRequestCreditNoteResultOutcome,
+)
+from .unlink_credit_request_credit_note_result_source import (
+    UnlinkCreditRequestCreditNoteResultSource,
+)
+from .unlink_credit_request_credit_note_result_status import (
+    UnlinkCreditRequestCreditNoteResultStatus,
+)
 from .update_approval_chain_input import UpdateApprovalChainInput
 from .update_approval_chain_input_linked_to import UpdateApprovalChainInputLinkedTo
 from .update_automation_rules_input import UpdateAutomationRulesInput
@@ -2424,6 +2756,8 @@ from .update_autonomy_settings_input import UpdateAutonomySettingsInput
 from .update_budget_control_input import UpdateBudgetControlInput
 from .update_budget_control_input_mode import UpdateBudgetControlInputMode
 from .update_budget_control_input_period import UpdateBudgetControlInputPeriod
+from .update_contract_input import UpdateContractInput
+from .update_contract_input_status import UpdateContractInputStatus
 from .update_org_profile_input import UpdateOrgProfileInput
 from .update_org_profile_input_geography_preset_id import (
     UpdateOrgProfileInputGeographyPresetId,
@@ -2486,6 +2820,7 @@ from .webhook_endpoint_view_last_error_code import WebhookEndpointViewLastErrorC
 from .zoom_connection_input import ZoomConnectionInput
 
 __all__ = (
+    "AcknowledgeContractInput",
     "AddAiProviderSupplierResult",
     "AddAiProviderSupplierResultAiProvider",
     "AddAiProviderSupplierResultCloudProvider",
@@ -2496,6 +2831,11 @@ __all__ = (
     "AddCloudProviderAsSupplierResultCloudProvider",
     "AddCloudProviderAsSupplierResultOrigin",
     "AddCloudProviderAsSupplierResultStatus",
+    "AddContractClauseInput",
+    "AddContractClauseInputIndex",
+    "AddContractClauseInputKind",
+    "AddContractClauseInputPer",
+    "AddContractClauseInputTierBasis",
     "AddInvoiceReplacementLinksResult",
     "AddInvoiceReplacementLinksResultCloudProvider",
     "AddInvoiceReplacementLinksResultDiscrepancyReason",
@@ -2524,8 +2864,12 @@ __all__ = (
     "AiAttributionRuleInputDimension",
     "AiAttributionRuleView",
     "AiAttributionRuleViewMatchedItem",
+    "AiCommitment",
     "AiCommitmentFinding",
     "AiCommitmentFindingType",
+    "AiCommitmentInput",
+    "AiCommitmentInputKind",
+    "AiCommitmentKind",
     "AiCommitmentView",
     "AiCommitmentViewAi",
     "AiCommitmentViewAiInvoicer",
@@ -2697,6 +3041,7 @@ __all__ = (
     "ApprovalStepConditionOperator",
     "ApprovedByOthersRecord",
     "ApprovePurchaseRequestInput",
+    "AskContractRecheckResult",
     "AssistantReadCite",
     "AssistantReadCiteField",
     "AssistantReadSentence",
@@ -2729,6 +3074,17 @@ __all__ = (
     "BankDetailsConfirmationPhone",
     "BankDetailsConfirmationPhoneMethod",
     "BankDetailsConfirmationStatus",
+    "BillingAuditClause",
+    "BillingAuditClauseKind",
+    "BillingAuditFinding",
+    "BillingAuditFindingCode",
+    "BillingAuditFindingDiscount",
+    "BillingAuditFindingDuplicateOf",
+    "BillingAuditFindingFixedDiscount",
+    "BillingAuditFindingFixedDiscountPer",
+    "BillingAuditFindingKind",
+    "BillingAuditFindingShortfallCharge",
+    "BillingAuditFindingTierLinesItem",
     "BillingSummary",
     "BillingSummaryAvailablePlansItem",
     "BillingSummaryAvailablePlansItemPlan",
@@ -2790,6 +3146,15 @@ __all__ = (
     "CapFindingType",
     "ChangeFinishedCostCenterInput",
     "CheckAiSpendInput",
+    "ClaimFiling",
+    "ClaimFilingBlockedBy",
+    "CloseCreditRequestInput",
+    "CloseCreditRequestInputOutcome",
+    "CloseCreditRequestResult",
+    "CloseCreditRequestResultAuditPeriod",
+    "CloseCreditRequestResultOutcome",
+    "CloseCreditRequestResultSource",
+    "CloseCreditRequestResultStatus",
     "CloudAiSyncState",
     "CloudAiSyncStateCode",
     "CloudAiSyncStateStatus",
@@ -2835,6 +3200,77 @@ __all__ = (
     "CommitmentFinding",
     "CommitmentFindingType",
     "ConfluentConnectionInput",
+    "Contract",
+    "ContractAcknowledgement",
+    "ContractAcknowledgementStatus",
+    "ContractActivity",
+    "ContractActivityInvoicesItem",
+    "ContractActivityInvoicesItemMatchStatus",
+    "ContractActivityPurchaseOrdersItem",
+    "ContractActivityPurchaseOrdersItemStatus",
+    "ContractActivitySpend",
+    "ContractAiScopeInput",
+    "ContractAiScopeInputInvoicer",
+    "ContractAiScopeInputMeter",
+    "ContractAiScopeInputVendor",
+    "ContractClause",
+    "ContractClauseEdited",
+    "ContractClauseIndex",
+    "ContractClauseKind",
+    "ContractClausePayByType0",
+    "ContractClausePayByType0From",
+    "ContractClausePayByType1",
+    "ContractClausePayByType1From",
+    "ContractClausePayByType2",
+    "ContractClausePayByType2From",
+    "ContractClausePer",
+    "ContractClausesReread",
+    "ContractClausesRereadStatus",
+    "ContractClauseTierBasis",
+    "ContractComplianceCheck",
+    "ContractComplianceCheckStatus",
+    "ContractComplianceCheckTermsAcknowledgement",
+    "ContractComplianceResult",
+    "ContractComplianceResultStatus",
+    "ContractComplianceResultTermsAcknowledgement",
+    "ContractDocument",
+    "ContractDocumentContentType",
+    "ContractMilestone",
+    "ContractMilestoneConfirmations",
+    "ContractMilestoneConfirmationsAdditionalProperty",
+    "ContractMilestoneInput",
+    "ContractPaymentTermsRuleType0",
+    "ContractPaymentTermsRuleType0From",
+    "ContractPaymentTermsRuleType1",
+    "ContractPaymentTermsRuleType1From",
+    "ContractSettingsView",
+    "ContractSourceQuote",
+    "ContractStatus",
+    "ContractSupplierView",
+    "ContractSupplierViewClausesReread",
+    "ContractSupplierViewClausesRereadStatus",
+    "ContractSupplierViewMilestoneConfirmations",
+    "ContractSupplierViewMilestoneConfirmationsAdditionalProperty",
+    "ContractSupplierViewPaymentTermsRuleType0",
+    "ContractSupplierViewPaymentTermsRuleType0From",
+    "ContractSupplierViewPaymentTermsRuleType1",
+    "ContractSupplierViewPaymentTermsRuleType1From",
+    "ContractSupplierViewSourceQuote",
+    "ContractSupplierViewStatus",
+    "ContractTerm",
+    "ContractTermAi",
+    "ContractTermAiInvoicer",
+    "ContractTermAiMeter",
+    "ContractTermAiVendor",
+    "ContractTermCreditPrice",
+    "ContractTermCreditPriceKind",
+    "ContractTermInput",
+    "ContractVersion",
+    "ContractVersionAcknowledgement",
+    "ContractVersionAcknowledgementStatus",
+    "ContractVersionPriceIncreaseUnchecked",
+    "ContractVersionPriceIncreaseUncheckedIndex",
+    "ContractVersionStatus",
     "ConvertPurchaseRequestInput",
     "ConvertPurchaseRequestInputMatching",
     "ConvertPurchaseRequestInputProvider",
@@ -2855,8 +3291,16 @@ __all__ = (
     "CreateCloudConnectionInputProvider",
     "CreateCommentInput",
     "CreateCommentInputVisibility",
+    "CreateContractInput",
+    "CreateContractInputStatus",
     "CreateCreditNoteInput",
     "CreateCreditNoteInputReason",
+    "CreateCreditRequestInput",
+    "CreateCreditRequestResult",
+    "CreateCreditRequestResultAuditPeriod",
+    "CreateCreditRequestResultOutcome",
+    "CreateCreditRequestResultSource",
+    "CreateCreditRequestResultStatus",
     "CreateFeedInvoiceInput",
     "CreateFeedInvoiceInputDocumentType",
     "CreateFeedInvoiceInputInvoiceKind",
@@ -2957,6 +3401,9 @@ __all__ = (
     "CreatePurchaseOrderInputMatching",
     "CreatePurchaseOrderInputProvider",
     "CreatePurchaseRequestInput",
+    "CreateReceiptInput",
+    "CreateReceiptResultType0",
+    "CreateReceiptResultType1",
     "CreateShipNoticeInput",
     "CreateShipNoticeInputStatus",
     "CreateSourcingEventInput",
@@ -2970,6 +3417,31 @@ __all__ = (
     "CreditNoteHistoryEntryAction",
     "CreditPriceInput",
     "CreditPriceInputKind",
+    "CreditRequestAnswer",
+    "CreditRequestAnswerKind",
+    "CreditRequestAnswerVia",
+    "CreditRequestCreditNote",
+    "CreditRequestDelivery",
+    "CreditRequestDeliveryError",
+    "CreditRequestDeliveryStatus",
+    "CreditRequestFollowUp",
+    "CreditRequestFollowUpEscalated",
+    "CreditRequestFollowUpEscalatedReason",
+    "CreditRequestHistoryEntry",
+    "CreditRequestHistoryEntryAction",
+    "CreditRequestHistoryEntryAnswer",
+    "CreditRequestHistoryEntryCreditNoteStatus",
+    "CreditRequestHistoryEntryOutcome",
+    "CreditRequestHistoryEntryReason",
+    "CreditRequestHistoryEntryVia",
+    "CreditRequestHold",
+    "CreditRequestHoldDebitNotesItem",
+    "CreditRequestHoldEnding",
+    "CreditRequestHoldState",
+    "CreditRequestProtest",
+    "CreditRequestReply",
+    "CreditRequestReplyAttachmentsItem",
+    "CreditRequestReplyTrust",
     "CreditSettlementInput",
     "CreditSettlementInputCreditSettlement",
     "CurrencyAmountInput",
@@ -2981,15 +3453,22 @@ __all__ = (
     "DeleteAiProviderResult",
     "DeleteFocusSourceResult",
     "DiscoverAzureScopesInput",
+    "DisputeContractInput",
     "DocumentCommentView",
     "DocumentCommentViewAuthorSide",
     "DocumentCommentViewDocumentKind",
     "DocumentCommentViewVisibility",
     "DraftAiOrdersInput",
     "DraftAiOrdersInputScope",
+    "DueRuleInput",
+    "DueRuleInputFrom",
     "EarlyPaymentDiscountTaken",
     "EarlyPaymentDiscountTakenSource",
     "EarlyPaymentStandingOffer",
+    "EditContractClauseInput",
+    "EditContractClauseInputIndex",
+    "EditContractClauseInputPer",
+    "EditContractClauseInputTierBasis",
     "EInvoiceSummary",
     "EInvoiceSummaryArchive",
     "EInvoiceSummaryContainer",
@@ -3094,6 +3573,12 @@ __all__ = (
     "GetBudgetStatusResult",
     "GetBudgetStatusResultUnassignedByCurrencyItem",
     "GetBuyerWorkspaceResult",
+    "GetCreditRequestResult",
+    "GetCreditRequestResultCreditRequest",
+    "GetCreditRequestResultCreditRequestAuditPeriod",
+    "GetCreditRequestResultCreditRequestOutcome",
+    "GetCreditRequestResultCreditRequestSource",
+    "GetCreditRequestResultCreditRequestStatus",
     "GetCreditSettlementResult",
     "GetCreditSettlementResultCreditSettlement",
     "GetFocusSourcePeriodResult",
@@ -3197,11 +3682,13 @@ __all__ = (
     "GetOrgProfileResultSetupGoal",
     "GetPurchaseOrderDocumentFormat",
     "GetPurchaseRequestFileResult",
+    "GetReceiptAttachmentResult",
     "GetReferenceRateResult",
     "GetRemittanceFileResult",
     "GetSupplierScreeningResult",
     "GetSupplierWorkspaceResult",
     "GitHubConnectionInput",
+    "HeldBackPaymentInput",
     "ImageRef",
     "InboundEmail",
     "InboundEmailAttachmentsItem",
@@ -3222,6 +3709,7 @@ __all__ = (
     "InboundEmailReasonParams",
     "InboundEmailResult",
     "InboundEmailTrust",
+    "InviteBounce",
     "InvoiceAccessRegrant",
     "InvoiceAccessRemoval",
     "InvoiceAccessRemovalAction",
@@ -3358,6 +3846,12 @@ __all__ = (
     "InvoiceSupplierViewWithdrawnPaymentType1State",
     "InvoiceSupplierViewWithdrawnPaymentType1Status",
     "InvoiceUsageLine",
+    "KeepCreditRequestFindingsResult",
+    "KeepCreditRequestFindingsResultAuditPeriod",
+    "KeepCreditRequestFindingsResultOutcome",
+    "KeepCreditRequestFindingsResultSource",
+    "KeepCreditRequestFindingsResultStatus",
+    "KeepFindingsInput",
     "LateFeeTerms",
     "LateFeeTermsBasis",
     "LateFeeTermsInterest",
@@ -3373,6 +3867,12 @@ __all__ = (
     "LineItemPunchoutRef",
     "LineItemRuleType",
     "LineItemScopeType",
+    "LinkCreditNoteInput",
+    "LinkCreditRequestCreditNoteResult",
+    "LinkCreditRequestCreditNoteResultAuditPeriod",
+    "LinkCreditRequestCreditNoteResultOutcome",
+    "LinkCreditRequestCreditNoteResultSource",
+    "LinkCreditRequestCreditNoteResultStatus",
     "ListAiInvoicersItem",
     "ListAiInvoicersItemBillingItem",
     "ListAiInvoicersItemCredential",
@@ -3391,6 +3891,12 @@ __all__ = (
     "ListAvailableCreditsResultPendingItem",
     "ListAvailableCreditsResultPendingItemReason",
     "ListCreditNotesResult",
+    "ListCreditRequestsResult",
+    "ListCreditRequestsResultCreditRequestsItem",
+    "ListCreditRequestsResultCreditRequestsItemAuditPeriod",
+    "ListCreditRequestsResultCreditRequestsItemOutcome",
+    "ListCreditRequestsResultCreditRequestsItemSource",
+    "ListCreditRequestsResultCreditRequestsItemStatus",
     "ListEmployeesRole",
     "ListFocusSourcesResult",
     "ListInvoiceCommentsResult",
@@ -3476,6 +3982,9 @@ __all__ = (
     "ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status",
     "ListNotificationsAudience",
     "ListNotificationsPageAudience",
+    "ListPriceIndexesResult",
+    "ListPriceIndexesResultIndexesItem",
+    "ListPriceIndexesResultIndexesItemIndex",
     "ListPurchaseOrderCommentsResult",
     "ListPurchaseRequestsStatus",
     "ListSourcingEventsStatus",
@@ -3485,6 +3994,12 @@ __all__ = (
     "MapFocusIssuerInput",
     "MarkAllNotificationsReadAudience",
     "MarkAllNotificationsReadResult",
+    "MarkCreditRequestSentResult",
+    "MarkCreditRequestSentResultAuditPeriod",
+    "MarkCreditRequestSentResultOutcome",
+    "MarkCreditRequestSentResultSource",
+    "MarkCreditRequestSentResultStatus",
+    "MarkRequestedInput",
     "ModuleOffer",
     "ModuleOfferItem",
     "ModuleOfferKind",
@@ -3529,6 +4044,11 @@ __all__ = (
     "PaceFindingSubjectType3Kind",
     "PaceFindingSubjectType3Provider",
     "PaceFindingType",
+    "PayCreditRequestUnderProtestResult",
+    "PayCreditRequestUnderProtestResultAuditPeriod",
+    "PayCreditRequestUnderProtestResultOutcome",
+    "PayCreditRequestUnderProtestResultSource",
+    "PayCreditRequestUnderProtestResultStatus",
     "PayerAccountRef",
     "PayerAccountRefInput",
     "PaymentExportInput",
@@ -3537,10 +4057,17 @@ __all__ = (
     "PaymentHistoryEntryRecord",
     "PaymentHistoryEntryRecordMethod",
     "PaymentHistoryEntryRecordPaidAmount",
+    "PayUnderProtestInput",
     "PostalAddress",
     "PostalAddressInput",
     "PriceAmount",
     "PriceAmountInterval",
+    "PriceIncreaseFinding",
+    "PriceIncreaseFindingIndex",
+    "PriceIndexValue",
+    "PriceIndexValueIndex",
+    "PriceTier",
+    "PriceTierInput",
     "ProfileImages",
     "ProviderCommitment",
     "PunchoutLineOrigin",
@@ -3620,14 +4147,17 @@ __all__ = (
     "Receipt",
     "ReceiptAttachment",
     "ReceiptAttachmentContentType",
+    "ReceiptAttachmentInput",
     "ReceiptKind",
     "ReceiptLine",
+    "ReceiptLineInput",
     "ReceiptRejection",
     "ReceiptReturn",
     "ReceiptReturnWant",
     "ReceiptReversal",
     "ReceiptSource",
     "ReceiptStatus",
+    "RecheckContractInvoicesResult",
     "ReconciliationFailure",
     "ReconciliationFailureCheck",
     "ReconciliationResult",
@@ -3674,6 +4204,7 @@ __all__ = (
     "RecordPaymentsResult",
     "RecordPaymentsResultResultsItem",
     "RecordPaymentsResultResultsItemOutcome",
+    "RecordReceiptReturnResult",
     "ReferenceRate",
     "ReferenceRateAttribution",
     "RegionTierPrice",
@@ -3702,6 +4233,7 @@ __all__ = (
     "RemittanceViewRemittancesItemFileContentType",
     "RemittanceViewStatus",
     "RemoveAiLimitCredentialResult",
+    "RemoveContractClauseInput",
     "RemoveInvoiceReplacementLinkResult",
     "RemoveInvoiceReplacementLinkResultCloudProvider",
     "RemoveInvoiceReplacementLinkResultDiscrepancyReason",
@@ -3722,16 +4254,28 @@ __all__ = (
     "RemoveInvoiceReplacementLinkResultSubmittedFormat",
     "RemoveInvoiceReplacementLinkResultUnverifiedReason",
     "RemoveInvoiceReplacementLinkResultUsageSource",
+    "ReopenCreditRequestResult",
+    "ReopenCreditRequestResultAuditPeriod",
+    "ReopenCreditRequestResultOutcome",
+    "ReopenCreditRequestResultSource",
+    "ReopenCreditRequestResultStatus",
     "RequestAnswer",
     "RequestFileUploadInput",
     "RequestFileUploadInputContentType",
     "RequestPurchaseRequestFileUploadResult",
+    "RequestReceiptUploadInput",
+    "RequestReceiptUploadInputContentType",
+    "RequestReceiptUploadResult",
     "RequestRemittanceUploadInput",
     "RequestRemittanceUploadInputContentType",
     "RequestRemittanceUploadResult",
     "RequestType",
     "RequestTypeDefaults",
     "RequestTypeDefaultsLineType",
+    "ReturnReceiptInput",
+    "ReturnReceiptInputWant",
+    "ReverseReceiptInput",
+    "ReverseReceiptResult",
     "RotateWebhookSecretResult",
     "RotateWebhookSecretResultEventsItem",
     "RotateWebhookSecretResultLastErrorCode",
@@ -3749,6 +4293,11 @@ __all__ = (
     "SelfApprovalRecord",
     "SelfApprovalRecordBasis",
     "SelfApprovalRecordWaivedExclusion",
+    "SendCreditRequestResult",
+    "SendCreditRequestResultAuditPeriod",
+    "SendCreditRequestResultOutcome",
+    "SendCreditRequestResultSource",
+    "SendCreditRequestResultStatus",
     "SendRemittanceInput",
     "SensitivityPreset",
     "SensitivityPresetMinimums",
@@ -3941,6 +4490,14 @@ __all__ = (
     "SupplierPaymentProblemView",
     "SupplierPaymentProblemViewAnswer",
     "SupplierPaymentProblemViewKind",
+    "SupplierReceiptView",
+    "SupplierReceiptViewKind",
+    "SupplierReceiptViewRejection",
+    "SupplierReceiptViewReturnsItem",
+    "SupplierReceiptViewReturnsItemWant",
+    "SupplierReceiptViewReversal",
+    "SupplierReceiptViewSource",
+    "SupplierReceiptViewStatus",
     "SupplierRegionRequest",
     "SupplierRemittanceView",
     "SupplierRemittanceViewFile",
@@ -3968,6 +4525,8 @@ __all__ = (
     "SyncEventDocumentType",
     "SyncEventPage",
     "SyncEventType",
+    "TerminationWindow",
+    "TerminationWindowInput",
     "TestWebhookResult",
     "TestWebhookResultErrorCode",
     "TierFinding",
@@ -3975,6 +4534,11 @@ __all__ = (
     "TierFindingType",
     "TwilioConnectionInput",
     "UncreditedOriginal",
+    "UnlinkCreditRequestCreditNoteResult",
+    "UnlinkCreditRequestCreditNoteResultAuditPeriod",
+    "UnlinkCreditRequestCreditNoteResultOutcome",
+    "UnlinkCreditRequestCreditNoteResultSource",
+    "UnlinkCreditRequestCreditNoteResultStatus",
     "UpdateApprovalChainInput",
     "UpdateApprovalChainInputLinkedTo",
     "UpdateAutomationRulesInput",
@@ -3982,6 +4546,8 @@ __all__ = (
     "UpdateBudgetControlInput",
     "UpdateBudgetControlInputMode",
     "UpdateBudgetControlInputPeriod",
+    "UpdateContractInput",
+    "UpdateContractInputStatus",
     "UpdateOrgProfileInput",
     "UpdateOrgProfileInputGeographyPresetId",
     "UpdateOrgProfileInputLocale",
