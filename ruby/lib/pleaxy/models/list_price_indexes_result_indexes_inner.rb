@@ -19,6 +19,8 @@ module Pleaxy
 
     attr_accessor :values
 
+    attr_accessor :published
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -45,7 +47,8 @@ module Pleaxy
     def self.attribute_map
       {
         :'index' => :'index',
-        :'values' => :'values'
+        :'values' => :'values',
+        :'published' => :'published'
       }
     end
 
@@ -58,7 +61,8 @@ module Pleaxy
     def self.openapi_types
       {
         :'index' => :'String',
-        :'values' => :'Array<PriceIndexValue>'
+        :'values' => :'Array<PriceIndexValue>',
+        :'published' => :'PublishedPriceIndexView'
       }
     end
 
@@ -91,6 +95,10 @@ module Pleaxy
         if (value = attributes[:'values']).is_a?(Array)
           self.values = value
         end
+      end
+
+      if attributes.key?(:'published')
+        self.published = attributes[:'published']
       end
     end
 
@@ -127,7 +135,8 @@ module Pleaxy
       return true if self.equal?(o)
       self.class == o.class &&
           index == o.index &&
-          values == o.values
+          values == o.values &&
+          published == o.published
     end
 
     # @see the `==` method
@@ -139,7 +148,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [index, values].hash
+      [index, values, published].hash
     end
 
     # Builds the object from hash

@@ -1405,7 +1405,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first */
+        /** [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first */
         get: operations["ListPriceIndexes"];
         put?: never;
         post?: never;
@@ -3205,6 +3205,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/invoices/{invoiceId}/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice. */
+        get: operations["GetInvoiceClaim"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/invoices/{invoiceId}/claim/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** [Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed. */
+        put: operations["SaveInvoiceClaimDraft"];
+        post?: never;
+        /** [Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent. */
+        delete: operations["DiscardInvoiceClaimDraft"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/invoices/{invoiceId}/stripe-payment": {
         parameters: {
             query?: never;
@@ -3217,6 +3252,23 @@ export interface paths {
         put?: never;
         /** [Buyer] Pay this approved invoice in full through Pleaxy with Stripe: { url } of a Stripe Checkout page (US bank transfer only), on the supplier's own Stripe account. The buyer pays the invoice plus Stripe's fee, so the supplier receives the full invoice amount; Pleaxy charges nothing and never holds the money. The invoice is locked while Checkout is open (up to an hour) and marked paid when Stripe confirms it. Send ?earlyPaymentDiscount=true to take the invoice's early-payment discount: allowed when today (the workspace's date the payment is initiated, not the day the bank transfer settles) is on or before its deadline, else 400 EARLY_PAYMENT_DEADLINE_PASSED or NO_EARLY_PAYMENT_DISCOUNT; the charge is then the amount due less the discount, plus Stripe's fee on that. Resumes an open Checkout (one opened with the other discount choice is expired and replaced); a replaced invoice its credit notes don't cover is 409 REPLACED_UNCREDITED unless ?confirmReplaced=true; answers { state } with no url when a payment is already processing or done. 422 STRIPE_* when this invoice can't be paid this way. Human session only. */
         post: operations["StartStripePayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/contracts/{contractId}/renewal-brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn't check. Facts Pleaxy computed, no AI. */
+        get: operations["GetContractRenewalBrief"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3255,6 +3307,24 @@ export interface paths {
         head?: never;
         /** [Buyer] Turn usage anomaly alerts on or off, set their sensitivity (low, medium, high), or set the minimum a finding must reach in a currency. The workspace administrator only, signed in. */
         patch: operations["UpdateUsageAlertSettings"];
+        trace?: never;
+    };
+    "/purchase-orders/{poId}/receipts/uploads/{fileId}/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check. */
+        get: operations["GetReceiptReading"];
+        put?: never;
+        /** [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt. */
+        post: operations["StartReceiptReading"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
 }
@@ -5097,6 +5167,15 @@ export interface components {
             /** @description Makes the comment a meeting request to the other company (shared only): `topic` (one line), `durationMinutes` (15, 30 or 45), `timeZone` (yours, IANA), `times` (two or three ISO 8601 starts with an offset, in the future) and an optional https `link` to the call. Starting one needs a paid plan; one open request per document. */
             meeting?: components["schemas"]["CommentMeetingInput"];
         };
+        AnswerClaimInput: {
+            /**
+             * @description accepted: a credit note for the amount will follow. contested: the supplier sees it differently.
+             * @enum {string}
+             */
+            kind: "accepted" | "contested";
+            /** @description contested: why, in the supplier's own words. Required then; ignored for accepted. */
+            reason?: string;
+        };
         UpdateUsageAlertSettingsInput: {
             /** @description Whether usage anomaly alerts are sent. Off: nothing is sent; the spend page still shows what the rules find. */
             enabled?: boolean;
@@ -5115,6 +5194,10 @@ export interface components {
             minimums?: {
                 [key: string]: number | null;
             };
+        };
+        StartReceiptReadingInput: {
+            /** @description The file's name, as the person chose it: shown beside the reading and given to the model as context. */
+            fileName: string;
         };
         EmployeeSummary: {
             key?: string;
@@ -6451,7 +6534,7 @@ export interface components {
         };
         InvoiceControlFinding: {
             /** @enum {string} */
-            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch";
+            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch";
             message?: string;
             messageId?: string;
             params?: components["schemas"]["ServerMessageParams"];
@@ -7383,7 +7466,7 @@ export interface components {
                 /** Format: double */
                 poLineNo?: number;
                 /** @enum {string} */
-                code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch";
+                code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch";
                 message?: string;
                 /** Format: double */
                 invoiceLine?: number;
@@ -8105,6 +8188,15 @@ export interface components {
             value?: number;
             enteredAt?: string;
             enteredBy?: string;
+        };
+        PublishedPriceIndexView: {
+            source?: string;
+            fetchedAt?: string;
+            values?: {
+                month?: string;
+                /** Format: double */
+                value?: number;
+            }[];
         };
         BankAccountView: {
             id: string;
@@ -9974,7 +10066,7 @@ export interface components {
             supplier?: string;
             invoiceDate?: string;
             /** @enum {string} */
-            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_discrepancy" | "possible_duplicate";
+            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_discrepancy" | "possible_duplicate";
             /** @enum {string} */
             kind?: "recover" | "review";
             /** Format: double */
@@ -10363,6 +10455,14 @@ export interface components {
             yearlyPriceLabel?: string;
             yearlyPrice?: components["schemas"]["PriceAmount"];
         };
+        ClaimAnswerDraft: {
+            /** @enum {string} */
+            kind?: "accepted" | "contested";
+            reason?: string;
+            at?: string;
+            byName?: string;
+            byAgent?: boolean;
+        };
         StripePaymentStatus: {
             available?: boolean;
             /** @enum {string} */
@@ -10399,6 +10499,119 @@ export interface components {
                 };
                 taken?: boolean;
             };
+        };
+        RenewalBrief: {
+            contractId?: string;
+            title?: string;
+            supplierName?: string;
+            /** @enum {string} */
+            status?: "active" | "draft" | "expired" | "terminated";
+            startDate?: string;
+            endDate?: string;
+            /** Format: double */
+            daysToEnd?: number;
+            notice?: {
+                noticeBy?: string;
+                /** Format: double */
+                noticeDays?: number;
+                /** Format: double */
+                daysLeft?: number;
+                /** @enum {string} */
+                renews?: "auto" | "ends" | "unstated";
+            };
+            terminationNotices?: {
+                noticeBy?: string;
+                /** Format: double */
+                noticeDays?: number;
+                /** Format: double */
+                daysLeft?: number;
+                from?: string;
+                to?: string;
+            }[];
+            spend?: {
+                currency?: string;
+                /** Format: double */
+                invoiced?: number;
+                /** Format: double */
+                cap?: number;
+                /** Format: double */
+                capUsedPercent?: number;
+                /** Format: double */
+                otherCurrencyCount?: number;
+                months?: {
+                    month?: string;
+                    /** Format: double */
+                    invoiced?: number;
+                }[];
+            };
+            commitments?: {
+                /** Format: double */
+                amount?: number;
+                /** @enum {string} */
+                per?: "month" | "year" | "quarter" | "term";
+                summary?: string;
+                period?: {
+                    from?: string;
+                    to?: string;
+                    /** Format: double */
+                    invoiced?: number;
+                    /** Format: double */
+                    projected?: number;
+                    /** Format: double */
+                    shortfall?: number;
+                };
+            }[];
+            priceIncreases?: {
+                /** Format: double */
+                version?: number;
+                effectiveFrom?: string;
+                termDescription?: string;
+                /** Format: double */
+                from?: number;
+                /** Format: double */
+                to?: number;
+                /** Format: double */
+                risePercent?: number;
+                /** Format: double */
+                capPercent?: number;
+            }[];
+            invoices?: {
+                /** Format: double */
+                count?: number;
+                /** Format: double */
+                withFindings?: number;
+                /** Format: double */
+                withFindingsUnpaid?: number;
+            };
+            savings?: {
+                currency?: string;
+                /** Format: double */
+                stopped?: number;
+                /** Format: double */
+                recovered?: number;
+                /** Format: double */
+                earlyPayment?: number;
+                /** Format: double */
+                saved?: number;
+            }[];
+            seats?: components["schemas"]["SeatReview"][];
+            notChecked?: {
+                /** @enum {string} */
+                kind?: "other" | "credit" | "discount" | "early_payment_discount" | "minimum_commitment" | "tiered_pricing" | "payment_terms" | "renewal" | "termination" | "price_increase";
+                summary?: string;
+            }[];
+        };
+        SeatReview: {
+            appLabel?: string;
+            /** Format: double */
+            paid?: number;
+            /** Format: double */
+            active?: number;
+            /** Format: double */
+            unused?: number;
+            /** Format: double */
+            windowDays?: number;
+            readAt?: string;
         };
         UsageAlertsResponse: {
             period?: string;
@@ -10643,6 +10856,88 @@ export interface components {
             contractTitle?: string;
             supplier?: string;
             currency?: string;
+        };
+        ReceiptReadingView: {
+            poId?: string;
+            fileId?: string;
+            fileName?: string;
+            /** @enum {string} */
+            status?: "failed" | "reading" | "ready";
+            startedAt?: string;
+            finishedAt?: string;
+            reading?: components["schemas"]["ReceiptReading"];
+            error?: string;
+            errorMessageId?: string;
+            errorParams?: {
+                [key: string]: unknown;
+            };
+        };
+        ReceiptReading: {
+            /** @enum {string} */
+            documentType?: "invoice" | "other" | "delivery_note" | "packing_slip" | "timesheet" | "service_report";
+            supplierName?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            documentNumber?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            orderReference?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            deliveredOn?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            periodFrom?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            periodTo?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            signedBy?: {
+                value?: string | null;
+                evidence?: components["schemas"]["ExtractionEvidence"];
+            };
+            lines?: components["schemas"]["ReadDeliveredLine"][];
+            /** @enum {string} */
+            kind?: "goods" | "service";
+            suggestion?: components["schemas"]["ReceiptSuggestion"][];
+            warnings?: string[];
+            warningMessages?: {
+                messageId?: string;
+                params?: {
+                    [key: string]: unknown;
+                };
+            }[];
+        };
+        ExtractionEvidence: {
+            /** Format: double */
+            page?: number;
+            quote?: string;
+            /** @enum {string} */
+            confidence?: "low" | "medium" | "high";
+        };
+        ReadDeliveredLine: {
+            description?: string;
+            sku?: string;
+            /** Format: double */
+            qty?: number;
+            unit?: string;
+            issue?: string;
+            /** Format: double */
+            orderLineNo?: number;
+            evidence?: components["schemas"]["ExtractionEvidence"];
+        };
+        ReceiptSuggestion: {
+            /** Format: double */
+            lineNo?: number;
+            /** Format: double */
+            qty?: number;
         };
         ApiError: {
             /** @description The HTTP status, repeated. */
@@ -12997,6 +13292,7 @@ export interface components {
                 /** @enum {string} */
                 index?: "us_cpi_u" | "eu_hicp" | "uk_cpi";
                 values?: components["schemas"]["PriceIndexValue"][];
+                published?: components["schemas"]["PublishedPriceIndexView"];
             }[];
         };
         GetSupplierScreeningResult: {
@@ -13775,6 +14071,12 @@ export interface components {
             comments?: components["schemas"]["DocumentCommentView"][];
             awaitingReply?: boolean;
             meetingRequests?: string;
+        };
+        GetInvoiceClaimResult: {
+            [key: string]: unknown;
+        };
+        SaveInvoiceClaimDraftResult: {
+            draft?: components["schemas"]["ClaimAnswerDraft"];
         };
         StartStripePaymentResult: {
             url?: string;
@@ -20907,6 +21209,104 @@ export interface operations {
             };
         };
     };
+    GetInvoiceClaim: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetInvoiceClaimResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    SaveInvoiceClaimDraft: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerClaimInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaveInvoiceClaimDraftResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    DiscardInvoiceClaimDraft: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     GetStripePayment: {
         parameters: {
             query?: never;
@@ -20970,6 +21370,36 @@ export interface operations {
             };
         };
     };
+    GetContractRenewalBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenewalBrief"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     GetUsageAlerts: {
         parameters: {
             query?: never;
@@ -21017,6 +21447,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageAlertSettings"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetReceiptReading: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                poId: string;
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceiptReadingView"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    StartReceiptReading: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                poId: string;
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartReceiptReadingInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceiptReadingView"];
                 };
             };
             /** @description An error: 4xx for the caller to fix, 5xx otherwise. */

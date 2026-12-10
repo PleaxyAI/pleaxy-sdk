@@ -35,6 +35,7 @@ import ai.pleaxy.model.ListContractsItem;
 import ai.pleaxy.model.ListPriceIndexesResult;
 import ai.pleaxy.model.RecheckContractInvoicesResult;
 import ai.pleaxy.model.RemoveContractClauseInput;
+import ai.pleaxy.model.RenewalBrief;
 import ai.pleaxy.model.UpdateContractInput;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -829,6 +830,79 @@ public class ContractsApi {
   }
 
   /**
+   * [Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract&#39;s yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn&#39;t check. Facts Pleaxy computed, no AI.
+   * 
+   * @param contractId  (required)
+   * @return RenewalBrief
+   * @throws ApiException if fails to make API call
+   */
+  public RenewalBrief getContractRenewalBrief(String contractId) throws ApiException {
+    ApiResponse<RenewalBrief> localVarResponse = getContractRenewalBriefWithHttpInfo(contractId);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * [Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract&#39;s yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn&#39;t check. Facts Pleaxy computed, no AI.
+   * 
+   * @param contractId  (required)
+   * @return ApiResponse&lt;RenewalBrief&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RenewalBrief> getContractRenewalBriefWithHttpInfo(String contractId) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getContractRenewalBriefRequestBuilder(contractId);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getContractRenewalBrief", localVarResponse);
+        }
+        return new ApiResponse<RenewalBrief>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RenewalBrief>() {}) // closes the InputStream
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getContractRenewalBriefRequestBuilder(String contractId) throws ApiException {
+    // verify the required parameter 'contractId' is set
+    if (contractId == null) {
+      throw new ApiException(400, "Missing the required parameter 'contractId' when calling getContractRenewalBrief");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/contracts/{contractId}/renewal-brief"
+        .replace("{contractId}", ApiClient.urlEncode(contractId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * [Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it
    * 
    * @return ContractSettingsView
@@ -1107,7 +1181,7 @@ public class ContractsApi {
   }
 
   /**
-   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first
+   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first
    * 
    * @return ListPriceIndexesResult
    * @throws ApiException if fails to make API call
@@ -1118,7 +1192,7 @@ public class ContractsApi {
   }
 
   /**
-   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first
+   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first
    * 
    * @return ApiResponse&lt;ListPriceIndexesResult&gt;
    * @throws ApiException if fails to make API call

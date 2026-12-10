@@ -511,6 +511,13 @@ export class ContractsResource {
   }
 
   /**
+   * [Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn't check. Facts Pleaxy computed, no AI.
+   */
+  getContractRenewalBrief(contractId: string, options?: RequestOptions): Promise<ResponseBody<"GetContractRenewalBrief">> {
+    return this.transport.request("get", "/contracts/{contractId}/renewal-brief", { path: { contractId }, options }) as Promise<ResponseBody<"GetContractRenewalBrief">>;
+  }
+
+  /**
    * [Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it
    */
   getContractSettings(options?: RequestOptions): Promise<ResponseBody<"GetContractSettings">> {
@@ -539,7 +546,7 @@ export class ContractsResource {
   }
 
   /**
-   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first
+   * [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first
    */
   listPriceIndexes(options?: RequestOptions): Promise<ResponseBody<"ListPriceIndexes">> {
     return this.transport.request("get", "/price-indexes", { path: undefined, options }) as Promise<ResponseBody<"ListPriceIndexes">>;
@@ -715,10 +722,24 @@ export class CreditRequestsResource {
   }
 
   /**
+   * [Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent.
+   */
+  discardInvoiceClaimDraft(invoiceId: string, query?: QueryParams<"DiscardInvoiceClaimDraft">, options?: RequestOptions): Promise<ResponseBody<"DiscardInvoiceClaimDraft">> {
+    return this.transport.request("delete", "/invoices/{invoiceId}/claim/draft", { path: { invoiceId }, query, options }) as Promise<ResponseBody<"DiscardInvoiceClaimDraft">>;
+  }
+
+  /**
    * [Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest).
    */
   getCreditRequest(creditRequestId: string, options?: RequestOptions): Promise<ResponseBody<"GetCreditRequest">> {
     return this.transport.request("get", "/credit-requests/{creditRequestId}", { path: { creditRequestId }, options }) as Promise<ResponseBody<"GetCreditRequest">>;
+  }
+
+  /**
+   * [Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice.
+   */
+  getInvoiceClaim(invoiceId: string, query?: QueryParams<"GetInvoiceClaim">, options?: RequestOptions): Promise<ResponseBody<"GetInvoiceClaim">> {
+    return this.transport.request("get", "/invoices/{invoiceId}/claim", { path: { invoiceId }, query, options }) as Promise<ResponseBody<"GetInvoiceClaim">>;
   }
 
   /**
@@ -761,6 +782,13 @@ export class CreditRequestsResource {
    */
   reopenCreditRequest(creditRequestId: string, options?: RequestOptions): Promise<ResponseBody<"ReopenCreditRequest">> {
     return this.transport.request("post", "/credit-requests/{creditRequestId}/reopen", { path: { creditRequestId }, options }) as Promise<ResponseBody<"ReopenCreditRequest">>;
+  }
+
+  /**
+   * [Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.
+   */
+  saveInvoiceClaimDraft(invoiceId: string, body: RequestBody<"SaveInvoiceClaimDraft">, query?: QueryParams<"SaveInvoiceClaimDraft">, options?: RequestOptions): Promise<ResponseBody<"SaveInvoiceClaimDraft">> {
+    return this.transport.request("put", "/invoices/{invoiceId}/claim/draft", { path: { invoiceId }, query, body, options }) as Promise<ResponseBody<"SaveInvoiceClaimDraft">>;
   }
 
   /**
@@ -1536,6 +1564,13 @@ export class ReceiptsResource {
   }
 
   /**
+   * [Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.
+   */
+  getReceiptReading(poId: string, fileId: string, options?: RequestOptions): Promise<ResponseBody<"GetReceiptReading">> {
+    return this.transport.request("get", "/purchase-orders/{poId}/receipts/uploads/{fileId}/reading", { path: { poId, fileId }, options }) as Promise<ResponseBody<"GetReceiptReading">>;
+  }
+
+  /**
    * [Both] The order's goods receipts and service entry sheets, newest first, reversed and rejected ones included. A Supplier caller sees what was confirmed and when, not who; it qualifies an id two buyers issued with ?buyer=<buyer Workspace ID>.
    */
   listReceipts(poId: string, query?: QueryParams<"ListReceipts">, options?: RequestOptions): Promise<ResponseBody<"ListReceipts">> {
@@ -1561,6 +1596,13 @@ export class ReceiptsResource {
    */
   reverseReceipt(poId: string, receiptId: string, body: RequestBody<"ReverseReceipt">, options?: RequestOptions): Promise<ResponseBody<"ReverseReceipt">> {
     return this.transport.request("post", "/purchase-orders/{poId}/receipts/{receiptId}/reverse", { path: { poId, receiptId }, body, options }) as Promise<ResponseBody<"ReverseReceipt">>;
+  }
+
+  /**
+   * [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.
+   */
+  startReceiptReading(poId: string, fileId: string, body: RequestBody<"StartReceiptReading">, options?: RequestOptions): Promise<ResponseBody<"StartReceiptReading">> {
+    return this.transport.request("post", "/purchase-orders/{poId}/receipts/uploads/{fileId}/reading", { path: { poId, fileId }, body, options }) as Promise<ResponseBody<"StartReceiptReading">>;
   }
 }
 

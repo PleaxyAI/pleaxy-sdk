@@ -17,6 +17,8 @@ pub struct ListPriceIndexesResultIndexesInner {
     pub index: Option<Index>,
     #[serde(rename = "values", skip_serializing_if = "Option::is_none")]
     pub values: Option<Vec<models::PriceIndexValue>>,
+    #[serde(rename = "published", skip_serializing_if = "Option::is_none")]
+    pub published: Option<models::PublishedPriceIndexView>,
 }
 
 impl ListPriceIndexesResultIndexesInner {
@@ -24,6 +26,7 @@ impl ListPriceIndexesResultIndexesInner {
         ListPriceIndexesResultIndexesInner {
             index: None,
             values: None,
+            published: None,
         }
     }
 }

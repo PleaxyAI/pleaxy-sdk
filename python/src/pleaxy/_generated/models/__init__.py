@@ -226,6 +226,8 @@ from .ai_usage_line_unit import AiUsageLineUnit
 from .ai_usage_line_vendor import AiUsageLineVendor
 from .ai_usage_lines_page import AiUsageLinesPage
 from .amount_breakdown_input import AmountBreakdownInput
+from .answer_claim_input import AnswerClaimInput
+from .answer_claim_input_kind import AnswerClaimInputKind
 from .api_error import ApiError
 from .api_key_summary import ApiKeySummary
 from .api_key_summary_procurement_role import ApiKeySummaryProcurementRole
@@ -416,6 +418,8 @@ from .cap_finding import CapFinding
 from .cap_finding_type import CapFindingType
 from .change_finished_cost_center_input import ChangeFinishedCostCenterInput
 from .check_ai_spend_input import CheckAiSpendInput
+from .claim_answer_draft import ClaimAnswerDraft
+from .claim_answer_draft_kind import ClaimAnswerDraftKind
 from .claim_filing import ClaimFiling
 from .claim_filing_blocked_by import ClaimFilingBlockedBy
 from .close_credit_request_input import CloseCreditRequestInput
@@ -981,6 +985,8 @@ from .exchange_rates_view_provider import ExchangeRatesViewProvider
 from .exchange_rates_view_provider_attribution import (
     ExchangeRatesViewProviderAttribution,
 )
+from .extraction_evidence import ExtractionEvidence
+from .extraction_evidence_confidence import ExtractionEvidenceConfidence
 from .feed_attempt import FeedAttempt
 from .feed_attempt_format import FeedAttemptFormat
 from .feed_attempt_mode import FeedAttemptMode
@@ -1154,6 +1160,7 @@ from .get_focus_source_period_result_version import GetFocusSourcePeriodResultVe
 from .get_invoice_activity_result import GetInvoiceActivityResult
 from .get_invoice_bank_account_result import GetInvoiceBankAccountResult
 from .get_invoice_bank_account_result_hold import GetInvoiceBankAccountResultHold
+from .get_invoice_claim_result import GetInvoiceClaimResult
 from .get_invoice_document_format import GetInvoiceDocumentFormat
 from .get_invoice_reconciliation_result import GetInvoiceReconciliationResult
 from .get_invoice_reconciliation_result_ucp import GetInvoiceReconciliationResultUcp
@@ -2054,6 +2061,8 @@ from .price_tier import PriceTier
 from .price_tier_input import PriceTierInput
 from .profile_images import ProfileImages
 from .provider_commitment import ProviderCommitment
+from .published_price_index_view import PublishedPriceIndexView
+from .published_price_index_view_values_item import PublishedPriceIndexViewValuesItem
 from .punchout_line_origin import PunchoutLineOrigin
 from .punchout_line_origin_classification import PunchoutLineOriginClassification
 from .punchout_line_origin_kind import PunchoutLineOriginKind
@@ -2165,6 +2174,7 @@ from .questionnaire_field_def_type import QuestionnaireFieldDefType
 from .questionnaire_file_answer import QuestionnaireFileAnswer
 from .questionnaire_response_item import QuestionnaireResponseItem
 from .questionnaire_response_item_status import QuestionnaireResponseItemStatus
+from .read_delivered_line import ReadDeliveredLine
 from .reassign_approval_stage_input import ReassignApprovalStageInput
 from .receipt import Receipt
 from .receipt_attachment import ReceiptAttachment
@@ -2173,12 +2183,30 @@ from .receipt_attachment_input import ReceiptAttachmentInput
 from .receipt_kind import ReceiptKind
 from .receipt_line import ReceiptLine
 from .receipt_line_input import ReceiptLineInput
+from .receipt_reading import ReceiptReading
+from .receipt_reading_delivered_on import ReceiptReadingDeliveredOn
+from .receipt_reading_document_number import ReceiptReadingDocumentNumber
+from .receipt_reading_document_type import ReceiptReadingDocumentType
+from .receipt_reading_kind import ReceiptReadingKind
+from .receipt_reading_order_reference import ReceiptReadingOrderReference
+from .receipt_reading_period_from import ReceiptReadingPeriodFrom
+from .receipt_reading_period_to import ReceiptReadingPeriodTo
+from .receipt_reading_signed_by import ReceiptReadingSignedBy
+from .receipt_reading_supplier_name import ReceiptReadingSupplierName
+from .receipt_reading_view import ReceiptReadingView
+from .receipt_reading_view_error_params import ReceiptReadingViewErrorParams
+from .receipt_reading_view_status import ReceiptReadingViewStatus
+from .receipt_reading_warning_messages_item import ReceiptReadingWarningMessagesItem
+from .receipt_reading_warning_messages_item_params import (
+    ReceiptReadingWarningMessagesItemParams,
+)
 from .receipt_rejection import ReceiptRejection
 from .receipt_return import ReceiptReturn
 from .receipt_return_want import ReceiptReturnWant
 from .receipt_reversal import ReceiptReversal
 from .receipt_source import ReceiptSource
 from .receipt_status import ReceiptStatus
+from .receipt_suggestion import ReceiptSuggestion
 from .recheck_contract_invoices_result import RecheckContractInvoicesResult
 from .reconciliation_failure import ReconciliationFailure
 from .reconciliation_failure_check import ReconciliationFailureCheck
@@ -2344,6 +2372,21 @@ from .remove_invoice_replacement_link_result_unverified_reason import (
 from .remove_invoice_replacement_link_result_usage_source import (
     RemoveInvoiceReplacementLinkResultUsageSource,
 )
+from .renewal_brief import RenewalBrief
+from .renewal_brief_commitments_item import RenewalBriefCommitmentsItem
+from .renewal_brief_commitments_item_per import RenewalBriefCommitmentsItemPer
+from .renewal_brief_commitments_item_period import RenewalBriefCommitmentsItemPeriod
+from .renewal_brief_invoices import RenewalBriefInvoices
+from .renewal_brief_not_checked_item import RenewalBriefNotCheckedItem
+from .renewal_brief_not_checked_item_kind import RenewalBriefNotCheckedItemKind
+from .renewal_brief_notice import RenewalBriefNotice
+from .renewal_brief_notice_renews import RenewalBriefNoticeRenews
+from .renewal_brief_price_increases_item import RenewalBriefPriceIncreasesItem
+from .renewal_brief_savings_item import RenewalBriefSavingsItem
+from .renewal_brief_spend import RenewalBriefSpend
+from .renewal_brief_spend_months_item import RenewalBriefSpendMonthsItem
+from .renewal_brief_status import RenewalBriefStatus
+from .renewal_brief_termination_notices_item import RenewalBriefTerminationNoticesItem
 from .reopen_credit_request_result import ReopenCreditRequestResult
 from .reopen_credit_request_result_audit_period import (
     ReopenCreditRequestResultAuditPeriod,
@@ -2382,6 +2425,7 @@ from .rotate_webhook_secret_result_last_error_code import (
     RotateWebhookSecretResultLastErrorCode,
 )
 from .same_domain_acknowledgement import SameDomainAcknowledgement
+from .save_invoice_claim_draft_result import SaveInvoiceClaimDraftResult
 from .screen_subject import ScreenSubject
 from .screen_subject_role import ScreenSubjectRole
 from .screening_match import ScreeningMatch
@@ -2392,6 +2436,7 @@ from .screening_match_entry_identifiers_item import ScreeningMatchEntryIdentifie
 from .screening_match_entry_kind import ScreeningMatchEntryKind
 from .screening_match_list import ScreeningMatchList
 from .screening_match_state import ScreeningMatchState
+from .seat_review import SeatReview
 from .self_approval_record import SelfApprovalRecord
 from .self_approval_record_basis import SelfApprovalRecordBasis
 from .self_approval_record_waived_exclusion import SelfApprovalRecordWaivedExclusion
@@ -2575,6 +2620,7 @@ from .spike_finding_subject_type_3 import SpikeFindingSubjectType3
 from .spike_finding_subject_type_3_kind import SpikeFindingSubjectType3Kind
 from .spike_finding_subject_type_3_provider import SpikeFindingSubjectType3Provider
 from .spike_finding_type import SpikeFindingType
+from .start_receipt_reading_input import StartReceiptReadingInput
 from .start_stripe_payment_result import StartStripePaymentResult
 from .start_stripe_payment_result_state import StartStripePaymentResultState
 from .store_order import StoreOrder
@@ -2980,6 +3026,8 @@ __all__ = (
     "AiUsageLineUnit",
     "AiUsageLineVendor",
     "AmountBreakdownInput",
+    "AnswerClaimInput",
+    "AnswerClaimInputKind",
     "ApiError",
     "ApiKeySummary",
     "ApiKeySummaryProcurementRole",
@@ -3146,6 +3194,8 @@ __all__ = (
     "CapFindingType",
     "ChangeFinishedCostCenterInput",
     "CheckAiSpendInput",
+    "ClaimAnswerDraft",
+    "ClaimAnswerDraftKind",
     "ClaimFiling",
     "ClaimFilingBlockedBy",
     "CloseCreditRequestInput",
@@ -3489,6 +3539,8 @@ __all__ = (
     "ExchangeRatesView",
     "ExchangeRatesViewProvider",
     "ExchangeRatesViewProviderAttribution",
+    "ExtractionEvidence",
+    "ExtractionEvidenceConfidence",
     "FeedAttempt",
     "FeedAttemptFormat",
     "FeedAttemptMode",
@@ -3590,6 +3642,7 @@ __all__ = (
     "GetInvoiceActivityResult",
     "GetInvoiceBankAccountResult",
     "GetInvoiceBankAccountResultHold",
+    "GetInvoiceClaimResult",
     "GetInvoiceDocumentFormat",
     "GetInvoiceReconciliationResult",
     "GetInvoiceReconciliationResultUcp",
@@ -4070,6 +4123,8 @@ __all__ = (
     "PriceTierInput",
     "ProfileImages",
     "ProviderCommitment",
+    "PublishedPriceIndexView",
+    "PublishedPriceIndexViewValuesItem",
     "PunchoutLineOrigin",
     "PunchoutLineOriginClassification",
     "PunchoutLineOriginKind",
@@ -4143,6 +4198,7 @@ __all__ = (
     "QuestionnaireResponseItem",
     "QuestionnaireResponseItemStatus",
     "QuestionOption",
+    "ReadDeliveredLine",
     "ReassignApprovalStageInput",
     "Receipt",
     "ReceiptAttachment",
@@ -4151,12 +4207,28 @@ __all__ = (
     "ReceiptKind",
     "ReceiptLine",
     "ReceiptLineInput",
+    "ReceiptReading",
+    "ReceiptReadingDeliveredOn",
+    "ReceiptReadingDocumentNumber",
+    "ReceiptReadingDocumentType",
+    "ReceiptReadingKind",
+    "ReceiptReadingOrderReference",
+    "ReceiptReadingPeriodFrom",
+    "ReceiptReadingPeriodTo",
+    "ReceiptReadingSignedBy",
+    "ReceiptReadingSupplierName",
+    "ReceiptReadingView",
+    "ReceiptReadingViewErrorParams",
+    "ReceiptReadingViewStatus",
+    "ReceiptReadingWarningMessagesItem",
+    "ReceiptReadingWarningMessagesItemParams",
     "ReceiptRejection",
     "ReceiptReturn",
     "ReceiptReturnWant",
     "ReceiptReversal",
     "ReceiptSource",
     "ReceiptStatus",
+    "ReceiptSuggestion",
     "RecheckContractInvoicesResult",
     "ReconciliationFailure",
     "ReconciliationFailureCheck",
@@ -4254,6 +4326,21 @@ __all__ = (
     "RemoveInvoiceReplacementLinkResultSubmittedFormat",
     "RemoveInvoiceReplacementLinkResultUnverifiedReason",
     "RemoveInvoiceReplacementLinkResultUsageSource",
+    "RenewalBrief",
+    "RenewalBriefCommitmentsItem",
+    "RenewalBriefCommitmentsItemPer",
+    "RenewalBriefCommitmentsItemPeriod",
+    "RenewalBriefInvoices",
+    "RenewalBriefNotCheckedItem",
+    "RenewalBriefNotCheckedItemKind",
+    "RenewalBriefNotice",
+    "RenewalBriefNoticeRenews",
+    "RenewalBriefPriceIncreasesItem",
+    "RenewalBriefSavingsItem",
+    "RenewalBriefSpend",
+    "RenewalBriefSpendMonthsItem",
+    "RenewalBriefStatus",
+    "RenewalBriefTerminationNoticesItem",
     "ReopenCreditRequestResult",
     "ReopenCreditRequestResultAuditPeriod",
     "ReopenCreditRequestResultOutcome",
@@ -4280,6 +4367,7 @@ __all__ = (
     "RotateWebhookSecretResultEventsItem",
     "RotateWebhookSecretResultLastErrorCode",
     "SameDomainAcknowledgement",
+    "SaveInvoiceClaimDraftResult",
     "ScreeningMatch",
     "ScreeningMatchClosedReason",
     "ScreeningMatchDecidedBy",
@@ -4290,6 +4378,7 @@ __all__ = (
     "ScreeningMatchState",
     "ScreenSubject",
     "ScreenSubjectRole",
+    "SeatReview",
     "SelfApprovalRecord",
     "SelfApprovalRecordBasis",
     "SelfApprovalRecordWaivedExclusion",
@@ -4421,6 +4510,7 @@ __all__ = (
     "SpikeFindingSubjectType3Kind",
     "SpikeFindingSubjectType3Provider",
     "SpikeFindingType",
+    "StartReceiptReadingInput",
     "StartStripePaymentResult",
     "StartStripePaymentResultState",
     "StoreOrder",

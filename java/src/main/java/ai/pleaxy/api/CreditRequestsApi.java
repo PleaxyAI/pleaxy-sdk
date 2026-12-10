@@ -17,6 +17,7 @@ import ai.pleaxy.client.ApiException;
 import ai.pleaxy.client.ApiResponse;
 import ai.pleaxy.client.Pair;
 
+import ai.pleaxy.model.AnswerClaimInput;
 import ai.pleaxy.model.ApiError;
 import ai.pleaxy.model.CloseCreditRequestInput;
 import ai.pleaxy.model.CloseCreditRequestResult;
@@ -33,6 +34,7 @@ import ai.pleaxy.model.MarkRequestedInput;
 import ai.pleaxy.model.PayCreditRequestUnderProtestResult;
 import ai.pleaxy.model.PayUnderProtestInput;
 import ai.pleaxy.model.ReopenCreditRequestResult;
+import ai.pleaxy.model.SaveInvoiceClaimDraftResult;
 import ai.pleaxy.model.SendCreditRequestResult;
 import ai.pleaxy.model.UnlinkCreditRequestCreditNoteResult;
 
@@ -343,6 +345,99 @@ public class CreditRequestsApi {
   }
 
   /**
+   * [Supplier] Discard the suggested answer waiting on this invoice&#39;s credit request. Nothing is sent.
+   * 
+   * @param invoiceId  (required)
+   * @param buyer  (optional)
+   * @throws ApiException if fails to make API call
+   */
+  public void discardInvoiceClaimDraft(String invoiceId, String buyer) throws ApiException {
+    discardInvoiceClaimDraftWithHttpInfo(invoiceId, buyer);
+  }
+
+  /**
+   * [Supplier] Discard the suggested answer waiting on this invoice&#39;s credit request. Nothing is sent.
+   * 
+   * @param invoiceId  (required)
+   * @param buyer  (optional)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> discardInvoiceClaimDraftWithHttpInfo(String invoiceId, String buyer) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = discardInvoiceClaimDraftRequestBuilder(invoiceId, buyer);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("discardInvoiceClaimDraft", localVarResponse);
+        }
+        return new ApiResponse<Void>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          null
+        );
+      } finally {
+        // Drain the InputStream
+        while (localVarResponse.body().read() != -1) {
+            // Ignore
+        }
+        localVarResponse.body().close();
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder discardInvoiceClaimDraftRequestBuilder(String invoiceId, String buyer) throws ApiException {
+    // verify the required parameter 'invoiceId' is set
+    if (invoiceId == null) {
+      throw new ApiException(400, "Missing the required parameter 'invoiceId' when calling discardInvoiceClaimDraft");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/invoices/{invoiceId}/claim/draft"
+        .replace("{invoiceId}", ApiClient.urlEncode(invoiceId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "buyer";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("buyer", buyer));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * [Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: &#x60;hold&#x60;, what is still held back and what closing the request would take; and while it is a draft, &#x60;filing&#x60;, how Pleaxy could send it (SendCreditRequest).
    * 
    * @param creditRequestId  (required)
@@ -402,6 +497,96 @@ public class CreditRequestsApi {
         .replace("{creditRequestId}", ApiClient.urlEncode(creditRequestId.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * [Supplier] The buyer&#39;s credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. &#x60;claim&#x60; is absent while there is none to see. Takes the same ?buyer&#x3D; qualifier as GetInvoice.
+   * 
+   * @param invoiceId  (required)
+   * @param buyer  (optional)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> getInvoiceClaim(String invoiceId, String buyer) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = getInvoiceClaimWithHttpInfo(invoiceId, buyer);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * [Supplier] The buyer&#39;s credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. &#x60;claim&#x60; is absent while there is none to see. Takes the same ?buyer&#x3D; qualifier as GetInvoice.
+   * 
+   * @param invoiceId  (required)
+   * @param buyer  (optional)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> getInvoiceClaimWithHttpInfo(String invoiceId, String buyer) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getInvoiceClaimRequestBuilder(invoiceId, buyer);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getInvoiceClaim", localVarResponse);
+        }
+        return new ApiResponse<Map<String, Object>>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<Map<String, Object>>() {}) // closes the InputStream
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getInvoiceClaimRequestBuilder(String invoiceId, String buyer) throws ApiException {
+    // verify the required parameter 'invoiceId' is set
+    if (invoiceId == null) {
+      throw new ApiException(400, "Missing the required parameter 'invoiceId' when calling getInvoiceClaim");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/invoices/{invoiceId}/claim"
+        .replace("{invoiceId}", ApiClient.urlEncode(invoiceId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "buyer";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("buyer", buyer));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
 
     localVarRequestBuilder.header("Accept", "application/json");
 
@@ -885,6 +1070,108 @@ public class CreditRequestsApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * [Supplier] Suggest an answer to the buyer&#39;s credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.
+   * 
+   * @param invoiceId  (required)
+   * @param answerClaimInput  (required)
+   * @param buyer  (optional)
+   * @return SaveInvoiceClaimDraftResult
+   * @throws ApiException if fails to make API call
+   */
+  public SaveInvoiceClaimDraftResult saveInvoiceClaimDraft(String invoiceId, AnswerClaimInput answerClaimInput, String buyer) throws ApiException {
+    ApiResponse<SaveInvoiceClaimDraftResult> localVarResponse = saveInvoiceClaimDraftWithHttpInfo(invoiceId, answerClaimInput, buyer);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * [Supplier] Suggest an answer to the buyer&#39;s credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.
+   * 
+   * @param invoiceId  (required)
+   * @param answerClaimInput  (required)
+   * @param buyer  (optional)
+   * @return ApiResponse&lt;SaveInvoiceClaimDraftResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SaveInvoiceClaimDraftResult> saveInvoiceClaimDraftWithHttpInfo(String invoiceId, AnswerClaimInput answerClaimInput, String buyer) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = saveInvoiceClaimDraftRequestBuilder(invoiceId, answerClaimInput, buyer);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("saveInvoiceClaimDraft", localVarResponse);
+        }
+        return new ApiResponse<SaveInvoiceClaimDraftResult>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<SaveInvoiceClaimDraftResult>() {}) // closes the InputStream
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder saveInvoiceClaimDraftRequestBuilder(String invoiceId, AnswerClaimInput answerClaimInput, String buyer) throws ApiException {
+    // verify the required parameter 'invoiceId' is set
+    if (invoiceId == null) {
+      throw new ApiException(400, "Missing the required parameter 'invoiceId' when calling saveInvoiceClaimDraft");
+    }
+    // verify the required parameter 'answerClaimInput' is set
+    if (answerClaimInput == null) {
+      throw new ApiException(400, "Missing the required parameter 'answerClaimInput' when calling saveInvoiceClaimDraft");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/invoices/{invoiceId}/claim/draft"
+        .replace("{invoiceId}", ApiClient.urlEncode(invoiceId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "buyer";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("buyer", buyer));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(answerClaimInput);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

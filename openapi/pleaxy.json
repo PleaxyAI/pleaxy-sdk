@@ -4508,7 +4508,7 @@
     "/price-indexes": {
       "get": {
         "operationId": "ListPriceIndexes",
-        "summary": "[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first",
+        "summary": "[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first",
         "responses": {
           "200": {
             "description": "",
@@ -10336,6 +10336,154 @@
         ]
       }
     },
+    "/invoices/{invoiceId}/claim": {
+      "get": {
+        "operationId": "GetInvoiceClaim",
+        "summary": "[Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice.",
+        "parameters": [
+          {
+            "name": "invoiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "buyer",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetInvoiceClaimResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "credit-requests"
+        ]
+      }
+    },
+    "/invoices/{invoiceId}/claim/draft": {
+      "put": {
+        "operationId": "SaveInvoiceClaimDraft",
+        "summary": "[Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.",
+        "parameters": [
+          {
+            "name": "invoiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "buyer",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerClaimInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveInvoiceClaimDraftResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "credit-requests"
+        ]
+      },
+      "delete": {
+        "operationId": "DiscardInvoiceClaimDraft",
+        "summary": "[Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent.",
+        "parameters": [
+          {
+            "name": "invoiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "buyer",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "credit-requests"
+        ]
+      }
+    },
     "/invoices/{invoiceId}/stripe-payment": {
       "get": {
         "operationId": "GetStripePayment",
@@ -10432,6 +10580,47 @@
         ]
       }
     },
+    "/contracts/{contractId}/renewal-brief": {
+      "get": {
+        "operationId": "GetContractRenewalBrief",
+        "summary": "[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn't check. Facts Pleaxy computed, no AI.",
+        "parameters": [
+          {
+            "name": "contractId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenewalBrief"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "contracts"
+        ]
+      }
+    },
     "/usage-alerts": {
       "get": {
         "operationId": "GetUsageAlerts",
@@ -10501,6 +10690,112 @@
         },
         "tags": [
           "usage-alerts"
+        ]
+      }
+    },
+    "/purchase-orders/{poId}/receipts/uploads/{fileId}/reading": {
+      "get": {
+        "operationId": "GetReceiptReading",
+        "summary": "[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.",
+        "parameters": [
+          {
+            "name": "poId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceiptReadingView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "receipts"
+        ]
+      },
+      "post": {
+        "operationId": "StartReceiptReading",
+        "summary": "[Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.",
+        "parameters": [
+          {
+            "name": "poId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartReceiptReadingInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceiptReadingView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "receipts"
         ]
       }
     }
@@ -15836,6 +16131,27 @@
           "visibility"
         ]
       },
+      "AnswerClaimInput": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "contested"
+            ],
+            "description": "accepted: a credit note for the amount will follow. contested: the supplier sees it differently."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "contested: why, in the supplier's own words. Required then; ignored for accepted."
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
       "UpdateUsageAlertSettingsInput": {
         "type": "object",
         "properties": {
@@ -15866,6 +16182,19 @@
             "description": "The least a finding must add (or miss by) over a month, per currency the workspace is billed in (ISO 4217): used as set, whatever the sensitivity. Merged into what is stored; null for a currency goes back to its default."
           }
         }
+      },
+      "StartReceiptReadingInput": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The file's name, as the person chose it: shown beside the reading and given to the model as context."
+          }
+        },
+        "required": [
+          "fileName"
+        ]
       },
       "EmployeeSummary": {
         "type": "object",
@@ -20365,6 +20694,7 @@
               "contract_milestone_already_billed",
               "contract_milestone_exceeded",
               "contract_milestone_unconfirmed",
+              "contract_milestone_billed_early",
               "ai_rate_above_contract",
               "ai_rate_above_list",
               "ai_price_cut_not_applied",
@@ -23371,6 +23701,7 @@
                     "contract_milestone_already_billed",
                     "contract_milestone_exceeded",
                     "contract_milestone_unconfirmed",
+                    "contract_milestone_billed_early",
                     "ai_rate_above_contract",
                     "ai_rate_above_list",
                     "ai_price_cut_not_applied",
@@ -25652,6 +25983,32 @@
           },
           "enteredBy": {
             "type": "string"
+          }
+        }
+      },
+      "PublishedPriceIndexView": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "fetchedAt": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "month": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
           }
         }
       },
@@ -31897,6 +32254,7 @@
               "contract_milestone_already_billed",
               "contract_milestone_exceeded",
               "contract_milestone_unconfirmed",
+              "contract_milestone_billed_early",
               "ai_rate_above_contract",
               "ai_rate_above_list",
               "ai_price_cut_not_applied",
@@ -33188,6 +33546,30 @@
           }
         }
       },
+      "ClaimAnswerDraft": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "contested"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "byName": {
+            "type": "string"
+          },
+          "byAgent": {
+            "type": "boolean"
+          }
+        }
+      },
       "StripePaymentStatus": {
         "type": "object",
         "properties": {
@@ -33287,6 +33669,311 @@
                 "type": "boolean"
               }
             }
+          }
+        }
+      },
+      "RenewalBrief": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "supplierName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "draft",
+              "expired",
+              "terminated"
+            ]
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "daysToEnd": {
+            "type": "number",
+            "format": "double"
+          },
+          "notice": {
+            "type": "object",
+            "properties": {
+              "noticeBy": {
+                "type": "string"
+              },
+              "noticeDays": {
+                "type": "number",
+                "format": "double"
+              },
+              "daysLeft": {
+                "type": "number",
+                "format": "double"
+              },
+              "renews": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "ends",
+                  "unstated"
+                ]
+              }
+            }
+          },
+          "terminationNotices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "noticeBy": {
+                  "type": "string"
+                },
+                "noticeDays": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "daysLeft": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "spend": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "invoiced": {
+                "type": "number",
+                "format": "double"
+              },
+              "cap": {
+                "type": "number",
+                "format": "double"
+              },
+              "capUsedPercent": {
+                "type": "number",
+                "format": "double"
+              },
+              "otherCurrencyCount": {
+                "type": "number",
+                "format": "double"
+              },
+              "months": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "month": {
+                      "type": "string"
+                    },
+                    "invoiced": {
+                      "type": "number",
+                      "format": "double"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "commitments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "per": {
+                  "type": "string",
+                  "enum": [
+                    "month",
+                    "year",
+                    "quarter",
+                    "term"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "period": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    },
+                    "invoiced": {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    "projected": {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    "shortfall": {
+                      "type": "number",
+                      "format": "double"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "priceIncreases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "effectiveFrom": {
+                  "type": "string"
+                },
+                "termDescription": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "to": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "risePercent": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "capPercent": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          },
+          "invoices": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "number",
+                "format": "double"
+              },
+              "withFindings": {
+                "type": "number",
+                "format": "double"
+              },
+              "withFindingsUnpaid": {
+                "type": "number",
+                "format": "double"
+              }
+            }
+          },
+          "savings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "stopped": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "recovered": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "earlyPayment": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "saved": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          },
+          "seats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatReview"
+            }
+          },
+          "notChecked": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "other",
+                    "credit",
+                    "discount",
+                    "early_payment_discount",
+                    "minimum_commitment",
+                    "tiered_pricing",
+                    "payment_terms",
+                    "renewal",
+                    "termination",
+                    "price_increase"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "SeatReview": {
+        "type": "object",
+        "properties": {
+          "appLabel": {
+            "type": "string"
+          },
+          "paid": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "number",
+            "format": "double"
+          },
+          "unused": {
+            "type": "number",
+            "format": "double"
+          },
+          "windowDays": {
+            "type": "number",
+            "format": "double"
+          },
+          "readAt": {
+            "type": "string"
           }
         }
       },
@@ -34064,6 +34751,250 @@
           },
           "currency": {
             "type": "string"
+          }
+        }
+      },
+      "ReceiptReadingView": {
+        "type": "object",
+        "properties": {
+          "poId": {
+            "type": "string"
+          },
+          "fileId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "reading",
+              "ready"
+            ]
+          },
+          "startedAt": {
+            "type": "string"
+          },
+          "finishedAt": {
+            "type": "string"
+          },
+          "reading": {
+            "$ref": "#/components/schemas/ReceiptReading"
+          },
+          "error": {
+            "type": "string"
+          },
+          "errorMessageId": {
+            "type": "string"
+          },
+          "errorParams": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          }
+        }
+      },
+      "ReceiptReading": {
+        "type": "object",
+        "properties": {
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "other",
+              "delivery_note",
+              "packing_slip",
+              "timesheet",
+              "service_report"
+            ]
+          },
+          "supplierName": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "documentNumber": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "orderReference": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "deliveredOn": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "periodFrom": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "periodTo": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "signedBy": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": true
+              },
+              "evidence": {
+                "$ref": "#/components/schemas/ExtractionEvidence"
+              }
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReadDeliveredLine"
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "goods",
+              "service"
+            ]
+          },
+          "suggestion": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceiptSuggestion"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warningMessages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "messageId": {
+                  "type": "string"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExtractionEvidence": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "format": "double"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      },
+      "ReadDeliveredLine": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number",
+            "format": "double"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "orderLineNo": {
+            "type": "number",
+            "format": "double"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/ExtractionEvidence"
+          }
+        }
+      },
+      "ReceiptSuggestion": {
+        "type": "object",
+        "properties": {
+          "lineNo": {
+            "type": "number",
+            "format": "double"
+          },
+          "qty": {
+            "type": "number",
+            "format": "double"
           }
         }
       },
@@ -42304,6 +43235,9 @@
                   "items": {
                     "$ref": "#/components/schemas/PriceIndexValue"
                   }
+                },
+                "published": {
+                  "$ref": "#/components/schemas/PublishedPriceIndexView"
                 }
               }
             }
@@ -45045,6 +45979,19 @@
           },
           "meetingRequests": {
             "type": "string"
+          }
+        }
+      },
+      "GetInvoiceClaimResult": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "SaveInvoiceClaimDraftResult": {
+        "type": "object",
+        "properties": {
+          "draft": {
+            "$ref": "#/components/schemas/ClaimAnswerDraft"
           }
         }
       },

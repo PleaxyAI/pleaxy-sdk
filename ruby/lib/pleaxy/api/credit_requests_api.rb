@@ -221,6 +221,70 @@ module Pleaxy
       return data, status_code, headers
     end
 
+    # [Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent.
+    # @param invoice_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
+    # @return [nil]
+    def discard_invoice_claim_draft(invoice_id, opts = {})
+      discard_invoice_claim_draft_with_http_info(invoice_id, opts)
+      nil
+    end
+
+    # [Supplier] Discard the suggested answer waiting on this invoice&#39;s credit request. Nothing is sent.
+    # @param invoice_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def discard_invoice_claim_draft_with_http_info(invoice_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CreditRequestsApi.discard_invoice_claim_draft ...'
+      end
+      # verify the required parameter 'invoice_id' is set
+      if @api_client.config.client_side_validation && invoice_id.nil?
+        fail ArgumentError, "Missing the required parameter 'invoice_id' when calling CreditRequestsApi.discard_invoice_claim_draft"
+      end
+      # resource path
+      local_var_path = '/invoices/{invoiceId}/claim/draft'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'buyer'] = opts[:'buyer'] if !opts[:'buyer'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['apiKey', 'session']
+
+      new_options = opts.merge(
+        :operation => :"CreditRequestsApi.discard_invoice_claim_draft",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CreditRequestsApi#discard_invoice_claim_draft\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # [Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest).
     # @param credit_request_id [String] 
     # @param [Hash] opts the optional parameters
@@ -278,6 +342,70 @@ module Pleaxy
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CreditRequestsApi#get_credit_request\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # [Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice.
+    # @param invoice_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
+    # @return [Hash<String, Object>]
+    def get_invoice_claim(invoice_id, opts = {})
+      data, _status_code, _headers = get_invoice_claim_with_http_info(invoice_id, opts)
+      data
+    end
+
+    # [Supplier] The buyer&#39;s credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. &#x60;claim&#x60; is absent while there is none to see. Takes the same ?buyer&#x3D; qualifier as GetInvoice.
+    # @param invoice_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
+    # @return [Array<(Hash<String, Object>, Integer, Hash)>] Hash<String, Object> data, response status code and response headers
+    def get_invoice_claim_with_http_info(invoice_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CreditRequestsApi.get_invoice_claim ...'
+      end
+      # verify the required parameter 'invoice_id' is set
+      if @api_client.config.client_side_validation && invoice_id.nil?
+        fail ArgumentError, "Missing the required parameter 'invoice_id' when calling CreditRequestsApi.get_invoice_claim"
+      end
+      # resource path
+      local_var_path = '/invoices/{invoiceId}/claim'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'buyer'] = opts[:'buyer'] if !opts[:'buyer'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Hash<String, Object>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['apiKey', 'session']
+
+      new_options = opts.merge(
+        :operation => :"CreditRequestsApi.get_invoice_claim",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CreditRequestsApi#get_invoice_claim\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -682,6 +810,81 @@ module Pleaxy
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CreditRequestsApi#reopen_credit_request\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # [Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.
+    # @param invoice_id [String] 
+    # @param answer_claim_input [AnswerClaimInput] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
+    # @return [SaveInvoiceClaimDraftResult]
+    def save_invoice_claim_draft(invoice_id, answer_claim_input, opts = {})
+      data, _status_code, _headers = save_invoice_claim_draft_with_http_info(invoice_id, answer_claim_input, opts)
+      data
+    end
+
+    # [Supplier] Suggest an answer to the buyer&#39;s credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.
+    # @param invoice_id [String] 
+    # @param answer_claim_input [AnswerClaimInput] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
+    # @return [Array<(SaveInvoiceClaimDraftResult, Integer, Hash)>] SaveInvoiceClaimDraftResult data, response status code and response headers
+    def save_invoice_claim_draft_with_http_info(invoice_id, answer_claim_input, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CreditRequestsApi.save_invoice_claim_draft ...'
+      end
+      # verify the required parameter 'invoice_id' is set
+      if @api_client.config.client_side_validation && invoice_id.nil?
+        fail ArgumentError, "Missing the required parameter 'invoice_id' when calling CreditRequestsApi.save_invoice_claim_draft"
+      end
+      # verify the required parameter 'answer_claim_input' is set
+      if @api_client.config.client_side_validation && answer_claim_input.nil?
+        fail ArgumentError, "Missing the required parameter 'answer_claim_input' when calling CreditRequestsApi.save_invoice_claim_draft"
+      end
+      # resource path
+      local_var_path = '/invoices/{invoiceId}/claim/draft'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'buyer'] = opts[:'buyer'] if !opts[:'buyer'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(answer_claim_input)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SaveInvoiceClaimDraftResult'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['apiKey', 'session']
+
+      new_options = opts.merge(
+        :operation => :"CreditRequestsApi.save_invoice_claim_draft",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CreditRequestsApi#save_invoice_claim_draft\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

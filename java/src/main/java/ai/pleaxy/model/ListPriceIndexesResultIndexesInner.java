@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.pleaxy.model.PriceIndexValue;
+import ai.pleaxy.model.PublishedPriceIndexView;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -37,7 +38,8 @@ import ai.pleaxy.client.ApiClient;
  */
 @JsonPropertyOrder({
   ListPriceIndexesResultIndexesInner.JSON_PROPERTY_INDEX,
-  ListPriceIndexesResultIndexesInner.JSON_PROPERTY_VALUES
+  ListPriceIndexesResultIndexesInner.JSON_PROPERTY_VALUES,
+  ListPriceIndexesResultIndexesInner.JSON_PROPERTY_PUBLISHED
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class ListPriceIndexesResultIndexesInner {
@@ -85,6 +87,10 @@ public class ListPriceIndexesResultIndexesInner {
   public static final String JSON_PROPERTY_VALUES = "values";
   @javax.annotation.Nullable
   private List<PriceIndexValue> values = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_PUBLISHED = "published";
+  @javax.annotation.Nullable
+  private PublishedPriceIndexView published;
 
   public ListPriceIndexesResultIndexesInner() { 
   }
@@ -145,6 +151,30 @@ public class ListPriceIndexesResultIndexesInner {
   }
 
 
+  public ListPriceIndexesResultIndexesInner published(@javax.annotation.Nullable PublishedPriceIndexView published) {
+    this.published = published;
+    return this;
+  }
+
+  /**
+   * Get published
+   * @return published
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PUBLISHED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public PublishedPriceIndexView getPublished() {
+    return published;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_PUBLISHED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPublished(@javax.annotation.Nullable PublishedPriceIndexView published) {
+    this.published = published;
+  }
+
+
   /**
    * Return true if this ListPriceIndexesResult_indexes_inner object is equal to o.
    */
@@ -158,12 +188,13 @@ public class ListPriceIndexesResultIndexesInner {
     }
     ListPriceIndexesResultIndexesInner listPriceIndexesResultIndexesInner = (ListPriceIndexesResultIndexesInner) o;
     return Objects.equals(this.index, listPriceIndexesResultIndexesInner.index) &&
-        Objects.equals(this.values, listPriceIndexesResultIndexesInner.values);
+        Objects.equals(this.values, listPriceIndexesResultIndexesInner.values) &&
+        Objects.equals(this.published, listPriceIndexesResultIndexesInner.published);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, values);
+    return Objects.hash(index, values, published);
   }
 
   @Override
@@ -172,6 +203,7 @@ public class ListPriceIndexesResultIndexesInner {
     sb.append("class ListPriceIndexesResultIndexesInner {\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
+    sb.append("    published: ").append(toIndentedString(published)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -232,6 +264,11 @@ public class ListPriceIndexesResultIndexesInner {
           "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
+    }
+
+    // add `published` to the URL query string
+    if (getPublished() != null) {
+      joiner.add(getPublished().toUrlQueryString(prefix + "published" + suffix));
     }
 
     return joiner.toString();

@@ -627,6 +627,13 @@ class ContractsResource:
             contract_id=contract_id,
         )
 
+    def get_contract_renewal_brief(self, contract_id: str) -> RenewalBrief:
+        """[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn't check. Facts Pleaxy computed, no AI."""
+        return self._transport.call(
+            "pleaxy._generated.api.contracts.get_contract_renewal_brief",
+            contract_id=contract_id,
+        )
+
     def get_contract_settings(self) -> ContractSettingsView:
         """[Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it"""
         return self._transport.call(
@@ -654,7 +661,7 @@ class ContractsResource:
         return self._transport.call("pleaxy._generated.api.contracts.list_contracts")
 
     def list_price_indexes(self) -> ListPriceIndexesResult:
-        """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first"""
+        """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.list_price_indexes"
         )
@@ -873,11 +880,31 @@ class CreditRequestsResource:
             credit_request_id=credit_request_id,
         )
 
+    def discard_invoice_claim_draft(
+        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+    ) -> None:
+        """[Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent."""
+        return self._transport.call(
+            "pleaxy._generated.api.credit_requests.discard_invoice_claim_draft",
+            invoice_id=invoice_id,
+            buyer=buyer,
+        )
+
     def get_credit_request(self, credit_request_id: str) -> GetCreditRequestResult:
         """[Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest)."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.get_credit_request",
             credit_request_id=credit_request_id,
+        )
+
+    def get_invoice_claim(
+        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+    ) -> GetInvoiceClaimResult:
+        """[Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice."""
+        return self._transport.call(
+            "pleaxy._generated.api.credit_requests.get_invoice_claim",
+            invoice_id=invoice_id,
+            buyer=buyer,
         )
 
     def keep_credit_request_findings(
@@ -933,6 +960,21 @@ class CreditRequestsResource:
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.reopen_credit_request",
             credit_request_id=credit_request_id,
+        )
+
+    def save_invoice_claim_draft(
+        self,
+        invoice_id: str,
+        *,
+        body: AnswerClaimInput,
+        buyer: Union[Unset, str] = UNSET,
+    ) -> SaveInvoiceClaimDraftResult:
+        """[Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed."""
+        return self._transport.call(
+            "pleaxy._generated.api.credit_requests.save_invoice_claim_draft",
+            invoice_id=invoice_id,
+            body=body,
+            buyer=buyer,
         )
 
     def send_credit_request(self, credit_request_id: str) -> SendCreditRequestResult:
@@ -1971,6 +2013,14 @@ class ReceiptsResource:
             buyer=buyer,
         )
 
+    def get_receipt_reading(self, po_id: str, file_id: str) -> ReceiptReadingView:
+        """[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check."""
+        return self._transport.call(
+            "pleaxy._generated.api.receipts.get_receipt_reading",
+            po_id=po_id,
+            file_id=file_id,
+        )
+
     def list_receipts(
         self, po_id: str, *, buyer: Union[Unset, str] = UNSET
     ) -> List[Union["Receipt", "SupplierReceiptView"]]:
@@ -2013,6 +2063,17 @@ class ReceiptsResource:
             "pleaxy._generated.api.receipts.reverse_receipt",
             po_id=po_id,
             receipt_id=receipt_id,
+            body=body,
+        )
+
+    def start_receipt_reading(
+        self, po_id: str, file_id: str, *, body: StartReceiptReadingInput
+    ) -> ReceiptReadingView:
+        """[Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt."""
+        return self._transport.call(
+            "pleaxy._generated.api.receipts.start_receipt_reading",
+            po_id=po_id,
+            file_id=file_id,
             body=body,
         )
 

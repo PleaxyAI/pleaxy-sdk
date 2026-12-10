@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.price_index_value import PriceIndexValue
+    from ..models.published_price_index_view import PublishedPriceIndexView
 
 
 T = TypeVar("T", bound="ListPriceIndexesResultIndexesItem")
@@ -22,10 +23,12 @@ class ListPriceIndexesResultIndexesItem:
     Attributes:
         index (Union[Unset, ListPriceIndexesResultIndexesItemIndex]):
         values (Union[Unset, List['PriceIndexValue']]):
+        published (Union[Unset, PublishedPriceIndexView]):
     """
 
     index: Union[Unset, ListPriceIndexesResultIndexesItemIndex] = UNSET
     values: Union[Unset, List["PriceIndexValue"]] = UNSET
+    published: Union[Unset, "PublishedPriceIndexView"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -40,6 +43,10 @@ class ListPriceIndexesResultIndexesItem:
                 values_item = values_item_data.to_dict()
                 values.append(values_item)
 
+        published: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.published, Unset):
+            published = self.published.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -47,12 +54,15 @@ class ListPriceIndexesResultIndexesItem:
             field_dict["index"] = index
         if values is not UNSET:
             field_dict["values"] = values
+        if published is not UNSET:
+            field_dict["published"] = published
 
         return field_dict
 
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.price_index_value import PriceIndexValue
+        from ..models.published_price_index_view import PublishedPriceIndexView
 
         d = src_dict.copy()
         _index = d.pop("index", UNSET)
@@ -69,9 +79,17 @@ class ListPriceIndexesResultIndexesItem:
 
             values.append(values_item)
 
+        _published = d.pop("published", UNSET)
+        published: Union[Unset, PublishedPriceIndexView]
+        if isinstance(_published, Unset):
+            published = UNSET
+        else:
+            published = PublishedPriceIndexView.from_dict(_published)
+
         list_price_indexes_result_indexes_item = cls(
             index=index,
             values=values,
+            published=published,
         )
 
         list_price_indexes_result_indexes_item.additional_properties = d

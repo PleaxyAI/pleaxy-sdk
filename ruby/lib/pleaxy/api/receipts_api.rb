@@ -237,6 +237,73 @@ module Pleaxy
       return data, status_code, headers
     end
 
+    # [Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.
+    # @param po_id [String] 
+    # @param file_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ReceiptReadingView]
+    def get_receipt_reading(po_id, file_id, opts = {})
+      data, _status_code, _headers = get_receipt_reading_with_http_info(po_id, file_id, opts)
+      data
+    end
+
+    # [Buyer] A delivery note&#39;s reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.
+    # @param po_id [String] 
+    # @param file_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ReceiptReadingView, Integer, Hash)>] ReceiptReadingView data, response status code and response headers
+    def get_receipt_reading_with_http_info(po_id, file_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReceiptsApi.get_receipt_reading ...'
+      end
+      # verify the required parameter 'po_id' is set
+      if @api_client.config.client_side_validation && po_id.nil?
+        fail ArgumentError, "Missing the required parameter 'po_id' when calling ReceiptsApi.get_receipt_reading"
+      end
+      # verify the required parameter 'file_id' is set
+      if @api_client.config.client_side_validation && file_id.nil?
+        fail ArgumentError, "Missing the required parameter 'file_id' when calling ReceiptsApi.get_receipt_reading"
+      end
+      # resource path
+      local_var_path = '/purchase-orders/{poId}/receipts/uploads/{fileId}/reading'.sub('{' + 'poId' + '}', CGI.escape(po_id.to_s)).sub('{' + 'fileId' + '}', CGI.escape(file_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ReceiptReadingView'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['apiKey', 'session']
+
+      new_options = opts.merge(
+        :operation => :"ReceiptsApi.get_receipt_reading",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReceiptsApi#get_receipt_reading\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # [Both] The order's goods receipts and service entry sheets, newest first, reversed and rejected ones included. A Supplier caller sees what was confirmed and when, not who; it qualifies an id two buyers issued with ?buyer=<buyer Workspace ID>.
     # @param po_id [String] 
     # @param [Hash] opts the optional parameters
@@ -528,6 +595,84 @@ module Pleaxy
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ReceiptsApi#reverse_receipt\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.
+    # @param po_id [String] 
+    # @param file_id [String] 
+    # @param start_receipt_reading_input [StartReceiptReadingInput] 
+    # @param [Hash] opts the optional parameters
+    # @return [ReceiptReadingView]
+    def start_receipt_reading(po_id, file_id, start_receipt_reading_input, opts = {})
+      data, _status_code, _headers = start_receipt_reading_with_http_info(po_id, file_id, start_receipt_reading_input, opts)
+      data
+    end
+
+    # [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order&#39;s lines. Poll GetReceiptReading until it is &#x60;ready&#x60; or &#x60;failed&#x60;. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.
+    # @param po_id [String] 
+    # @param file_id [String] 
+    # @param start_receipt_reading_input [StartReceiptReadingInput] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ReceiptReadingView, Integer, Hash)>] ReceiptReadingView data, response status code and response headers
+    def start_receipt_reading_with_http_info(po_id, file_id, start_receipt_reading_input, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReceiptsApi.start_receipt_reading ...'
+      end
+      # verify the required parameter 'po_id' is set
+      if @api_client.config.client_side_validation && po_id.nil?
+        fail ArgumentError, "Missing the required parameter 'po_id' when calling ReceiptsApi.start_receipt_reading"
+      end
+      # verify the required parameter 'file_id' is set
+      if @api_client.config.client_side_validation && file_id.nil?
+        fail ArgumentError, "Missing the required parameter 'file_id' when calling ReceiptsApi.start_receipt_reading"
+      end
+      # verify the required parameter 'start_receipt_reading_input' is set
+      if @api_client.config.client_side_validation && start_receipt_reading_input.nil?
+        fail ArgumentError, "Missing the required parameter 'start_receipt_reading_input' when calling ReceiptsApi.start_receipt_reading"
+      end
+      # resource path
+      local_var_path = '/purchase-orders/{poId}/receipts/uploads/{fileId}/reading'.sub('{' + 'poId' + '}', CGI.escape(po_id.to_s)).sub('{' + 'fileId' + '}', CGI.escape(file_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(start_receipt_reading_input)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ReceiptReadingView'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['apiKey', 'session']
+
+      new_options = opts.merge(
+        :operation => :"ReceiptsApi.start_receipt_reading",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReceiptsApi#start_receipt_reading\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

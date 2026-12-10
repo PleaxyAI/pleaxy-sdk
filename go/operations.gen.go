@@ -574,6 +574,15 @@ func (c *Client) DeleteWebhook(ctx context.Context, webhookId string) error {
 	return checkStatus(resp.HTTPResponse, resp.Body)
 }
 
+// DiscardInvoiceClaimDraft - [Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent.
+func (c *Client) DiscardInvoiceClaimDraft(ctx context.Context, invoiceId string, params *DiscardInvoiceClaimDraftParams) error {
+	resp, err := c.api.DiscardInvoiceClaimDraftWithResponse(ctx, invoiceId, params)
+	if err != nil {
+		return err
+	}
+	return checkStatus(resp.HTTPResponse, resp.Body)
+}
+
 // DisconnectCloudConnection - [Buyer] Disconnect a cloud account (logged-in users only, 'edit' on suppliers). Deletes the connection with everything Pleaxy stored for it (for Oracle Cloud, its encrypted API key) and records who disconnected it; for Oracle Cloud the response names the key fingerprint to delete from user pleaxy-billing. A setup still in progress can only be cancelled by the person who started it (403 otherwise).
 func (c *Client) DisconnectCloudConnection(ctx context.Context, id string) (*CloudConnectionDisconnected, error) {
 	resp, err := c.api.DisconnectCloudConnectionWithResponse(ctx, id)
@@ -826,6 +835,18 @@ func (c *Client) GetContractActivity(ctx context.Context, contractId string) (*C
 	return resp.JSON200, nil
 }
 
+// GetContractRenewalBrief - [Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn't check. Facts Pleaxy computed, no AI.
+func (c *Client) GetContractRenewalBrief(ctx context.Context, contractId string) (*RenewalBrief, error) {
+	resp, err := c.api.GetContractRenewalBriefWithResponse(ctx, contractId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // GetContractSettings - [Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it
 func (c *Client) GetContractSettings(ctx context.Context) (*ContractSettingsView, error) {
 	resp, err := c.api.GetContractSettingsWithResponse(ctx)
@@ -961,6 +982,18 @@ func (c *Client) GetInvoiceActivity(ctx context.Context, invoiceId string, param
 // GetInvoiceBankAccount - [Both] Whether this invoice's payment waits on its supplier's bank account (supplier risk): hold is first_payment (the billing lane's account isn't approved yet) or differs_from_file (the invoice names other details than the approved account); absent when it can be paid. A Buyer caller also gets the lane's account on file (numbers masked) and supplierKey. Exporting it for payment waits; recording a payment made elsewhere and paying through Pleaxy don't. Takes the same ?buyer= as GetInvoice.
 func (c *Client) GetInvoiceBankAccount(ctx context.Context, invoiceId string, params *GetInvoiceBankAccountParams) (*GetInvoiceBankAccountResult, error) {
 	resp, err := c.api.GetInvoiceBankAccountWithResponse(ctx, invoiceId, params)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// GetInvoiceClaim - [Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice.
+func (c *Client) GetInvoiceClaim(ctx context.Context, invoiceId string, params *GetInvoiceClaimParams) (*GetInvoiceClaimResult, error) {
+	resp, err := c.api.GetInvoiceClaimWithResponse(ctx, invoiceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1153,6 +1186,18 @@ func (c *Client) GetReceiptAcceptanceRecord(ctx context.Context, poId string, re
 // GetReceiptAttachment - [Both] A short-lived link to a receipt's attachment, opened in the browser. A Supplier caller qualifies the order with ?buyer= as for ListReceipts.
 func (c *Client) GetReceiptAttachment(ctx context.Context, poId string, receiptId string, params *GetReceiptAttachmentParams) (*GetReceiptAttachmentResult, error) {
 	resp, err := c.api.GetReceiptAttachmentWithResponse(ctx, poId, receiptId, params)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// GetReceiptReading - [Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.
+func (c *Client) GetReceiptReading(ctx context.Context, poId string, fileId string) (*ReceiptReadingView, error) {
+	resp, err := c.api.GetReceiptReadingWithResponse(ctx, poId, fileId)
 	if err != nil {
 		return nil, err
 	}
@@ -1690,7 +1735,7 @@ func (c *Client) ListNotificationsPage(ctx context.Context, params *ListNotifica
 	return resp.JSON200, nil
 }
 
-// ListPriceIndexes - [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values entered, oldest first
+// ListPriceIndexes - [Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first
 func (c *Client) ListPriceIndexes(ctx context.Context) (*ListPriceIndexesResult, error) {
 	resp, err := c.api.ListPriceIndexesWithResponse(ctx)
 	if err != nil {
@@ -2260,6 +2305,18 @@ func (c *Client) RunInvoiceMatch(ctx context.Context, invoiceId string) (*Invoic
 	return resp.JSON201, nil
 }
 
+// SaveInvoiceClaimDraft - [Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed.
+func (c *Client) SaveInvoiceClaimDraft(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, body SaveInvoiceClaimDraftJSONRequestBody) (*SaveInvoiceClaimDraftResult, error) {
+	resp, err := c.api.SaveInvoiceClaimDraftWithResponse(ctx, invoiceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // SendContractToSupplier - [Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to the supplier (from before acknowledgements, or linked when an invited supplier joined). While the answer is pending, reminds the supplier instead. A contract without a supplier account, or not active, is a 400; terms already answered are a 409 (amend the contract to put new ones).
 func (c *Client) SendContractToSupplier(ctx context.Context, contractId string) (*Contract, error) {
 	resp, err := c.api.SendContractToSupplierWithResponse(ctx, contractId)
@@ -2414,6 +2471,18 @@ func (c *Client) SetSupplierCurrencies(ctx context.Context, connectionId string,
 		return nil, err
 	}
 	return resp.JSON200, nil
+}
+
+// StartReceiptReading - [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.
+func (c *Client) StartReceiptReading(ctx context.Context, poId string, fileId string, body StartReceiptReadingJSONRequestBody) (*ReceiptReadingView, error) {
+	resp, err := c.api.StartReceiptReadingWithResponse(ctx, poId, fileId, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
 }
 
 // StartStripePayment - [Buyer] Pay this approved invoice in full through Pleaxy with Stripe: { url } of a Stripe Checkout page (US bank transfer only), on the supplier's own Stripe account. The buyer pays the invoice plus Stripe's fee, so the supplier receives the full invoice amount; Pleaxy charges nothing and never holds the money. The invoice is locked while Checkout is open (up to an hour) and marked paid when Stripe confirms it. Send ?earlyPaymentDiscount=true to take the invoice's early-payment discount: allowed when today (the workspace's date the payment is initiated, not the day the bank transfer settles) is on or before its deadline, else 400 EARLY_PAYMENT_DEADLINE_PASSED or NO_EARLY_PAYMENT_DISCOUNT; the charge is then the amount due less the discount, plus Stripe's fee on that. Resumes an open Checkout (one opened with the other discount choice is expired and replaced); a replaced invoice its credit notes don't cover is 409 REPLACED_UNCREDITED unless ?confirmReplaced=true; answers { state } with no url when a payment is already processing or done. 422 STRIPE_* when this invoice can't be paid this way. Human session only.

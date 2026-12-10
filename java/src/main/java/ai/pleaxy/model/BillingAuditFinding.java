@@ -139,6 +139,8 @@ public class BillingAuditFinding {
     
     CONTRACT_MILESTONE_UNCONFIRMED(String.valueOf("contract_milestone_unconfirmed")),
     
+    CONTRACT_MILESTONE_BILLED_EARLY(String.valueOf("contract_milestone_billed_early")),
+    
     AI_RATE_ABOVE_CONTRACT(String.valueOf("ai_rate_above_contract")),
     
     AI_RATE_ABOVE_LIST(String.valueOf("ai_rate_above_list")),

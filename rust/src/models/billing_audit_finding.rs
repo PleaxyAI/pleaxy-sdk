@@ -143,6 +143,8 @@ pub enum Code {
     ContractMilestoneExceeded,
     #[serde(rename = "contract_milestone_unconfirmed")]
     ContractMilestoneUnconfirmed,
+    #[serde(rename = "contract_milestone_billed_early")]
+    ContractMilestoneBilledEarly,
     #[serde(rename = "ai_rate_above_contract")]
     AiRateAboveContract,
     #[serde(rename = "ai_rate_above_list")]

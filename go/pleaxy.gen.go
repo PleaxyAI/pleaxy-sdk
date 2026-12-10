@@ -1057,6 +1057,12 @@ const (
 	AiUsageLineVendorXai        AiUsageLineVendor = "xai"
 )
 
+// Defines values for AnswerClaimInputKind.
+const (
+	AnswerClaimInputKindAccepted  AnswerClaimInputKind = "accepted"
+	AnswerClaimInputKindContested AnswerClaimInputKind = "contested"
+)
+
 // Defines values for ApiKeySummaryProcurementRole.
 const (
 	ApiKeySummaryProcurementRoleAdministrator         ApiKeySummaryProcurementRole = "administrator"
@@ -1378,6 +1384,7 @@ const (
 	BillingAuditFindingCodeContractDiscountMissing        BillingAuditFindingCode = "contract_discount_missing"
 	BillingAuditFindingCodeContractMaxUnitPriceExceeded   BillingAuditFindingCode = "contract_max_unit_price_exceeded"
 	BillingAuditFindingCodeContractMilestoneAlreadyBilled BillingAuditFindingCode = "contract_milestone_already_billed"
+	BillingAuditFindingCodeContractMilestoneBilledEarly   BillingAuditFindingCode = "contract_milestone_billed_early"
 	BillingAuditFindingCodeContractMilestoneExceeded      BillingAuditFindingCode = "contract_milestone_exceeded"
 	BillingAuditFindingCodeContractMilestoneUnconfirmed   BillingAuditFindingCode = "contract_milestone_unconfirmed"
 	BillingAuditFindingCodeContractMilestoneUnknown       BillingAuditFindingCode = "contract_milestone_unknown"
@@ -1652,6 +1659,12 @@ const (
 // Defines values for CapFindingType.
 const (
 	ContractCap CapFindingType = "contract_cap"
+)
+
+// Defines values for ClaimAnswerDraftKind.
+const (
+	ClaimAnswerDraftKindAccepted  ClaimAnswerDraftKind = "accepted"
+	ClaimAnswerDraftKindContested ClaimAnswerDraftKind = "contested"
 )
 
 // Defines values for ClaimFilingBlockedBy.
@@ -3146,6 +3159,13 @@ const (
 	EditContractClauseInputTierBasisSpend    EditContractClauseInputTierBasis = "spend"
 )
 
+// Defines values for ExtractionEvidenceConfidence.
+const (
+	ExtractionEvidenceConfidenceHigh   ExtractionEvidenceConfidence = "high"
+	ExtractionEvidenceConfidenceLow    ExtractionEvidenceConfidence = "low"
+	ExtractionEvidenceConfidenceMedium ExtractionEvidenceConfidence = "medium"
+)
+
 // Defines values for FeedAttemptFormat.
 const (
 	FeedAttemptFormatCii       FeedAttemptFormat = "cii"
@@ -3190,6 +3210,7 @@ const (
 	FeedValidationResultFindingsCodeContractDiscountMissing        FeedValidationResultFindingsCode = "contract_discount_missing"
 	FeedValidationResultFindingsCodeContractMaxUnitPriceExceeded   FeedValidationResultFindingsCode = "contract_max_unit_price_exceeded"
 	FeedValidationResultFindingsCodeContractMilestoneAlreadyBilled FeedValidationResultFindingsCode = "contract_milestone_already_billed"
+	FeedValidationResultFindingsCodeContractMilestoneBilledEarly   FeedValidationResultFindingsCode = "contract_milestone_billed_early"
 	FeedValidationResultFindingsCodeContractMilestoneExceeded      FeedValidationResultFindingsCode = "contract_milestone_exceeded"
 	FeedValidationResultFindingsCodeContractMilestoneUnconfirmed   FeedValidationResultFindingsCode = "contract_milestone_unconfirmed"
 	FeedValidationResultFindingsCodeContractMilestoneUnknown       FeedValidationResultFindingsCode = "contract_milestone_unknown"
@@ -4265,6 +4286,7 @@ const (
 	ContractDiscountMissing        InvoiceControlFindingCode = "contract_discount_missing"
 	ContractMaxUnitPriceExceeded   InvoiceControlFindingCode = "contract_max_unit_price_exceeded"
 	ContractMilestoneAlreadyBilled InvoiceControlFindingCode = "contract_milestone_already_billed"
+	ContractMilestoneBilledEarly   InvoiceControlFindingCode = "contract_milestone_billed_early"
 	ContractMilestoneExceeded      InvoiceControlFindingCode = "contract_milestone_exceeded"
 	ContractMilestoneUnconfirmed   InvoiceControlFindingCode = "contract_milestone_unconfirmed"
 	ContractMilestoneUnknown       InvoiceControlFindingCode = "contract_milestone_unknown"
@@ -6052,6 +6074,29 @@ const (
 	ReceiptAttachmentContentTypeImagepng       ReceiptAttachmentContentType = "image/png"
 )
 
+// Defines values for ReceiptReadingDocumentType.
+const (
+	ReceiptReadingDocumentTypeDeliveryNote  ReceiptReadingDocumentType = "delivery_note"
+	ReceiptReadingDocumentTypeInvoice       ReceiptReadingDocumentType = "invoice"
+	ReceiptReadingDocumentTypeOther         ReceiptReadingDocumentType = "other"
+	ReceiptReadingDocumentTypePackingSlip   ReceiptReadingDocumentType = "packing_slip"
+	ReceiptReadingDocumentTypeServiceReport ReceiptReadingDocumentType = "service_report"
+	ReceiptReadingDocumentTypeTimesheet     ReceiptReadingDocumentType = "timesheet"
+)
+
+// Defines values for ReceiptReadingKind.
+const (
+	ReceiptReadingKindGoods   ReceiptReadingKind = "goods"
+	ReceiptReadingKindService ReceiptReadingKind = "service"
+)
+
+// Defines values for ReceiptReadingViewStatus.
+const (
+	ReceiptReadingViewStatusFailed  ReceiptReadingViewStatus = "failed"
+	ReceiptReadingViewStatusReading ReceiptReadingViewStatus = "reading"
+	ReceiptReadingViewStatusReady   ReceiptReadingViewStatus = "ready"
+)
+
 // Defines values for ReceiptReturnWant.
 const (
 	ReceiptReturnWantCreditNote  ReceiptReturnWant = "credit_note"
@@ -6470,6 +6515,43 @@ const (
 	RemoveInvoiceReplacementLinkResultUsageSourceUsageApiClosedMonth RemoveInvoiceReplacementLinkResultUsageSource = "usage_api_closed_month"
 )
 
+// Defines values for RenewalBriefCommitmentsPer.
+const (
+	RenewalBriefCommitmentsPerMonth   RenewalBriefCommitmentsPer = "month"
+	RenewalBriefCommitmentsPerQuarter RenewalBriefCommitmentsPer = "quarter"
+	RenewalBriefCommitmentsPerTerm    RenewalBriefCommitmentsPer = "term"
+	RenewalBriefCommitmentsPerYear    RenewalBriefCommitmentsPer = "year"
+)
+
+// Defines values for RenewalBriefNotCheckedKind.
+const (
+	RenewalBriefNotCheckedKindCredit               RenewalBriefNotCheckedKind = "credit"
+	RenewalBriefNotCheckedKindDiscount             RenewalBriefNotCheckedKind = "discount"
+	RenewalBriefNotCheckedKindEarlyPaymentDiscount RenewalBriefNotCheckedKind = "early_payment_discount"
+	RenewalBriefNotCheckedKindMinimumCommitment    RenewalBriefNotCheckedKind = "minimum_commitment"
+	RenewalBriefNotCheckedKindOther                RenewalBriefNotCheckedKind = "other"
+	RenewalBriefNotCheckedKindPaymentTerms         RenewalBriefNotCheckedKind = "payment_terms"
+	RenewalBriefNotCheckedKindPriceIncrease        RenewalBriefNotCheckedKind = "price_increase"
+	RenewalBriefNotCheckedKindRenewal              RenewalBriefNotCheckedKind = "renewal"
+	RenewalBriefNotCheckedKindTermination          RenewalBriefNotCheckedKind = "termination"
+	RenewalBriefNotCheckedKindTieredPricing        RenewalBriefNotCheckedKind = "tiered_pricing"
+)
+
+// Defines values for RenewalBriefNoticeRenews.
+const (
+	Auto     RenewalBriefNoticeRenews = "auto"
+	Ends     RenewalBriefNoticeRenews = "ends"
+	Unstated RenewalBriefNoticeRenews = "unstated"
+)
+
+// Defines values for RenewalBriefStatus.
+const (
+	RenewalBriefStatusActive     RenewalBriefStatus = "active"
+	RenewalBriefStatusDraft      RenewalBriefStatus = "draft"
+	RenewalBriefStatusExpired    RenewalBriefStatus = "expired"
+	RenewalBriefStatusTerminated RenewalBriefStatus = "terminated"
+)
+
 // Defines values for ReopenCreditRequestResultOutcome.
 const (
 	ReopenCreditRequestResultOutcomeCredited       ReopenCreditRequestResultOutcome = "credited"
@@ -6520,8 +6602,8 @@ const (
 
 // Defines values for RequestTypeDefaultsLineType.
 const (
-	RequestTypeDefaultsLineTypeGoods   RequestTypeDefaultsLineType = "goods"
-	RequestTypeDefaultsLineTypeService RequestTypeDefaultsLineType = "service"
+	Goods   RequestTypeDefaultsLineType = "goods"
+	Service RequestTypeDefaultsLineType = "service"
 )
 
 // Defines values for ReturnReceiptInputWant.
@@ -7603,9 +7685,9 @@ const (
 
 // Defines values for UpdateBudgetControlInputPeriod.
 const (
-	Month   UpdateBudgetControlInputPeriod = "month"
-	Quarter UpdateBudgetControlInputPeriod = "quarter"
-	Year    UpdateBudgetControlInputPeriod = "year"
+	UpdateBudgetControlInputPeriodMonth   UpdateBudgetControlInputPeriod = "month"
+	UpdateBudgetControlInputPeriodQuarter UpdateBudgetControlInputPeriod = "quarter"
+	UpdateBudgetControlInputPeriodYear    UpdateBudgetControlInputPeriod = "year"
 )
 
 // Defines values for UpdateContractInputStatus.
@@ -7744,9 +7826,9 @@ const (
 
 // Defines values for UsageAlertSettingsSensitivity.
 const (
-	UsageAlertSettingsSensitivityHigh   UsageAlertSettingsSensitivity = "high"
-	UsageAlertSettingsSensitivityLow    UsageAlertSettingsSensitivity = "low"
-	UsageAlertSettingsSensitivityMedium UsageAlertSettingsSensitivity = "medium"
+	High   UsageAlertSettingsSensitivity = "high"
+	Low    UsageAlertSettingsSensitivity = "low"
+	Medium UsageAlertSettingsSensitivity = "medium"
 )
 
 // Defines values for ValidateFeedInvoiceResultCreditNoteCreditNoteReason.
@@ -9065,6 +9147,18 @@ type AmountBreakdownInput struct {
 	Taxes          *BreakdownGroupInput `json:"taxes,omitempty"`
 }
 
+// AnswerClaimInput defines model for AnswerClaimInput.
+type AnswerClaimInput struct {
+	// Kind accepted: a credit note for the amount will follow. contested: the supplier sees it differently.
+	Kind AnswerClaimInputKind `json:"kind"`
+
+	// Reason contested: why, in the supplier's own words. Required then; ignored for accepted.
+	Reason *string `json:"reason,omitempty"`
+}
+
+// AnswerClaimInputKind accepted: a credit note for the amount will follow. contested: the supplier sees it differently.
+type AnswerClaimInputKind string
+
 // ApiError defines model for ApiError.
 type ApiError struct {
 	// Code A stable, machine-readable reason, when the API names one - e.g. PO_ID_AMBIGUOUS.
@@ -10193,6 +10287,18 @@ type CheckAiSpendInput struct {
 	Period     *string `json:"period,omitempty"`
 	PoId       *string `json:"poId,omitempty"`
 }
+
+// ClaimAnswerDraft defines model for ClaimAnswerDraft.
+type ClaimAnswerDraft struct {
+	At      *string               `json:"at,omitempty"`
+	ByAgent *bool                 `json:"byAgent,omitempty"`
+	ByName  *string               `json:"byName,omitempty"`
+	Kind    *ClaimAnswerDraftKind `json:"kind,omitempty"`
+	Reason  *string               `json:"reason,omitempty"`
+}
+
+// ClaimAnswerDraftKind defines model for ClaimAnswerDraft.Kind.
+type ClaimAnswerDraftKind string
 
 // ClaimFiling defines model for ClaimFiling.
 type ClaimFiling struct {
@@ -13043,6 +13149,16 @@ type ExchangeRatesView struct {
 	WorkspaceCurrency *string            `json:"workspaceCurrency,omitempty"`
 }
 
+// ExtractionEvidence defines model for ExtractionEvidence.
+type ExtractionEvidence struct {
+	Confidence *ExtractionEvidenceConfidence `json:"confidence,omitempty"`
+	Page       *float64                      `json:"page,omitempty"`
+	Quote      *string                       `json:"quote,omitempty"`
+}
+
+// ExtractionEvidenceConfidence defines model for ExtractionEvidence.Confidence.
+type ExtractionEvidenceConfidence string
+
 // FeedAttempt defines model for FeedAttempt.
 type FeedAttempt struct {
 	At            *string                                             `json:"at,omitempty"`
@@ -13706,6 +13822,9 @@ type GetInvoiceBankAccountResult struct {
 
 // GetInvoiceBankAccountResultHold defines model for GetInvoiceBankAccountResult.Hold.
 type GetInvoiceBankAccountResultHold string
+
+// GetInvoiceClaimResult defines model for GetInvoiceClaimResult.
+type GetInvoiceClaimResult map[string]interface{}
 
 // GetInvoiceReconciliationResult defines model for GetInvoiceReconciliationResult.
 type GetInvoiceReconciliationResult struct {
@@ -16536,8 +16655,9 @@ type ListInvoicesItemSupplierInvoice_WithdrawnPayment struct {
 // ListPriceIndexesResult defines model for ListPriceIndexesResult.
 type ListPriceIndexesResult struct {
 	Indexes *[]struct {
-		Index  *ListPriceIndexesResultIndexesIndex `json:"index,omitempty"`
-		Values *[]PriceIndexValue                  `json:"values,omitempty"`
+		Index     *ListPriceIndexesResultIndexesIndex `json:"index,omitempty"`
+		Published *PublishedPriceIndexView            `json:"published,omitempty"`
+		Values    *[]PriceIndexValue                  `json:"values,omitempty"`
 	} `json:"indexes,omitempty"`
 }
 
@@ -17155,6 +17275,16 @@ type ProviderCommitment struct {
 	Unit        *string  `json:"unit,omitempty"`
 }
 
+// PublishedPriceIndexView defines model for PublishedPriceIndexView.
+type PublishedPriceIndexView struct {
+	FetchedAt *string `json:"fetchedAt,omitempty"`
+	Source    *string `json:"source,omitempty"`
+	Values    *[]struct {
+		Month *string  `json:"month,omitempty"`
+		Value *float64 `json:"value,omitempty"`
+	} `json:"values,omitempty"`
+}
+
 // PunchoutLineOrigin defines model for PunchoutLineOrigin.
 type PunchoutLineOrigin struct {
 	CartLineNo     *float64 `json:"cartLineNo,omitempty"`
@@ -17697,6 +17827,17 @@ type QuestionnaireResponseItem struct {
 // QuestionnaireResponseItemStatus defines model for QuestionnaireResponseItem.Status.
 type QuestionnaireResponseItemStatus string
 
+// ReadDeliveredLine defines model for ReadDeliveredLine.
+type ReadDeliveredLine struct {
+	Description *string             `json:"description,omitempty"`
+	Evidence    *ExtractionEvidence `json:"evidence,omitempty"`
+	Issue       *string             `json:"issue,omitempty"`
+	OrderLineNo *float64            `json:"orderLineNo,omitempty"`
+	Qty         *float64            `json:"qty,omitempty"`
+	Sku         *string             `json:"sku,omitempty"`
+	Unit        *string             `json:"unit,omitempty"`
+}
+
 // ReassignApprovalStageInput defines model for ReassignApprovalStageInput.
 type ReassignApprovalStageInput struct {
 	// ApproverEmployeeKey Employee key (Cognito sub) of the new approver. Must be a buyer member of this workspace, and not the acting administrator.
@@ -17796,6 +17937,70 @@ type ReceiptLineInput struct {
 	Qty *float64 `json:"qty,omitempty"`
 }
 
+// ReceiptReading defines model for ReceiptReading.
+type ReceiptReading struct {
+	DeliveredOn *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"deliveredOn,omitempty"`
+	DocumentNumber *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"documentNumber,omitempty"`
+	DocumentType   *ReceiptReadingDocumentType `json:"documentType,omitempty"`
+	Kind           *ReceiptReadingKind         `json:"kind,omitempty"`
+	Lines          *[]ReadDeliveredLine        `json:"lines,omitempty"`
+	OrderReference *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"orderReference,omitempty"`
+	PeriodFrom *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"periodFrom,omitempty"`
+	PeriodTo *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"periodTo,omitempty"`
+	SignedBy *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"signedBy,omitempty"`
+	Suggestion   *[]ReceiptSuggestion `json:"suggestion,omitempty"`
+	SupplierName *struct {
+		Evidence *ExtractionEvidence `json:"evidence,omitempty"`
+		Value    *string             `json:"value"`
+	} `json:"supplierName,omitempty"`
+	WarningMessages *[]struct {
+		MessageId *string                 `json:"messageId,omitempty"`
+		Params    *map[string]interface{} `json:"params,omitempty"`
+	} `json:"warningMessages,omitempty"`
+	Warnings *[]string `json:"warnings,omitempty"`
+}
+
+// ReceiptReadingDocumentType defines model for ReceiptReading.DocumentType.
+type ReceiptReadingDocumentType string
+
+// ReceiptReadingKind defines model for ReceiptReading.Kind.
+type ReceiptReadingKind string
+
+// ReceiptReadingView defines model for ReceiptReadingView.
+type ReceiptReadingView struct {
+	Error          *string                   `json:"error,omitempty"`
+	ErrorMessageId *string                   `json:"errorMessageId,omitempty"`
+	ErrorParams    *map[string]interface{}   `json:"errorParams,omitempty"`
+	FileId         *string                   `json:"fileId,omitempty"`
+	FileName       *string                   `json:"fileName,omitempty"`
+	FinishedAt     *string                   `json:"finishedAt,omitempty"`
+	PoId           *string                   `json:"poId,omitempty"`
+	Reading        *ReceiptReading           `json:"reading,omitempty"`
+	StartedAt      *string                   `json:"startedAt,omitempty"`
+	Status         *ReceiptReadingViewStatus `json:"status,omitempty"`
+}
+
+// ReceiptReadingViewStatus defines model for ReceiptReadingView.Status.
+type ReceiptReadingViewStatus string
+
 // ReceiptReturn defines model for ReceiptReturn.
 type ReceiptReturn struct {
 	Amount     *float64           `json:"amount,omitempty"`
@@ -17812,6 +18017,12 @@ type ReceiptReturn struct {
 
 // ReceiptReturnWant defines model for ReceiptReturn.Want.
 type ReceiptReturnWant string
+
+// ReceiptSuggestion defines model for ReceiptSuggestion.
+type ReceiptSuggestion struct {
+	LineNo *float64 `json:"lineNo,omitempty"`
+	Qty    *float64 `json:"qty,omitempty"`
+}
 
 // RecheckContractInvoicesResult defines model for RecheckContractInvoicesResult.
 type RecheckContractInvoicesResult struct {
@@ -18504,6 +18715,91 @@ type RemoveInvoiceReplacementLinkResultUnverifiedReason string
 // RemoveInvoiceReplacementLinkResultUsageSource defines model for RemoveInvoiceReplacementLinkResult.UsageSource.
 type RemoveInvoiceReplacementLinkResultUsageSource string
 
+// RenewalBrief defines model for RenewalBrief.
+type RenewalBrief struct {
+	Commitments *[]struct {
+		Amount *float64                    `json:"amount,omitempty"`
+		Per    *RenewalBriefCommitmentsPer `json:"per,omitempty"`
+		Period *struct {
+			From      *string  `json:"from,omitempty"`
+			Invoiced  *float64 `json:"invoiced,omitempty"`
+			Projected *float64 `json:"projected,omitempty"`
+			Shortfall *float64 `json:"shortfall,omitempty"`
+			To        *string  `json:"to,omitempty"`
+		} `json:"period,omitempty"`
+		Summary *string `json:"summary,omitempty"`
+	} `json:"commitments,omitempty"`
+	ContractId *string  `json:"contractId,omitempty"`
+	DaysToEnd  *float64 `json:"daysToEnd,omitempty"`
+	EndDate    *string  `json:"endDate,omitempty"`
+	Invoices   *struct {
+		Count              *float64 `json:"count,omitempty"`
+		WithFindings       *float64 `json:"withFindings,omitempty"`
+		WithFindingsUnpaid *float64 `json:"withFindingsUnpaid,omitempty"`
+	} `json:"invoices,omitempty"`
+	NotChecked *[]struct {
+		Kind    *RenewalBriefNotCheckedKind `json:"kind,omitempty"`
+		Summary *string                     `json:"summary,omitempty"`
+	} `json:"notChecked,omitempty"`
+	Notice *struct {
+		DaysLeft   *float64                  `json:"daysLeft,omitempty"`
+		NoticeBy   *string                   `json:"noticeBy,omitempty"`
+		NoticeDays *float64                  `json:"noticeDays,omitempty"`
+		Renews     *RenewalBriefNoticeRenews `json:"renews,omitempty"`
+	} `json:"notice,omitempty"`
+	PriceIncreases *[]struct {
+		CapPercent      *float64 `json:"capPercent,omitempty"`
+		EffectiveFrom   *string  `json:"effectiveFrom,omitempty"`
+		From            *float64 `json:"from,omitempty"`
+		RisePercent     *float64 `json:"risePercent,omitempty"`
+		TermDescription *string  `json:"termDescription,omitempty"`
+		To              *float64 `json:"to,omitempty"`
+		Version         *float64 `json:"version,omitempty"`
+	} `json:"priceIncreases,omitempty"`
+	Savings *[]struct {
+		Currency     *string  `json:"currency,omitempty"`
+		EarlyPayment *float64 `json:"earlyPayment,omitempty"`
+		Recovered    *float64 `json:"recovered,omitempty"`
+		Saved        *float64 `json:"saved,omitempty"`
+		Stopped      *float64 `json:"stopped,omitempty"`
+	} `json:"savings,omitempty"`
+	Seats *[]SeatReview `json:"seats,omitempty"`
+	Spend *struct {
+		Cap            *float64 `json:"cap,omitempty"`
+		CapUsedPercent *float64 `json:"capUsedPercent,omitempty"`
+		Currency       *string  `json:"currency,omitempty"`
+		Invoiced       *float64 `json:"invoiced,omitempty"`
+		Months         *[]struct {
+			Invoiced *float64 `json:"invoiced,omitempty"`
+			Month    *string  `json:"month,omitempty"`
+		} `json:"months,omitempty"`
+		OtherCurrencyCount *float64 `json:"otherCurrencyCount,omitempty"`
+	} `json:"spend,omitempty"`
+	StartDate          *string             `json:"startDate,omitempty"`
+	Status             *RenewalBriefStatus `json:"status,omitempty"`
+	SupplierName       *string             `json:"supplierName,omitempty"`
+	TerminationNotices *[]struct {
+		DaysLeft   *float64 `json:"daysLeft,omitempty"`
+		From       *string  `json:"from,omitempty"`
+		NoticeBy   *string  `json:"noticeBy,omitempty"`
+		NoticeDays *float64 `json:"noticeDays,omitempty"`
+		To         *string  `json:"to,omitempty"`
+	} `json:"terminationNotices,omitempty"`
+	Title *string `json:"title,omitempty"`
+}
+
+// RenewalBriefCommitmentsPer defines model for RenewalBrief.Commitments.Per.
+type RenewalBriefCommitmentsPer string
+
+// RenewalBriefNotCheckedKind defines model for RenewalBrief.NotChecked.Kind.
+type RenewalBriefNotCheckedKind string
+
+// RenewalBriefNoticeRenews defines model for RenewalBrief.Notice.Renews.
+type RenewalBriefNoticeRenews string
+
+// RenewalBriefStatus defines model for RenewalBrief.Status.
+type RenewalBriefStatus string
+
 // ReopenCreditRequestResult defines model for ReopenCreditRequestResult.
 type ReopenCreditRequestResult struct {
 	Amount      *float64             `json:"amount,omitempty"`
@@ -18693,6 +18989,11 @@ type SameDomainAcknowledgement struct {
 	Domain     *string   `json:"domain,omitempty"`
 }
 
+// SaveInvoiceClaimDraftResult defines model for SaveInvoiceClaimDraftResult.
+type SaveInvoiceClaimDraftResult struct {
+	Draft *ClaimAnswerDraft `json:"draft,omitempty"`
+}
+
 // ScreenSubject defines model for ScreenSubject.
 type ScreenSubject struct {
 	Name *string            `json:"name,omitempty"`
@@ -18746,6 +19047,16 @@ type ScreeningMatchList string
 
 // ScreeningMatchState defines model for ScreeningMatch.State.
 type ScreeningMatchState string
+
+// SeatReview defines model for SeatReview.
+type SeatReview struct {
+	Active     *float64 `json:"active,omitempty"`
+	AppLabel   *string  `json:"appLabel,omitempty"`
+	Paid       *float64 `json:"paid,omitempty"`
+	ReadAt     *string  `json:"readAt,omitempty"`
+	Unused     *float64 `json:"unused,omitempty"`
+	WindowDays *float64 `json:"windowDays,omitempty"`
+}
 
 // SelfApprovalRecord defines model for SelfApprovalRecord.
 type SelfApprovalRecord struct {
@@ -19808,6 +20119,12 @@ type SpikeFinding_Subject struct {
 
 // SpikeFindingType defines model for SpikeFinding.Type.
 type SpikeFindingType string
+
+// StartReceiptReadingInput defines model for StartReceiptReadingInput.
+type StartReceiptReadingInput struct {
+	// FileName The file's name, as the person chose it: shown beside the reading and given to the model as context.
+	FileName string `json:"fileName"`
+}
 
 // StartStripePaymentResult defines model for StartStripePaymentResult.
 type StartStripePaymentResult struct {
@@ -21018,6 +21335,21 @@ type GetInvoiceBankAccountParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
 }
 
+// GetInvoiceClaimParams defines parameters for GetInvoiceClaim.
+type GetInvoiceClaimParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
+// DiscardInvoiceClaimDraftParams defines parameters for DiscardInvoiceClaimDraft.
+type DiscardInvoiceClaimDraftParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
+// SaveInvoiceClaimDraftParams defines parameters for SaveInvoiceClaimDraft.
+type SaveInvoiceClaimDraftParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
+
 // ListInvoiceCommentsParams defines parameters for ListInvoiceComments.
 type ListInvoiceCommentsParams struct {
 	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
@@ -21464,6 +21796,9 @@ type RecordPaymentsJSONRequestBody = RecordPaymentsBatchInput
 // ReassignInvoiceApprovalStageJSONRequestBody defines body for ReassignInvoiceApprovalStage for application/json ContentType.
 type ReassignInvoiceApprovalStageJSONRequestBody = ReassignApprovalStageInput
 
+// SaveInvoiceClaimDraftJSONRequestBody defines body for SaveInvoiceClaimDraft for application/json ContentType.
+type SaveInvoiceClaimDraftJSONRequestBody = AnswerClaimInput
+
 // AddInvoiceCommentJSONRequestBody defines body for AddInvoiceComment for application/json ContentType.
 type AddInvoiceCommentJSONRequestBody = CreateCommentInput
 
@@ -21520,6 +21855,9 @@ type CreateReceiptJSONRequestBody = CreateReceiptInput
 
 // RequestReceiptUploadJSONRequestBody defines body for RequestReceiptUpload for application/json ContentType.
 type RequestReceiptUploadJSONRequestBody = RequestReceiptUploadInput
+
+// StartReceiptReadingJSONRequestBody defines body for StartReceiptReading for application/json ContentType.
+type StartReceiptReadingJSONRequestBody = StartReceiptReadingInput
 
 // RecordReceiptReturnJSONRequestBody defines body for RecordReceiptReturn for application/json ContentType.
 type RecordReceiptReturnJSONRequestBody = ReturnReceiptInput
@@ -26241,6 +26579,9 @@ type ClientInterface interface {
 	// RecheckContractInvoice request
 	RecheckContractInvoice(ctx context.Context, contractId string, invoiceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetContractRenewalBrief request
+	GetContractRenewalBrief(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RereadContractClauses request
 	RereadContractClauses(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -26445,6 +26786,17 @@ type ClientInterface interface {
 
 	// GetInvoiceBankAccount request
 	GetInvoiceBankAccount(ctx context.Context, invoiceId string, params *GetInvoiceBankAccountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetInvoiceClaim request
+	GetInvoiceClaim(ctx context.Context, invoiceId string, params *GetInvoiceClaimParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DiscardInvoiceClaimDraft request
+	DiscardInvoiceClaimDraft(ctx context.Context, invoiceId string, params *DiscardInvoiceClaimDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveInvoiceClaimDraftWithBody request with any body
+	SaveInvoiceClaimDraftWithBody(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SaveInvoiceClaimDraft(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, body SaveInvoiceClaimDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListInvoiceComments request
 	ListInvoiceComments(ctx context.Context, invoiceId string, params *ListInvoiceCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -26663,6 +27015,14 @@ type ClientInterface interface {
 	RequestReceiptUploadWithBody(ctx context.Context, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	RequestReceiptUpload(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReceiptReading request
+	GetReceiptReading(ctx context.Context, poId string, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartReceiptReadingWithBody request with any body
+	StartReceiptReadingWithBody(ctx context.Context, poId string, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	StartReceiptReading(ctx context.Context, poId string, fileId string, body StartReceiptReadingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetReceiptAcceptanceRecord request
 	GetReceiptAcceptanceRecord(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -27906,6 +28266,18 @@ func (c *RawClient) RecheckContractInvoice(ctx context.Context, contractId strin
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) GetContractRenewalBrief(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractRenewalBriefRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) RereadContractClauses(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRereadContractClausesRequest(c.Server, contractId)
 	if err != nil {
@@ -28796,6 +29168,54 @@ func (c *RawClient) ListAvailableCredits(ctx context.Context, invoiceId string, 
 
 func (c *RawClient) GetInvoiceBankAccount(ctx context.Context, invoiceId string, params *GetInvoiceBankAccountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetInvoiceBankAccountRequest(c.Server, invoiceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetInvoiceClaim(ctx context.Context, invoiceId string, params *GetInvoiceClaimParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInvoiceClaimRequest(c.Server, invoiceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) DiscardInvoiceClaimDraft(ctx context.Context, invoiceId string, params *DiscardInvoiceClaimDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDiscardInvoiceClaimDraftRequest(c.Server, invoiceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) SaveInvoiceClaimDraftWithBody(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSaveInvoiceClaimDraftRequestWithBody(c.Server, invoiceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) SaveInvoiceClaimDraft(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, body SaveInvoiceClaimDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSaveInvoiceClaimDraftRequest(c.Server, invoiceId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -29744,6 +30164,42 @@ func (c *RawClient) RequestReceiptUploadWithBody(ctx context.Context, poId strin
 
 func (c *RawClient) RequestReceiptUpload(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRequestReceiptUploadRequest(c.Server, poId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetReceiptReading(ctx context.Context, poId string, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReceiptReadingRequest(c.Server, poId, fileId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) StartReceiptReadingWithBody(ctx context.Context, poId string, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartReceiptReadingRequestWithBody(c.Server, poId, fileId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) StartReceiptReading(ctx context.Context, poId string, fileId string, body StartReceiptReadingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartReceiptReadingRequest(c.Server, poId, fileId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -33375,6 +33831,40 @@ func NewRecheckContractInvoiceRequest(server string, contractId string, invoiceI
 	return req, nil
 }
 
+// NewGetContractRenewalBriefRequest generates requests for GetContractRenewalBrief
+func NewGetContractRenewalBriefRequest(server string, contractId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "contractId", runtime.ParamLocationPath, contractId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/contracts/%s/renewal-brief", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewRereadContractClausesRequest generates requests for RereadContractClauses
 func NewRereadContractClausesRequest(server string, contractId string) (*http.Request, error) {
 	var err error
@@ -35602,6 +36092,187 @@ func NewGetInvoiceBankAccountRequest(server string, invoiceId string, params *Ge
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetInvoiceClaimRequest generates requests for GetInvoiceClaim
+func NewGetInvoiceClaimRequest(server string, invoiceId string, params *GetInvoiceClaimParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "invoiceId", runtime.ParamLocationPath, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/invoices/%s/claim", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDiscardInvoiceClaimDraftRequest generates requests for DiscardInvoiceClaimDraft
+func NewDiscardInvoiceClaimDraftRequest(server string, invoiceId string, params *DiscardInvoiceClaimDraftParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "invoiceId", runtime.ParamLocationPath, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/invoices/%s/claim/draft", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSaveInvoiceClaimDraftRequest calls the generic SaveInvoiceClaimDraft builder with application/json body
+func NewSaveInvoiceClaimDraftRequest(server string, invoiceId string, params *SaveInvoiceClaimDraftParams, body SaveInvoiceClaimDraftJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSaveInvoiceClaimDraftRequestWithBody(server, invoiceId, params, "application/json", bodyReader)
+}
+
+// NewSaveInvoiceClaimDraftRequestWithBody generates requests for SaveInvoiceClaimDraft with any type of body
+func NewSaveInvoiceClaimDraftRequestWithBody(server string, invoiceId string, params *SaveInvoiceClaimDraftParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "invoiceId", runtime.ParamLocationPath, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/invoices/%s/claim/draft", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -38775,6 +39446,101 @@ func NewRequestReceiptUploadRequestWithBody(server string, poId string, params *
 	return req, nil
 }
 
+// NewGetReceiptReadingRequest generates requests for GetReceiptReading
+func NewGetReceiptReadingRequest(server string, poId string, fileId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "fileId", runtime.ParamLocationPath, fileId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/uploads/%s/reading", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartReceiptReadingRequest calls the generic StartReceiptReading builder with application/json body
+func NewStartReceiptReadingRequest(server string, poId string, fileId string, body StartReceiptReadingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartReceiptReadingRequestWithBody(server, poId, fileId, "application/json", bodyReader)
+}
+
+// NewStartReceiptReadingRequestWithBody generates requests for StartReceiptReading with any type of body
+func NewStartReceiptReadingRequestWithBody(server string, poId string, fileId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "poId", runtime.ParamLocationPath, poId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "fileId", runtime.ParamLocationPath, fileId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/purchase-orders/%s/receipts/uploads/%s/reading", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetReceiptAcceptanceRecordRequest generates requests for GetReceiptAcceptanceRecord
 func NewGetReceiptAcceptanceRecordRequest(server string, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams) (*http.Request, error) {
 	var err error
@@ -41242,6 +42008,9 @@ type ClientWithResponsesInterface interface {
 	// RecheckContractInvoiceWithResponse request
 	RecheckContractInvoiceWithResponse(ctx context.Context, contractId string, invoiceId string, reqEditors ...RequestEditorFn) (*RecheckContractInvoiceResponse, error)
 
+	// GetContractRenewalBriefWithResponse request
+	GetContractRenewalBriefWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*GetContractRenewalBriefResponse, error)
+
 	// RereadContractClausesWithResponse request
 	RereadContractClausesWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*RereadContractClausesResponse, error)
 
@@ -41446,6 +42215,17 @@ type ClientWithResponsesInterface interface {
 
 	// GetInvoiceBankAccountWithResponse request
 	GetInvoiceBankAccountWithResponse(ctx context.Context, invoiceId string, params *GetInvoiceBankAccountParams, reqEditors ...RequestEditorFn) (*GetInvoiceBankAccountResponse, error)
+
+	// GetInvoiceClaimWithResponse request
+	GetInvoiceClaimWithResponse(ctx context.Context, invoiceId string, params *GetInvoiceClaimParams, reqEditors ...RequestEditorFn) (*GetInvoiceClaimResponse, error)
+
+	// DiscardInvoiceClaimDraftWithResponse request
+	DiscardInvoiceClaimDraftWithResponse(ctx context.Context, invoiceId string, params *DiscardInvoiceClaimDraftParams, reqEditors ...RequestEditorFn) (*DiscardInvoiceClaimDraftResponse, error)
+
+	// SaveInvoiceClaimDraftWithBodyWithResponse request with any body
+	SaveInvoiceClaimDraftWithBodyWithResponse(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SaveInvoiceClaimDraftResponse, error)
+
+	SaveInvoiceClaimDraftWithResponse(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, body SaveInvoiceClaimDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveInvoiceClaimDraftResponse, error)
 
 	// ListInvoiceCommentsWithResponse request
 	ListInvoiceCommentsWithResponse(ctx context.Context, invoiceId string, params *ListInvoiceCommentsParams, reqEditors ...RequestEditorFn) (*ListInvoiceCommentsResponse, error)
@@ -41664,6 +42444,14 @@ type ClientWithResponsesInterface interface {
 	RequestReceiptUploadWithBodyWithResponse(ctx context.Context, poId string, params *RequestReceiptUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReceiptUploadResponse, error)
 
 	RequestReceiptUploadWithResponse(ctx context.Context, poId string, params *RequestReceiptUploadParams, body RequestReceiptUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReceiptUploadResponse, error)
+
+	// GetReceiptReadingWithResponse request
+	GetReceiptReadingWithResponse(ctx context.Context, poId string, fileId string, reqEditors ...RequestEditorFn) (*GetReceiptReadingResponse, error)
+
+	// StartReceiptReadingWithBodyWithResponse request with any body
+	StartReceiptReadingWithBodyWithResponse(ctx context.Context, poId string, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartReceiptReadingResponse, error)
+
+	StartReceiptReadingWithResponse(ctx context.Context, poId string, fileId string, body StartReceiptReadingJSONRequestBody, reqEditors ...RequestEditorFn) (*StartReceiptReadingResponse, error)
 
 	// GetReceiptAcceptanceRecordWithResponse request
 	GetReceiptAcceptanceRecordWithResponse(ctx context.Context, poId string, receiptId string, params *GetReceiptAcceptanceRecordParams, reqEditors ...RequestEditorFn) (*GetReceiptAcceptanceRecordResponse, error)
@@ -43379,6 +44167,29 @@ func (r RecheckContractInvoiceResponse) StatusCode() int {
 	return 0
 }
 
+type GetContractRenewalBriefResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *RenewalBrief
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractRenewalBriefResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractRenewalBriefResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type RereadContractClausesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -44634,6 +45445,74 @@ func (r GetInvoiceBankAccountResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetInvoiceBankAccountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetInvoiceClaimResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GetInvoiceClaimResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInvoiceClaimResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInvoiceClaimResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DiscardInvoiceClaimDraftResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r DiscardInvoiceClaimDraftResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DiscardInvoiceClaimDraftResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type SaveInvoiceClaimDraftResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *SaveInvoiceClaimDraftResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r SaveInvoiceClaimDraftResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SaveInvoiceClaimDraftResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -46011,6 +46890,52 @@ func (r RequestReceiptUploadResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r RequestReceiptUploadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetReceiptReadingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ReceiptReadingView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReceiptReadingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReceiptReadingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type StartReceiptReadingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ReceiptReadingView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r StartReceiptReadingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartReceiptReadingResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -47875,6 +48800,15 @@ func (c *ClientWithResponses) RecheckContractInvoiceWithResponse(ctx context.Con
 	return ParseRecheckContractInvoiceResponse(rsp)
 }
 
+// GetContractRenewalBriefWithResponse request returning *GetContractRenewalBriefResponse
+func (c *ClientWithResponses) GetContractRenewalBriefWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*GetContractRenewalBriefResponse, error) {
+	rsp, err := c.GetContractRenewalBrief(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractRenewalBriefResponse(rsp)
+}
+
 // RereadContractClausesWithResponse request returning *RereadContractClausesResponse
 func (c *ClientWithResponses) RereadContractClausesWithResponse(ctx context.Context, contractId string, reqEditors ...RequestEditorFn) (*RereadContractClausesResponse, error) {
 	rsp, err := c.RereadContractClauses(ctx, contractId, reqEditors...)
@@ -48528,6 +49462,41 @@ func (c *ClientWithResponses) GetInvoiceBankAccountWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetInvoiceBankAccountResponse(rsp)
+}
+
+// GetInvoiceClaimWithResponse request returning *GetInvoiceClaimResponse
+func (c *ClientWithResponses) GetInvoiceClaimWithResponse(ctx context.Context, invoiceId string, params *GetInvoiceClaimParams, reqEditors ...RequestEditorFn) (*GetInvoiceClaimResponse, error) {
+	rsp, err := c.GetInvoiceClaim(ctx, invoiceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInvoiceClaimResponse(rsp)
+}
+
+// DiscardInvoiceClaimDraftWithResponse request returning *DiscardInvoiceClaimDraftResponse
+func (c *ClientWithResponses) DiscardInvoiceClaimDraftWithResponse(ctx context.Context, invoiceId string, params *DiscardInvoiceClaimDraftParams, reqEditors ...RequestEditorFn) (*DiscardInvoiceClaimDraftResponse, error) {
+	rsp, err := c.DiscardInvoiceClaimDraft(ctx, invoiceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDiscardInvoiceClaimDraftResponse(rsp)
+}
+
+// SaveInvoiceClaimDraftWithBodyWithResponse request with arbitrary body returning *SaveInvoiceClaimDraftResponse
+func (c *ClientWithResponses) SaveInvoiceClaimDraftWithBodyWithResponse(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SaveInvoiceClaimDraftResponse, error) {
+	rsp, err := c.SaveInvoiceClaimDraftWithBody(ctx, invoiceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSaveInvoiceClaimDraftResponse(rsp)
+}
+
+func (c *ClientWithResponses) SaveInvoiceClaimDraftWithResponse(ctx context.Context, invoiceId string, params *SaveInvoiceClaimDraftParams, body SaveInvoiceClaimDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveInvoiceClaimDraftResponse, error) {
+	rsp, err := c.SaveInvoiceClaimDraft(ctx, invoiceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSaveInvoiceClaimDraftResponse(rsp)
 }
 
 // ListInvoiceCommentsWithResponse request returning *ListInvoiceCommentsResponse
@@ -49220,6 +50189,32 @@ func (c *ClientWithResponses) RequestReceiptUploadWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseRequestReceiptUploadResponse(rsp)
+}
+
+// GetReceiptReadingWithResponse request returning *GetReceiptReadingResponse
+func (c *ClientWithResponses) GetReceiptReadingWithResponse(ctx context.Context, poId string, fileId string, reqEditors ...RequestEditorFn) (*GetReceiptReadingResponse, error) {
+	rsp, err := c.GetReceiptReading(ctx, poId, fileId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReceiptReadingResponse(rsp)
+}
+
+// StartReceiptReadingWithBodyWithResponse request with arbitrary body returning *StartReceiptReadingResponse
+func (c *ClientWithResponses) StartReceiptReadingWithBodyWithResponse(ctx context.Context, poId string, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartReceiptReadingResponse, error) {
+	rsp, err := c.StartReceiptReadingWithBody(ctx, poId, fileId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartReceiptReadingResponse(rsp)
+}
+
+func (c *ClientWithResponses) StartReceiptReadingWithResponse(ctx context.Context, poId string, fileId string, body StartReceiptReadingJSONRequestBody, reqEditors ...RequestEditorFn) (*StartReceiptReadingResponse, error) {
+	rsp, err := c.StartReceiptReading(ctx, poId, fileId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartReceiptReadingResponse(rsp)
 }
 
 // GetReceiptAcceptanceRecordWithResponse request returning *GetReceiptAcceptanceRecordResponse
@@ -51977,6 +52972,39 @@ func ParseRecheckContractInvoiceResponse(rsp *http.Response) (*RecheckContractIn
 	return response, nil
 }
 
+// ParseGetContractRenewalBriefResponse parses an HTTP response from a GetContractRenewalBriefWithResponse call
+func ParseGetContractRenewalBriefResponse(rsp *http.Response) (*GetContractRenewalBriefResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractRenewalBriefResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RenewalBrief
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRereadContractClausesResponse parses an HTTP response from a RereadContractClausesWithResponse call
 func ParseRereadContractClausesResponse(rsp *http.Response) (*RereadContractClausesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -53747,6 +54775,98 @@ func ParseGetInvoiceBankAccountResponse(rsp *http.Response) (*GetInvoiceBankAcco
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest GetInvoiceBankAccountResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInvoiceClaimResponse parses an HTTP response from a GetInvoiceClaimWithResponse call
+func ParseGetInvoiceClaimResponse(rsp *http.Response) (*GetInvoiceClaimResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInvoiceClaimResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetInvoiceClaimResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDiscardInvoiceClaimDraftResponse parses an HTTP response from a DiscardInvoiceClaimDraftWithResponse call
+func ParseDiscardInvoiceClaimDraftResponse(rsp *http.Response) (*DiscardInvoiceClaimDraftResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DiscardInvoiceClaimDraftResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSaveInvoiceClaimDraftResponse parses an HTTP response from a SaveInvoiceClaimDraftWithResponse call
+func ParseSaveInvoiceClaimDraftResponse(rsp *http.Response) (*SaveInvoiceClaimDraftResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SaveInvoiceClaimDraftResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SaveInvoiceClaimDraftResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -55706,6 +56826,72 @@ func ParseRequestReceiptUploadResponse(rsp *http.Response) (*RequestReceiptUploa
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest RequestReceiptUploadResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReceiptReadingResponse parses an HTTP response from a GetReceiptReadingWithResponse call
+func ParseGetReceiptReadingResponse(rsp *http.Response) (*GetReceiptReadingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReceiptReadingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceiptReadingView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartReceiptReadingResponse parses an HTTP response from a StartReceiptReadingWithResponse call
+func ParseStartReceiptReadingResponse(rsp *http.Response) (*StartReceiptReadingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartReceiptReadingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ReceiptReadingView
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

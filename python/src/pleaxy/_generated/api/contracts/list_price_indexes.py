@@ -47,7 +47,8 @@ def sync_detailed(
     client: Union[AuthenticatedClient, Client],
 ) -> Response[ListPriceIndexesResult]:
     """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly
-    values entered, oldest first
+    values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest
+    first
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -71,7 +72,8 @@ def sync(
     client: Union[AuthenticatedClient, Client],
 ) -> Optional[ListPriceIndexesResult]:
     """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly
-    values entered, oldest first
+    values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest
+    first
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -91,7 +93,8 @@ async def asyncio_detailed(
     client: Union[AuthenticatedClient, Client],
 ) -> Response[ListPriceIndexesResult]:
     """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly
-    values entered, oldest first
+    values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest
+    first
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,7 +116,8 @@ async def asyncio(
     client: Union[AuthenticatedClient, Client],
 ) -> Optional[ListPriceIndexesResult]:
     """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly
-    values entered, oldest first
+    values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest
+    first
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

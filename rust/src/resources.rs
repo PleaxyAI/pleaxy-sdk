@@ -1032,6 +1032,16 @@ impl<'a> Contracts<'a> {
         crate::apis::contracts_api::get_contract_activity(&self.0.config, contract_id).await
     }
 
+    pub async fn get_contract_renewal_brief(
+        &self,
+        contract_id: &str,
+    ) -> Result<
+        crate::models::RenewalBrief,
+        crate::apis::Error<crate::apis::contracts_api::GetContractRenewalBriefError>,
+    > {
+        crate::apis::contracts_api::get_contract_renewal_brief(&self.0.config, contract_id).await
+    }
+
     pub async fn get_contract_settings(
         &self,
     ) -> Result<
@@ -1392,6 +1402,22 @@ impl<'a> CreditRequests<'a> {
             .await
     }
 
+    pub async fn discard_invoice_claim_draft(
+        &self,
+        invoice_id: &str,
+        buyer: Option<&str>,
+    ) -> Result<
+        (),
+        crate::apis::Error<crate::apis::credit_requests_api::DiscardInvoiceClaimDraftError>,
+    > {
+        crate::apis::credit_requests_api::discard_invoice_claim_draft(
+            &self.0.config,
+            invoice_id,
+            buyer,
+        )
+        .await
+    }
+
     pub async fn get_credit_request(
         &self,
         credit_request_id: &str,
@@ -1401,6 +1427,17 @@ impl<'a> CreditRequests<'a> {
     > {
         crate::apis::credit_requests_api::get_credit_request(&self.0.config, credit_request_id)
             .await
+    }
+
+    pub async fn get_invoice_claim(
+        &self,
+        invoice_id: &str,
+        buyer: Option<&str>,
+    ) -> Result<
+        std::collections::HashMap<String, serde_json::Value>,
+        crate::apis::Error<crate::apis::credit_requests_api::GetInvoiceClaimError>,
+    > {
+        crate::apis::credit_requests_api::get_invoice_claim(&self.0.config, invoice_id, buyer).await
     }
 
     pub async fn keep_credit_request_findings(
@@ -1485,6 +1522,24 @@ impl<'a> CreditRequests<'a> {
     > {
         crate::apis::credit_requests_api::reopen_credit_request(&self.0.config, credit_request_id)
             .await
+    }
+
+    pub async fn save_invoice_claim_draft(
+        &self,
+        invoice_id: &str,
+        answer_claim_input: crate::models::AnswerClaimInput,
+        buyer: Option<&str>,
+    ) -> Result<
+        crate::models::SaveInvoiceClaimDraftResult,
+        crate::apis::Error<crate::apis::credit_requests_api::SaveInvoiceClaimDraftError>,
+    > {
+        crate::apis::credit_requests_api::save_invoice_claim_draft(
+            &self.0.config,
+            invoice_id,
+            answer_claim_input,
+            buyer,
+        )
+        .await
     }
 
     pub async fn send_credit_request(
@@ -2930,6 +2985,17 @@ impl<'a> Receipts<'a> {
             .await
     }
 
+    pub async fn get_receipt_reading(
+        &self,
+        po_id: &str,
+        file_id: &str,
+    ) -> Result<
+        crate::models::ReceiptReadingView,
+        crate::apis::Error<crate::apis::receipts_api::GetReceiptReadingError>,
+    > {
+        crate::apis::receipts_api::get_receipt_reading(&self.0.config, po_id, file_id).await
+    }
+
     pub async fn list_receipts(
         &self,
         po_id: &str,
@@ -2991,6 +3057,24 @@ impl<'a> Receipts<'a> {
             po_id,
             receipt_id,
             reverse_receipt_input,
+        )
+        .await
+    }
+
+    pub async fn start_receipt_reading(
+        &self,
+        po_id: &str,
+        file_id: &str,
+        start_receipt_reading_input: crate::models::StartReceiptReadingInput,
+    ) -> Result<
+        crate::models::ReceiptReadingView,
+        crate::apis::Error<crate::apis::receipts_api::StartReceiptReadingError>,
+    > {
+        crate::apis::receipts_api::start_receipt_reading(
+            &self.0.config,
+            po_id,
+            file_id,
+            start_receipt_reading_input,
         )
         .await
     }

@@ -23,12 +23,14 @@ import ai.pleaxy.model.CreateReceiptResult;
 import java.io.File;
 import ai.pleaxy.model.GetReceiptAttachmentResult;
 import ai.pleaxy.model.ListReceiptsItem;
+import ai.pleaxy.model.ReceiptReadingView;
 import ai.pleaxy.model.RecordReceiptReturnResult;
 import ai.pleaxy.model.RequestReceiptUploadInput;
 import ai.pleaxy.model.RequestReceiptUploadResult;
 import ai.pleaxy.model.ReturnReceiptInput;
 import ai.pleaxy.model.ReverseReceiptInput;
 import ai.pleaxy.model.ReverseReceiptResult;
+import ai.pleaxy.model.StartReceiptReadingInput;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -380,6 +382,86 @@ public class ReceiptsApi {
     } else {
       localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
     }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * [Buyer] A delivery note&#39;s reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.
+   * 
+   * @param poId  (required)
+   * @param fileId  (required)
+   * @return ReceiptReadingView
+   * @throws ApiException if fails to make API call
+   */
+  public ReceiptReadingView getReceiptReading(String poId, String fileId) throws ApiException {
+    ApiResponse<ReceiptReadingView> localVarResponse = getReceiptReadingWithHttpInfo(poId, fileId);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * [Buyer] A delivery note&#39;s reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check.
+   * 
+   * @param poId  (required)
+   * @param fileId  (required)
+   * @return ApiResponse&lt;ReceiptReadingView&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ReceiptReadingView> getReceiptReadingWithHttpInfo(String poId, String fileId) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getReceiptReadingRequestBuilder(poId, fileId);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getReceiptReading", localVarResponse);
+        }
+        return new ApiResponse<ReceiptReadingView>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<ReceiptReadingView>() {}) // closes the InputStream
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getReceiptReadingRequestBuilder(String poId, String fileId) throws ApiException {
+    // verify the required parameter 'poId' is set
+    if (poId == null) {
+      throw new ApiException(400, "Missing the required parameter 'poId' when calling getReceiptReading");
+    }
+    // verify the required parameter 'fileId' is set
+    if (fileId == null) {
+      throw new ApiException(400, "Missing the required parameter 'fileId' when calling getReceiptReading");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/purchase-orders/{poId}/receipts/uploads/{fileId}/reading"
+        .replace("{poId}", ApiClient.urlEncode(poId.toString()))
+        .replace("{fileId}", ApiClient.urlEncode(fileId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
     localVarRequestBuilder.header("Accept", "application/json");
 
@@ -756,6 +838,98 @@ public class ReceiptsApi {
 
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(reverseReceiptInput);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order&#39;s lines. Poll GetReceiptReading until it is &#x60;ready&#x60; or &#x60;failed&#x60;. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.
+   * 
+   * @param poId  (required)
+   * @param fileId  (required)
+   * @param startReceiptReadingInput  (required)
+   * @return ReceiptReadingView
+   * @throws ApiException if fails to make API call
+   */
+  public ReceiptReadingView startReceiptReading(String poId, String fileId, StartReceiptReadingInput startReceiptReadingInput) throws ApiException {
+    ApiResponse<ReceiptReadingView> localVarResponse = startReceiptReadingWithHttpInfo(poId, fileId, startReceiptReadingInput);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * [Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order&#39;s lines. Poll GetReceiptReading until it is &#x60;ready&#x60; or &#x60;failed&#x60;. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt.
+   * 
+   * @param poId  (required)
+   * @param fileId  (required)
+   * @param startReceiptReadingInput  (required)
+   * @return ApiResponse&lt;ReceiptReadingView&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ReceiptReadingView> startReceiptReadingWithHttpInfo(String poId, String fileId, StartReceiptReadingInput startReceiptReadingInput) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = startReceiptReadingRequestBuilder(poId, fileId, startReceiptReadingInput);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("startReceiptReading", localVarResponse);
+        }
+        return new ApiResponse<ReceiptReadingView>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<ReceiptReadingView>() {}) // closes the InputStream
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder startReceiptReadingRequestBuilder(String poId, String fileId, StartReceiptReadingInput startReceiptReadingInput) throws ApiException {
+    // verify the required parameter 'poId' is set
+    if (poId == null) {
+      throw new ApiException(400, "Missing the required parameter 'poId' when calling startReceiptReading");
+    }
+    // verify the required parameter 'fileId' is set
+    if (fileId == null) {
+      throw new ApiException(400, "Missing the required parameter 'fileId' when calling startReceiptReading");
+    }
+    // verify the required parameter 'startReceiptReadingInput' is set
+    if (startReceiptReadingInput == null) {
+      throw new ApiException(400, "Missing the required parameter 'startReceiptReadingInput' when calling startReceiptReading");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/purchase-orders/{poId}/receipts/uploads/{fileId}/reading"
+        .replace("{poId}", ApiClient.urlEncode(poId.toString()))
+        .replace("{fileId}", ApiClient.urlEncode(fileId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(startReceiptReadingInput);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
