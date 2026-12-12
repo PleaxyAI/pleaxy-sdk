@@ -23,6 +23,8 @@ module Pleaxy
 
     attr_accessor :blocked_by
 
+    attr_accessor :sendable
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -51,7 +53,8 @@ module Pleaxy
         :'on_pleaxy' => :'onPleaxy',
         :'email' => :'email',
         :'can_send' => :'canSend',
-        :'blocked_by' => :'blockedBy'
+        :'blocked_by' => :'blockedBy',
+        :'sendable' => :'sendable'
       }
     end
 
@@ -66,7 +69,8 @@ module Pleaxy
         :'on_pleaxy' => :'Boolean',
         :'email' => :'String',
         :'can_send' => :'Boolean',
-        :'blocked_by' => :'String'
+        :'blocked_by' => :'String',
+        :'sendable' => :'StatementReachSendable'
       }
     end
 
@@ -106,6 +110,10 @@ module Pleaxy
       if attributes.key?(:'blocked_by')
         self.blocked_by = attributes[:'blocked_by']
       end
+
+      if attributes.key?(:'sendable')
+        self.sendable = attributes[:'sendable']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -143,7 +151,8 @@ module Pleaxy
           on_pleaxy == o.on_pleaxy &&
           email == o.email &&
           can_send == o.can_send &&
-          blocked_by == o.blocked_by
+          blocked_by == o.blocked_by &&
+          sendable == o.sendable
     end
 
     # @see the `==` method
@@ -155,7 +164,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [on_pleaxy, email, can_send, blocked_by].hash
+      [on_pleaxy, email, can_send, blocked_by, sendable].hash
     end
 
     # Builds the object from hash

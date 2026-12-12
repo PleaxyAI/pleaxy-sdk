@@ -20461,6 +20461,10 @@ type StatementReach struct {
 	CanSend   *bool                    `json:"canSend,omitempty"`
 	Email     *string                  `json:"email,omitempty"`
 	OnPleaxy  *bool                    `json:"onPleaxy,omitempty"`
+	Sendable  *struct {
+		DocumentsRequested *float64 `json:"documents_requested,omitempty"`
+		PaymentDetailsSent *float64 `json:"payment_details_sent,omitempty"`
+	} `json:"sendable,omitempty"`
 }
 
 // StatementReachBlockedBy defines model for StatementReach.BlockedBy.

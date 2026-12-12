@@ -19,6 +19,7 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.pleaxy.model.StatementReachSendable;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -36,7 +37,8 @@ import ai.pleaxy.client.ApiClient;
   StatementReach.JSON_PROPERTY_ON_PLEAXY,
   StatementReach.JSON_PROPERTY_EMAIL,
   StatementReach.JSON_PROPERTY_CAN_SEND,
-  StatementReach.JSON_PROPERTY_BLOCKED_BY
+  StatementReach.JSON_PROPERTY_BLOCKED_BY,
+  StatementReach.JSON_PROPERTY_SENDABLE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class StatementReach {
@@ -90,6 +92,10 @@ public class StatementReach {
   public static final String JSON_PROPERTY_BLOCKED_BY = "blockedBy";
   @javax.annotation.Nullable
   private BlockedByEnum blockedBy;
+
+  public static final String JSON_PROPERTY_SENDABLE = "sendable";
+  @javax.annotation.Nullable
+  private StatementReachSendable sendable;
 
   public StatementReach() { 
   }
@@ -190,6 +196,30 @@ public class StatementReach {
   }
 
 
+  public StatementReach sendable(@javax.annotation.Nullable StatementReachSendable sendable) {
+    this.sendable = sendable;
+    return this;
+  }
+
+  /**
+   * Get sendable
+   * @return sendable
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SENDABLE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public StatementReachSendable getSendable() {
+    return sendable;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SENDABLE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSendable(@javax.annotation.Nullable StatementReachSendable sendable) {
+    this.sendable = sendable;
+  }
+
+
   /**
    * Return true if this StatementReach object is equal to o.
    */
@@ -205,12 +235,13 @@ public class StatementReach {
     return Objects.equals(this.onPleaxy, statementReach.onPleaxy) &&
         Objects.equals(this.email, statementReach.email) &&
         Objects.equals(this.canSend, statementReach.canSend) &&
-        Objects.equals(this.blockedBy, statementReach.blockedBy);
+        Objects.equals(this.blockedBy, statementReach.blockedBy) &&
+        Objects.equals(this.sendable, statementReach.sendable);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(onPleaxy, email, canSend, blockedBy);
+    return Objects.hash(onPleaxy, email, canSend, blockedBy, sendable);
   }
 
   @Override
@@ -221,6 +252,7 @@ public class StatementReach {
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    canSend: ").append(toIndentedString(canSend)).append("\n");
     sb.append("    blockedBy: ").append(toIndentedString(blockedBy)).append("\n");
+    sb.append("    sendable: ").append(toIndentedString(sendable)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -286,6 +318,11 @@ public class StatementReach {
     // add `blockedBy` to the URL query string
     if (getBlockedBy() != null) {
       joiner.add(String.format("%sblockedBy%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getBlockedBy()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `sendable` to the URL query string
+    if (getSendable() != null) {
+      joiner.add(getSendable().toUrlQueryString(prefix + "sendable" + suffix));
     }
 
     return joiner.toString();

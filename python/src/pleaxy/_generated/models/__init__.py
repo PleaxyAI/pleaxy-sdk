@@ -2648,6 +2648,7 @@ from .statement_message_item_kind import StatementMessageItemKind
 from .statement_message_kind import StatementMessageKind
 from .statement_reach import StatementReach
 from .statement_reach_blocked_by import StatementReachBlockedBy
+from .statement_reach_sendable import StatementReachSendable
 from .statement_result_row import StatementResultRow
 from .statement_result_row_finding import StatementResultRowFinding
 from .statement_result_row_matched_by import StatementResultRowMatchedBy
@@ -4701,6 +4702,7 @@ __all__ = (
     "StatementMessageKind",
     "StatementReach",
     "StatementReachBlockedBy",
+    "StatementReachSendable",
     "StatementResultRow",
     "StatementResultRowFinding",
     "StatementResultRowMatchedBy",

@@ -21,6 +21,8 @@ pub struct StatementReach {
     pub can_send: Option<bool>,
     #[serde(rename = "blockedBy", skip_serializing_if = "Option::is_none")]
     pub blocked_by: Option<BlockedBy>,
+    #[serde(rename = "sendable", skip_serializing_if = "Option::is_none")]
+    pub sendable: Option<models::StatementReachSendable>,
 }
 
 impl StatementReach {
@@ -30,6 +32,7 @@ impl StatementReach {
             email: None,
             can_send: None,
             blocked_by: None,
+            sendable: None,
         }
     }
 }

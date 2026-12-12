@@ -35495,6 +35495,19 @@
               "no_channel",
               "email_off"
             ]
+          },
+          "sendable": {
+            "type": "object",
+            "properties": {
+              "documents_requested": {
+                "type": "number",
+                "format": "double"
+              },
+              "payment_details_sent": {
+                "type": "number",
+                "format": "double"
+              }
+            }
           }
         }
       },

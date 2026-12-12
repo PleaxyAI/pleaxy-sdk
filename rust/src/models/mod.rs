@@ -1396,6 +1396,8 @@ pub mod statement_message_item;
 pub use self::statement_message_item::StatementMessageItem;
 pub mod statement_reach;
 pub use self::statement_reach::StatementReach;
+pub mod statement_reach_sendable;
+pub use self::statement_reach_sendable::StatementReachSendable;
 pub mod statement_result_row;
 pub use self::statement_result_row::StatementResultRow;
 pub mod store_order;

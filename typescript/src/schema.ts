@@ -11178,6 +11178,12 @@ export interface components {
             canSend?: boolean;
             /** @enum {string} */
             blockedBy?: "no_channel" | "email_off";
+            sendable?: {
+                /** Format: double */
+                documents_requested?: number;
+                /** Format: double */
+                payment_details_sent?: number;
+            };
         };
         UsageAlertsResponse: {
             period?: string;

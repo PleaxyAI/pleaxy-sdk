@@ -51101,11 +51101,27 @@
               "no_channel",
               "email_off"
             ]
+          },
+          "sendable": {
+            "type": "object",
+            "properties": {
+              "documents_requested": {
+                "type": "number"
+              },
+              "payment_details_sent": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "documents_requested",
+              "payment_details_sent"
+            ]
           }
         },
         "required": [
           "onPleaxy",
-          "canSend"
+          "canSend",
+          "sendable"
         ]
       },
       "UsageAlertsResponse": {
