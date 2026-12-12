@@ -2844,6 +2844,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sourcing-events/{rfqId}/auction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read */
+        get: operations["GetSourcingAuction"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/supplier-risk": {
         parameters: {
             query?: never;
@@ -3270,6 +3287,42 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/supplier-statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it states, Pleaxy's balance, and how many lines differed when it was last read. */
+        get: operations["ListSupplierStatements"];
+        put?: never;
+        /** [Buyer] Upload a supplier's statement of account as CSV and hold it against Pleaxy's invoices, credit notes and payments from that supplier. Returns the statement with a finding per line (matched, paid here, amount differs, not in Pleaxy, …) and per open document the statement leaves out. Changes no invoice. */
+        post: operations["CreateSupplierStatement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/supplier-statements/{statementId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** [Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line and per open document it leaves out, the two balances and how much of their difference the findings explain. One uploaded as a document says where its reading stands (`status`), with no lines until it is `ready`. */
+        get: operations["GetSupplierStatement"];
+        put?: never;
+        post?: never;
+        /** [Buyer] Delete an uploaded supplier statement, with its document. Invoices are untouched. */
+        delete: operations["DeleteSupplierStatement"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5176,6 +5229,28 @@ export interface components {
             /** @description contested: why, in the supplier's own words. Required then; ignored for accepted. */
             reason?: string;
         };
+        CreateSupplierStatementInput: {
+            /** @description The supplier the statement is from: one of the workspace's supplier connections. */
+            supplierConnectionId: string;
+            /** @description The file's name, as the person chose it. */
+            fileName: string;
+            /** @description The statement as CSV text (comma, semicolon or tab separated), a header row first: a document number and an amount per row, and where the file has them a date, a due date, a type, an open amount, a currency and a description. At most 1,000 rows. */
+            csv: string;
+            /** @description YYYY-MM-DD the statement is as of. Default: the latest date on its lines, else today. */
+            statementDate?: string;
+            /**
+             * Format: double
+             * @description The balance the statement says is owed, when it states one. Default: the balance the file ends on, else the sum of its lines.
+             */
+            closingBalance?: number;
+            /** @description ISO 4217. Default: the currency the file names, else the supplier's billing currency, else the currency of its invoices here. */
+            currency?: string;
+            /**
+             * @description Which way round the file writes dates with slashes, when its own dates don't tell (03/04).
+             * @enum {string}
+             */
+            dateOrder?: "mdy" | "dmy";
+        };
         UpdateUsageAlertSettingsInput: {
             /** @description Whether usage anomaly alerts are sent. Off: nothing is sent; the spend page still shows what the rules find. */
             enabled?: boolean;
@@ -5577,7 +5652,7 @@ export interface components {
             audience?: "buyer" | "supplier";
             recipientEmployeeKey?: string;
             /** @enum {string} */
-            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
+            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "statement_documents_requested" | "statement_payments_sent" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
             title?: string;
             body?: string;
             titleMessageId?: string;
@@ -9742,6 +9817,22 @@ export interface components {
             openedAt?: string;
             openedBy?: string;
             closedAt?: string;
+            auction?: components["schemas"]["SourcingAuction"];
+        };
+        SourcingAuction: {
+            startsAt?: string;
+            /** Format: double */
+            minDecrementPct?: number;
+            /** Format: double */
+            extendMinutes?: number;
+            /** @enum {string} */
+            show?: "rank" | "lead";
+            scheduledEndAt?: string;
+            /** Format: double */
+            extensions?: number;
+            openingTotals?: {
+                [key: string]: number;
+            };
         };
         SourcingCriterion: {
             id: string;
@@ -9820,7 +9911,7 @@ export interface components {
             actor?: "buyer" | "supplier" | "system";
             actorName?: string;
             /** @enum {string} */
-            action?: "invited" | "canceled" | "closed" | "withdrawn" | "reopened" | "declined" | "awarded" | "viewed" | "created" | "edited" | "published" | "deadline_moved" | "answer_saved" | "answer_submitted" | "question_asked" | "question_answered" | "scored" | "round_opened" | "scorecard_submitted";
+            action?: "invited" | "canceled" | "closed" | "withdrawn" | "reopened" | "declined" | "awarded" | "viewed" | "created" | "edited" | "published" | "deadline_moved" | "answer_saved" | "answer_submitted" | "question_asked" | "question_answered" | "scored" | "round_opened" | "auction_extended" | "scorecard_submitted";
             supplierKey?: string;
             supplierName?: string;
             detail?: {
@@ -9982,6 +10073,59 @@ export interface components {
             id: string;
             name?: string;
             builtIn?: boolean;
+        };
+        SourcingAuctionBoard: {
+            rfqId?: string;
+            title?: string;
+            /** @enum {string} */
+            status?: "draft" | "canceled" | "closed" | "open" | "awarded";
+            currency?: string;
+            /** Format: double */
+            round?: number;
+            /** @enum {string} */
+            state?: "live" | "scheduled" | "ended";
+            startsAt?: string;
+            endsAt?: string;
+            scheduledEndAt?: string;
+            /** Format: double */
+            extensions?: number;
+            /** Format: double */
+            minDecrementPct?: number;
+            /** Format: double */
+            extendMinutes?: number;
+            /** @enum {string} */
+            show?: "rank" | "lead";
+            bidders?: components["schemas"]["SourcingAuctionBidder"][];
+            /** Format: double */
+            openingLowest?: number | null;
+            /** Format: double */
+            lowest?: number | null;
+            /** Format: double */
+            savings?: number | null;
+            /** Format: double */
+            savingsPct?: number | null;
+            bids?: {
+                at?: string;
+                supplierKey?: string;
+                supplierName?: string;
+                /** Format: double */
+                total?: number;
+            }[];
+        };
+        SourcingAuctionBidder: {
+            supplierKey?: string;
+            supplierName?: string;
+            /** Format: double */
+            rank?: number;
+            /** Format: double */
+            openingTotal?: number | null;
+            /** Format: double */
+            total?: number;
+            /** Format: double */
+            reductionPct?: number | null;
+            /** Format: double */
+            bids?: number;
+            lastBidAt?: string;
         };
         SupplierRisk: {
             connectionId?: string;
@@ -10612,6 +10756,428 @@ export interface components {
             /** Format: double */
             windowDays?: number;
             readAt?: string;
+        };
+        SupplierStatementSummary: {
+            error?: string;
+            id: string;
+            supplierOrgId?: string;
+            supplierName?: string;
+            /** @enum {string} */
+            status?: "failed" | "reading" | "ready" | "awaiting_upload";
+            createdAt?: string;
+            supplierConnectionId?: string;
+            currency?: string;
+            fileName?: string;
+            stated?: {
+                supplierName?: string;
+                customerName?: string;
+            };
+            createdBy?: string;
+            createdByName?: string;
+            statementDate?: string;
+            /** Format: double */
+            closingBalance?: number;
+            /** @enum {string} */
+            closingBalanceSource?: "file" | "entered";
+            runningBalance?: boolean;
+            summary?: {
+                /** Format: double */
+                lines?: number;
+                /** Format: double */
+                agreeing?: number;
+                /** Format: double */
+                differences?: number;
+                byFinding?: {
+                    missing?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    matched?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    amount_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    paid_since?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    paid_here?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    number_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    not_payable?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    currency_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    duplicate_line?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_matched?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_amount_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_missing?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    payment_matched?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    payment_unknown?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    not_on_statement?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_not_on_statement?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    payment_not_on_statement?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                };
+                /** Format: double */
+                statementBalance?: number;
+                /** Format: double */
+                ledgerBalance?: number;
+                /** Format: double */
+                difference?: number;
+                /** Format: double */
+                explained?: number;
+                /** Format: double */
+                unexplained?: number;
+            };
+            checkedAt?: string;
+            document?: {
+                /** @enum {string} */
+                contentType?: "application/pdf" | "image/png" | "image/jpeg";
+                /** Format: double */
+                sizeBytes?: number;
+            };
+            startedAt?: string;
+            finishedAt?: string;
+            errorMessageId?: string;
+            errorParams?: {
+                [key: string]: unknown;
+            };
+            messages?: components["schemas"]["StatementMessage"][];
+            documentsRequestedAt?: string;
+            paymentDetailsSentAt?: string;
+        };
+        StatementMessage: {
+            id: string;
+            /** @enum {string} */
+            kind?: "documents_requested" | "payment_details_sent";
+            at?: string;
+            by?: string;
+            byName?: string;
+            /** Format: double */
+            count?: number;
+            items?: components["schemas"]["StatementMessageItem"][];
+            notified?: boolean;
+            email?: string;
+            /** @enum {string} */
+            emailStatus?: "failed" | "sent" | "later";
+        };
+        StatementMessageItem: {
+            number?: string;
+            /** @enum {string} */
+            kind?: "invoice" | "credit";
+            date?: string;
+            /** Format: double */
+            amount?: number;
+            reference?: string;
+        };
+        SupplierStatementView: {
+            id: string;
+            supplierConnectionId?: string;
+            supplierName?: string;
+            supplierOrgId?: string;
+            fileName?: string;
+            statementDate?: string;
+            currency?: string;
+            /** Format: double */
+            closingBalance?: number;
+            /** @enum {string} */
+            closingBalanceSource?: "file" | "entered";
+            runningBalance?: boolean;
+            columns?: {
+                number?: string;
+                date?: string;
+                amount?: string;
+                currency?: string;
+                dueDate?: string;
+                credit?: string;
+                open?: string;
+                kind?: string;
+                debit?: string;
+                description?: string;
+                poNumber?: string;
+            };
+            skipped?: {
+                /** Format: double */
+                row?: number;
+                /** @enum {string} */
+                reason?: "summary" | "noAmount" | "noNumber" | "badDate";
+            }[];
+            lines?: components["schemas"]["StatementLine"][];
+            summary?: {
+                /** Format: double */
+                lines?: number;
+                /** Format: double */
+                agreeing?: number;
+                /** Format: double */
+                differences?: number;
+                byFinding?: {
+                    missing?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    matched?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    amount_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    paid_since?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    paid_here?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    number_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    not_payable?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    currency_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    duplicate_line?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_matched?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_amount_differs?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_missing?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    payment_matched?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    payment_unknown?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    not_on_statement?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    credit_not_on_statement?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                    payment_not_on_statement?: {
+                        /** Format: double */
+                        count?: number;
+                        /** Format: double */
+                        impact?: number;
+                    };
+                };
+                /** Format: double */
+                statementBalance?: number;
+                /** Format: double */
+                ledgerBalance?: number;
+                /** Format: double */
+                difference?: number;
+                /** Format: double */
+                explained?: number;
+                /** Format: double */
+                unexplained?: number;
+            };
+            checkedAt?: string;
+            createdAt?: string;
+            createdBy?: string;
+            createdByName?: string;
+            /** @enum {string} */
+            status?: "failed" | "reading" | "ready" | "awaiting_upload";
+            document?: {
+                /** @enum {string} */
+                contentType?: "application/pdf" | "image/png" | "image/jpeg";
+                /** Format: double */
+                sizeBytes?: number;
+            };
+            stated?: {
+                supplierName?: string;
+                customerName?: string;
+            };
+            startedAt?: string;
+            finishedAt?: string;
+            error?: string;
+            errorMessageId?: string;
+            errorParams?: {
+                [key: string]: unknown;
+            };
+            messages?: components["schemas"]["StatementMessage"][];
+            documentsRequestedAt?: string;
+            paymentDetailsSentAt?: string;
+            rows?: components["schemas"]["StatementResultRow"][];
+            reach?: components["schemas"]["StatementReach"];
+        };
+        StatementLine: {
+            /** Format: double */
+            row?: number;
+            /** @enum {string} */
+            kind?: "invoice" | "payment" | "credit";
+            number?: string;
+            date?: string;
+            dueDate?: string;
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            open?: number;
+            currency?: string;
+            description?: string;
+            poNumber?: string;
+            /** Format: double */
+            page?: number;
+            unsure?: boolean;
+        };
+        StatementResultRow: {
+            /** @enum {string} */
+            finding?: "missing" | "matched" | "amount_differs" | "paid_since" | "paid_here" | "number_differs" | "not_payable" | "currency_differs" | "duplicate_line" | "credit_matched" | "credit_amount_differs" | "credit_missing" | "payment_matched" | "payment_unknown" | "not_on_statement" | "credit_not_on_statement" | "payment_not_on_statement";
+            line?: components["schemas"]["StatementLine"];
+            document?: components["schemas"]["StatementDocumentRef"];
+            /** @enum {string} */
+            matchedBy?: "number" | "reference" | "digits" | "amount_date";
+            /** Format: double */
+            impact?: number;
+        };
+        StatementDocumentRef: {
+            /** @enum {string} */
+            type?: "invoice" | "payment" | "credit_note";
+            id: string;
+            number?: string;
+            date?: string;
+            /** Format: double */
+            amount?: number;
+            /** Format: double */
+            open?: number;
+            currency?: string;
+            status?: string;
+            paymentDate?: string;
+            paymentReference?: string;
+            invoiceIds?: string[];
+        };
+        StatementReach: {
+            onPleaxy?: boolean;
+            email?: string;
+            canSend?: boolean;
+            /** @enum {string} */
+            blockedBy?: "no_channel" | "email_off";
         };
         UsageAlertsResponse: {
             period?: string;
@@ -14082,6 +14648,9 @@ export interface components {
             url?: string;
             /** @enum {string} */
             state?: "checkout_open" | "processing" | "succeeded";
+        };
+        ListSupplierStatementsResult: {
+            statements?: components["schemas"]["SupplierStatementSummary"][];
         };
     };
     responses: never;
@@ -20403,6 +20972,39 @@ export interface operations {
             };
         };
     };
+    GetSourcingAuction: {
+        parameters: {
+            query?: {
+                /** @description Phase 4 §1: the round to show, from 1. Default: the latest. */
+                round?: number;
+            };
+            header?: never;
+            path: {
+                rfqId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourcingAuctionBoard"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     ListSupplierRisk: {
         parameters: {
             query?: never;
@@ -21388,6 +21990,124 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RenewalBrief"];
                 };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ListSupplierStatements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListSupplierStatementsResult"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    CreateSupplierStatement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSupplierStatementInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierStatementView"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    GetSupplierStatement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                statementId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierStatementView"];
+                };
+            };
+            /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    DeleteSupplierStatement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                statementId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description An error: 4xx for the caller to fix, 5xx otherwise. */
             default: {

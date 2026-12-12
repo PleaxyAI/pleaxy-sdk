@@ -1,0 +1,78 @@
+from typing import Any, Dict, List, Type, TypeVar, Union
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..models.supplier_statement_view_skipped_item_reason import (
+    SupplierStatementViewSkippedItemReason,
+    check_supplier_statement_view_skipped_item_reason,
+)
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="SupplierStatementViewSkippedItem")
+
+
+@_attrs_define
+class SupplierStatementViewSkippedItem:
+    """
+    Attributes:
+        row (Union[Unset, float]):
+        reason (Union[Unset, SupplierStatementViewSkippedItemReason]):
+    """
+
+    row: Union[Unset, float] = UNSET
+    reason: Union[Unset, SupplierStatementViewSkippedItemReason] = UNSET
+    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        row = self.row
+
+        reason: Union[Unset, str] = UNSET
+        if not isinstance(self.reason, Unset):
+            reason = self.reason
+
+        field_dict: Dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({})
+        if row is not UNSET:
+            field_dict["row"] = row
+        if reason is not UNSET:
+            field_dict["reason"] = reason
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+        d = src_dict.copy()
+        row = d.pop("row", UNSET)
+
+        _reason = d.pop("reason", UNSET)
+        reason: Union[Unset, SupplierStatementViewSkippedItemReason]
+        if isinstance(_reason, Unset):
+            reason = UNSET
+        else:
+            reason = check_supplier_statement_view_skipped_item_reason(_reason)
+
+        supplier_statement_view_skipped_item = cls(
+            row=row,
+            reason=reason,
+        )
+
+        supplier_statement_view_skipped_item.additional_properties = d
+        return supplier_statement_view_skipped_item
+
+    @property
+    def additional_keys(self) -> List[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

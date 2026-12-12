@@ -217,6 +217,10 @@ public class Notification {
     
     CREDIT_REQUEST_RECEIVED(String.valueOf("credit_request_received")),
     
+    STATEMENT_DOCUMENTS_REQUESTED(String.valueOf("statement_documents_requested")),
+    
+    STATEMENT_PAYMENTS_SENT(String.valueOf("statement_payments_sent")),
+    
     CREDIT_REQUEST_ANSWERED(String.valueOf("credit_request_answered")),
     
     CREDIT_REQUEST_ATTENTION(String.valueOf("credit_request_attention")),

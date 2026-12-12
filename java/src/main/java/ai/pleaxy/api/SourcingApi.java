@@ -21,6 +21,7 @@ import ai.pleaxy.model.ApiError;
 import ai.pleaxy.model.BuyerSourcingEventSummary;
 import ai.pleaxy.model.BuyerSourcingEventView;
 import ai.pleaxy.model.CreateSourcingEventInput;
+import ai.pleaxy.model.SourcingAuctionBoard;
 import ai.pleaxy.model.SourcingComparison;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -159,6 +160,96 @@ public class SourcingApi {
     } catch (IOException e) {
       throw new ApiException(e);
     }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. &#x60;?round&#x3D;n&#x60; shows an earlier auction (default the latest). An auction whose end passed is closed by this read
+   * 
+   * @param rfqId  (required)
+   * @param round Phase 4 §1: the round to show, from 1. Default: the latest. (optional)
+   * @return SourcingAuctionBoard
+   * @throws ApiException if fails to make API call
+   */
+  public SourcingAuctionBoard getSourcingAuction(String rfqId, Double round) throws ApiException {
+    ApiResponse<SourcingAuctionBoard> localVarResponse = getSourcingAuctionWithHttpInfo(rfqId, round);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. &#x60;?round&#x3D;n&#x60; shows an earlier auction (default the latest). An auction whose end passed is closed by this read
+   * 
+   * @param rfqId  (required)
+   * @param round Phase 4 §1: the round to show, from 1. Default: the latest. (optional)
+   * @return ApiResponse&lt;SourcingAuctionBoard&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SourcingAuctionBoard> getSourcingAuctionWithHttpInfo(String rfqId, Double round) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getSourcingAuctionRequestBuilder(rfqId, round);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getSourcingAuction", localVarResponse);
+        }
+        return new ApiResponse<SourcingAuctionBoard>(
+          localVarResponse.statusCode(),
+          localVarResponse.headers().map(),
+          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<SourcingAuctionBoard>() {}) // closes the InputStream
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getSourcingAuctionRequestBuilder(String rfqId, Double round) throws ApiException {
+    // verify the required parameter 'rfqId' is set
+    if (rfqId == null) {
+      throw new ApiException(400, "Missing the required parameter 'rfqId' when calling getSourcingAuction");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/sourcing-events/{rfqId}/auction"
+        .replace("{rfqId}", ApiClient.urlEncode(rfqId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "round";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("round", round));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

@@ -31,6 +31,8 @@ module Pleaxy
 
     attr_accessor :closed_at
 
+    attr_accessor :auction
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -63,7 +65,8 @@ module Pleaxy
         :'feedback_by_supplier' => :'feedbackBySupplier',
         :'opened_at' => :'openedAt',
         :'opened_by' => :'openedBy',
-        :'closed_at' => :'closedAt'
+        :'closed_at' => :'closedAt',
+        :'auction' => :'auction'
       }
     end
 
@@ -82,7 +85,8 @@ module Pleaxy
         :'feedback_by_supplier' => :'Hash<String, SourcingRoundFeedbackBySupplierValue>',
         :'opened_at' => :'String',
         :'opened_by' => :'String',
-        :'closed_at' => :'String'
+        :'closed_at' => :'String',
+        :'auction' => :'SourcingAuction'
       }
     end
 
@@ -142,6 +146,10 @@ module Pleaxy
       if attributes.key?(:'closed_at')
         self.closed_at = attributes[:'closed_at']
       end
+
+      if attributes.key?(:'auction')
+        self.auction = attributes[:'auction']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -183,7 +191,8 @@ module Pleaxy
           feedback_by_supplier == o.feedback_by_supplier &&
           opened_at == o.opened_at &&
           opened_by == o.opened_by &&
-          closed_at == o.closed_at
+          closed_at == o.closed_at &&
+          auction == o.auction
     end
 
     # @see the `==` method
@@ -195,7 +204,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [round, supplier_keys, due_at, feedback, feedback_by_supplier, opened_at, opened_by, closed_at].hash
+      [round, supplier_keys, due_at, feedback, feedback_by_supplier, opened_at, opened_by, closed_at, auction].hash
     end
 
     # Builds the object from hash

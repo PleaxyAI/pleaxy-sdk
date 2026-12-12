@@ -30,6 +30,8 @@ pub struct SourcingRound {
     pub opened_by: Option<String>,
     #[serde(rename = "closedAt", skip_serializing_if = "Option::is_none")]
     pub closed_at: Option<String>,
+    #[serde(rename = "auction", skip_serializing_if = "Option::is_none")]
+    pub auction: Option<models::SourcingAuction>,
 }
 
 impl SourcingRound {
@@ -43,6 +45,7 @@ impl SourcingRound {
             opened_at: None,
             opened_by: None,
             closed_at: None,
+            auction: None,
         }
     }
 }

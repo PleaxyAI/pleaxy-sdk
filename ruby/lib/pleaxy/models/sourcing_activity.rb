@@ -148,7 +148,7 @@ module Pleaxy
       warn '[DEPRECATED] the `valid?` method is obsolete'
       actor_validator = EnumAttributeValidator.new('String', ["buyer", "supplier", "system"])
       return false unless actor_validator.valid?(@actor)
-      action_validator = EnumAttributeValidator.new('String', ["invited", "canceled", "closed", "withdrawn", "reopened", "declined", "awarded", "viewed", "created", "edited", "published", "deadline_moved", "answer_saved", "answer_submitted", "question_asked", "question_answered", "scored", "round_opened", "scorecard_submitted"])
+      action_validator = EnumAttributeValidator.new('String', ["invited", "canceled", "closed", "withdrawn", "reopened", "declined", "awarded", "viewed", "created", "edited", "published", "deadline_moved", "answer_saved", "answer_submitted", "question_asked", "question_answered", "scored", "round_opened", "auction_extended", "scorecard_submitted"])
       return false unless action_validator.valid?(@action)
       true
     end
@@ -166,7 +166,7 @@ module Pleaxy
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] action Object to be assigned
     def action=(action)
-      validator = EnumAttributeValidator.new('String', ["invited", "canceled", "closed", "withdrawn", "reopened", "declined", "awarded", "viewed", "created", "edited", "published", "deadline_moved", "answer_saved", "answer_submitted", "question_asked", "question_answered", "scored", "round_opened", "scorecard_submitted"])
+      validator = EnumAttributeValidator.new('String', ["invited", "canceled", "closed", "withdrawn", "reopened", "declined", "awarded", "viewed", "created", "edited", "published", "deadline_moved", "answer_saved", "answer_submitted", "question_asked", "question_answered", "scored", "round_opened", "auction_extended", "scorecard_submitted"])
       unless validator.valid?(action)
         fail ArgumentError, "invalid value for \"action\", must be one of #{validator.allowable_values}."
       end

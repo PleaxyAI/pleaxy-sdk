@@ -10,6 +10,7 @@ from ..models.sourcing_round_feedback import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.sourcing_auction import SourcingAuction
     from ..models.sourcing_round_feedback_by_supplier import (
         SourcingRoundFeedbackBySupplier,
     )
@@ -30,6 +31,7 @@ class SourcingRound:
         opened_at (Union[Unset, str]):
         opened_by (Union[Unset, str]):
         closed_at (Union[Unset, str]):
+        auction (Union[Unset, SourcingAuction]):
     """
 
     round_: Union[Unset, float] = UNSET
@@ -40,6 +42,7 @@ class SourcingRound:
     opened_at: Union[Unset, str] = UNSET
     opened_by: Union[Unset, str] = UNSET
     closed_at: Union[Unset, str] = UNSET
+    auction: Union[Unset, "SourcingAuction"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -65,6 +68,10 @@ class SourcingRound:
 
         closed_at = self.closed_at
 
+        auction: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.auction, Unset):
+            auction = self.auction.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -84,11 +91,14 @@ class SourcingRound:
             field_dict["openedBy"] = opened_by
         if closed_at is not UNSET:
             field_dict["closedAt"] = closed_at
+        if auction is not UNSET:
+            field_dict["auction"] = auction
 
         return field_dict
 
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+        from ..models.sourcing_auction import SourcingAuction
         from ..models.sourcing_round_feedback_by_supplier import (
             SourcingRoundFeedbackBySupplier,
         )
@@ -122,6 +132,13 @@ class SourcingRound:
 
         closed_at = d.pop("closedAt", UNSET)
 
+        _auction = d.pop("auction", UNSET)
+        auction: Union[Unset, SourcingAuction]
+        if isinstance(_auction, Unset):
+            auction = UNSET
+        else:
+            auction = SourcingAuction.from_dict(_auction)
+
         sourcing_round = cls(
             round_=round_,
             supplier_keys=supplier_keys,
@@ -131,6 +148,7 @@ class SourcingRound:
             opened_at=opened_at,
             opened_by=opened_by,
             closed_at=closed_at,
+            auction=auction,
         )
 
         sourcing_round.additional_properties = d

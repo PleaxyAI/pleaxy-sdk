@@ -157,6 +157,11 @@ impl Client {
         SupplierRisk(self)
     }
 
+    /// SupplierStatements operations.
+    pub fn supplier_statements(&self) -> SupplierStatements<'_> {
+        SupplierStatements(self)
+    }
+
     /// UsageAlerts operations.
     pub fn usage_alerts(&self) -> UsageAlerts<'_> {
         UsageAlerts(self)
@@ -3181,6 +3186,17 @@ impl<'a> Sourcing<'a> {
         .await
     }
 
+    pub async fn get_sourcing_auction(
+        &self,
+        rfq_id: &str,
+        round: Option<f64>,
+    ) -> Result<
+        crate::models::SourcingAuctionBoard,
+        crate::apis::Error<crate::apis::sourcing_api::GetSourcingAuctionError>,
+    > {
+        crate::apis::sourcing_api::get_sourcing_auction(&self.0.config, rfq_id, round).await
+    }
+
     pub async fn get_sourcing_comparison(
         &self,
         rfq_id: &str,
@@ -3313,6 +3329,60 @@ impl<'a> SupplierRisk<'a> {
         crate::apis::Error<crate::apis::supplier_risk_api::ListSupplierRiskError>,
     > {
         crate::apis::supplier_risk_api::list_supplier_risk(&self.0.config).await
+    }
+}
+
+/// SupplierStatements operations: `client.supplier_statements()`.
+#[derive(Debug, Clone, Copy)]
+pub struct SupplierStatements<'a>(&'a Client);
+
+impl<'a> SupplierStatements<'a> {
+    pub async fn create_supplier_statement(
+        &self,
+        create_supplier_statement_input: crate::models::CreateSupplierStatementInput,
+    ) -> Result<
+        crate::models::SupplierStatementView,
+        crate::apis::Error<crate::apis::supplier_statements_api::CreateSupplierStatementError>,
+    > {
+        crate::apis::supplier_statements_api::create_supplier_statement(
+            &self.0.config,
+            create_supplier_statement_input,
+        )
+        .await
+    }
+
+    pub async fn delete_supplier_statement(
+        &self,
+        statement_id: &str,
+    ) -> Result<
+        (),
+        crate::apis::Error<crate::apis::supplier_statements_api::DeleteSupplierStatementError>,
+    > {
+        crate::apis::supplier_statements_api::delete_supplier_statement(
+            &self.0.config,
+            statement_id,
+        )
+        .await
+    }
+
+    pub async fn get_supplier_statement(
+        &self,
+        statement_id: &str,
+    ) -> Result<
+        crate::models::SupplierStatementView,
+        crate::apis::Error<crate::apis::supplier_statements_api::GetSupplierStatementError>,
+    > {
+        crate::apis::supplier_statements_api::get_supplier_statement(&self.0.config, statement_id)
+            .await
+    }
+
+    pub async fn list_supplier_statements(
+        &self,
+    ) -> Result<
+        crate::models::ListSupplierStatementsResult,
+        crate::apis::Error<crate::apis::supplier_statements_api::ListSupplierStatementsError>,
+    > {
+        crate::apis::supplier_statements_api::list_supplier_statements(&self.0.config).await
     }
 }
 

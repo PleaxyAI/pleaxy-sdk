@@ -19,6 +19,7 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.pleaxy.model.SourcingAuction;
 import ai.pleaxy.model.SourcingRoundFeedbackBySupplierValue;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -45,7 +46,8 @@ import ai.pleaxy.client.ApiClient;
   SourcingRound.JSON_PROPERTY_FEEDBACK_BY_SUPPLIER,
   SourcingRound.JSON_PROPERTY_OPENED_AT,
   SourcingRound.JSON_PROPERTY_OPENED_BY,
-  SourcingRound.JSON_PROPERTY_CLOSED_AT
+  SourcingRound.JSON_PROPERTY_CLOSED_AT,
+  SourcingRound.JSON_PROPERTY_AUCTION
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class SourcingRound {
@@ -117,6 +119,10 @@ public class SourcingRound {
   public static final String JSON_PROPERTY_CLOSED_AT = "closedAt";
   @javax.annotation.Nullable
   private String closedAt;
+
+  public static final String JSON_PROPERTY_AUCTION = "auction";
+  @javax.annotation.Nullable
+  private SourcingAuction auction;
 
   public SourcingRound() { 
   }
@@ -329,6 +335,30 @@ public class SourcingRound {
   }
 
 
+  public SourcingRound auction(@javax.annotation.Nullable SourcingAuction auction) {
+    this.auction = auction;
+    return this;
+  }
+
+  /**
+   * Get auction
+   * @return auction
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AUCTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SourcingAuction getAuction() {
+    return auction;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AUCTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAuction(@javax.annotation.Nullable SourcingAuction auction) {
+    this.auction = auction;
+  }
+
+
   /**
    * Return true if this SourcingRound object is equal to o.
    */
@@ -348,12 +378,13 @@ public class SourcingRound {
         Objects.equals(this.feedbackBySupplier, sourcingRound.feedbackBySupplier) &&
         Objects.equals(this.openedAt, sourcingRound.openedAt) &&
         Objects.equals(this.openedBy, sourcingRound.openedBy) &&
-        Objects.equals(this.closedAt, sourcingRound.closedAt);
+        Objects.equals(this.closedAt, sourcingRound.closedAt) &&
+        Objects.equals(this.auction, sourcingRound.auction);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(round, supplierKeys, dueAt, feedback, feedbackBySupplier, openedAt, openedBy, closedAt);
+    return Objects.hash(round, supplierKeys, dueAt, feedback, feedbackBySupplier, openedAt, openedBy, closedAt, auction);
   }
 
   @Override
@@ -368,6 +399,7 @@ public class SourcingRound {
     sb.append("    openedAt: ").append(toIndentedString(openedAt)).append("\n");
     sb.append("    openedBy: ").append(toIndentedString(openedBy)).append("\n");
     sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
+    sb.append("    auction: ").append(toIndentedString(auction)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -462,6 +494,11 @@ public class SourcingRound {
     // add `closedAt` to the URL query string
     if (getClosedAt() != null) {
       joiner.add(String.format("%sclosedAt%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getClosedAt()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `auction` to the URL query string
+    if (getAuction() != null) {
+      joiner.add(getAuction().toUrlQueryString(prefix + "auction" + suffix));
     }
 
     return joiner.toString();

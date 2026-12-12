@@ -97,6 +97,8 @@ pub enum Action {
     Scored,
     #[serde(rename = "round_opened")]
     RoundOpened,
+    #[serde(rename = "auction_extended")]
+    AuctionExtended,
     #[serde(rename = "scorecard_submitted")]
     ScorecardSubmitted,
 }

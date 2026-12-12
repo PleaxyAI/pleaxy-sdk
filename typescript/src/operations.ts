@@ -1671,6 +1671,13 @@ export class SourcingResource {
   }
 
   /**
+   * [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read
+   */
+  getSourcingAuction(rfqId: string, query?: QueryParams<"GetSourcingAuction">, options?: RequestOptions): Promise<ResponseBody<"GetSourcingAuction">> {
+    return this.transport.request("get", "/sourcing-events/{rfqId}/auction", { path: { rfqId }, query, options }) as Promise<ResponseBody<"GetSourcingAuction">>;
+  }
+
+  /**
    * [Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows an earlier round (default the latest). Refused while the current round is sealed
    */
   getSourcingComparison(rfqId: string, query?: QueryParams<"GetSourcingComparison">, options?: RequestOptions): Promise<ResponseBody<"GetSourcingComparison">> {
@@ -1739,6 +1746,38 @@ export class SupplierRiskResource {
    */
   listSupplierRisk(options?: RequestOptions): Promise<ResponseBody<"ListSupplierRisk">> {
     return this.transport.request("get", "/supplier-risk", { path: undefined, options }) as Promise<ResponseBody<"ListSupplierRisk">>;
+  }
+}
+
+export class SupplierStatementsResource {
+  constructor(private readonly transport: Transport) {}
+
+  /**
+   * [Buyer] Upload a supplier's statement of account as CSV and hold it against Pleaxy's invoices, credit notes and payments from that supplier. Returns the statement with a finding per line (matched, paid here, amount differs, not in Pleaxy, …) and per open document the statement leaves out. Changes no invoice.
+   */
+  createSupplierStatement(body: RequestBody<"CreateSupplierStatement">, options?: RequestOptions): Promise<ResponseBody<"CreateSupplierStatement">> {
+    return this.transport.request("post", "/supplier-statements", { path: undefined, body, options }) as Promise<ResponseBody<"CreateSupplierStatement">>;
+  }
+
+  /**
+   * [Buyer] Delete an uploaded supplier statement, with its document. Invoices are untouched.
+   */
+  deleteSupplierStatement(statementId: string, options?: RequestOptions): Promise<ResponseBody<"DeleteSupplierStatement">> {
+    return this.transport.request("delete", "/supplier-statements/{statementId}", { path: { statementId }, options }) as Promise<ResponseBody<"DeleteSupplierStatement">>;
+  }
+
+  /**
+   * [Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line and per open document it leaves out, the two balances and how much of their difference the findings explain. One uploaded as a document says where its reading stands (`status`), with no lines until it is `ready`.
+   */
+  getSupplierStatement(statementId: string, options?: RequestOptions): Promise<ResponseBody<"GetSupplierStatement">> {
+    return this.transport.request("get", "/supplier-statements/{statementId}", { path: { statementId }, options }) as Promise<ResponseBody<"GetSupplierStatement">>;
+  }
+
+  /**
+   * [Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it states, Pleaxy's balance, and how many lines differed when it was last read.
+   */
+  listSupplierStatements(options?: RequestOptions): Promise<ResponseBody<"ListSupplierStatements">> {
+    return this.transport.request("get", "/supplier-statements", { path: undefined, options }) as Promise<ResponseBody<"ListSupplierStatements">>;
   }
 }
 
@@ -1811,6 +1850,7 @@ export class Resources {
   readonly sourcing: SourcingResource;
   readonly supplierConnections: SupplierConnectionsResource;
   readonly supplierRisk: SupplierRiskResource;
+  readonly supplierStatements: SupplierStatementsResource;
   readonly usageAlerts: UsageAlertsResource;
   readonly workspaces: WorkspacesResource;
 
@@ -1846,6 +1886,7 @@ export class Resources {
     this.sourcing = new SourcingResource(transport);
     this.supplierConnections = new SupplierConnectionsResource(transport);
     this.supplierRisk = new SupplierRiskResource(transport);
+    this.supplierStatements = new SupplierStatementsResource(transport);
     this.usageAlerts = new UsageAlertsResource(transport);
     this.workspaces = new WorkspacesResource(transport);
   }

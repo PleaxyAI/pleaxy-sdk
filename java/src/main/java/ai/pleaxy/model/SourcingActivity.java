@@ -135,6 +135,8 @@ public class SourcingActivity {
     
     ROUND_OPENED(String.valueOf("round_opened")),
     
+    AUCTION_EXTENDED(String.valueOf("auction_extended")),
+    
     SCORECARD_SUBMITTED(String.valueOf("scorecard_submitted"));
 
     private String value;

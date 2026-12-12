@@ -199,6 +199,10 @@ pub enum Type {
     InvoiceHoldReleased,
     #[serde(rename = "credit_request_received")]
     CreditRequestReceived,
+    #[serde(rename = "statement_documents_requested")]
+    StatementDocumentsRequested,
+    #[serde(rename = "statement_payments_sent")]
+    StatementPaymentsSent,
     #[serde(rename = "credit_request_answered")]
     CreditRequestAnswered,
     #[serde(rename = "credit_request_attention")]

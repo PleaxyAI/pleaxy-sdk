@@ -3,6 +3,7 @@ from typing import Literal, Set, cast
 SourcingActivityAction = Literal[
     "answer_saved",
     "answer_submitted",
+    "auction_extended",
     "awarded",
     "canceled",
     "closed",
@@ -25,6 +26,7 @@ SourcingActivityAction = Literal[
 SOURCING_ACTIVITY_ACTION_VALUES: Set[SourcingActivityAction] = {
     "answer_saved",
     "answer_submitted",
+    "auction_extended",
     "awarded",
     "canceled",
     "closed",

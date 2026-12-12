@@ -2152,6 +2152,16 @@ class SourcingResource:
             idempotency_key=idempotency_key,
         )
 
+    def get_sourcing_auction(
+        self, rfq_id: str, *, round_: Union[Unset, float] = UNSET
+    ) -> SourcingAuctionBoard:
+        """[Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read"""
+        return self._transport.call(
+            "pleaxy._generated.api.sourcing.get_sourcing_auction",
+            rfq_id=rfq_id,
+            round_=round_,
+        )
+
     def get_sourcing_comparison(
         self, rfq_id: str, *, round_: Union[Unset, float] = UNSET
     ) -> SourcingComparison:
@@ -2251,6 +2261,40 @@ class SupplierRiskResource:
         )
 
 
+class SupplierStatementsResource:
+    def __init__(self, transport: Transport) -> None:
+        self._transport = transport
+
+    def create_supplier_statement(
+        self, *, body: CreateSupplierStatementInput
+    ) -> SupplierStatementView:
+        """[Buyer] Upload a supplier's statement of account as CSV and hold it against Pleaxy's invoices, credit notes and payments from that supplier. Returns the statement with a finding per line (matched, paid here, amount differs, not in Pleaxy, …) and per open document the statement leaves out. Changes no invoice."""
+        return self._transport.call(
+            "pleaxy._generated.api.supplier_statements.create_supplier_statement",
+            body=body,
+        )
+
+    def delete_supplier_statement(self, statement_id: str) -> None:
+        """[Buyer] Delete an uploaded supplier statement, with its document. Invoices are untouched."""
+        return self._transport.call(
+            "pleaxy._generated.api.supplier_statements.delete_supplier_statement",
+            statement_id=statement_id,
+        )
+
+    def get_supplier_statement(self, statement_id: str) -> SupplierStatementView:
+        """[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line and per open document it leaves out, the two balances and how much of their difference the findings explain. One uploaded as a document says where its reading stands (`status`), with no lines until it is `ready`."""
+        return self._transport.call(
+            "pleaxy._generated.api.supplier_statements.get_supplier_statement",
+            statement_id=statement_id,
+        )
+
+    def list_supplier_statements(self) -> ListSupplierStatementsResult:
+        """[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it states, Pleaxy's balance, and how many lines differed when it was last read."""
+        return self._transport.call(
+            "pleaxy._generated.api.supplier_statements.list_supplier_statements"
+        )
+
+
 class UsageAlertsResource:
     def __init__(self, transport: Transport) -> None:
         self._transport = transport
@@ -2340,5 +2384,6 @@ class Resources:
         self.sourcing = SourcingResource(transport)
         self.supplier_connections = SupplierConnectionsResource(transport)
         self.supplier_risk = SupplierRiskResource(transport)
+        self.supplier_statements = SupplierStatementsResource(transport)
         self.usage_alerts = UsageAlertsResource(transport)
         self.workspaces = WorkspacesResource(transport)

@@ -88,6 +88,78 @@ module Pleaxy
       return data, status_code, headers
     end
 
+    # [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read
+    # @param rfq_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :round Phase 4 §1: the round to show, from 1. Default: the latest.
+    # @return [SourcingAuctionBoard]
+    def get_sourcing_auction(rfq_id, opts = {})
+      data, _status_code, _headers = get_sourcing_auction_with_http_info(rfq_id, opts)
+      data
+    end
+
+    # [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. &#x60;?round&#x3D;n&#x60; shows an earlier auction (default the latest). An auction whose end passed is closed by this read
+    # @param rfq_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Float] :round Phase 4 §1: the round to show, from 1. Default: the latest.
+    # @return [Array<(SourcingAuctionBoard, Integer, Hash)>] SourcingAuctionBoard data, response status code and response headers
+    def get_sourcing_auction_with_http_info(rfq_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SourcingApi.get_sourcing_auction ...'
+      end
+      # verify the required parameter 'rfq_id' is set
+      if @api_client.config.client_side_validation && rfq_id.nil?
+        fail ArgumentError, "Missing the required parameter 'rfq_id' when calling SourcingApi.get_sourcing_auction"
+      end
+      if @api_client.config.client_side_validation && !opts[:'round'].nil? && opts[:'round'] > 99
+        fail ArgumentError, 'invalid value for "opts[:"round"]" when calling SourcingApi.get_sourcing_auction, must be smaller than or equal to 99.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'round'].nil? && opts[:'round'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"round"]" when calling SourcingApi.get_sourcing_auction, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/sourcing-events/{rfqId}/auction'.sub('{' + 'rfqId' + '}', CGI.escape(rfq_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'round'] = opts[:'round'] if !opts[:'round'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SourcingAuctionBoard'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['apiKey', 'session']
+
+      new_options = opts.merge(
+        :operation => :"SourcingApi.get_sourcing_auction",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SourcingApi#get_sourcing_auction\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # [Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows an earlier round (default the latest). Refused while the current round is sealed
     # @param rfq_id [String] 
     # @param [Hash] opts the optional parameters

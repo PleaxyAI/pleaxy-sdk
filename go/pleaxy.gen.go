@@ -2855,6 +2855,12 @@ const (
 	CreateShipNoticeInputStatusShipped  CreateShipNoticeInputStatus = "shipped"
 )
 
+// Defines values for CreateSupplierStatementInputDateOrder.
+const (
+	Dmy CreateSupplierStatementInputDateOrder = "dmy"
+	Mdy CreateSupplierStatementInputDateOrder = "mdy"
+)
+
 // Defines values for CreateWebhookResultEvents.
 const (
 	CreateWebhookResultEventsCreditNoteAccepted      CreateWebhookResultEvents = "credit_note.accepted"
@@ -5522,6 +5528,8 @@ const (
 	NotificationTypeSesApproved                      NotificationType = "ses_approved"
 	NotificationTypeSesAutoApproved                  NotificationType = "ses_auto_approved"
 	NotificationTypeSesRejected                      NotificationType = "ses_rejected"
+	NotificationTypeStatementDocumentsRequested      NotificationType = "statement_documents_requested"
+	NotificationTypeStatementPaymentsSent            NotificationType = "statement_payments_sent"
 	NotificationTypeSupplierBankDetailsChanged       NotificationType = "supplier_bank_details_changed"
 	NotificationTypeSupplierConnectionApproved       NotificationType = "supplier_connection_approved"
 	NotificationTypeSupplierConnectionInvited        NotificationType = "supplier_connection_invited"
@@ -6994,6 +7002,7 @@ const (
 const (
 	SourcingActivityActionAnswerSaved        SourcingActivityAction = "answer_saved"
 	SourcingActivityActionAnswerSubmitted    SourcingActivityAction = "answer_submitted"
+	SourcingActivityActionAuctionExtended    SourcingActivityAction = "auction_extended"
 	SourcingActivityActionAwarded            SourcingActivityAction = "awarded"
 	SourcingActivityActionCanceled           SourcingActivityAction = "canceled"
 	SourcingActivityActionClosed             SourcingActivityAction = "closed"
@@ -7024,6 +7033,34 @@ const (
 const (
 	Request SourcingAttachmentSource = "request"
 	Upload  SourcingAttachmentSource = "upload"
+)
+
+// Defines values for SourcingAuctionShow.
+const (
+	SourcingAuctionShowLead SourcingAuctionShow = "lead"
+	SourcingAuctionShowRank SourcingAuctionShow = "rank"
+)
+
+// Defines values for SourcingAuctionBoardShow.
+const (
+	SourcingAuctionBoardShowLead SourcingAuctionBoardShow = "lead"
+	SourcingAuctionBoardShowRank SourcingAuctionBoardShow = "rank"
+)
+
+// Defines values for SourcingAuctionBoardState.
+const (
+	Ended     SourcingAuctionBoardState = "ended"
+	Live      SourcingAuctionBoardState = "live"
+	Scheduled SourcingAuctionBoardState = "scheduled"
+)
+
+// Defines values for SourcingAuctionBoardStatus.
+const (
+	SourcingAuctionBoardStatusAwarded  SourcingAuctionBoardStatus = "awarded"
+	SourcingAuctionBoardStatusCanceled SourcingAuctionBoardStatus = "canceled"
+	SourcingAuctionBoardStatusClosed   SourcingAuctionBoardStatus = "closed"
+	SourcingAuctionBoardStatusDraft    SourcingAuctionBoardStatus = "draft"
+	SourcingAuctionBoardStatusOpen     SourcingAuctionBoardStatus = "open"
 )
 
 // Defines values for SourcingAwardOrder.
@@ -7215,6 +7252,74 @@ const (
 	StartStripePaymentResultStateCheckoutOpen StartStripePaymentResultState = "checkout_open"
 	StartStripePaymentResultStateProcessing   StartStripePaymentResultState = "processing"
 	StartStripePaymentResultStateSucceeded    StartStripePaymentResultState = "succeeded"
+)
+
+// Defines values for StatementDocumentRefType.
+const (
+	StatementDocumentRefTypeCreditNote StatementDocumentRefType = "credit_note"
+	StatementDocumentRefTypeInvoice    StatementDocumentRefType = "invoice"
+	StatementDocumentRefTypePayment    StatementDocumentRefType = "payment"
+)
+
+// Defines values for StatementLineKind.
+const (
+	StatementLineKindCredit  StatementLineKind = "credit"
+	StatementLineKindInvoice StatementLineKind = "invoice"
+	StatementLineKindPayment StatementLineKind = "payment"
+)
+
+// Defines values for StatementMessageEmailStatus.
+const (
+	StatementMessageEmailStatusFailed StatementMessageEmailStatus = "failed"
+	StatementMessageEmailStatusLater  StatementMessageEmailStatus = "later"
+	StatementMessageEmailStatusSent   StatementMessageEmailStatus = "sent"
+)
+
+// Defines values for StatementMessageKind.
+const (
+	DocumentsRequested StatementMessageKind = "documents_requested"
+	PaymentDetailsSent StatementMessageKind = "payment_details_sent"
+)
+
+// Defines values for StatementMessageItemKind.
+const (
+	StatementMessageItemKindCredit  StatementMessageItemKind = "credit"
+	StatementMessageItemKindInvoice StatementMessageItemKind = "invoice"
+)
+
+// Defines values for StatementReachBlockedBy.
+const (
+	EmailOff  StatementReachBlockedBy = "email_off"
+	NoChannel StatementReachBlockedBy = "no_channel"
+)
+
+// Defines values for StatementResultRowFinding.
+const (
+	StatementResultRowFindingAmountDiffers         StatementResultRowFinding = "amount_differs"
+	StatementResultRowFindingCreditAmountDiffers   StatementResultRowFinding = "credit_amount_differs"
+	StatementResultRowFindingCreditMatched         StatementResultRowFinding = "credit_matched"
+	StatementResultRowFindingCreditMissing         StatementResultRowFinding = "credit_missing"
+	StatementResultRowFindingCreditNotOnStatement  StatementResultRowFinding = "credit_not_on_statement"
+	StatementResultRowFindingCurrencyDiffers       StatementResultRowFinding = "currency_differs"
+	StatementResultRowFindingDuplicateLine         StatementResultRowFinding = "duplicate_line"
+	StatementResultRowFindingMatched               StatementResultRowFinding = "matched"
+	StatementResultRowFindingMissing               StatementResultRowFinding = "missing"
+	StatementResultRowFindingNotOnStatement        StatementResultRowFinding = "not_on_statement"
+	StatementResultRowFindingNotPayable            StatementResultRowFinding = "not_payable"
+	StatementResultRowFindingNumberDiffers         StatementResultRowFinding = "number_differs"
+	StatementResultRowFindingPaidHere              StatementResultRowFinding = "paid_here"
+	StatementResultRowFindingPaidSince             StatementResultRowFinding = "paid_since"
+	StatementResultRowFindingPaymentMatched        StatementResultRowFinding = "payment_matched"
+	StatementResultRowFindingPaymentNotOnStatement StatementResultRowFinding = "payment_not_on_statement"
+	StatementResultRowFindingPaymentUnknown        StatementResultRowFinding = "payment_unknown"
+)
+
+// Defines values for StatementResultRowMatchedBy.
+const (
+	AmountDate StatementResultRowMatchedBy = "amount_date"
+	Digits     StatementResultRowMatchedBy = "digits"
+	Number     StatementResultRowMatchedBy = "number"
+	Reference  StatementResultRowMatchedBy = "reference"
 )
 
 // Defines values for StoreOrderStatus.
@@ -7469,8 +7574,8 @@ const (
 
 // Defines values for SupplierPaymentProblemViewKind.
 const (
-	SupplierPaymentProblemViewKindAmountDiffers SupplierPaymentProblemViewKind = "amount_differs"
-	SupplierPaymentProblemViewKindNotReceived   SupplierPaymentProblemViewKind = "not_received"
+	AmountDiffers SupplierPaymentProblemViewKind = "amount_differs"
+	NotReceived   SupplierPaymentProblemViewKind = "not_received"
 )
 
 // Defines values for SupplierReceiptViewKind.
@@ -7592,6 +7697,56 @@ const (
 	SupplierConfirmed SupplierSettlementViewSource = "supplier_confirmed"
 )
 
+// Defines values for SupplierStatementSummaryClosingBalanceSource.
+const (
+	SupplierStatementSummaryClosingBalanceSourceEntered SupplierStatementSummaryClosingBalanceSource = "entered"
+	SupplierStatementSummaryClosingBalanceSourceFile    SupplierStatementSummaryClosingBalanceSource = "file"
+)
+
+// Defines values for SupplierStatementSummaryDocumentContentType.
+const (
+	SupplierStatementSummaryDocumentContentTypeApplicationpdf SupplierStatementSummaryDocumentContentType = "application/pdf"
+	SupplierStatementSummaryDocumentContentTypeImagejpeg      SupplierStatementSummaryDocumentContentType = "image/jpeg"
+	SupplierStatementSummaryDocumentContentTypeImagepng       SupplierStatementSummaryDocumentContentType = "image/png"
+)
+
+// Defines values for SupplierStatementSummaryStatus.
+const (
+	SupplierStatementSummaryStatusAwaitingUpload SupplierStatementSummaryStatus = "awaiting_upload"
+	SupplierStatementSummaryStatusFailed         SupplierStatementSummaryStatus = "failed"
+	SupplierStatementSummaryStatusReading        SupplierStatementSummaryStatus = "reading"
+	SupplierStatementSummaryStatusReady          SupplierStatementSummaryStatus = "ready"
+)
+
+// Defines values for SupplierStatementViewClosingBalanceSource.
+const (
+	SupplierStatementViewClosingBalanceSourceEntered SupplierStatementViewClosingBalanceSource = "entered"
+	SupplierStatementViewClosingBalanceSourceFile    SupplierStatementViewClosingBalanceSource = "file"
+)
+
+// Defines values for SupplierStatementViewDocumentContentType.
+const (
+	SupplierStatementViewDocumentContentTypeApplicationpdf SupplierStatementViewDocumentContentType = "application/pdf"
+	SupplierStatementViewDocumentContentTypeImagejpeg      SupplierStatementViewDocumentContentType = "image/jpeg"
+	SupplierStatementViewDocumentContentTypeImagepng       SupplierStatementViewDocumentContentType = "image/png"
+)
+
+// Defines values for SupplierStatementViewSkippedReason.
+const (
+	BadDate  SupplierStatementViewSkippedReason = "badDate"
+	NoAmount SupplierStatementViewSkippedReason = "noAmount"
+	NoNumber SupplierStatementViewSkippedReason = "noNumber"
+	Summary  SupplierStatementViewSkippedReason = "summary"
+)
+
+// Defines values for SupplierStatementViewStatus.
+const (
+	SupplierStatementViewStatusAwaitingUpload SupplierStatementViewStatus = "awaiting_upload"
+	SupplierStatementViewStatusFailed         SupplierStatementViewStatus = "failed"
+	SupplierStatementViewStatusReading        SupplierStatementViewStatus = "reading"
+	SupplierStatementViewStatusReady          SupplierStatementViewStatus = "ready"
+)
+
 // Defines values for SyncEventDocumentType.
 const (
 	SyncEventDocumentTypeCreditNote    SyncEventDocumentType = "credit_note"
@@ -7654,8 +7809,8 @@ const (
 
 // Defines values for UnlinkCreditRequestCreditNoteResultSource.
 const (
-	Audit   UnlinkCreditRequestCreditNoteResultSource = "audit"
-	Invoice UnlinkCreditRequestCreditNoteResultSource = "invoice"
+	UnlinkCreditRequestCreditNoteResultSourceAudit   UnlinkCreditRequestCreditNoteResultSource = "audit"
+	UnlinkCreditRequestCreditNoteResultSourceInvoice UnlinkCreditRequestCreditNoteResultSource = "invoice"
 )
 
 // Defines values for UnlinkCreditRequestCreditNoteResultStatus.
@@ -12555,6 +12710,33 @@ type CreateSourcingEventInput struct {
 	Title *string `json:"title,omitempty"`
 }
 
+// CreateSupplierStatementInput defines model for CreateSupplierStatementInput.
+type CreateSupplierStatementInput struct {
+	// ClosingBalance The balance the statement says is owed, when it states one. Default: the balance the file ends on, else the sum of its lines.
+	ClosingBalance *float64 `json:"closingBalance,omitempty"`
+
+	// Csv The statement as CSV text (comma, semicolon or tab separated), a header row first: a document number and an amount per row, and where the file has them a date, a due date, a type, an open amount, a currency and a description. At most 1,000 rows.
+	Csv string `json:"csv"`
+
+	// Currency ISO 4217. Default: the currency the file names, else the supplier's billing currency, else the currency of its invoices here.
+	Currency *string `json:"currency,omitempty"`
+
+	// DateOrder Which way round the file writes dates with slashes, when its own dates don't tell (03/04).
+	DateOrder *CreateSupplierStatementInputDateOrder `json:"dateOrder,omitempty"`
+
+	// FileName The file's name, as the person chose it.
+	FileName string `json:"fileName"`
+
+	// StatementDate YYYY-MM-DD the statement is as of. Default: the latest date on its lines, else today.
+	StatementDate *string `json:"statementDate,omitempty"`
+
+	// SupplierConnectionId The supplier the statement is from: one of the workspace's supplier connections.
+	SupplierConnectionId string `json:"supplierConnectionId"`
+}
+
+// CreateSupplierStatementInputDateOrder Which way round the file writes dates with slashes, when its own dates don't tell (03/04).
+type CreateSupplierStatementInputDateOrder string
+
 // CreateWebhookInput defines model for CreateWebhookInput.
 type CreateWebhookInput struct {
 	// Description Up to 100 characters, to tell endpoints apart.
@@ -16682,6 +16864,11 @@ type ListReceiptsItem struct {
 	union json.RawMessage
 }
 
+// ListSupplierStatementsResult defines model for ListSupplierStatementsResult.
+type ListSupplierStatementsResult struct {
+	Statements *[]SupplierStatementSummary `json:"statements,omitempty"`
+}
+
 // ListWebhookDeliveriesResult defines model for ListWebhookDeliveriesResult.
 type ListWebhookDeliveriesResult struct {
 	Deliveries *[]WebhookDelivery `json:"deliveries,omitempty"`
@@ -19665,6 +19852,69 @@ type SourcingAttachment struct {
 // SourcingAttachmentSource defines model for SourcingAttachment.Source.
 type SourcingAttachmentSource string
 
+// SourcingAuction defines model for SourcingAuction.
+type SourcingAuction struct {
+	ExtendMinutes   *float64             `json:"extendMinutes,omitempty"`
+	Extensions      *float64             `json:"extensions,omitempty"`
+	MinDecrementPct *float64             `json:"minDecrementPct,omitempty"`
+	OpeningTotals   *map[string]float64  `json:"openingTotals,omitempty"`
+	ScheduledEndAt  *string              `json:"scheduledEndAt,omitempty"`
+	Show            *SourcingAuctionShow `json:"show,omitempty"`
+	StartsAt        *string              `json:"startsAt,omitempty"`
+}
+
+// SourcingAuctionShow defines model for SourcingAuction.Show.
+type SourcingAuctionShow string
+
+// SourcingAuctionBidder defines model for SourcingAuctionBidder.
+type SourcingAuctionBidder struct {
+	Bids         *float64 `json:"bids,omitempty"`
+	LastBidAt    *string  `json:"lastBidAt,omitempty"`
+	OpeningTotal *float64 `json:"openingTotal"`
+	Rank         *float64 `json:"rank,omitempty"`
+	ReductionPct *float64 `json:"reductionPct"`
+	SupplierKey  *string  `json:"supplierKey,omitempty"`
+	SupplierName *string  `json:"supplierName,omitempty"`
+	Total        *float64 `json:"total,omitempty"`
+}
+
+// SourcingAuctionBoard defines model for SourcingAuctionBoard.
+type SourcingAuctionBoard struct {
+	Bidders *[]SourcingAuctionBidder `json:"bidders,omitempty"`
+	Bids    *[]struct {
+		At           *string  `json:"at,omitempty"`
+		SupplierKey  *string  `json:"supplierKey,omitempty"`
+		SupplierName *string  `json:"supplierName,omitempty"`
+		Total        *float64 `json:"total,omitempty"`
+	} `json:"bids,omitempty"`
+	Currency        *string                     `json:"currency,omitempty"`
+	EndsAt          *string                     `json:"endsAt,omitempty"`
+	ExtendMinutes   *float64                    `json:"extendMinutes,omitempty"`
+	Extensions      *float64                    `json:"extensions,omitempty"`
+	Lowest          *float64                    `json:"lowest"`
+	MinDecrementPct *float64                    `json:"minDecrementPct,omitempty"`
+	OpeningLowest   *float64                    `json:"openingLowest"`
+	RfqId           *string                     `json:"rfqId,omitempty"`
+	Round           *float64                    `json:"round,omitempty"`
+	Savings         *float64                    `json:"savings"`
+	SavingsPct      *float64                    `json:"savingsPct"`
+	ScheduledEndAt  *string                     `json:"scheduledEndAt,omitempty"`
+	Show            *SourcingAuctionBoardShow   `json:"show,omitempty"`
+	StartsAt        *string                     `json:"startsAt,omitempty"`
+	State           *SourcingAuctionBoardState  `json:"state,omitempty"`
+	Status          *SourcingAuctionBoardStatus `json:"status,omitempty"`
+	Title           *string                     `json:"title,omitempty"`
+}
+
+// SourcingAuctionBoardShow defines model for SourcingAuctionBoard.Show.
+type SourcingAuctionBoardShow string
+
+// SourcingAuctionBoardState defines model for SourcingAuctionBoard.State.
+type SourcingAuctionBoardState string
+
+// SourcingAuctionBoardStatus defines model for SourcingAuctionBoard.Status.
+type SourcingAuctionBoardStatus string
+
 // SourcingAward defines model for SourcingAward.
 type SourcingAward struct {
 	AwardedAt            *string               `json:"awardedAt,omitempty"`
@@ -19930,6 +20180,7 @@ type SourcingResponseLine struct {
 
 // SourcingRound defines model for SourcingRound.
 type SourcingRound struct {
+	Auction            *SourcingAuction                                                  `json:"auction,omitempty"`
 	ClosedAt           *string                                                           `json:"closedAt,omitempty"`
 	DueAt              *string                                                           `json:"dueAt,omitempty"`
 	Feedback           *SourcingRoundFeedback                                            `json:"feedback,omitempty"`
@@ -20134,6 +20385,101 @@ type StartStripePaymentResult struct {
 
 // StartStripePaymentResultState defines model for StartStripePaymentResult.State.
 type StartStripePaymentResultState string
+
+// StatementDocumentRef defines model for StatementDocumentRef.
+type StatementDocumentRef struct {
+	Amount           *float64                  `json:"amount,omitempty"`
+	Currency         *string                   `json:"currency,omitempty"`
+	Date             *string                   `json:"date,omitempty"`
+	Id               string                    `json:"id"`
+	InvoiceIds       *[]string                 `json:"invoiceIds,omitempty"`
+	Number           *string                   `json:"number,omitempty"`
+	Open             *float64                  `json:"open,omitempty"`
+	PaymentDate      *string                   `json:"paymentDate,omitempty"`
+	PaymentReference *string                   `json:"paymentReference,omitempty"`
+	Status           *string                   `json:"status,omitempty"`
+	Type             *StatementDocumentRefType `json:"type,omitempty"`
+}
+
+// StatementDocumentRefType defines model for StatementDocumentRef.Type.
+type StatementDocumentRefType string
+
+// StatementLine defines model for StatementLine.
+type StatementLine struct {
+	Amount      *float64           `json:"amount,omitempty"`
+	Currency    *string            `json:"currency,omitempty"`
+	Date        *string            `json:"date,omitempty"`
+	Description *string            `json:"description,omitempty"`
+	DueDate     *string            `json:"dueDate,omitempty"`
+	Kind        *StatementLineKind `json:"kind,omitempty"`
+	Number      *string            `json:"number,omitempty"`
+	Open        *float64           `json:"open,omitempty"`
+	Page        *float64           `json:"page,omitempty"`
+	PoNumber    *string            `json:"poNumber,omitempty"`
+	Row         *float64           `json:"row,omitempty"`
+	Unsure      *bool              `json:"unsure,omitempty"`
+}
+
+// StatementLineKind defines model for StatementLine.Kind.
+type StatementLineKind string
+
+// StatementMessage defines model for StatementMessage.
+type StatementMessage struct {
+	At          *string                      `json:"at,omitempty"`
+	By          *string                      `json:"by,omitempty"`
+	ByName      *string                      `json:"byName,omitempty"`
+	Count       *float64                     `json:"count,omitempty"`
+	Email       *string                      `json:"email,omitempty"`
+	EmailStatus *StatementMessageEmailStatus `json:"emailStatus,omitempty"`
+	Id          string                       `json:"id"`
+	Items       *[]StatementMessageItem      `json:"items,omitempty"`
+	Kind        *StatementMessageKind        `json:"kind,omitempty"`
+	Notified    *bool                        `json:"notified,omitempty"`
+}
+
+// StatementMessageEmailStatus defines model for StatementMessage.EmailStatus.
+type StatementMessageEmailStatus string
+
+// StatementMessageKind defines model for StatementMessage.Kind.
+type StatementMessageKind string
+
+// StatementMessageItem defines model for StatementMessageItem.
+type StatementMessageItem struct {
+	Amount    *float64                  `json:"amount,omitempty"`
+	Date      *string                   `json:"date,omitempty"`
+	Kind      *StatementMessageItemKind `json:"kind,omitempty"`
+	Number    *string                   `json:"number,omitempty"`
+	Reference *string                   `json:"reference,omitempty"`
+}
+
+// StatementMessageItemKind defines model for StatementMessageItem.Kind.
+type StatementMessageItemKind string
+
+// StatementReach defines model for StatementReach.
+type StatementReach struct {
+	BlockedBy *StatementReachBlockedBy `json:"blockedBy,omitempty"`
+	CanSend   *bool                    `json:"canSend,omitempty"`
+	Email     *string                  `json:"email,omitempty"`
+	OnPleaxy  *bool                    `json:"onPleaxy,omitempty"`
+}
+
+// StatementReachBlockedBy defines model for StatementReach.BlockedBy.
+type StatementReachBlockedBy string
+
+// StatementResultRow defines model for StatementResultRow.
+type StatementResultRow struct {
+	Document  *StatementDocumentRef        `json:"document,omitempty"`
+	Finding   *StatementResultRowFinding   `json:"finding,omitempty"`
+	Impact    *float64                     `json:"impact,omitempty"`
+	Line      *StatementLine               `json:"line,omitempty"`
+	MatchedBy *StatementResultRowMatchedBy `json:"matchedBy,omitempty"`
+}
+
+// StatementResultRowFinding defines model for StatementResultRow.Finding.
+type StatementResultRowFinding string
+
+// StatementResultRowMatchedBy defines model for StatementResultRow.MatchedBy.
+type StatementResultRowMatchedBy string
 
 // StoreOrder defines model for StoreOrder.
 type StoreOrder struct {
@@ -20670,6 +21016,277 @@ type SupplierSettlementView struct {
 
 // SupplierSettlementViewSource defines model for SupplierSettlementView.Source.
 type SupplierSettlementViewSource string
+
+// SupplierStatementSummary defines model for SupplierStatementSummary.
+type SupplierStatementSummary struct {
+	CheckedAt            *string                                       `json:"checkedAt,omitempty"`
+	ClosingBalance       *float64                                      `json:"closingBalance,omitempty"`
+	ClosingBalanceSource *SupplierStatementSummaryClosingBalanceSource `json:"closingBalanceSource,omitempty"`
+	CreatedAt            *string                                       `json:"createdAt,omitempty"`
+	CreatedBy            *string                                       `json:"createdBy,omitempty"`
+	CreatedByName        *string                                       `json:"createdByName,omitempty"`
+	Currency             *string                                       `json:"currency,omitempty"`
+	Document             *struct {
+		ContentType *SupplierStatementSummaryDocumentContentType `json:"contentType,omitempty"`
+		SizeBytes   *float64                                     `json:"sizeBytes,omitempty"`
+	} `json:"document,omitempty"`
+	DocumentsRequestedAt *string                 `json:"documentsRequestedAt,omitempty"`
+	Error                *string                 `json:"error,omitempty"`
+	ErrorMessageId       *string                 `json:"errorMessageId,omitempty"`
+	ErrorParams          *map[string]interface{} `json:"errorParams,omitempty"`
+	FileName             *string                 `json:"fileName,omitempty"`
+	FinishedAt           *string                 `json:"finishedAt,omitempty"`
+	Id                   string                  `json:"id"`
+	Messages             *[]StatementMessage     `json:"messages,omitempty"`
+	PaymentDetailsSentAt *string                 `json:"paymentDetailsSentAt,omitempty"`
+	RunningBalance       *bool                   `json:"runningBalance,omitempty"`
+	StartedAt            *string                 `json:"startedAt,omitempty"`
+	Stated               *struct {
+		CustomerName *string `json:"customerName,omitempty"`
+		SupplierName *string `json:"supplierName,omitempty"`
+	} `json:"stated,omitempty"`
+	StatementDate *string                         `json:"statementDate,omitempty"`
+	Status        *SupplierStatementSummaryStatus `json:"status,omitempty"`
+	Summary       *struct {
+		Agreeing  *float64 `json:"agreeing,omitempty"`
+		ByFinding *struct {
+			AmountDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"amount_differs,omitempty"`
+			CreditAmountDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_amount_differs,omitempty"`
+			CreditMatched *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_matched,omitempty"`
+			CreditMissing *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_missing,omitempty"`
+			CreditNotOnStatement *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_not_on_statement,omitempty"`
+			CurrencyDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"currency_differs,omitempty"`
+			DuplicateLine *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"duplicate_line,omitempty"`
+			Matched *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"matched,omitempty"`
+			Missing *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"missing,omitempty"`
+			NotOnStatement *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"not_on_statement,omitempty"`
+			NotPayable *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"not_payable,omitempty"`
+			NumberDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"number_differs,omitempty"`
+			PaidHere *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"paid_here,omitempty"`
+			PaidSince *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"paid_since,omitempty"`
+			PaymentMatched *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"payment_matched,omitempty"`
+			PaymentNotOnStatement *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"payment_not_on_statement,omitempty"`
+			PaymentUnknown *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"payment_unknown,omitempty"`
+		} `json:"byFinding,omitempty"`
+		Difference       *float64 `json:"difference,omitempty"`
+		Differences      *float64 `json:"differences,omitempty"`
+		Explained        *float64 `json:"explained,omitempty"`
+		LedgerBalance    *float64 `json:"ledgerBalance,omitempty"`
+		Lines            *float64 `json:"lines,omitempty"`
+		StatementBalance *float64 `json:"statementBalance,omitempty"`
+		Unexplained      *float64 `json:"unexplained,omitempty"`
+	} `json:"summary,omitempty"`
+	SupplierConnectionId *string `json:"supplierConnectionId,omitempty"`
+	SupplierName         *string `json:"supplierName,omitempty"`
+	SupplierOrgId        *string `json:"supplierOrgId,omitempty"`
+}
+
+// SupplierStatementSummaryClosingBalanceSource defines model for SupplierStatementSummary.ClosingBalanceSource.
+type SupplierStatementSummaryClosingBalanceSource string
+
+// SupplierStatementSummaryDocumentContentType defines model for SupplierStatementSummary.Document.ContentType.
+type SupplierStatementSummaryDocumentContentType string
+
+// SupplierStatementSummaryStatus defines model for SupplierStatementSummary.Status.
+type SupplierStatementSummaryStatus string
+
+// SupplierStatementView defines model for SupplierStatementView.
+type SupplierStatementView struct {
+	CheckedAt            *string                                    `json:"checkedAt,omitempty"`
+	ClosingBalance       *float64                                   `json:"closingBalance,omitempty"`
+	ClosingBalanceSource *SupplierStatementViewClosingBalanceSource `json:"closingBalanceSource,omitempty"`
+	Columns              *struct {
+		Amount      *string `json:"amount,omitempty"`
+		Credit      *string `json:"credit,omitempty"`
+		Currency    *string `json:"currency,omitempty"`
+		Date        *string `json:"date,omitempty"`
+		Debit       *string `json:"debit,omitempty"`
+		Description *string `json:"description,omitempty"`
+		DueDate     *string `json:"dueDate,omitempty"`
+		Kind        *string `json:"kind,omitempty"`
+		Number      *string `json:"number,omitempty"`
+		Open        *string `json:"open,omitempty"`
+		PoNumber    *string `json:"poNumber,omitempty"`
+	} `json:"columns,omitempty"`
+	CreatedAt     *string `json:"createdAt,omitempty"`
+	CreatedBy     *string `json:"createdBy,omitempty"`
+	CreatedByName *string `json:"createdByName,omitempty"`
+	Currency      *string `json:"currency,omitempty"`
+	Document      *struct {
+		ContentType *SupplierStatementViewDocumentContentType `json:"contentType,omitempty"`
+		SizeBytes   *float64                                  `json:"sizeBytes,omitempty"`
+	} `json:"document,omitempty"`
+	DocumentsRequestedAt *string                 `json:"documentsRequestedAt,omitempty"`
+	Error                *string                 `json:"error,omitempty"`
+	ErrorMessageId       *string                 `json:"errorMessageId,omitempty"`
+	ErrorParams          *map[string]interface{} `json:"errorParams,omitempty"`
+	FileName             *string                 `json:"fileName,omitempty"`
+	FinishedAt           *string                 `json:"finishedAt,omitempty"`
+	Id                   string                  `json:"id"`
+	Lines                *[]StatementLine        `json:"lines,omitempty"`
+	Messages             *[]StatementMessage     `json:"messages,omitempty"`
+	PaymentDetailsSentAt *string                 `json:"paymentDetailsSentAt,omitempty"`
+	Reach                *StatementReach         `json:"reach,omitempty"`
+	Rows                 *[]StatementResultRow   `json:"rows,omitempty"`
+	RunningBalance       *bool                   `json:"runningBalance,omitempty"`
+	Skipped              *[]struct {
+		Reason *SupplierStatementViewSkippedReason `json:"reason,omitempty"`
+		Row    *float64                            `json:"row,omitempty"`
+	} `json:"skipped,omitempty"`
+	StartedAt *string `json:"startedAt,omitempty"`
+	Stated    *struct {
+		CustomerName *string `json:"customerName,omitempty"`
+		SupplierName *string `json:"supplierName,omitempty"`
+	} `json:"stated,omitempty"`
+	StatementDate *string                      `json:"statementDate,omitempty"`
+	Status        *SupplierStatementViewStatus `json:"status,omitempty"`
+	Summary       *struct {
+		Agreeing  *float64 `json:"agreeing,omitempty"`
+		ByFinding *struct {
+			AmountDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"amount_differs,omitempty"`
+			CreditAmountDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_amount_differs,omitempty"`
+			CreditMatched *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_matched,omitempty"`
+			CreditMissing *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_missing,omitempty"`
+			CreditNotOnStatement *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"credit_not_on_statement,omitempty"`
+			CurrencyDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"currency_differs,omitempty"`
+			DuplicateLine *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"duplicate_line,omitempty"`
+			Matched *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"matched,omitempty"`
+			Missing *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"missing,omitempty"`
+			NotOnStatement *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"not_on_statement,omitempty"`
+			NotPayable *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"not_payable,omitempty"`
+			NumberDiffers *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"number_differs,omitempty"`
+			PaidHere *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"paid_here,omitempty"`
+			PaidSince *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"paid_since,omitempty"`
+			PaymentMatched *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"payment_matched,omitempty"`
+			PaymentNotOnStatement *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"payment_not_on_statement,omitempty"`
+			PaymentUnknown *struct {
+				Count  *float64 `json:"count,omitempty"`
+				Impact *float64 `json:"impact,omitempty"`
+			} `json:"payment_unknown,omitempty"`
+		} `json:"byFinding,omitempty"`
+		Difference       *float64 `json:"difference,omitempty"`
+		Differences      *float64 `json:"differences,omitempty"`
+		Explained        *float64 `json:"explained,omitempty"`
+		LedgerBalance    *float64 `json:"ledgerBalance,omitempty"`
+		Lines            *float64 `json:"lines,omitempty"`
+		StatementBalance *float64 `json:"statementBalance,omitempty"`
+		Unexplained      *float64 `json:"unexplained,omitempty"`
+	} `json:"summary,omitempty"`
+	SupplierConnectionId *string `json:"supplierConnectionId,omitempty"`
+	SupplierName         *string `json:"supplierName,omitempty"`
+	SupplierOrgId        *string `json:"supplierOrgId,omitempty"`
+}
+
+// SupplierStatementViewClosingBalanceSource defines model for SupplierStatementView.ClosingBalanceSource.
+type SupplierStatementViewClosingBalanceSource string
+
+// SupplierStatementViewDocumentContentType defines model for SupplierStatementView.Document.ContentType.
+type SupplierStatementViewDocumentContentType string
+
+// SupplierStatementViewSkippedReason defines model for SupplierStatementView.Skipped.Reason.
+type SupplierStatementViewSkippedReason string
+
+// SupplierStatementViewStatus defines model for SupplierStatementView.Status.
+type SupplierStatementViewStatus string
 
 // SyncEvent defines model for SyncEvent.
 type SyncEvent struct {
@@ -21622,6 +22239,12 @@ type CreateSourcingEventParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
+// GetSourcingAuctionParams defines parameters for GetSourcingAuction.
+type GetSourcingAuctionParams struct {
+	// Round Phase 4 §1: the round to show, from 1. Default: the latest.
+	Round *float64 `form:"round,omitempty" json:"round,omitempty"`
+}
+
 // GetSourcingComparisonParams defines parameters for GetSourcingComparison.
 type GetSourcingComparisonParams struct {
 	// Round Phase 4 §1: the round to show, from 1. Default: the latest.
@@ -21897,6 +22520,9 @@ type SetSupplierCurrenciesJSONRequestBody = SetConnectionCurrenciesInput
 
 // SetInvoiceFeedJSONRequestBody defines body for SetInvoiceFeed for application/json ContentType.
 type SetInvoiceFeedJSONRequestBody = SetInvoiceFeedInput
+
+// CreateSupplierStatementJSONRequestBody defines body for CreateSupplierStatement for application/json ContentType.
+type CreateSupplierStatementJSONRequestBody = CreateSupplierStatementInput
 
 // UpdateUsageAlertSettingsJSONRequestBody defines body for UpdateUsageAlertSettings for application/json ContentType.
 type UpdateUsageAlertSettingsJSONRequestBody = UpdateUsageAlertSettingsInput
@@ -27133,6 +27759,9 @@ type ClientInterface interface {
 	// GetSourcingEvent request
 	GetSourcingEvent(ctx context.Context, rfqId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetSourcingAuction request
+	GetSourcingAuction(ctx context.Context, rfqId string, params *GetSourcingAuctionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetSourcingComparison request
 	GetSourcingComparison(ctx context.Context, rfqId string, params *GetSourcingComparisonParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -27160,6 +27789,20 @@ type ClientInterface interface {
 
 	// GetSupplierRisk request
 	GetSupplierRisk(ctx context.Context, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSupplierStatements request
+	ListSupplierStatements(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSupplierStatementWithBody request with any body
+	CreateSupplierStatementWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateSupplierStatement(ctx context.Context, body CreateSupplierStatementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteSupplierStatement request
+	DeleteSupplierStatement(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSupplierStatement request
+	GetSupplierStatement(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSyncEvents request
 	ListSyncEvents(ctx context.Context, params *ListSyncEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -30690,6 +31333,18 @@ func (c *RawClient) GetSourcingEvent(ctx context.Context, rfqId string, reqEdito
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) GetSourcingAuction(ctx context.Context, rfqId string, params *GetSourcingAuctionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSourcingAuctionRequest(c.Server, rfqId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) GetSourcingComparison(ctx context.Context, rfqId string, params *GetSourcingComparisonParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSourcingComparisonRequest(c.Server, rfqId, params)
 	if err != nil {
@@ -30800,6 +31455,66 @@ func (c *RawClient) ListSupplierRisk(ctx context.Context, reqEditors ...RequestE
 
 func (c *RawClient) GetSupplierRisk(ctx context.Context, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSupplierRiskRequest(c.Server, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ListSupplierStatements(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSupplierStatementsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateSupplierStatementWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSupplierStatementRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) CreateSupplierStatement(ctx context.Context, body CreateSupplierStatementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSupplierStatementRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) DeleteSupplierStatement(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSupplierStatementRequest(c.Server, statementId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetSupplierStatement(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSupplierStatementRequest(c.Server, statementId)
 	if err != nil {
 		return nil, err
 	}
@@ -40861,6 +41576,62 @@ func NewGetSourcingEventRequest(server string, rfqId string) (*http.Request, err
 	return req, nil
 }
 
+// NewGetSourcingAuctionRequest generates requests for GetSourcingAuction
+func NewGetSourcingAuctionRequest(server string, rfqId string, params *GetSourcingAuctionParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "rfqId", runtime.ParamLocationPath, rfqId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/sourcing-events/%s/auction", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Round != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "round", runtime.ParamLocationQuery, *params.Round); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetSourcingComparisonRequest generates requests for GetSourcingComparison
 func NewGetSourcingComparisonRequest(server string, rfqId string, params *GetSourcingComparisonParams) (*http.Request, error) {
 	var err error
@@ -41321,6 +42092,141 @@ func NewGetSupplierRiskRequest(server string, connectionId string) (*http.Reques
 	}
 
 	operationPath := fmt.Sprintf("/supplier-risk/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListSupplierStatementsRequest generates requests for ListSupplierStatements
+func NewListSupplierStatementsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/supplier-statements")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateSupplierStatementRequest calls the generic CreateSupplierStatement builder with application/json body
+func NewCreateSupplierStatementRequest(server string, body CreateSupplierStatementJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSupplierStatementRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateSupplierStatementRequestWithBody generates requests for CreateSupplierStatement with any type of body
+func NewCreateSupplierStatementRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/supplier-statements")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteSupplierStatementRequest generates requests for DeleteSupplierStatement
+func NewDeleteSupplierStatementRequest(server string, statementId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "statementId", runtime.ParamLocationPath, statementId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/supplier-statements/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetSupplierStatementRequest generates requests for GetSupplierStatement
+func NewGetSupplierStatementRequest(server string, statementId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "statementId", runtime.ParamLocationPath, statementId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/supplier-statements/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -42562,6 +43468,9 @@ type ClientWithResponsesInterface interface {
 	// GetSourcingEventWithResponse request
 	GetSourcingEventWithResponse(ctx context.Context, rfqId string, reqEditors ...RequestEditorFn) (*GetSourcingEventResponse, error)
 
+	// GetSourcingAuctionWithResponse request
+	GetSourcingAuctionWithResponse(ctx context.Context, rfqId string, params *GetSourcingAuctionParams, reqEditors ...RequestEditorFn) (*GetSourcingAuctionResponse, error)
+
 	// GetSourcingComparisonWithResponse request
 	GetSourcingComparisonWithResponse(ctx context.Context, rfqId string, params *GetSourcingComparisonParams, reqEditors ...RequestEditorFn) (*GetSourcingComparisonResponse, error)
 
@@ -42589,6 +43498,20 @@ type ClientWithResponsesInterface interface {
 
 	// GetSupplierRiskWithResponse request
 	GetSupplierRiskWithResponse(ctx context.Context, connectionId string, reqEditors ...RequestEditorFn) (*GetSupplierRiskResponse, error)
+
+	// ListSupplierStatementsWithResponse request
+	ListSupplierStatementsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSupplierStatementsResponse, error)
+
+	// CreateSupplierStatementWithBodyWithResponse request with any body
+	CreateSupplierStatementWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSupplierStatementResponse, error)
+
+	CreateSupplierStatementWithResponse(ctx context.Context, body CreateSupplierStatementJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSupplierStatementResponse, error)
+
+	// DeleteSupplierStatementWithResponse request
+	DeleteSupplierStatementWithResponse(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*DeleteSupplierStatementResponse, error)
+
+	// GetSupplierStatementWithResponse request
+	GetSupplierStatementWithResponse(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*GetSupplierStatementResponse, error)
 
 	// ListSyncEventsWithResponse request
 	ListSyncEventsWithResponse(ctx context.Context, params *ListSyncEventsParams, reqEditors ...RequestEditorFn) (*ListSyncEventsResponse, error)
@@ -47608,6 +48531,29 @@ func (r GetSourcingEventResponse) StatusCode() int {
 	return 0
 }
 
+type GetSourcingAuctionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *SourcingAuctionBoard
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSourcingAuctionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSourcingAuctionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetSourcingComparisonResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -47786,6 +48732,97 @@ func (r GetSupplierRiskResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetSupplierRiskResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListSupplierStatementsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ListSupplierStatementsResult
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSupplierStatementsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSupplierStatementsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateSupplierStatementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *SupplierStatementView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSupplierStatementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSupplierStatementResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteSupplierStatementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteSupplierStatementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteSupplierStatementResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetSupplierStatementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *SupplierStatementView
+	JSONDefault  *ApiError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSupplierStatementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSupplierStatementResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -50566,6 +51603,15 @@ func (c *ClientWithResponses) GetSourcingEventWithResponse(ctx context.Context, 
 	return ParseGetSourcingEventResponse(rsp)
 }
 
+// GetSourcingAuctionWithResponse request returning *GetSourcingAuctionResponse
+func (c *ClientWithResponses) GetSourcingAuctionWithResponse(ctx context.Context, rfqId string, params *GetSourcingAuctionParams, reqEditors ...RequestEditorFn) (*GetSourcingAuctionResponse, error) {
+	rsp, err := c.GetSourcingAuction(ctx, rfqId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSourcingAuctionResponse(rsp)
+}
+
 // GetSourcingComparisonWithResponse request returning *GetSourcingComparisonResponse
 func (c *ClientWithResponses) GetSourcingComparisonWithResponse(ctx context.Context, rfqId string, params *GetSourcingComparisonParams, reqEditors ...RequestEditorFn) (*GetSourcingComparisonResponse, error) {
 	rsp, err := c.GetSourcingComparison(ctx, rfqId, params, reqEditors...)
@@ -50652,6 +51698,50 @@ func (c *ClientWithResponses) GetSupplierRiskWithResponse(ctx context.Context, c
 		return nil, err
 	}
 	return ParseGetSupplierRiskResponse(rsp)
+}
+
+// ListSupplierStatementsWithResponse request returning *ListSupplierStatementsResponse
+func (c *ClientWithResponses) ListSupplierStatementsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSupplierStatementsResponse, error) {
+	rsp, err := c.ListSupplierStatements(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSupplierStatementsResponse(rsp)
+}
+
+// CreateSupplierStatementWithBodyWithResponse request with arbitrary body returning *CreateSupplierStatementResponse
+func (c *ClientWithResponses) CreateSupplierStatementWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSupplierStatementResponse, error) {
+	rsp, err := c.CreateSupplierStatementWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSupplierStatementResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateSupplierStatementWithResponse(ctx context.Context, body CreateSupplierStatementJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSupplierStatementResponse, error) {
+	rsp, err := c.CreateSupplierStatement(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSupplierStatementResponse(rsp)
+}
+
+// DeleteSupplierStatementWithResponse request returning *DeleteSupplierStatementResponse
+func (c *ClientWithResponses) DeleteSupplierStatementWithResponse(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*DeleteSupplierStatementResponse, error) {
+	rsp, err := c.DeleteSupplierStatement(ctx, statementId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteSupplierStatementResponse(rsp)
+}
+
+// GetSupplierStatementWithResponse request returning *GetSupplierStatementResponse
+func (c *ClientWithResponses) GetSupplierStatementWithResponse(ctx context.Context, statementId string, reqEditors ...RequestEditorFn) (*GetSupplierStatementResponse, error) {
+	rsp, err := c.GetSupplierStatement(ctx, statementId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSupplierStatementResponse(rsp)
 }
 
 // ListSyncEventsWithResponse request returning *ListSyncEventsResponse
@@ -57859,6 +58949,39 @@ func ParseGetSourcingEventResponse(rsp *http.Response) (*GetSourcingEventRespons
 	return response, nil
 }
 
+// ParseGetSourcingAuctionResponse parses an HTTP response from a GetSourcingAuctionWithResponse call
+func ParseGetSourcingAuctionResponse(rsp *http.Response) (*GetSourcingAuctionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSourcingAuctionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SourcingAuctionBoard
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetSourcingComparisonResponse parses an HTTP response from a GetSourcingComparisonWithResponse call
 func ParseGetSourcingComparisonResponse(rsp *http.Response) (*GetSourcingComparisonResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -58106,6 +59229,131 @@ func ParseGetSupplierRiskResponse(rsp *http.Response) (*GetSupplierRiskResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SupplierRisk
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListSupplierStatementsResponse parses an HTTP response from a ListSupplierStatementsWithResponse call
+func ParseListSupplierStatementsResponse(rsp *http.Response) (*ListSupplierStatementsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSupplierStatementsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListSupplierStatementsResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateSupplierStatementResponse parses an HTTP response from a CreateSupplierStatementWithResponse call
+func ParseCreateSupplierStatementResponse(rsp *http.Response) (*CreateSupplierStatementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSupplierStatementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SupplierStatementView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteSupplierStatementResponse parses an HTTP response from a DeleteSupplierStatementWithResponse call
+func ParseDeleteSupplierStatementResponse(rsp *http.Response) (*DeleteSupplierStatementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteSupplierStatementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSupplierStatementResponse parses an HTTP response from a GetSupplierStatementWithResponse call
+func ParseGetSupplierStatementResponse(rsp *http.Response) (*GetSupplierStatementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSupplierStatementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SupplierStatementView
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -891,6 +891,10 @@ from .create_receipt_result_type_1 import CreateReceiptResultType1
 from .create_ship_notice_input import CreateShipNoticeInput
 from .create_ship_notice_input_status import CreateShipNoticeInputStatus
 from .create_sourcing_event_input import CreateSourcingEventInput
+from .create_supplier_statement_input import CreateSupplierStatementInput
+from .create_supplier_statement_input_date_order import (
+    CreateSupplierStatementInputDateOrder,
+)
 from .create_webhook_input import CreateWebhookInput
 from .create_webhook_result import CreateWebhookResult
 from .create_webhook_result_events_item import CreateWebhookResultEventsItem
@@ -1967,6 +1971,7 @@ from .list_price_indexes_result_indexes_item_index import (
 from .list_purchase_order_comments_result import ListPurchaseOrderCommentsResult
 from .list_purchase_requests_status import ListPurchaseRequestsStatus
 from .list_sourcing_events_status import ListSourcingEventsStatus
+from .list_supplier_statements_result import ListSupplierStatementsResult
 from .list_webhook_deliveries_result import ListWebhookDeliveriesResult
 from .list_webhooks_result import ListWebhooksResult
 from .list_webhooks_result_event_types_item import ListWebhooksResultEventTypesItem
@@ -2535,6 +2540,15 @@ from .sourcing_answer_counts import SourcingAnswerCounts
 from .sourcing_assistant_read import SourcingAssistantRead
 from .sourcing_attachment import SourcingAttachment
 from .sourcing_attachment_source import SourcingAttachmentSource
+from .sourcing_auction import SourcingAuction
+from .sourcing_auction_bidder import SourcingAuctionBidder
+from .sourcing_auction_board import SourcingAuctionBoard
+from .sourcing_auction_board_bids_item import SourcingAuctionBoardBidsItem
+from .sourcing_auction_board_show import SourcingAuctionBoardShow
+from .sourcing_auction_board_state import SourcingAuctionBoardState
+from .sourcing_auction_board_status import SourcingAuctionBoardStatus
+from .sourcing_auction_opening_totals import SourcingAuctionOpeningTotals
+from .sourcing_auction_show import SourcingAuctionShow
 from .sourcing_award import SourcingAward
 from .sourcing_award_line import SourcingAwardLine
 from .sourcing_award_order import SourcingAwardOrder
@@ -2623,6 +2637,20 @@ from .spike_finding_type import SpikeFindingType
 from .start_receipt_reading_input import StartReceiptReadingInput
 from .start_stripe_payment_result import StartStripePaymentResult
 from .start_stripe_payment_result_state import StartStripePaymentResultState
+from .statement_document_ref import StatementDocumentRef
+from .statement_document_ref_type import StatementDocumentRefType
+from .statement_line import StatementLine
+from .statement_line_kind import StatementLineKind
+from .statement_message import StatementMessage
+from .statement_message_email_status import StatementMessageEmailStatus
+from .statement_message_item import StatementMessageItem
+from .statement_message_item_kind import StatementMessageItemKind
+from .statement_message_kind import StatementMessageKind
+from .statement_reach import StatementReach
+from .statement_reach_blocked_by import StatementReachBlockedBy
+from .statement_result_row import StatementResultRow
+from .statement_result_row_finding import StatementResultRowFinding
+from .statement_result_row_matched_by import StatementResultRowMatchedBy
 from .store_order import StoreOrder
 from .store_order_confirmation import StoreOrderConfirmation
 from .store_order_confirmation_lines_item import StoreOrderConfirmationLinesItem
@@ -2767,6 +2795,143 @@ from .supplier_screening_list_versions import SupplierScreeningListVersions
 from .supplier_screening_status import SupplierScreeningStatus
 from .supplier_settlement_view import SupplierSettlementView
 from .supplier_settlement_view_source import SupplierSettlementViewSource
+from .supplier_statement_summary import SupplierStatementSummary
+from .supplier_statement_summary_closing_balance_source import (
+    SupplierStatementSummaryClosingBalanceSource,
+)
+from .supplier_statement_summary_document import SupplierStatementSummaryDocument
+from .supplier_statement_summary_document_content_type import (
+    SupplierStatementSummaryDocumentContentType,
+)
+from .supplier_statement_summary_error_params import SupplierStatementSummaryErrorParams
+from .supplier_statement_summary_stated import SupplierStatementSummaryStated
+from .supplier_statement_summary_status import SupplierStatementSummaryStatus
+from .supplier_statement_summary_summary import SupplierStatementSummarySummary
+from .supplier_statement_summary_summary_by_finding import (
+    SupplierStatementSummarySummaryByFinding,
+)
+from .supplier_statement_summary_summary_by_finding_amount_differs import (
+    SupplierStatementSummarySummaryByFindingAmountDiffers,
+)
+from .supplier_statement_summary_summary_by_finding_credit_amount_differs import (
+    SupplierStatementSummarySummaryByFindingCreditAmountDiffers,
+)
+from .supplier_statement_summary_summary_by_finding_credit_matched import (
+    SupplierStatementSummarySummaryByFindingCreditMatched,
+)
+from .supplier_statement_summary_summary_by_finding_credit_missing import (
+    SupplierStatementSummarySummaryByFindingCreditMissing,
+)
+from .supplier_statement_summary_summary_by_finding_credit_not_on_statement import (
+    SupplierStatementSummarySummaryByFindingCreditNotOnStatement,
+)
+from .supplier_statement_summary_summary_by_finding_currency_differs import (
+    SupplierStatementSummarySummaryByFindingCurrencyDiffers,
+)
+from .supplier_statement_summary_summary_by_finding_duplicate_line import (
+    SupplierStatementSummarySummaryByFindingDuplicateLine,
+)
+from .supplier_statement_summary_summary_by_finding_matched import (
+    SupplierStatementSummarySummaryByFindingMatched,
+)
+from .supplier_statement_summary_summary_by_finding_missing import (
+    SupplierStatementSummarySummaryByFindingMissing,
+)
+from .supplier_statement_summary_summary_by_finding_not_on_statement import (
+    SupplierStatementSummarySummaryByFindingNotOnStatement,
+)
+from .supplier_statement_summary_summary_by_finding_not_payable import (
+    SupplierStatementSummarySummaryByFindingNotPayable,
+)
+from .supplier_statement_summary_summary_by_finding_number_differs import (
+    SupplierStatementSummarySummaryByFindingNumberDiffers,
+)
+from .supplier_statement_summary_summary_by_finding_paid_here import (
+    SupplierStatementSummarySummaryByFindingPaidHere,
+)
+from .supplier_statement_summary_summary_by_finding_paid_since import (
+    SupplierStatementSummarySummaryByFindingPaidSince,
+)
+from .supplier_statement_summary_summary_by_finding_payment_matched import (
+    SupplierStatementSummarySummaryByFindingPaymentMatched,
+)
+from .supplier_statement_summary_summary_by_finding_payment_not_on_statement import (
+    SupplierStatementSummarySummaryByFindingPaymentNotOnStatement,
+)
+from .supplier_statement_summary_summary_by_finding_payment_unknown import (
+    SupplierStatementSummarySummaryByFindingPaymentUnknown,
+)
+from .supplier_statement_view import SupplierStatementView
+from .supplier_statement_view_closing_balance_source import (
+    SupplierStatementViewClosingBalanceSource,
+)
+from .supplier_statement_view_columns import SupplierStatementViewColumns
+from .supplier_statement_view_document import SupplierStatementViewDocument
+from .supplier_statement_view_document_content_type import (
+    SupplierStatementViewDocumentContentType,
+)
+from .supplier_statement_view_error_params import SupplierStatementViewErrorParams
+from .supplier_statement_view_skipped_item import SupplierStatementViewSkippedItem
+from .supplier_statement_view_skipped_item_reason import (
+    SupplierStatementViewSkippedItemReason,
+)
+from .supplier_statement_view_stated import SupplierStatementViewStated
+from .supplier_statement_view_status import SupplierStatementViewStatus
+from .supplier_statement_view_summary import SupplierStatementViewSummary
+from .supplier_statement_view_summary_by_finding import (
+    SupplierStatementViewSummaryByFinding,
+)
+from .supplier_statement_view_summary_by_finding_amount_differs import (
+    SupplierStatementViewSummaryByFindingAmountDiffers,
+)
+from .supplier_statement_view_summary_by_finding_credit_amount_differs import (
+    SupplierStatementViewSummaryByFindingCreditAmountDiffers,
+)
+from .supplier_statement_view_summary_by_finding_credit_matched import (
+    SupplierStatementViewSummaryByFindingCreditMatched,
+)
+from .supplier_statement_view_summary_by_finding_credit_missing import (
+    SupplierStatementViewSummaryByFindingCreditMissing,
+)
+from .supplier_statement_view_summary_by_finding_credit_not_on_statement import (
+    SupplierStatementViewSummaryByFindingCreditNotOnStatement,
+)
+from .supplier_statement_view_summary_by_finding_currency_differs import (
+    SupplierStatementViewSummaryByFindingCurrencyDiffers,
+)
+from .supplier_statement_view_summary_by_finding_duplicate_line import (
+    SupplierStatementViewSummaryByFindingDuplicateLine,
+)
+from .supplier_statement_view_summary_by_finding_matched import (
+    SupplierStatementViewSummaryByFindingMatched,
+)
+from .supplier_statement_view_summary_by_finding_missing import (
+    SupplierStatementViewSummaryByFindingMissing,
+)
+from .supplier_statement_view_summary_by_finding_not_on_statement import (
+    SupplierStatementViewSummaryByFindingNotOnStatement,
+)
+from .supplier_statement_view_summary_by_finding_not_payable import (
+    SupplierStatementViewSummaryByFindingNotPayable,
+)
+from .supplier_statement_view_summary_by_finding_number_differs import (
+    SupplierStatementViewSummaryByFindingNumberDiffers,
+)
+from .supplier_statement_view_summary_by_finding_paid_here import (
+    SupplierStatementViewSummaryByFindingPaidHere,
+)
+from .supplier_statement_view_summary_by_finding_paid_since import (
+    SupplierStatementViewSummaryByFindingPaidSince,
+)
+from .supplier_statement_view_summary_by_finding_payment_matched import (
+    SupplierStatementViewSummaryByFindingPaymentMatched,
+)
+from .supplier_statement_view_summary_by_finding_payment_not_on_statement import (
+    SupplierStatementViewSummaryByFindingPaymentNotOnStatement,
+)
+from .supplier_statement_view_summary_by_finding_payment_unknown import (
+    SupplierStatementViewSummaryByFindingPaymentUnknown,
+)
 from .sync_event import SyncEvent
 from .sync_event_document_type import SyncEventDocumentType
 from .sync_event_page import SyncEventPage
@@ -3457,6 +3622,8 @@ __all__ = (
     "CreateShipNoticeInput",
     "CreateShipNoticeInputStatus",
     "CreateSourcingEventInput",
+    "CreateSupplierStatementInput",
+    "CreateSupplierStatementInputDateOrder",
     "CreateWebhookInput",
     "CreateWebhookResult",
     "CreateWebhookResultEventsItem",
@@ -4041,6 +4208,7 @@ __all__ = (
     "ListPurchaseOrderCommentsResult",
     "ListPurchaseRequestsStatus",
     "ListSourcingEventsStatus",
+    "ListSupplierStatementsResult",
     "ListWebhookDeliveriesResult",
     "ListWebhooksResult",
     "ListWebhooksResultEventTypesItem",
@@ -4445,6 +4613,15 @@ __all__ = (
     "SourcingAssistantRead",
     "SourcingAttachment",
     "SourcingAttachmentSource",
+    "SourcingAuction",
+    "SourcingAuctionBidder",
+    "SourcingAuctionBoard",
+    "SourcingAuctionBoardBidsItem",
+    "SourcingAuctionBoardShow",
+    "SourcingAuctionBoardState",
+    "SourcingAuctionBoardStatus",
+    "SourcingAuctionOpeningTotals",
+    "SourcingAuctionShow",
     "SourcingAward",
     "SourcingAwardLine",
     "SourcingAwardOrder",
@@ -4513,6 +4690,20 @@ __all__ = (
     "StartReceiptReadingInput",
     "StartStripePaymentResult",
     "StartStripePaymentResultState",
+    "StatementDocumentRef",
+    "StatementDocumentRefType",
+    "StatementLine",
+    "StatementLineKind",
+    "StatementMessage",
+    "StatementMessageEmailStatus",
+    "StatementMessageItem",
+    "StatementMessageItemKind",
+    "StatementMessageKind",
+    "StatementReach",
+    "StatementReachBlockedBy",
+    "StatementResultRow",
+    "StatementResultRowFinding",
+    "StatementResultRowMatchedBy",
     "StoreOrder",
     "StoreOrderConfirmation",
     "StoreOrderConfirmationLinesItem",
@@ -4611,6 +4802,61 @@ __all__ = (
     "SupplierScreeningStatus",
     "SupplierSettlementView",
     "SupplierSettlementViewSource",
+    "SupplierStatementSummary",
+    "SupplierStatementSummaryClosingBalanceSource",
+    "SupplierStatementSummaryDocument",
+    "SupplierStatementSummaryDocumentContentType",
+    "SupplierStatementSummaryErrorParams",
+    "SupplierStatementSummaryStated",
+    "SupplierStatementSummaryStatus",
+    "SupplierStatementSummarySummary",
+    "SupplierStatementSummarySummaryByFinding",
+    "SupplierStatementSummarySummaryByFindingAmountDiffers",
+    "SupplierStatementSummarySummaryByFindingCreditAmountDiffers",
+    "SupplierStatementSummarySummaryByFindingCreditMatched",
+    "SupplierStatementSummarySummaryByFindingCreditMissing",
+    "SupplierStatementSummarySummaryByFindingCreditNotOnStatement",
+    "SupplierStatementSummarySummaryByFindingCurrencyDiffers",
+    "SupplierStatementSummarySummaryByFindingDuplicateLine",
+    "SupplierStatementSummarySummaryByFindingMatched",
+    "SupplierStatementSummarySummaryByFindingMissing",
+    "SupplierStatementSummarySummaryByFindingNotOnStatement",
+    "SupplierStatementSummarySummaryByFindingNotPayable",
+    "SupplierStatementSummarySummaryByFindingNumberDiffers",
+    "SupplierStatementSummarySummaryByFindingPaidHere",
+    "SupplierStatementSummarySummaryByFindingPaidSince",
+    "SupplierStatementSummarySummaryByFindingPaymentMatched",
+    "SupplierStatementSummarySummaryByFindingPaymentNotOnStatement",
+    "SupplierStatementSummarySummaryByFindingPaymentUnknown",
+    "SupplierStatementView",
+    "SupplierStatementViewClosingBalanceSource",
+    "SupplierStatementViewColumns",
+    "SupplierStatementViewDocument",
+    "SupplierStatementViewDocumentContentType",
+    "SupplierStatementViewErrorParams",
+    "SupplierStatementViewSkippedItem",
+    "SupplierStatementViewSkippedItemReason",
+    "SupplierStatementViewStated",
+    "SupplierStatementViewStatus",
+    "SupplierStatementViewSummary",
+    "SupplierStatementViewSummaryByFinding",
+    "SupplierStatementViewSummaryByFindingAmountDiffers",
+    "SupplierStatementViewSummaryByFindingCreditAmountDiffers",
+    "SupplierStatementViewSummaryByFindingCreditMatched",
+    "SupplierStatementViewSummaryByFindingCreditMissing",
+    "SupplierStatementViewSummaryByFindingCreditNotOnStatement",
+    "SupplierStatementViewSummaryByFindingCurrencyDiffers",
+    "SupplierStatementViewSummaryByFindingDuplicateLine",
+    "SupplierStatementViewSummaryByFindingMatched",
+    "SupplierStatementViewSummaryByFindingMissing",
+    "SupplierStatementViewSummaryByFindingNotOnStatement",
+    "SupplierStatementViewSummaryByFindingNotPayable",
+    "SupplierStatementViewSummaryByFindingNumberDiffers",
+    "SupplierStatementViewSummaryByFindingPaidHere",
+    "SupplierStatementViewSummaryByFindingPaidSince",
+    "SupplierStatementViewSummaryByFindingPaymentMatched",
+    "SupplierStatementViewSummaryByFindingPaymentNotOnStatement",
+    "SupplierStatementViewSummaryByFindingPaymentUnknown",
     "SyncEvent",
     "SyncEventDocumentType",
     "SyncEventPage",

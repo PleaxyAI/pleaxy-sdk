@@ -484,6 +484,18 @@ func (c *Client) CreateSourcingEvent(ctx context.Context, params *CreateSourcing
 	return resp.JSON201, nil
 }
 
+// CreateSupplierStatement - [Buyer] Upload a supplier's statement of account as CSV and hold it against Pleaxy's invoices, credit notes and payments from that supplier. Returns the statement with a finding per line (matched, paid here, amount differs, not in Pleaxy, …) and per open document the statement leaves out. Changes no invoice.
+func (c *Client) CreateSupplierStatement(ctx context.Context, body CreateSupplierStatementJSONRequestBody) (*SupplierStatementView, error) {
+	resp, err := c.api.CreateSupplierStatementWithResponse(ctx, body)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON201, nil
+}
+
 // CreateWebhook - [Both, admin] Add an endpoint: { url, description?, events? }. Every event of those types (all of your side's when events is left out) is POSTed to it as JSON - ListSyncEvents' event plus workspaceId and documentPath - signed in the Pleaxy-Signature header (t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">) with the secret returned here, once. A 2xx within 10 seconds is delivered; anything else is retried after 1 min, 5 min, 30 min, 2 h, 6 h, 12 h and 24 h, then given up. Up to 5 per side. Signed-in administrators only.
 func (c *Client) CreateWebhook(ctx context.Context, body CreateWebhookJSONRequestBody) (*CreateWebhookResult, error) {
 	resp, err := c.api.CreateWebhookWithResponse(ctx, body)
@@ -563,6 +575,15 @@ func (c *Client) DeletePurchaseOrderComment(ctx context.Context, poId string, co
 		return nil, err
 	}
 	return resp.JSON200, nil
+}
+
+// DeleteSupplierStatement - [Buyer] Delete an uploaded supplier statement, with its document. Invoices are untouched.
+func (c *Client) DeleteSupplierStatement(ctx context.Context, statementId string) error {
+	resp, err := c.api.DeleteSupplierStatementWithResponse(ctx, statementId)
+	if err != nil {
+		return err
+	}
+	return checkStatus(resp.HTTPResponse, resp.Body)
 }
 
 // DeleteWebhook - [Both, admin] Remove an endpoint. Deliveries still waiting for it are given up.
@@ -1267,6 +1288,18 @@ func (c *Client) GetRequestType(ctx context.Context, typeId string) (*RequestTyp
 	return resp.JSON200, nil
 }
 
+// GetSourcingAuction - [Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read
+func (c *Client) GetSourcingAuction(ctx context.Context, rfqId string, params *GetSourcingAuctionParams) (*SourcingAuctionBoard, error) {
+	resp, err := c.api.GetSourcingAuctionWithResponse(ctx, rfqId, params)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
 // GetSourcingComparison - [Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows an earlier round (default the latest). Refused while the current round is sealed
 func (c *Client) GetSourcingComparison(ctx context.Context, rfqId string, params *GetSourcingComparisonParams) (*SourcingComparison, error) {
 	resp, err := c.api.GetSourcingComparisonWithResponse(ctx, rfqId, params)
@@ -1318,6 +1351,18 @@ func (c *Client) GetSupplierRisk(ctx context.Context, connectionId string) (*Sup
 // GetSupplierScreening - [Buyer] A supplier's sanctions screening: { enabled, screening? } with status clear|possible_match|confirmed_match, the names screened (subjects: its name, an earlier name, its bank accounts' payees), the list versions, and matches - each the listed entry it resembles (list, names, countries, programmes), the score, and its state open|dismissed|confirmed|closed with who decided and why.
 func (c *Client) GetSupplierScreening(ctx context.Context, connectionId string) (*GetSupplierScreeningResult, error) {
 	resp, err := c.api.GetSupplierScreeningWithResponse(ctx, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// GetSupplierStatement - [Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line and per open document it leaves out, the two balances and how much of their difference the findings explain. One uploaded as a document says where its reading stands (`status`), with no lines until it is `ready`.
+func (c *Client) GetSupplierStatement(ctx context.Context, statementId string) (*SupplierStatementView, error) {
+	resp, err := c.api.GetSupplierStatementWithResponse(ctx, statementId)
 	if err != nil {
 		return nil, err
 	}
@@ -1858,6 +1903,18 @@ func (c *Client) ListSupplierBankAccounts(ctx context.Context, connectionId stri
 // ListSupplierRisk - [Buyer] Each supplier's risk: level ok|attention|blocked (blocked = a confirmed sanctions match; never a score), and its rows - bank (accounts waiting for approval), screening (status), flaggedAnswers (count) and missingDocuments (the questions' labels), each with a state ok|attention|blocked|none. A screening that isn't flagged shows as none here; read one supplier for its full screening and bank status.
 func (c *Client) ListSupplierRisk(ctx context.Context) (*[]SupplierRisk, error) {
 	resp, err := c.api.ListSupplierRiskWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkStatus(resp.HTTPResponse, resp.Body); err != nil {
+		return nil, err
+	}
+	return resp.JSON200, nil
+}
+
+// ListSupplierStatements - [Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it states, Pleaxy's balance, and how many lines differed when it was last read.
+func (c *Client) ListSupplierStatements(ctx context.Context) (*ListSupplierStatementsResult, error) {
+	resp, err := c.api.ListSupplierStatementsWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}

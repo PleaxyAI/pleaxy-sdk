@@ -33,6 +33,7 @@ import ai.pleaxy.api.WorkspacesApi;
 import ai.pleaxy.api.ActivityApi;
 import ai.pleaxy.api.CreditNotesApi;
 import ai.pleaxy.api.SourcingApi;
+import ai.pleaxy.api.SupplierStatementsApi;
 import ai.pleaxy.client.ApiClient;
 import ai.pleaxy.client.ApiException;
 import ai.pleaxy.model.ApiError;
@@ -96,6 +97,7 @@ public final class PleaxyClient {
   private final ContractsApi contracts;
   private final ReceiptsApi receipts;
   private final CreditRequestsApi creditRequests;
+  private final SupplierStatementsApi supplierStatements;
 
   private PleaxyClient(Builder builder) {
     if (builder.workspaceId == null || builder.workspaceId.isEmpty()) {
@@ -155,6 +157,7 @@ public final class PleaxyClient {
     this.contracts = new ContractsApi(apiClient);
     this.receipts = new ReceiptsApi(apiClient);
     this.creditRequests = new CreditRequestsApi(apiClient);
+    this.supplierStatements = new SupplierStatementsApi(apiClient);
   }
 
   public static Builder builder() {
@@ -328,6 +331,11 @@ public final class PleaxyClient {
   /** Credit requests: asking a supplier for credit on what a billing audit found. */
   public CreditRequestsApi creditRequests() {
     return creditRequests;
+  }
+
+  /** Supplier statements: a supplier's statement of account checked against the workspace's own records. */
+  public SupplierStatementsApi supplierStatements() {
+    return supplierStatements;
   }
 
   /**

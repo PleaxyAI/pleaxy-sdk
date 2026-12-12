@@ -20521,6 +20521,66 @@
         ]
       }
     },
+    "/v1/workspaces/{regionId}/sourcing-events/{rfqId}/auction": {
+      "get": {
+        "operationId": "GetSourcingAuction",
+        "summary": "[Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rfqId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "round",
+            "required": false,
+            "in": "query",
+            "description": "Phase 4 §1: the round to show, from 1. Default: the latest.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 99,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcingAuctionBoard"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sourcing"
+        ]
+      }
+    },
     "/v1/workspaces/{regionId}/supplier-risk": {
       "get": {
         "operationId": "ListSupplierRisk",
@@ -24041,6 +24101,196 @@
         },
         "tags": [
           "contracts"
+        ]
+      }
+    },
+    "/v1/workspaces/{regionId}/supplier-statements": {
+      "get": {
+        "operationId": "ListSupplierStatements",
+        "summary": "[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it states, Pleaxy's balance, and how many lines differed when it was last read.",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statements": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SupplierStatementSummary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "statements"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "supplier-statements"
+        ]
+      },
+      "post": {
+        "operationId": "CreateSupplierStatement",
+        "summary": "[Buyer] Upload a supplier's statement of account as CSV and hold it against Pleaxy's invoices, credit notes and payments from that supplier. Returns the statement with a finding per line (matched, paid here, amount differs, not in Pleaxy, …) and per open document the statement leaves out. Changes no invoice.",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSupplierStatementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierStatementView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "supplier-statements"
+        ]
+      }
+    },
+    "/v1/workspaces/{regionId}/supplier-statements/{statementId}": {
+      "get": {
+        "operationId": "GetSupplierStatement",
+        "summary": "[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line and per open document it leaves out, the two balances and how much of their difference the findings explain. One uploaded as a document says where its reading stands (`status`), with no lines until it is `ready`.",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "statementId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierStatementView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "supplier-statements"
+        ]
+      },
+      "delete": {
+        "operationId": "DeleteSupplierStatement",
+        "summary": "[Buyer] Delete an uploaded supplier statement, with its document. Invoices are untouched.",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "statementId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "An error: 4xx for the caller to fix, 5xx otherwise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "supplier-statements"
         ]
       }
     },
@@ -29501,6 +29751,53 @@
           "kind"
         ]
       },
+      "CreateSupplierStatementDto": {
+        "type": "object",
+        "properties": {
+          "supplierConnectionId": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The supplier the statement is from: one of the workspace's supplier connections."
+          },
+          "fileName": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The file's name, as the person chose it."
+          },
+          "csv": {
+            "type": "string",
+            "maxLength": 1000000,
+            "description": "The statement as CSV text (comma, semicolon or tab separated), a header row first: a document number and an amount per row, and where the file has them a date, a due date, a type, an open amount, a currency and a description. At most 1,000 rows."
+          },
+          "statementDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "YYYY-MM-DD the statement is as of. Default: the latest date on its lines, else today."
+          },
+          "closingBalance": {
+            "type": "number",
+            "description": "The balance the statement says is owed, when it states one. Default: the balance the file ends on, else the sum of its lines."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. Default: the currency the file names, else the supplier's billing currency, else the currency of its invoices here."
+          },
+          "dateOrder": {
+            "type": "string",
+            "enum": [
+              "mdy",
+              "dmy"
+            ],
+            "description": "Which way round the file writes dates with slashes, when its own dates don't tell (03/04)."
+          }
+        },
+        "required": [
+          "supplierConnectionId",
+          "fileName",
+          "csv"
+        ]
+      },
       "UpdateUsageAlertSettingsDto": {
         "type": "object",
         "properties": {
@@ -31017,6 +31314,8 @@
               "invoice_on_hold",
               "invoice_hold_released",
               "credit_request_received",
+              "statement_documents_requested",
+              "statement_payments_sent",
               "credit_request_answered",
               "credit_request_attention",
               "recovery_weekly_digest",
@@ -46257,6 +46556,9 @@
           },
           "closedAt": {
             "type": "string"
+          },
+          "auction": {
+            "$ref": "#/components/schemas/SourcingAuction"
           }
         },
         "required": [
@@ -46265,6 +46567,49 @@
           "dueAt",
           "feedback",
           "openedAt"
+        ]
+      },
+      "SourcingAuction": {
+        "type": "object",
+        "properties": {
+          "startsAt": {
+            "type": "string"
+          },
+          "minDecrementPct": {
+            "type": "number"
+          },
+          "extendMinutes": {
+            "type": "number"
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "rank",
+              "lead"
+            ]
+          },
+          "scheduledEndAt": {
+            "type": "string"
+          },
+          "extensions": {
+            "type": "number"
+          },
+          "openingTotals": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "startsAt",
+          "minDecrementPct",
+          "extendMinutes",
+          "show",
+          "scheduledEndAt",
+          "extensions",
+          "openingTotals"
         ]
       },
       "SourcingCriterion": {
@@ -46545,6 +46890,7 @@
               "question_answered",
               "scored",
               "round_opened",
+              "auction_extended",
               "scorecard_submitted"
             ]
           },
@@ -47119,6 +47465,175 @@
         "required": [
           "id",
           "name"
+        ]
+      },
+      "SourcingAuctionBoard": {
+        "type": "object",
+        "properties": {
+          "rfqId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "canceled",
+              "closed",
+              "open",
+              "awarded"
+            ]
+          },
+          "currency": {
+            "type": "string"
+          },
+          "round": {
+            "type": "number"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "live",
+              "scheduled",
+              "ended"
+            ]
+          },
+          "startsAt": {
+            "type": "string"
+          },
+          "endsAt": {
+            "type": "string"
+          },
+          "scheduledEndAt": {
+            "type": "string"
+          },
+          "extensions": {
+            "type": "number"
+          },
+          "minDecrementPct": {
+            "type": "number"
+          },
+          "extendMinutes": {
+            "type": "number"
+          },
+          "show": {
+            "type": "string",
+            "enum": [
+              "rank",
+              "lead"
+            ]
+          },
+          "bidders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourcingAuctionBidder"
+            }
+          },
+          "openingLowest": {
+            "type": "number",
+            "nullable": true
+          },
+          "lowest": {
+            "type": "number",
+            "nullable": true
+          },
+          "savings": {
+            "type": "number",
+            "nullable": true
+          },
+          "savingsPct": {
+            "type": "number",
+            "nullable": true
+          },
+          "bids": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "supplierKey": {
+                  "type": "string"
+                },
+                "supplierName": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "at",
+                "supplierKey",
+                "supplierName",
+                "total"
+              ]
+            }
+          }
+        },
+        "required": [
+          "rfqId",
+          "title",
+          "status",
+          "currency",
+          "round",
+          "state",
+          "startsAt",
+          "endsAt",
+          "scheduledEndAt",
+          "extensions",
+          "minDecrementPct",
+          "extendMinutes",
+          "show",
+          "bidders",
+          "openingLowest",
+          "lowest",
+          "savings",
+          "savingsPct",
+          "bids"
+        ]
+      },
+      "SourcingAuctionBidder": {
+        "type": "object",
+        "properties": {
+          "supplierKey": {
+            "type": "string"
+          },
+          "supplierName": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "number"
+          },
+          "openingTotal": {
+            "type": "number",
+            "nullable": true
+          },
+          "total": {
+            "type": "number"
+          },
+          "reductionPct": {
+            "type": "number",
+            "nullable": true
+          },
+          "bids": {
+            "type": "number"
+          },
+          "lastBidAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "supplierKey",
+          "supplierName",
+          "rank",
+          "openingTotal",
+          "total",
+          "reductionPct",
+          "bids"
         ]
       },
       "SupplierRisk": {
@@ -49417,6 +49932,1180 @@
           "unused",
           "windowDays",
           "readAt"
+        ]
+      },
+      "SupplierStatementSummary": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "supplierOrgId": {
+            "type": "string"
+          },
+          "supplierName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "reading",
+              "ready",
+              "awaiting_upload"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "supplierConnectionId": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "stated": {
+            "type": "object",
+            "properties": {
+              "supplierName": {
+                "type": "string"
+              },
+              "customerName": {
+                "type": "string"
+              }
+            }
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdByName": {
+            "type": "string"
+          },
+          "statementDate": {
+            "type": "string"
+          },
+          "closingBalance": {
+            "type": "number"
+          },
+          "closingBalanceSource": {
+            "type": "string",
+            "enum": [
+              "file",
+              "entered"
+            ]
+          },
+          "runningBalance": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "lines": {
+                "type": "number"
+              },
+              "agreeing": {
+                "type": "number"
+              },
+              "differences": {
+                "type": "number"
+              },
+              "byFinding": {
+                "type": "object",
+                "properties": {
+                  "missing": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "matched": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "amount_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "paid_since": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "paid_here": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "number_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "not_payable": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "currency_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "duplicate_line": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_matched": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_amount_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_missing": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "payment_matched": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "payment_unknown": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "not_on_statement": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_not_on_statement": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "payment_not_on_statement": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  }
+                }
+              },
+              "statementBalance": {
+                "type": "number"
+              },
+              "ledgerBalance": {
+                "type": "number"
+              },
+              "difference": {
+                "type": "number"
+              },
+              "explained": {
+                "type": "number"
+              },
+              "unexplained": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "lines",
+              "agreeing",
+              "differences",
+              "byFinding",
+              "statementBalance",
+              "ledgerBalance",
+              "difference"
+            ]
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "document": {
+            "type": "object",
+            "properties": {
+              "contentType": {
+                "type": "string",
+                "enum": [
+                  "application/pdf",
+                  "image/png",
+                  "image/jpeg"
+                ]
+              },
+              "sizeBytes": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "contentType",
+              "sizeBytes"
+            ]
+          },
+          "startedAt": {
+            "type": "string"
+          },
+          "finishedAt": {
+            "type": "string"
+          },
+          "errorMessageId": {
+            "type": "string"
+          },
+          "errorParams": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementMessage"
+            }
+          },
+          "documentsRequestedAt": {
+            "type": "string"
+          },
+          "paymentDetailsSentAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "supplierName",
+          "createdAt",
+          "supplierConnectionId",
+          "currency",
+          "fileName",
+          "createdBy",
+          "createdByName",
+          "statementDate",
+          "runningBalance",
+          "summary",
+          "checkedAt"
+        ]
+      },
+      "StatementMessage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "documents_requested",
+              "payment_details_sent"
+            ]
+          },
+          "at": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "byName": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementMessageItem"
+            }
+          },
+          "notified": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "string"
+          },
+          "emailStatus": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "sent",
+              "later"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "at",
+          "by",
+          "byName",
+          "count",
+          "items",
+          "notified"
+        ]
+      },
+      "StatementMessageItem": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "credit"
+            ]
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "number",
+          "amount"
+        ]
+      },
+      "SupplierStatementView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "supplierConnectionId": {
+            "type": "string"
+          },
+          "supplierName": {
+            "type": "string"
+          },
+          "supplierOrgId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "statementDate": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "closingBalance": {
+            "type": "number"
+          },
+          "closingBalanceSource": {
+            "type": "string",
+            "enum": [
+              "file",
+              "entered"
+            ]
+          },
+          "runningBalance": {
+            "type": "boolean"
+          },
+          "columns": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "dueDate": {
+                "type": "string"
+              },
+              "credit": {
+                "type": "string"
+              },
+              "open": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "debit": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "poNumber": {
+                "type": "string"
+              }
+            }
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "summary",
+                    "noAmount",
+                    "noNumber",
+                    "badDate"
+                  ]
+                }
+              },
+              "required": [
+                "row",
+                "reason"
+              ]
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementLine"
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "lines": {
+                "type": "number"
+              },
+              "agreeing": {
+                "type": "number"
+              },
+              "differences": {
+                "type": "number"
+              },
+              "byFinding": {
+                "type": "object",
+                "properties": {
+                  "missing": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "matched": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "amount_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "paid_since": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "paid_here": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "number_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "not_payable": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "currency_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "duplicate_line": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_matched": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_amount_differs": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_missing": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "payment_matched": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "payment_unknown": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "not_on_statement": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "credit_not_on_statement": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  },
+                  "payment_not_on_statement": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "impact": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ]
+                  }
+                }
+              },
+              "statementBalance": {
+                "type": "number"
+              },
+              "ledgerBalance": {
+                "type": "number"
+              },
+              "difference": {
+                "type": "number"
+              },
+              "explained": {
+                "type": "number"
+              },
+              "unexplained": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "lines",
+              "agreeing",
+              "differences",
+              "byFinding",
+              "statementBalance",
+              "ledgerBalance",
+              "difference"
+            ]
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdByName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "reading",
+              "ready",
+              "awaiting_upload"
+            ]
+          },
+          "document": {
+            "type": "object",
+            "properties": {
+              "contentType": {
+                "type": "string",
+                "enum": [
+                  "application/pdf",
+                  "image/png",
+                  "image/jpeg"
+                ]
+              },
+              "sizeBytes": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "contentType",
+              "sizeBytes"
+            ]
+          },
+          "stated": {
+            "type": "object",
+            "properties": {
+              "supplierName": {
+                "type": "string"
+              },
+              "customerName": {
+                "type": "string"
+              }
+            }
+          },
+          "startedAt": {
+            "type": "string"
+          },
+          "finishedAt": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "errorMessageId": {
+            "type": "string"
+          },
+          "errorParams": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementMessage"
+            }
+          },
+          "documentsRequestedAt": {
+            "type": "string"
+          },
+          "paymentDetailsSentAt": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementResultRow"
+            }
+          },
+          "reach": {
+            "$ref": "#/components/schemas/StatementReach"
+          }
+        },
+        "required": [
+          "id",
+          "supplierConnectionId",
+          "supplierName",
+          "fileName",
+          "statementDate",
+          "currency",
+          "runningBalance",
+          "columns",
+          "skipped",
+          "lines",
+          "summary",
+          "checkedAt",
+          "createdAt",
+          "createdBy",
+          "createdByName",
+          "rows"
+        ]
+      },
+      "StatementLine": {
+        "type": "object",
+        "properties": {
+          "row": {
+            "type": "number"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "payment",
+              "credit"
+            ]
+          },
+          "number": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "open": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "poNumber": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number"
+          },
+          "unsure": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "row",
+          "kind",
+          "number",
+          "amount"
+        ]
+      },
+      "StatementResultRow": {
+        "type": "object",
+        "properties": {
+          "finding": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "matched",
+              "amount_differs",
+              "paid_since",
+              "paid_here",
+              "number_differs",
+              "not_payable",
+              "currency_differs",
+              "duplicate_line",
+              "credit_matched",
+              "credit_amount_differs",
+              "credit_missing",
+              "payment_matched",
+              "payment_unknown",
+              "not_on_statement",
+              "credit_not_on_statement",
+              "payment_not_on_statement"
+            ]
+          },
+          "line": {
+            "$ref": "#/components/schemas/StatementLine"
+          },
+          "document": {
+            "$ref": "#/components/schemas/StatementDocumentRef"
+          },
+          "matchedBy": {
+            "type": "string",
+            "enum": [
+              "number",
+              "reference",
+              "digits",
+              "amount_date"
+            ]
+          },
+          "impact": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "finding"
+        ]
+      },
+      "StatementDocumentRef": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "payment",
+              "credit_note"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "open": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "paymentDate": {
+            "type": "string"
+          },
+          "paymentReference": {
+            "type": "string"
+          },
+          "invoiceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "amount",
+          "open",
+          "currency"
+        ]
+      },
+      "StatementReach": {
+        "type": "object",
+        "properties": {
+          "onPleaxy": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "string"
+          },
+          "canSend": {
+            "type": "boolean"
+          },
+          "blockedBy": {
+            "type": "string",
+            "enum": [
+              "no_channel",
+              "email_off"
+            ]
+          }
+        },
+        "required": [
+          "onPleaxy",
+          "canSend"
         ]
       },
       "UsageAlertsResponse": {
