@@ -1,6 +1,6 @@
 {
   "name": "@pleaxy/sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Official TypeScript/JavaScript client for the Pleaxy API: purchase orders, invoices and settlement for any supplier.",
   "license": "MIT",
   "homepage": "https://pleaxy.ai/sdks",
