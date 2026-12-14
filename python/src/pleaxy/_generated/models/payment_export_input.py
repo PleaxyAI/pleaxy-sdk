@@ -14,12 +14,14 @@ class PaymentExportInput:
     Attributes:
         invoice_ids (Union[Unset, List[str]]):
         confirm_replaced (Union[Unset, bool]):
+        confirm_duplicate (Union[Unset, bool]):
         payment_date (Union[Unset, str]):
         take_early_payment_discounts (Union[Unset, bool]):
     """
 
     invoice_ids: Union[Unset, List[str]] = UNSET
     confirm_replaced: Union[Unset, bool] = UNSET
+    confirm_duplicate: Union[Unset, bool] = UNSET
     payment_date: Union[Unset, str] = UNSET
     take_early_payment_discounts: Union[Unset, bool] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -30,6 +32,8 @@ class PaymentExportInput:
             invoice_ids = self.invoice_ids
 
         confirm_replaced = self.confirm_replaced
+
+        confirm_duplicate = self.confirm_duplicate
 
         payment_date = self.payment_date
 
@@ -42,6 +46,8 @@ class PaymentExportInput:
             field_dict["invoiceIds"] = invoice_ids
         if confirm_replaced is not UNSET:
             field_dict["confirmReplaced"] = confirm_replaced
+        if confirm_duplicate is not UNSET:
+            field_dict["confirmDuplicate"] = confirm_duplicate
         if payment_date is not UNSET:
             field_dict["paymentDate"] = payment_date
         if take_early_payment_discounts is not UNSET:
@@ -56,6 +62,8 @@ class PaymentExportInput:
 
         confirm_replaced = d.pop("confirmReplaced", UNSET)
 
+        confirm_duplicate = d.pop("confirmDuplicate", UNSET)
+
         payment_date = d.pop("paymentDate", UNSET)
 
         take_early_payment_discounts = d.pop("takeEarlyPaymentDiscounts", UNSET)
@@ -63,6 +71,7 @@ class PaymentExportInput:
         payment_export_input = cls(
             invoice_ids=invoice_ids,
             confirm_replaced=confirm_replaced,
+            confirm_duplicate=confirm_duplicate,
             payment_date=payment_date,
             take_early_payment_discounts=take_early_payment_discounts,
         )

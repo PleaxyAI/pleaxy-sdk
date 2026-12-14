@@ -13414,6 +13414,9 @@
           "confirmReplaced": {
             "type": "boolean"
           },
+          "confirmDuplicate": {
+            "type": "boolean"
+          },
           "paymentDate": {
             "type": "string",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -21014,6 +21017,45 @@
           "exportedByName": {
             "type": "string"
           },
+          "bankFile": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "pain001",
+                  "nacha"
+                ]
+              },
+              "at": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              },
+              "byName": {
+                "type": "string"
+              },
+              "credits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "creditNoteId": {
+                      "type": "string"
+                    },
+                    "number": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "format": "double"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "method": {
             "type": "string",
             "enum": [
@@ -21251,6 +21293,9 @@
             "type": "string"
           },
           "byName": {
+            "type": "string"
+          },
+          "confirmedDuplicateOf": {
             "type": "string"
           },
           "bySupplier": {

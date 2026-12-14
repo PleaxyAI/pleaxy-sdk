@@ -27,6 +27,8 @@ module Pleaxy
 
     attr_accessor :exported_by_name
 
+    attr_accessor :bank_file
+
     attr_accessor :method
 
     attr_accessor :payment_date
@@ -80,6 +82,7 @@ module Pleaxy
         :'exported_at' => :'exportedAt',
         :'exported_by' => :'exportedBy',
         :'exported_by_name' => :'exportedByName',
+        :'bank_file' => :'bankFile',
         :'method' => :'method',
         :'payment_date' => :'paymentDate',
         :'reference' => :'reference',
@@ -108,6 +111,7 @@ module Pleaxy
         :'exported_at' => :'String',
         :'exported_by' => :'String',
         :'exported_by_name' => :'String',
+        :'bank_file' => :'InvoicePaymentRecordBankFile',
         :'method' => :'String',
         :'payment_date' => :'String',
         :'reference' => :'String',
@@ -165,6 +169,10 @@ module Pleaxy
 
       if attributes.key?(:'exported_by_name')
         self.exported_by_name = attributes[:'exported_by_name']
+      end
+
+      if attributes.key?(:'bank_file')
+        self.bank_file = attributes[:'bank_file']
       end
 
       if attributes.key?(:'method')
@@ -264,6 +272,7 @@ module Pleaxy
           exported_at == o.exported_at &&
           exported_by == o.exported_by &&
           exported_by_name == o.exported_by_name &&
+          bank_file == o.bank_file &&
           method == o.method &&
           payment_date == o.payment_date &&
           reference == o.reference &&
@@ -286,7 +295,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [status, stripe, export_id, exported_at, exported_by, exported_by_name, method, payment_date, reference, recorded_at, recorded_by, recorded_by_name, advice_version, paid_amount, withholdings, early_payment_discount, scheduled_payment_date].hash
+      [status, stripe, export_id, exported_at, exported_by, exported_by_name, bank_file, method, payment_date, reference, recorded_at, recorded_by, recorded_by_name, advice_version, paid_amount, withholdings, early_payment_discount, scheduled_payment_date].hash
     end
 
     # Builds the object from hash

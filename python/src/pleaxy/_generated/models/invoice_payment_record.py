@@ -16,6 +16,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
     from ..models.invoice_breakdown_entry import InvoiceBreakdownEntry
+    from ..models.invoice_payment_record_bank_file import InvoicePaymentRecordBankFile
     from ..models.invoice_payment_record_paid_amount import (
         InvoicePaymentRecordPaidAmount,
     )
@@ -35,6 +36,7 @@ class InvoicePaymentRecord:
         exported_at (Union[Unset, str]):
         exported_by (Union[Unset, str]):
         exported_by_name (Union[Unset, str]):
+        bank_file (Union[Unset, InvoicePaymentRecordBankFile]):
         method (Union[Unset, InvoicePaymentRecordMethod]):
         payment_date (Union[Unset, str]):
         reference (Union[Unset, str]):
@@ -54,6 +56,7 @@ class InvoicePaymentRecord:
     exported_at: Union[Unset, str] = UNSET
     exported_by: Union[Unset, str] = UNSET
     exported_by_name: Union[Unset, str] = UNSET
+    bank_file: Union[Unset, "InvoicePaymentRecordBankFile"] = UNSET
     method: Union[Unset, InvoicePaymentRecordMethod] = UNSET
     payment_date: Union[Unset, str] = UNSET
     reference: Union[Unset, str] = UNSET
@@ -83,6 +86,10 @@ class InvoicePaymentRecord:
         exported_by = self.exported_by
 
         exported_by_name = self.exported_by_name
+
+        bank_file: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.bank_file, Unset):
+            bank_file = self.bank_file.to_dict()
 
         method: Union[Unset, str] = UNSET
         if not isinstance(self.method, Unset):
@@ -132,6 +139,8 @@ class InvoicePaymentRecord:
             field_dict["exportedBy"] = exported_by
         if exported_by_name is not UNSET:
             field_dict["exportedByName"] = exported_by_name
+        if bank_file is not UNSET:
+            field_dict["bankFile"] = bank_file
         if method is not UNSET:
             field_dict["method"] = method
         if payment_date is not UNSET:
@@ -161,6 +170,9 @@ class InvoicePaymentRecord:
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
         from ..models.invoice_breakdown_entry import InvoiceBreakdownEntry
+        from ..models.invoice_payment_record_bank_file import (
+            InvoicePaymentRecordBankFile,
+        )
         from ..models.invoice_payment_record_paid_amount import (
             InvoicePaymentRecordPaidAmount,
         )
@@ -188,6 +200,13 @@ class InvoicePaymentRecord:
         exported_by = d.pop("exportedBy", UNSET)
 
         exported_by_name = d.pop("exportedByName", UNSET)
+
+        _bank_file = d.pop("bankFile", UNSET)
+        bank_file: Union[Unset, InvoicePaymentRecordBankFile]
+        if isinstance(_bank_file, Unset):
+            bank_file = UNSET
+        else:
+            bank_file = InvoicePaymentRecordBankFile.from_dict(_bank_file)
 
         _method = d.pop("method", UNSET)
         method: Union[Unset, InvoicePaymentRecordMethod]
@@ -240,6 +259,7 @@ class InvoicePaymentRecord:
             exported_at=exported_at,
             exported_by=exported_by,
             exported_by_name=exported_by_name,
+            bank_file=bank_file,
             method=method,
             payment_date=payment_date,
             reference=reference,

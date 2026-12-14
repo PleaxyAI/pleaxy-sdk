@@ -1548,6 +1548,11 @@ from .invoice_payment_problem import InvoicePaymentProblem
 from .invoice_payment_problem_answer import InvoicePaymentProblemAnswer
 from .invoice_payment_problem_kind import InvoicePaymentProblemKind
 from .invoice_payment_record import InvoicePaymentRecord
+from .invoice_payment_record_bank_file import InvoicePaymentRecordBankFile
+from .invoice_payment_record_bank_file_credits_item import (
+    InvoicePaymentRecordBankFileCreditsItem,
+)
+from .invoice_payment_record_bank_file_format import InvoicePaymentRecordBankFileFormat
 from .invoice_payment_record_method import InvoicePaymentRecordMethod
 from .invoice_payment_record_paid_amount import InvoicePaymentRecordPaidAmount
 from .invoice_payment_record_status import InvoicePaymentRecordStatus
@@ -4010,6 +4015,9 @@ __all__ = (
     "InvoicePaymentProblemAnswer",
     "InvoicePaymentProblemKind",
     "InvoicePaymentRecord",
+    "InvoicePaymentRecordBankFile",
+    "InvoicePaymentRecordBankFileCreditsItem",
+    "InvoicePaymentRecordBankFileFormat",
     "InvoicePaymentRecordMethod",
     "InvoicePaymentRecordPaidAmount",
     "InvoicePaymentRecordStatus",

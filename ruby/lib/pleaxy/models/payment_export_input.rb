@@ -19,6 +19,8 @@ module Pleaxy
 
     attr_accessor :confirm_replaced
 
+    attr_accessor :confirm_duplicate
+
     attr_accessor :payment_date
 
     attr_accessor :take_early_payment_discounts
@@ -28,6 +30,7 @@ module Pleaxy
       {
         :'invoice_ids' => :'invoiceIds',
         :'confirm_replaced' => :'confirmReplaced',
+        :'confirm_duplicate' => :'confirmDuplicate',
         :'payment_date' => :'paymentDate',
         :'take_early_payment_discounts' => :'takeEarlyPaymentDiscounts'
       }
@@ -43,6 +46,7 @@ module Pleaxy
       {
         :'invoice_ids' => :'Array<String>',
         :'confirm_replaced' => :'Boolean',
+        :'confirm_duplicate' => :'Boolean',
         :'payment_date' => :'String',
         :'take_early_payment_discounts' => :'Boolean'
       }
@@ -77,6 +81,10 @@ module Pleaxy
 
       if attributes.key?(:'confirm_replaced')
         self.confirm_replaced = attributes[:'confirm_replaced']
+      end
+
+      if attributes.key?(:'confirm_duplicate')
+        self.confirm_duplicate = attributes[:'confirm_duplicate']
       end
 
       if attributes.key?(:'payment_date')
@@ -131,6 +139,7 @@ module Pleaxy
       self.class == o.class &&
           invoice_ids == o.invoice_ids &&
           confirm_replaced == o.confirm_replaced &&
+          confirm_duplicate == o.confirm_duplicate &&
           payment_date == o.payment_date &&
           take_early_payment_discounts == o.take_early_payment_discounts
     end
@@ -144,7 +153,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [invoice_ids, confirm_replaced, payment_date, take_early_payment_discounts].hash
+      [invoice_ids, confirm_replaced, confirm_duplicate, payment_date, take_early_payment_discounts].hash
     end
 
     # Builds the object from hash

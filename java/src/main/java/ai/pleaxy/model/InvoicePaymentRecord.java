@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.HashMap;
 import ai.pleaxy.model.EarlyPaymentDiscountTaken;
 import ai.pleaxy.model.InvoiceBreakdownEntry;
+import ai.pleaxy.model.InvoicePaymentRecordBankFile;
 import ai.pleaxy.model.InvoicePaymentRecordPaidAmount;
 import ai.pleaxy.model.InvoiceStripePayment;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -45,6 +46,7 @@ import ai.pleaxy.client.ApiClient;
   InvoicePaymentRecord.JSON_PROPERTY_EXPORTED_AT,
   InvoicePaymentRecord.JSON_PROPERTY_EXPORTED_BY,
   InvoicePaymentRecord.JSON_PROPERTY_EXPORTED_BY_NAME,
+  InvoicePaymentRecord.JSON_PROPERTY_BANK_FILE,
   InvoicePaymentRecord.JSON_PROPERTY_METHOD,
   InvoicePaymentRecord.JSON_PROPERTY_PAYMENT_DATE,
   InvoicePaymentRecord.JSON_PROPERTY_REFERENCE,
@@ -119,6 +121,10 @@ public class InvoicePaymentRecord {
   public static final String JSON_PROPERTY_EXPORTED_BY_NAME = "exportedByName";
   @javax.annotation.Nullable
   private String exportedByName;
+
+  public static final String JSON_PROPERTY_BANK_FILE = "bankFile";
+  @javax.annotation.Nullable
+  private InvoicePaymentRecordBankFile bankFile;
 
   /**
    * Gets or Sets method
@@ -353,6 +359,30 @@ public class InvoicePaymentRecord {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setExportedByName(@javax.annotation.Nullable String exportedByName) {
     this.exportedByName = exportedByName;
+  }
+
+
+  public InvoicePaymentRecord bankFile(@javax.annotation.Nullable InvoicePaymentRecordBankFile bankFile) {
+    this.bankFile = bankFile;
+    return this;
+  }
+
+  /**
+   * Get bankFile
+   * @return bankFile
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_BANK_FILE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public InvoicePaymentRecordBankFile getBankFile() {
+    return bankFile;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_BANK_FILE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setBankFile(@javax.annotation.Nullable InvoicePaymentRecordBankFile bankFile) {
+    this.bankFile = bankFile;
   }
 
 
@@ -646,6 +676,7 @@ public class InvoicePaymentRecord {
         Objects.equals(this.exportedAt, invoicePaymentRecord.exportedAt) &&
         Objects.equals(this.exportedBy, invoicePaymentRecord.exportedBy) &&
         Objects.equals(this.exportedByName, invoicePaymentRecord.exportedByName) &&
+        Objects.equals(this.bankFile, invoicePaymentRecord.bankFile) &&
         Objects.equals(this.method, invoicePaymentRecord.method) &&
         Objects.equals(this.paymentDate, invoicePaymentRecord.paymentDate) &&
         Objects.equals(this.reference, invoicePaymentRecord.reference) &&
@@ -661,7 +692,7 @@ public class InvoicePaymentRecord {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, stripe, exportId, exportedAt, exportedBy, exportedByName, method, paymentDate, reference, recordedAt, recordedBy, recordedByName, adviceVersion, paidAmount, withholdings, earlyPaymentDiscount, scheduledPaymentDate);
+    return Objects.hash(status, stripe, exportId, exportedAt, exportedBy, exportedByName, bankFile, method, paymentDate, reference, recordedAt, recordedBy, recordedByName, adviceVersion, paidAmount, withholdings, earlyPaymentDiscount, scheduledPaymentDate);
   }
 
   @Override
@@ -674,6 +705,7 @@ public class InvoicePaymentRecord {
     sb.append("    exportedAt: ").append(toIndentedString(exportedAt)).append("\n");
     sb.append("    exportedBy: ").append(toIndentedString(exportedBy)).append("\n");
     sb.append("    exportedByName: ").append(toIndentedString(exportedByName)).append("\n");
+    sb.append("    bankFile: ").append(toIndentedString(bankFile)).append("\n");
     sb.append("    method: ").append(toIndentedString(method)).append("\n");
     sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
@@ -760,6 +792,11 @@ public class InvoicePaymentRecord {
     // add `exportedByName` to the URL query string
     if (getExportedByName() != null) {
       joiner.add(String.format("%sexportedByName%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getExportedByName()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `bankFile` to the URL query string
+    if (getBankFile() != null) {
+      joiner.add(getBankFile().toUrlQueryString(prefix + "bankFile" + suffix));
     }
 
     // add `method` to the URL query string

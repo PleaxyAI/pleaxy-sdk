@@ -25,6 +25,8 @@ pub struct InvoicePaymentRecord {
     pub exported_by: Option<String>,
     #[serde(rename = "exportedByName", skip_serializing_if = "Option::is_none")]
     pub exported_by_name: Option<String>,
+    #[serde(rename = "bankFile", skip_serializing_if = "Option::is_none")]
+    pub bank_file: Option<models::InvoicePaymentRecordBankFile>,
     #[serde(rename = "method", skip_serializing_if = "Option::is_none")]
     pub method: Option<Method>,
     #[serde(rename = "paymentDate", skip_serializing_if = "Option::is_none")]
@@ -64,6 +66,7 @@ impl InvoicePaymentRecord {
             exported_at: None,
             exported_by: None,
             exported_by_name: None,
+            bank_file: None,
             method: None,
             payment_date: None,
             reference: None,

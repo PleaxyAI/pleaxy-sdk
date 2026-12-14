@@ -40,6 +40,7 @@ import ai.pleaxy.client.ApiClient;
   PaymentHistoryEntry.JSON_PROPERTY_AT,
   PaymentHistoryEntry.JSON_PROPERTY_BY,
   PaymentHistoryEntry.JSON_PROPERTY_BY_NAME,
+  PaymentHistoryEntry.JSON_PROPERTY_CONFIRMED_DUPLICATE_OF,
   PaymentHistoryEntry.JSON_PROPERTY_BY_SUPPLIER,
   PaymentHistoryEntry.JSON_PROPERTY_REMITTANCE_ID,
   PaymentHistoryEntry.JSON_PROPERTY_CREDIT_NOTE_ID,
@@ -130,6 +131,10 @@ public class PaymentHistoryEntry {
   public static final String JSON_PROPERTY_BY_NAME = "byName";
   @javax.annotation.Nullable
   private String byName;
+
+  public static final String JSON_PROPERTY_CONFIRMED_DUPLICATE_OF = "confirmedDuplicateOf";
+  @javax.annotation.Nullable
+  private String confirmedDuplicateOf;
 
   public static final String JSON_PROPERTY_BY_SUPPLIER = "bySupplier";
   @javax.annotation.Nullable
@@ -263,6 +268,30 @@ public class PaymentHistoryEntry {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setByName(@javax.annotation.Nullable String byName) {
     this.byName = byName;
+  }
+
+
+  public PaymentHistoryEntry confirmedDuplicateOf(@javax.annotation.Nullable String confirmedDuplicateOf) {
+    this.confirmedDuplicateOf = confirmedDuplicateOf;
+    return this;
+  }
+
+  /**
+   * Get confirmedDuplicateOf
+   * @return confirmedDuplicateOf
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CONFIRMED_DUPLICATE_OF)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getConfirmedDuplicateOf() {
+    return confirmedDuplicateOf;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_CONFIRMED_DUPLICATE_OF)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setConfirmedDuplicateOf(@javax.annotation.Nullable String confirmedDuplicateOf) {
+    this.confirmedDuplicateOf = confirmedDuplicateOf;
   }
 
 
@@ -498,6 +527,7 @@ public class PaymentHistoryEntry {
         Objects.equals(this.at, paymentHistoryEntry.at) &&
         Objects.equals(this.by, paymentHistoryEntry.by) &&
         Objects.equals(this.byName, paymentHistoryEntry.byName) &&
+        Objects.equals(this.confirmedDuplicateOf, paymentHistoryEntry.confirmedDuplicateOf) &&
         Objects.equals(this.bySupplier, paymentHistoryEntry.bySupplier) &&
         Objects.equals(this.remittanceId, paymentHistoryEntry.remittanceId) &&
         Objects.equals(this.creditNoteId, paymentHistoryEntry.creditNoteId) &&
@@ -511,7 +541,7 @@ public class PaymentHistoryEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, at, by, byName, bySupplier, remittanceId, creditNoteId, amount, paymentDate, reference, solePayer, approvedByOthers, record);
+    return Objects.hash(action, at, by, byName, confirmedDuplicateOf, bySupplier, remittanceId, creditNoteId, amount, paymentDate, reference, solePayer, approvedByOthers, record);
   }
 
   @Override
@@ -522,6 +552,7 @@ public class PaymentHistoryEntry {
     sb.append("    at: ").append(toIndentedString(at)).append("\n");
     sb.append("    by: ").append(toIndentedString(by)).append("\n");
     sb.append("    byName: ").append(toIndentedString(byName)).append("\n");
+    sb.append("    confirmedDuplicateOf: ").append(toIndentedString(confirmedDuplicateOf)).append("\n");
     sb.append("    bySupplier: ").append(toIndentedString(bySupplier)).append("\n");
     sb.append("    remittanceId: ").append(toIndentedString(remittanceId)).append("\n");
     sb.append("    creditNoteId: ").append(toIndentedString(creditNoteId)).append("\n");
@@ -596,6 +627,11 @@ public class PaymentHistoryEntry {
     // add `byName` to the URL query string
     if (getByName() != null) {
       joiner.add(String.format("%sbyName%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getByName()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `confirmedDuplicateOf` to the URL query string
+    if (getConfirmedDuplicateOf() != null) {
+      joiner.add(String.format("%sconfirmedDuplicateOf%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getConfirmedDuplicateOf()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     // add `bySupplier` to the URL query string

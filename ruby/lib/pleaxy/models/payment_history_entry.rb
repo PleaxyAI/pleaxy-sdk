@@ -23,6 +23,8 @@ module Pleaxy
 
     attr_accessor :by_name
 
+    attr_accessor :confirmed_duplicate_of
+
     attr_accessor :by_supplier
 
     attr_accessor :remittance_id
@@ -70,6 +72,7 @@ module Pleaxy
         :'at' => :'at',
         :'by' => :'by',
         :'by_name' => :'byName',
+        :'confirmed_duplicate_of' => :'confirmedDuplicateOf',
         :'by_supplier' => :'bySupplier',
         :'remittance_id' => :'remittanceId',
         :'credit_note_id' => :'creditNoteId',
@@ -94,6 +97,7 @@ module Pleaxy
         :'at' => :'String',
         :'by' => :'String',
         :'by_name' => :'String',
+        :'confirmed_duplicate_of' => :'String',
         :'by_supplier' => :'Boolean',
         :'remittance_id' => :'String',
         :'credit_note_id' => :'String',
@@ -141,6 +145,10 @@ module Pleaxy
 
       if attributes.key?(:'by_name')
         self.by_name = attributes[:'by_name']
+      end
+
+      if attributes.key?(:'confirmed_duplicate_of')
+        self.confirmed_duplicate_of = attributes[:'confirmed_duplicate_of']
       end
 
       if attributes.key?(:'by_supplier')
@@ -216,6 +224,7 @@ module Pleaxy
           at == o.at &&
           by == o.by &&
           by_name == o.by_name &&
+          confirmed_duplicate_of == o.confirmed_duplicate_of &&
           by_supplier == o.by_supplier &&
           remittance_id == o.remittance_id &&
           credit_note_id == o.credit_note_id &&
@@ -236,7 +245,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [action, at, by, by_name, by_supplier, remittance_id, credit_note_id, amount, payment_date, reference, sole_payer, approved_by_others, record].hash
+      [action, at, by, by_name, confirmed_duplicate_of, by_supplier, remittance_id, credit_note_id, amount, payment_date, reference, sole_payer, approved_by_others, record].hash
     end
 
     # Builds the object from hash

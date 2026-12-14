@@ -26,6 +26,7 @@ class PaymentHistoryEntry:
         at (Union[Unset, str]):
         by (Union[Unset, str]):
         by_name (Union[Unset, str]):
+        confirmed_duplicate_of (Union[Unset, str]):
         by_supplier (Union[Unset, bool]):
         remittance_id (Union[Unset, str]):
         credit_note_id (Union[Unset, str]):
@@ -41,6 +42,7 @@ class PaymentHistoryEntry:
     at: Union[Unset, str] = UNSET
     by: Union[Unset, str] = UNSET
     by_name: Union[Unset, str] = UNSET
+    confirmed_duplicate_of: Union[Unset, str] = UNSET
     by_supplier: Union[Unset, bool] = UNSET
     remittance_id: Union[Unset, str] = UNSET
     credit_note_id: Union[Unset, str] = UNSET
@@ -62,6 +64,8 @@ class PaymentHistoryEntry:
         by = self.by
 
         by_name = self.by_name
+
+        confirmed_duplicate_of = self.confirmed_duplicate_of
 
         by_supplier = self.by_supplier
 
@@ -98,6 +102,8 @@ class PaymentHistoryEntry:
             field_dict["by"] = by
         if by_name is not UNSET:
             field_dict["byName"] = by_name
+        if confirmed_duplicate_of is not UNSET:
+            field_dict["confirmedDuplicateOf"] = confirmed_duplicate_of
         if by_supplier is not UNSET:
             field_dict["bySupplier"] = by_supplier
         if remittance_id is not UNSET:
@@ -139,6 +145,8 @@ class PaymentHistoryEntry:
 
         by_name = d.pop("byName", UNSET)
 
+        confirmed_duplicate_of = d.pop("confirmedDuplicateOf", UNSET)
+
         by_supplier = d.pop("bySupplier", UNSET)
 
         remittance_id = d.pop("remittanceId", UNSET)
@@ -177,6 +185,7 @@ class PaymentHistoryEntry:
             at=at,
             by=by,
             by_name=by_name,
+            confirmed_duplicate_of=confirmed_duplicate_of,
             by_supplier=by_supplier,
             remittance_id=remittance_id,
             credit_note_id=credit_note_id,

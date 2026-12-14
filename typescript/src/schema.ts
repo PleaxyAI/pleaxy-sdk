@@ -4150,6 +4150,7 @@ export interface components {
         PaymentExportInput: {
             invoiceIds?: string[];
             confirmReplaced?: boolean;
+            confirmDuplicate?: boolean;
             paymentDate?: string;
             takeEarlyPaymentDiscounts?: boolean;
         };
@@ -6633,6 +6634,19 @@ export interface components {
             exportedAt?: string;
             exportedBy?: string;
             exportedByName?: string;
+            bankFile?: {
+                /** @enum {string} */
+                format?: "pain001" | "nacha";
+                at?: string;
+                by?: string;
+                byName?: string;
+                credits?: {
+                    creditNoteId?: string;
+                    number?: string;
+                    /** Format: double */
+                    amount?: number;
+                }[];
+            };
             /** @enum {string} */
             method?: "other" | "card" | "ach" | "wire" | "check" | "credit" | "nothing_due";
             paymentDate?: string;
@@ -6711,6 +6725,7 @@ export interface components {
             at?: string;
             by?: string;
             byName?: string;
+            confirmedDuplicateOf?: string;
             bySupplier?: boolean;
             remittanceId?: string;
             creditNoteId?: string;

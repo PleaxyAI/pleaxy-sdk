@@ -4440,6 +4440,12 @@ const (
 	InvoicePaymentProblemKindNotReceived   InvoicePaymentProblemKind = "not_received"
 )
 
+// Defines values for InvoicePaymentRecordBankFileFormat.
+const (
+	Nacha   InvoicePaymentRecordBankFileFormat = "nacha"
+	Pain001 InvoicePaymentRecordBankFileFormat = "pain001"
+)
+
 // Defines values for InvoicePaymentRecordMethod.
 const (
 	InvoicePaymentRecordMethodAch        InvoicePaymentRecordMethod = "ach"
@@ -15452,7 +15458,18 @@ type InvoicePaymentProblemKind string
 
 // InvoicePaymentRecord defines model for InvoicePaymentRecord.
 type InvoicePaymentRecord struct {
-	AdviceVersion        *float64                    `json:"adviceVersion,omitempty"`
+	AdviceVersion *float64 `json:"adviceVersion,omitempty"`
+	BankFile      *struct {
+		At      *string `json:"at,omitempty"`
+		By      *string `json:"by,omitempty"`
+		ByName  *string `json:"byName,omitempty"`
+		Credits *[]struct {
+			Amount       *float64 `json:"amount,omitempty"`
+			CreditNoteId *string  `json:"creditNoteId,omitempty"`
+			Number       *string  `json:"number,omitempty"`
+		} `json:"credits,omitempty"`
+		Format *InvoicePaymentRecordBankFileFormat `json:"format,omitempty"`
+	} `json:"bankFile,omitempty"`
 	EarlyPaymentDiscount *EarlyPaymentDiscountTaken  `json:"earlyPaymentDiscount,omitempty"`
 	ExportId             *string                     `json:"exportId,omitempty"`
 	ExportedAt           *string                     `json:"exportedAt,omitempty"`
@@ -15475,6 +15492,9 @@ type InvoicePaymentRecord struct {
 	Stripe               *InvoiceStripePayment       `json:"stripe,omitempty"`
 	Withholdings         *[]InvoiceBreakdownEntry    `json:"withholdings,omitempty"`
 }
+
+// InvoicePaymentRecordBankFileFormat defines model for InvoicePaymentRecord.BankFile.Format.
+type InvoicePaymentRecordBankFileFormat string
 
 // InvoicePaymentRecordMethod defines model for InvoicePaymentRecord.Method.
 type InvoicePaymentRecordMethod string
@@ -17314,6 +17334,7 @@ type PayerAccountRefInput struct {
 
 // PaymentExportInput defines model for PaymentExportInput.
 type PaymentExportInput struct {
+	ConfirmDuplicate          *bool     `json:"confirmDuplicate,omitempty"`
 	ConfirmReplaced           *bool     `json:"confirmReplaced,omitempty"`
 	InvoiceIds                *[]string `json:"invoiceIds,omitempty"`
 	PaymentDate               *string   `json:"paymentDate,omitempty"`
@@ -17322,16 +17343,17 @@ type PaymentExportInput struct {
 
 // PaymentHistoryEntry defines model for PaymentHistoryEntry.
 type PaymentHistoryEntry struct {
-	Action           *PaymentHistoryEntryAction `json:"action,omitempty"`
-	Amount           *float64                   `json:"amount,omitempty"`
-	ApprovedByOthers *ApprovedByOthersRecord    `json:"approvedByOthers,omitempty"`
-	At               *string                    `json:"at,omitempty"`
-	By               *string                    `json:"by,omitempty"`
-	ByName           *string                    `json:"byName,omitempty"`
-	BySupplier       *bool                      `json:"bySupplier,omitempty"`
-	CreditNoteId     *string                    `json:"creditNoteId,omitempty"`
-	PaymentDate      *string                    `json:"paymentDate,omitempty"`
-	Record           *struct {
+	Action               *PaymentHistoryEntryAction `json:"action,omitempty"`
+	Amount               *float64                   `json:"amount,omitempty"`
+	ApprovedByOthers     *ApprovedByOthersRecord    `json:"approvedByOthers,omitempty"`
+	At                   *string                    `json:"at,omitempty"`
+	By                   *string                    `json:"by,omitempty"`
+	ByName               *string                    `json:"byName,omitempty"`
+	BySupplier           *bool                      `json:"bySupplier,omitempty"`
+	ConfirmedDuplicateOf *string                    `json:"confirmedDuplicateOf,omitempty"`
+	CreditNoteId         *string                    `json:"creditNoteId,omitempty"`
+	PaymentDate          *string                    `json:"paymentDate,omitempty"`
+	Record               *struct {
 		AdviceVersion        *float64                         `json:"adviceVersion,omitempty"`
 		EarlyPaymentDiscount *EarlyPaymentDiscountTaken       `json:"earlyPaymentDiscount,omitempty"`
 		Method               *PaymentHistoryEntryRecordMethod `json:"method,omitempty"`

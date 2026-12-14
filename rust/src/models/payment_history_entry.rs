@@ -21,6 +21,11 @@ pub struct PaymentHistoryEntry {
     pub by: Option<String>,
     #[serde(rename = "byName", skip_serializing_if = "Option::is_none")]
     pub by_name: Option<String>,
+    #[serde(
+        rename = "confirmedDuplicateOf",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub confirmed_duplicate_of: Option<String>,
     #[serde(rename = "bySupplier", skip_serializing_if = "Option::is_none")]
     pub by_supplier: Option<bool>,
     #[serde(rename = "remittanceId", skip_serializing_if = "Option::is_none")]
@@ -48,6 +53,7 @@ impl PaymentHistoryEntry {
             at: None,
             by: None,
             by_name: None,
+            confirmed_duplicate_of: None,
             by_supplier: None,
             remittance_id: None,
             credit_note_id: None,

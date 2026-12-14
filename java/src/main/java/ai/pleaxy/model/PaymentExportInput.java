@@ -37,6 +37,7 @@ import ai.pleaxy.client.ApiClient;
 @JsonPropertyOrder({
   PaymentExportInput.JSON_PROPERTY_INVOICE_IDS,
   PaymentExportInput.JSON_PROPERTY_CONFIRM_REPLACED,
+  PaymentExportInput.JSON_PROPERTY_CONFIRM_DUPLICATE,
   PaymentExportInput.JSON_PROPERTY_PAYMENT_DATE,
   PaymentExportInput.JSON_PROPERTY_TAKE_EARLY_PAYMENT_DISCOUNTS
 })
@@ -49,6 +50,10 @@ public class PaymentExportInput {
   public static final String JSON_PROPERTY_CONFIRM_REPLACED = "confirmReplaced";
   @javax.annotation.Nullable
   private Boolean confirmReplaced;
+
+  public static final String JSON_PROPERTY_CONFIRM_DUPLICATE = "confirmDuplicate";
+  @javax.annotation.Nullable
+  private Boolean confirmDuplicate;
 
   public static final String JSON_PROPERTY_PAYMENT_DATE = "paymentDate";
   @javax.annotation.Nullable
@@ -117,6 +122,30 @@ public class PaymentExportInput {
   }
 
 
+  public PaymentExportInput confirmDuplicate(@javax.annotation.Nullable Boolean confirmDuplicate) {
+    this.confirmDuplicate = confirmDuplicate;
+    return this;
+  }
+
+  /**
+   * Get confirmDuplicate
+   * @return confirmDuplicate
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CONFIRM_DUPLICATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getConfirmDuplicate() {
+    return confirmDuplicate;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_CONFIRM_DUPLICATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setConfirmDuplicate(@javax.annotation.Nullable Boolean confirmDuplicate) {
+    this.confirmDuplicate = confirmDuplicate;
+  }
+
+
   public PaymentExportInput paymentDate(@javax.annotation.Nullable String paymentDate) {
     this.paymentDate = paymentDate;
     return this;
@@ -179,13 +208,14 @@ public class PaymentExportInput {
     PaymentExportInput paymentExportInput = (PaymentExportInput) o;
     return Objects.equals(this.invoiceIds, paymentExportInput.invoiceIds) &&
         Objects.equals(this.confirmReplaced, paymentExportInput.confirmReplaced) &&
+        Objects.equals(this.confirmDuplicate, paymentExportInput.confirmDuplicate) &&
         Objects.equals(this.paymentDate, paymentExportInput.paymentDate) &&
         Objects.equals(this.takeEarlyPaymentDiscounts, paymentExportInput.takeEarlyPaymentDiscounts);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceIds, confirmReplaced, paymentDate, takeEarlyPaymentDiscounts);
+    return Objects.hash(invoiceIds, confirmReplaced, confirmDuplicate, paymentDate, takeEarlyPaymentDiscounts);
   }
 
   @Override
@@ -194,6 +224,7 @@ public class PaymentExportInput {
     sb.append("class PaymentExportInput {\n");
     sb.append("    invoiceIds: ").append(toIndentedString(invoiceIds)).append("\n");
     sb.append("    confirmReplaced: ").append(toIndentedString(confirmReplaced)).append("\n");
+    sb.append("    confirmDuplicate: ").append(toIndentedString(confirmDuplicate)).append("\n");
     sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("    takeEarlyPaymentDiscounts: ").append(toIndentedString(takeEarlyPaymentDiscounts)).append("\n");
     sb.append("}");
@@ -255,6 +286,11 @@ public class PaymentExportInput {
     // add `confirmReplaced` to the URL query string
     if (getConfirmReplaced() != null) {
       joiner.add(String.format("%sconfirmReplaced%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getConfirmReplaced()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `confirmDuplicate` to the URL query string
+    if (getConfirmDuplicate() != null) {
+      joiner.add(String.format("%sconfirmDuplicate%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getConfirmDuplicate()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     // add `paymentDate` to the URL query string
