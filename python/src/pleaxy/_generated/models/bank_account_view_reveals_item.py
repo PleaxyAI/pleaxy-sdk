@@ -7,6 +7,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.bank_account_view_reveals_item_by import BankAccountViewRevealsItemBy
+    from ..models.bank_account_view_reveals_item_via import (
+        BankAccountViewRevealsItemVia,
+    )
 
 
 T = TypeVar("T", bound="BankAccountViewRevealsItem")
@@ -18,10 +21,12 @@ class BankAccountViewRevealsItem:
     Attributes:
         at (Union[Unset, str]):
         by (Union[Unset, BankAccountViewRevealsItemBy]):
+        via (Union[Unset, BankAccountViewRevealsItemVia]):
     """
 
     at: Union[Unset, str] = UNSET
     by: Union[Unset, "BankAccountViewRevealsItemBy"] = UNSET
+    via: Union[Unset, "BankAccountViewRevealsItemVia"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -31,6 +36,10 @@ class BankAccountViewRevealsItem:
         if not isinstance(self.by, Unset):
             by = self.by.to_dict()
 
+        via: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.via, Unset):
+            via = self.via.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -38,6 +47,8 @@ class BankAccountViewRevealsItem:
             field_dict["at"] = at
         if by is not UNSET:
             field_dict["by"] = by
+        if via is not UNSET:
+            field_dict["via"] = via
 
         return field_dict
 
@@ -45,6 +56,9 @@ class BankAccountViewRevealsItem:
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.bank_account_view_reveals_item_by import (
             BankAccountViewRevealsItemBy,
+        )
+        from ..models.bank_account_view_reveals_item_via import (
+            BankAccountViewRevealsItemVia,
         )
 
         d = src_dict.copy()
@@ -57,9 +71,17 @@ class BankAccountViewRevealsItem:
         else:
             by = BankAccountViewRevealsItemBy.from_dict(_by)
 
+        _via = d.pop("via", UNSET)
+        via: Union[Unset, BankAccountViewRevealsItemVia]
+        if isinstance(_via, Unset):
+            via = UNSET
+        else:
+            via = BankAccountViewRevealsItemVia.from_dict(_via)
+
         bank_account_view_reveals_item = cls(
             at=at,
             by=by,
+            via=via,
         )
 
         bank_account_view_reveals_item.additional_properties = d

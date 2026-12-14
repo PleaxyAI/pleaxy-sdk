@@ -1438,6 +1438,8 @@ pub mod supplier_bank_account_pending_change;
 pub use self::supplier_bank_account_pending_change::SupplierBankAccountPendingChange;
 pub mod supplier_bank_account_reveals_inner;
 pub use self::supplier_bank_account_reveals_inner::SupplierBankAccountRevealsInner;
+pub mod supplier_bank_account_reveals_inner_via;
+pub use self::supplier_bank_account_reveals_inner_via::SupplierBankAccountRevealsInnerVia;
 pub mod supplier_bank_details_confirmation_view;
 pub use self::supplier_bank_details_confirmation_view::SupplierBankDetailsConfirmationView;
 pub mod supplier_bank_details_confirmation_view_dispute;

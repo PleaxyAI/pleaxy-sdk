@@ -40,6 +40,8 @@ import ai.pleaxy.client.ApiClient;
   PaymentHistoryEntry.JSON_PROPERTY_AT,
   PaymentHistoryEntry.JSON_PROPERTY_BY,
   PaymentHistoryEntry.JSON_PROPERTY_BY_NAME,
+  PaymentHistoryEntry.JSON_PROPERTY_BANK_FILE,
+  PaymentHistoryEntry.JSON_PROPERTY_EXPORT_ID,
   PaymentHistoryEntry.JSON_PROPERTY_CONFIRMED_DUPLICATE_OF,
   PaymentHistoryEntry.JSON_PROPERTY_BY_SUPPLIER,
   PaymentHistoryEntry.JSON_PROPERTY_REMITTANCE_ID,
@@ -87,7 +89,9 @@ public class PaymentHistoryEntry {
     
     PROBLEM_ANSWERED(String.valueOf("problem_answered")),
     
-    HELD_BACK_PAID(String.valueOf("held_back_paid"));
+    HELD_BACK_PAID(String.valueOf("held_back_paid")),
+    
+    BANK_FILE(String.valueOf("bank_file"));
 
     private String value;
 
@@ -131,6 +135,49 @@ public class PaymentHistoryEntry {
   public static final String JSON_PROPERTY_BY_NAME = "byName";
   @javax.annotation.Nullable
   private String byName;
+
+  /**
+   * Gets or Sets bankFile
+   */
+  public enum BankFileEnum {
+    PAIN001(String.valueOf("pain001")),
+    
+    NACHA(String.valueOf("nacha"));
+
+    private String value;
+
+    BankFileEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static BankFileEnum fromValue(String value) {
+      for (BankFileEnum b : BankFileEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_BANK_FILE = "bankFile";
+  @javax.annotation.Nullable
+  private BankFileEnum bankFile;
+
+  public static final String JSON_PROPERTY_EXPORT_ID = "exportId";
+  @javax.annotation.Nullable
+  private String exportId;
 
   public static final String JSON_PROPERTY_CONFIRMED_DUPLICATE_OF = "confirmedDuplicateOf";
   @javax.annotation.Nullable
@@ -268,6 +315,54 @@ public class PaymentHistoryEntry {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setByName(@javax.annotation.Nullable String byName) {
     this.byName = byName;
+  }
+
+
+  public PaymentHistoryEntry bankFile(@javax.annotation.Nullable BankFileEnum bankFile) {
+    this.bankFile = bankFile;
+    return this;
+  }
+
+  /**
+   * Get bankFile
+   * @return bankFile
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_BANK_FILE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BankFileEnum getBankFile() {
+    return bankFile;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_BANK_FILE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setBankFile(@javax.annotation.Nullable BankFileEnum bankFile) {
+    this.bankFile = bankFile;
+  }
+
+
+  public PaymentHistoryEntry exportId(@javax.annotation.Nullable String exportId) {
+    this.exportId = exportId;
+    return this;
+  }
+
+  /**
+   * Get exportId
+   * @return exportId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EXPORT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getExportId() {
+    return exportId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_EXPORT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setExportId(@javax.annotation.Nullable String exportId) {
+    this.exportId = exportId;
   }
 
 
@@ -527,6 +622,8 @@ public class PaymentHistoryEntry {
         Objects.equals(this.at, paymentHistoryEntry.at) &&
         Objects.equals(this.by, paymentHistoryEntry.by) &&
         Objects.equals(this.byName, paymentHistoryEntry.byName) &&
+        Objects.equals(this.bankFile, paymentHistoryEntry.bankFile) &&
+        Objects.equals(this.exportId, paymentHistoryEntry.exportId) &&
         Objects.equals(this.confirmedDuplicateOf, paymentHistoryEntry.confirmedDuplicateOf) &&
         Objects.equals(this.bySupplier, paymentHistoryEntry.bySupplier) &&
         Objects.equals(this.remittanceId, paymentHistoryEntry.remittanceId) &&
@@ -541,7 +638,7 @@ public class PaymentHistoryEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, at, by, byName, confirmedDuplicateOf, bySupplier, remittanceId, creditNoteId, amount, paymentDate, reference, solePayer, approvedByOthers, record);
+    return Objects.hash(action, at, by, byName, bankFile, exportId, confirmedDuplicateOf, bySupplier, remittanceId, creditNoteId, amount, paymentDate, reference, solePayer, approvedByOthers, record);
   }
 
   @Override
@@ -552,6 +649,8 @@ public class PaymentHistoryEntry {
     sb.append("    at: ").append(toIndentedString(at)).append("\n");
     sb.append("    by: ").append(toIndentedString(by)).append("\n");
     sb.append("    byName: ").append(toIndentedString(byName)).append("\n");
+    sb.append("    bankFile: ").append(toIndentedString(bankFile)).append("\n");
+    sb.append("    exportId: ").append(toIndentedString(exportId)).append("\n");
     sb.append("    confirmedDuplicateOf: ").append(toIndentedString(confirmedDuplicateOf)).append("\n");
     sb.append("    bySupplier: ").append(toIndentedString(bySupplier)).append("\n");
     sb.append("    remittanceId: ").append(toIndentedString(remittanceId)).append("\n");
@@ -627,6 +726,16 @@ public class PaymentHistoryEntry {
     // add `byName` to the URL query string
     if (getByName() != null) {
       joiner.add(String.format("%sbyName%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getByName()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `bankFile` to the URL query string
+    if (getBankFile() != null) {
+      joiner.add(String.format("%sbankFile%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getBankFile()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `exportId` to the URL query string
+    if (getExportId() != null) {
+      joiner.add(String.format("%sexportId%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getExportId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     // add `confirmedDuplicateOf` to the URL query string

@@ -312,6 +312,10 @@ from .bank_account_view_pending_change import BankAccountViewPendingChange
 from .bank_account_view_pending_change_side import BankAccountViewPendingChangeSide
 from .bank_account_view_reveals_item import BankAccountViewRevealsItem
 from .bank_account_view_reveals_item_by import BankAccountViewRevealsItemBy
+from .bank_account_view_reveals_item_via import BankAccountViewRevealsItemVia
+from .bank_account_view_reveals_item_via_bank_file import (
+    BankAccountViewRevealsItemViaBankFile,
+)
 from .bank_account_view_status import BankAccountViewStatus
 from .bank_check import BankCheck
 from .bank_check_method import BankCheckMethod
@@ -2054,6 +2058,7 @@ from .payer_account_ref_input import PayerAccountRefInput
 from .payment_export_input import PaymentExportInput
 from .payment_history_entry import PaymentHistoryEntry
 from .payment_history_entry_action import PaymentHistoryEntryAction
+from .payment_history_entry_bank_file import PaymentHistoryEntryBankFile
 from .payment_history_entry_record import PaymentHistoryEntryRecord
 from .payment_history_entry_record_method import PaymentHistoryEntryRecordMethod
 from .payment_history_entry_record_paid_amount import (
@@ -2710,6 +2715,10 @@ from .supplier_bank_account_pending_change_side import (
 )
 from .supplier_bank_account_reveals_item import SupplierBankAccountRevealsItem
 from .supplier_bank_account_reveals_item_by import SupplierBankAccountRevealsItemBy
+from .supplier_bank_account_reveals_item_via import SupplierBankAccountRevealsItemVia
+from .supplier_bank_account_reveals_item_via_bank_file import (
+    SupplierBankAccountRevealsItemViaBankFile,
+)
 from .supplier_bank_account_status import SupplierBankAccountStatus
 from .supplier_bank_details_confirmation_view import SupplierBankDetailsConfirmationView
 from .supplier_bank_details_confirmation_view_changed_fields_item import (
@@ -3281,6 +3290,8 @@ __all__ = (
     "BankAccountViewPendingChangeSide",
     "BankAccountViewRevealsItem",
     "BankAccountViewRevealsItemBy",
+    "BankAccountViewRevealsItemVia",
+    "BankAccountViewRevealsItemViaBankFile",
     "BankAccountViewStatus",
     "BankCheck",
     "BankCheckMethod",
@@ -4284,6 +4295,7 @@ __all__ = (
     "PaymentExportInput",
     "PaymentHistoryEntry",
     "PaymentHistoryEntryAction",
+    "PaymentHistoryEntryBankFile",
     "PaymentHistoryEntryRecord",
     "PaymentHistoryEntryRecordMethod",
     "PaymentHistoryEntryRecordPaidAmount",
@@ -4749,6 +4761,8 @@ __all__ = (
     "SupplierBankAccountPendingChangeSide",
     "SupplierBankAccountRevealsItem",
     "SupplierBankAccountRevealsItemBy",
+    "SupplierBankAccountRevealsItemVia",
+    "SupplierBankAccountRevealsItemViaBankFile",
     "SupplierBankAccountStatus",
     "SupplierBankDetailsConfirmationView",
     "SupplierBankDetailsConfirmationViewChangedFieldsItem",

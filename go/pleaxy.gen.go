@@ -1309,6 +1309,12 @@ const (
 	BankAccountViewPendingChangeSideSupplier BankAccountViewPendingChangeSide = "supplier"
 )
 
+// Defines values for BankAccountViewRevealsViaBankFile.
+const (
+	BankAccountViewRevealsViaBankFileNacha   BankAccountViewRevealsViaBankFile = "nacha"
+	BankAccountViewRevealsViaBankFilePain001 BankAccountViewRevealsViaBankFile = "pain001"
+)
+
 // Defines values for BankAccountViewStatus.
 const (
 	BankAccountViewStatusChanging   BankAccountViewStatus = "changing"
@@ -4442,8 +4448,8 @@ const (
 
 // Defines values for InvoicePaymentRecordBankFileFormat.
 const (
-	Nacha   InvoicePaymentRecordBankFileFormat = "nacha"
-	Pain001 InvoicePaymentRecordBankFileFormat = "pain001"
+	InvoicePaymentRecordBankFileFormatNacha   InvoicePaymentRecordBankFileFormat = "nacha"
+	InvoicePaymentRecordBankFileFormatPain001 InvoicePaymentRecordBankFileFormat = "pain001"
 )
 
 // Defines values for InvoicePaymentRecordMethod.
@@ -5752,6 +5758,7 @@ const (
 
 // Defines values for PaymentHistoryEntryAction.
 const (
+	PaymentHistoryEntryActionBankFile         PaymentHistoryEntryAction = "bank_file"
 	PaymentHistoryEntryActionCreditApplied    PaymentHistoryEntryAction = "credit_applied"
 	PaymentHistoryEntryActionCreditRemoved    PaymentHistoryEntryAction = "credit_removed"
 	PaymentHistoryEntryActionExportWithdrawn  PaymentHistoryEntryAction = "export_withdrawn"
@@ -5768,6 +5775,12 @@ const (
 	PaymentHistoryEntryActionStripeReleased   PaymentHistoryEntryAction = "stripe_released"
 	PaymentHistoryEntryActionStripeStarted    PaymentHistoryEntryAction = "stripe_started"
 	PaymentHistoryEntryActionStripeSucceeded  PaymentHistoryEntryAction = "stripe_succeeded"
+)
+
+// Defines values for PaymentHistoryEntryBankFile.
+const (
+	PaymentHistoryEntryBankFileNacha   PaymentHistoryEntryBankFile = "nacha"
+	PaymentHistoryEntryBankFilePain001 PaymentHistoryEntryBankFile = "pain001"
 )
 
 // Defines values for PaymentHistoryEntryRecordMethod.
@@ -7411,6 +7424,12 @@ const (
 const (
 	SupplierBankAccountPendingChangeSideBuyer    SupplierBankAccountPendingChangeSide = "buyer"
 	SupplierBankAccountPendingChangeSideSupplier SupplierBankAccountPendingChangeSide = "supplier"
+)
+
+// Defines values for SupplierBankAccountRevealsViaBankFile.
+const (
+	SupplierBankAccountRevealsViaBankFileNacha   SupplierBankAccountRevealsViaBankFile = "nacha"
+	SupplierBankAccountRevealsViaBankFilePain001 SupplierBankAccountRevealsViaBankFile = "pain001"
 )
 
 // Defines values for SupplierBankAccountStatus.
@@ -9834,6 +9853,10 @@ type BankAccountView struct {
 			Name *string `json:"name,omitempty"`
 			Sub  *string `json:"sub,omitempty"`
 		} `json:"by,omitempty"`
+		Via *struct {
+			BankFile *BankAccountViewRevealsViaBankFile `json:"bankFile,omitempty"`
+			ExportId *string                            `json:"exportId,omitempty"`
+		} `json:"via,omitempty"`
 	} `json:"reveals,omitempty"`
 	Status       *BankAccountViewStatus `json:"status,omitempty"`
 	SupplierKey  *string                `json:"supplierKey,omitempty"`
@@ -9847,6 +9870,9 @@ type BankAccountViewLearnedFromSide string
 
 // BankAccountViewPendingChangeSide defines model for BankAccountView.PendingChange.Side.
 type BankAccountViewPendingChangeSide string
+
+// BankAccountViewRevealsViaBankFile defines model for BankAccountView.Reveals.Via.BankFile.
+type BankAccountViewRevealsViaBankFile string
 
 // BankAccountViewStatus defines model for BankAccountView.Status.
 type BankAccountViewStatus string
@@ -17343,16 +17369,18 @@ type PaymentExportInput struct {
 
 // PaymentHistoryEntry defines model for PaymentHistoryEntry.
 type PaymentHistoryEntry struct {
-	Action               *PaymentHistoryEntryAction `json:"action,omitempty"`
-	Amount               *float64                   `json:"amount,omitempty"`
-	ApprovedByOthers     *ApprovedByOthersRecord    `json:"approvedByOthers,omitempty"`
-	At                   *string                    `json:"at,omitempty"`
-	By                   *string                    `json:"by,omitempty"`
-	ByName               *string                    `json:"byName,omitempty"`
-	BySupplier           *bool                      `json:"bySupplier,omitempty"`
-	ConfirmedDuplicateOf *string                    `json:"confirmedDuplicateOf,omitempty"`
-	CreditNoteId         *string                    `json:"creditNoteId,omitempty"`
-	PaymentDate          *string                    `json:"paymentDate,omitempty"`
+	Action               *PaymentHistoryEntryAction   `json:"action,omitempty"`
+	Amount               *float64                     `json:"amount,omitempty"`
+	ApprovedByOthers     *ApprovedByOthersRecord      `json:"approvedByOthers,omitempty"`
+	At                   *string                      `json:"at,omitempty"`
+	BankFile             *PaymentHistoryEntryBankFile `json:"bankFile,omitempty"`
+	By                   *string                      `json:"by,omitempty"`
+	ByName               *string                      `json:"byName,omitempty"`
+	BySupplier           *bool                        `json:"bySupplier,omitempty"`
+	ConfirmedDuplicateOf *string                      `json:"confirmedDuplicateOf,omitempty"`
+	CreditNoteId         *string                      `json:"creditNoteId,omitempty"`
+	ExportId             *string                      `json:"exportId,omitempty"`
+	PaymentDate          *string                      `json:"paymentDate,omitempty"`
 	Record               *struct {
 		AdviceVersion        *float64                         `json:"adviceVersion,omitempty"`
 		EarlyPaymentDiscount *EarlyPaymentDiscountTaken       `json:"earlyPaymentDiscount,omitempty"`
@@ -17375,6 +17403,9 @@ type PaymentHistoryEntry struct {
 
 // PaymentHistoryEntryAction defines model for PaymentHistoryEntry.Action.
 type PaymentHistoryEntryAction string
+
+// PaymentHistoryEntryBankFile defines model for PaymentHistoryEntry.BankFile.
+type PaymentHistoryEntryBankFile string
 
 // PaymentHistoryEntryRecordMethod defines model for PaymentHistoryEntry.Record.Method.
 type PaymentHistoryEntryRecordMethod string
@@ -20637,6 +20668,10 @@ type SupplierBankAccount struct {
 			Name *string `json:"name,omitempty"`
 			Sub  *string `json:"sub,omitempty"`
 		} `json:"by,omitempty"`
+		Via *struct {
+			BankFile *SupplierBankAccountRevealsViaBankFile `json:"bankFile,omitempty"`
+			ExportId *string                                `json:"exportId,omitempty"`
+		} `json:"via,omitempty"`
 	} `json:"reveals,omitempty"`
 	Status      *SupplierBankAccountStatus `json:"status,omitempty"`
 	SupplierKey *string                    `json:"supplierKey,omitempty"`
@@ -20649,6 +20684,9 @@ type SupplierBankAccountLearnedFromSide string
 
 // SupplierBankAccountPendingChangeSide defines model for SupplierBankAccount.PendingChange.Side.
 type SupplierBankAccountPendingChangeSide string
+
+// SupplierBankAccountRevealsViaBankFile defines model for SupplierBankAccount.Reveals.Via.BankFile.
+type SupplierBankAccountRevealsViaBankFile string
 
 // SupplierBankAccountStatus defines model for SupplierBankAccount.Status.
 type SupplierBankAccountStatus string

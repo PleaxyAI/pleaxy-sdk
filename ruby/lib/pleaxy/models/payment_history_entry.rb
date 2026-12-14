@@ -23,6 +23,10 @@ module Pleaxy
 
     attr_accessor :by_name
 
+    attr_accessor :bank_file
+
+    attr_accessor :export_id
+
     attr_accessor :confirmed_duplicate_of
 
     attr_accessor :by_supplier
@@ -72,6 +76,8 @@ module Pleaxy
         :'at' => :'at',
         :'by' => :'by',
         :'by_name' => :'byName',
+        :'bank_file' => :'bankFile',
+        :'export_id' => :'exportId',
         :'confirmed_duplicate_of' => :'confirmedDuplicateOf',
         :'by_supplier' => :'bySupplier',
         :'remittance_id' => :'remittanceId',
@@ -97,6 +103,8 @@ module Pleaxy
         :'at' => :'String',
         :'by' => :'String',
         :'by_name' => :'String',
+        :'bank_file' => :'String',
+        :'export_id' => :'String',
         :'confirmed_duplicate_of' => :'String',
         :'by_supplier' => :'Boolean',
         :'remittance_id' => :'String',
@@ -145,6 +153,14 @@ module Pleaxy
 
       if attributes.key?(:'by_name')
         self.by_name = attributes[:'by_name']
+      end
+
+      if attributes.key?(:'bank_file')
+        self.bank_file = attributes[:'bank_file']
+      end
+
+      if attributes.key?(:'export_id')
+        self.export_id = attributes[:'export_id']
       end
 
       if attributes.key?(:'confirmed_duplicate_of')
@@ -200,19 +216,31 @@ module Pleaxy
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      action_validator = EnumAttributeValidator.new('String', ["exported", "recorded", "export_withdrawn", "record_withdrawn", "stripe_started", "stripe_released", "stripe_failed", "stripe_succeeded", "remittance_sent", "credit_applied", "credit_removed", "settled", "settlement_undone", "problem_reported", "problem_answered", "held_back_paid"])
+      action_validator = EnumAttributeValidator.new('String', ["exported", "recorded", "export_withdrawn", "record_withdrawn", "stripe_started", "stripe_released", "stripe_failed", "stripe_succeeded", "remittance_sent", "credit_applied", "credit_removed", "settled", "settlement_undone", "problem_reported", "problem_answered", "held_back_paid", "bank_file"])
       return false unless action_validator.valid?(@action)
+      bank_file_validator = EnumAttributeValidator.new('String', ["pain001", "nacha"])
+      return false unless bank_file_validator.valid?(@bank_file)
       true
     end
 
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] action Object to be assigned
     def action=(action)
-      validator = EnumAttributeValidator.new('String', ["exported", "recorded", "export_withdrawn", "record_withdrawn", "stripe_started", "stripe_released", "stripe_failed", "stripe_succeeded", "remittance_sent", "credit_applied", "credit_removed", "settled", "settlement_undone", "problem_reported", "problem_answered", "held_back_paid"])
+      validator = EnumAttributeValidator.new('String', ["exported", "recorded", "export_withdrawn", "record_withdrawn", "stripe_started", "stripe_released", "stripe_failed", "stripe_succeeded", "remittance_sent", "credit_applied", "credit_removed", "settled", "settlement_undone", "problem_reported", "problem_answered", "held_back_paid", "bank_file"])
       unless validator.valid?(action)
         fail ArgumentError, "invalid value for \"action\", must be one of #{validator.allowable_values}."
       end
       @action = action
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] bank_file Object to be assigned
+    def bank_file=(bank_file)
+      validator = EnumAttributeValidator.new('String', ["pain001", "nacha"])
+      unless validator.valid?(bank_file)
+        fail ArgumentError, "invalid value for \"bank_file\", must be one of #{validator.allowable_values}."
+      end
+      @bank_file = bank_file
     end
 
     # Checks equality by comparing each attribute.
@@ -224,6 +252,8 @@ module Pleaxy
           at == o.at &&
           by == o.by &&
           by_name == o.by_name &&
+          bank_file == o.bank_file &&
+          export_id == o.export_id &&
           confirmed_duplicate_of == o.confirmed_duplicate_of &&
           by_supplier == o.by_supplier &&
           remittance_id == o.remittance_id &&
@@ -245,7 +275,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [action, at, by, by_name, confirmed_duplicate_of, by_supplier, remittance_id, credit_note_id, amount, payment_date, reference, sole_payer, approved_by_others, record].hash
+      [action, at, by, by_name, bank_file, export_id, confirmed_duplicate_of, by_supplier, remittance_id, credit_note_id, amount, payment_date, reference, sole_payer, approved_by_others, record].hash
     end
 
     # Builds the object from hash

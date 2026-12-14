@@ -17,10 +17,16 @@ pub struct SupplierBankAccountRevealsInner {
     pub at: Option<String>,
     #[serde(rename = "by", skip_serializing_if = "Option::is_none")]
     pub by: Option<models::InvoiceEarlyPaymentOfferedBy>,
+    #[serde(rename = "via", skip_serializing_if = "Option::is_none")]
+    pub via: Option<models::SupplierBankAccountRevealsInnerVia>,
 }
 
 impl SupplierBankAccountRevealsInner {
     pub fn new() -> SupplierBankAccountRevealsInner {
-        SupplierBankAccountRevealsInner { at: None, by: None }
+        SupplierBankAccountRevealsInner {
+            at: None,
+            by: None,
+            via: None,
+        }
     }
 }

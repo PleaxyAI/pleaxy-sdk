@@ -21,6 +21,10 @@ pub struct PaymentHistoryEntry {
     pub by: Option<String>,
     #[serde(rename = "byName", skip_serializing_if = "Option::is_none")]
     pub by_name: Option<String>,
+    #[serde(rename = "bankFile", skip_serializing_if = "Option::is_none")]
+    pub bank_file: Option<BankFile>,
+    #[serde(rename = "exportId", skip_serializing_if = "Option::is_none")]
+    pub export_id: Option<String>,
     #[serde(
         rename = "confirmedDuplicateOf",
         skip_serializing_if = "Option::is_none"
@@ -53,6 +57,8 @@ impl PaymentHistoryEntry {
             at: None,
             by: None,
             by_name: None,
+            bank_file: None,
+            export_id: None,
             confirmed_duplicate_of: None,
             by_supplier: None,
             remittance_id: None,
@@ -101,10 +107,26 @@ pub enum Action {
     ProblemAnswered,
     #[serde(rename = "held_back_paid")]
     HeldBackPaid,
+    #[serde(rename = "bank_file")]
+    BankFile,
 }
 
 impl Default for Action {
     fn default() -> Action {
         Self::Exported
+    }
+}
+///
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum BankFile {
+    #[serde(rename = "pain001")]
+    Pain001,
+    #[serde(rename = "nacha")]
+    Nacha,
+}
+
+impl Default for BankFile {
+    fn default() -> BankFile {
+        Self::Pain001
     }
 }

@@ -19,11 +19,14 @@ module Pleaxy
 
     attr_accessor :by
 
+    attr_accessor :via
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'at' => :'at',
-        :'by' => :'by'
+        :'by' => :'by',
+        :'via' => :'via'
       }
     end
 
@@ -36,7 +39,8 @@ module Pleaxy
     def self.openapi_types
       {
         :'at' => :'String',
-        :'by' => :'InvoiceEarlyPaymentOfferedBy'
+        :'by' => :'InvoiceEarlyPaymentOfferedBy',
+        :'via' => :'SupplierBankAccountRevealsInnerVia'
       }
     end
 
@@ -68,6 +72,10 @@ module Pleaxy
       if attributes.key?(:'by')
         self.by = attributes[:'by']
       end
+
+      if attributes.key?(:'via')
+        self.via = attributes[:'via']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -91,7 +99,8 @@ module Pleaxy
       return true if self.equal?(o)
       self.class == o.class &&
           at == o.at &&
-          by == o.by
+          by == o.by &&
+          via == o.via
     end
 
     # @see the `==` method
@@ -103,7 +112,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [at, by].hash
+      [at, by, via].hash
     end
 
     # Builds the object from hash

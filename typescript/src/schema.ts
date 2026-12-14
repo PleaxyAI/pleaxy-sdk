@@ -6721,10 +6721,13 @@ export interface components {
         };
         PaymentHistoryEntry: {
             /** @enum {string} */
-            action?: "exported" | "recorded" | "export_withdrawn" | "record_withdrawn" | "stripe_started" | "stripe_released" | "stripe_failed" | "stripe_succeeded" | "remittance_sent" | "credit_applied" | "credit_removed" | "settled" | "settlement_undone" | "problem_reported" | "problem_answered" | "held_back_paid";
+            action?: "exported" | "recorded" | "export_withdrawn" | "record_withdrawn" | "stripe_started" | "stripe_released" | "stripe_failed" | "stripe_succeeded" | "remittance_sent" | "credit_applied" | "credit_removed" | "settled" | "settlement_undone" | "problem_reported" | "problem_answered" | "held_back_paid" | "bank_file";
             at?: string;
             by?: string;
             byName?: string;
+            /** @enum {string} */
+            bankFile?: "pain001" | "nacha";
+            exportId?: string;
             confirmedDuplicateOf?: string;
             bySupplier?: boolean;
             remittanceId?: string;
@@ -7755,6 +7758,11 @@ export interface components {
                     sub?: string;
                     name?: string;
                 };
+                via?: {
+                    /** @enum {string} */
+                    bankFile?: "pain001" | "nacha";
+                    exportId?: string;
+                };
             }[];
             /** Format: double */
             version?: number;
@@ -8316,6 +8324,11 @@ export interface components {
                 by?: {
                     sub?: string;
                     name?: string;
+                };
+                via?: {
+                    /** @enum {string} */
+                    bankFile?: "pain001" | "nacha";
+                    exportId?: string;
                 };
             }[];
             /** Format: double */

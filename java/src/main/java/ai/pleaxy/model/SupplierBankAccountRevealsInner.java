@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.pleaxy.model.InvoiceEarlyPaymentOfferedBy;
+import ai.pleaxy.model.SupplierBankAccountRevealsInnerVia;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -35,7 +36,8 @@ import ai.pleaxy.client.ApiClient;
  */
 @JsonPropertyOrder({
   SupplierBankAccountRevealsInner.JSON_PROPERTY_AT,
-  SupplierBankAccountRevealsInner.JSON_PROPERTY_BY
+  SupplierBankAccountRevealsInner.JSON_PROPERTY_BY,
+  SupplierBankAccountRevealsInner.JSON_PROPERTY_VIA
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class SupplierBankAccountRevealsInner {
@@ -46,6 +48,10 @@ public class SupplierBankAccountRevealsInner {
   public static final String JSON_PROPERTY_BY = "by";
   @javax.annotation.Nullable
   private InvoiceEarlyPaymentOfferedBy by;
+
+  public static final String JSON_PROPERTY_VIA = "via";
+  @javax.annotation.Nullable
+  private SupplierBankAccountRevealsInnerVia via;
 
   public SupplierBankAccountRevealsInner() { 
   }
@@ -98,6 +104,30 @@ public class SupplierBankAccountRevealsInner {
   }
 
 
+  public SupplierBankAccountRevealsInner via(@javax.annotation.Nullable SupplierBankAccountRevealsInnerVia via) {
+    this.via = via;
+    return this;
+  }
+
+  /**
+   * Get via
+   * @return via
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_VIA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SupplierBankAccountRevealsInnerVia getVia() {
+    return via;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_VIA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setVia(@javax.annotation.Nullable SupplierBankAccountRevealsInnerVia via) {
+    this.via = via;
+  }
+
+
   /**
    * Return true if this SupplierBankAccount_reveals_inner object is equal to o.
    */
@@ -111,12 +141,13 @@ public class SupplierBankAccountRevealsInner {
     }
     SupplierBankAccountRevealsInner supplierBankAccountRevealsInner = (SupplierBankAccountRevealsInner) o;
     return Objects.equals(this.at, supplierBankAccountRevealsInner.at) &&
-        Objects.equals(this.by, supplierBankAccountRevealsInner.by);
+        Objects.equals(this.by, supplierBankAccountRevealsInner.by) &&
+        Objects.equals(this.via, supplierBankAccountRevealsInner.via);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(at, by);
+    return Objects.hash(at, by, via);
   }
 
   @Override
@@ -125,6 +156,7 @@ public class SupplierBankAccountRevealsInner {
     sb.append("class SupplierBankAccountRevealsInner {\n");
     sb.append("    at: ").append(toIndentedString(at)).append("\n");
     sb.append("    by: ").append(toIndentedString(by)).append("\n");
+    sb.append("    via: ").append(toIndentedString(via)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -180,6 +212,11 @@ public class SupplierBankAccountRevealsInner {
     // add `by` to the URL query string
     if (getBy() != null) {
       joiner.add(getBy().toUrlQueryString(prefix + "by" + suffix));
+    }
+
+    // add `via` to the URL query string
+    if (getVia() != null) {
+      joiner.add(getVia().toUrlQueryString(prefix + "via" + suffix));
     }
 
     return joiner.toString();

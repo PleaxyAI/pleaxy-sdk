@@ -21283,7 +21283,8 @@
               "settlement_undone",
               "problem_reported",
               "problem_answered",
-              "held_back_paid"
+              "held_back_paid",
+              "bank_file"
             ]
           },
           "at": {
@@ -21293,6 +21294,16 @@
             "type": "string"
           },
           "byName": {
+            "type": "string"
+          },
+          "bankFile": {
+            "type": "string",
+            "enum": [
+              "pain001",
+              "nacha"
+            ]
+          },
+          "exportId": {
             "type": "string"
           },
           "confirmedDuplicateOf": {
@@ -24650,6 +24661,21 @@
                       "type": "string"
                     }
                   }
+                },
+                "via": {
+                  "type": "object",
+                  "properties": {
+                    "bankFile": {
+                      "type": "string",
+                      "enum": [
+                        "pain001",
+                        "nacha"
+                      ]
+                    },
+                    "exportId": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -26392,6 +26418,21 @@
                       "type": "string"
                     },
                     "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "via": {
+                  "type": "object",
+                  "properties": {
+                    "bankFile": {
+                      "type": "string",
+                      "enum": [
+                        "pain001",
+                        "nacha"
+                      ]
+                    },
+                    "exportId": {
                       "type": "string"
                     }
                   }
