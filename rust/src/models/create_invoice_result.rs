@@ -226,6 +226,8 @@ pub struct CreateInvoiceResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_approver_reminded_at: Option<String>,
+    #[serde(rename = "supplierProposal", skip_serializing_if = "Option::is_none")]
+    pub supplier_proposal: Option<models::InvoiceResolutionProposal>,
     #[serde(rename = "replacesInvoiceId", skip_serializing_if = "Option::is_none")]
     pub replaces_invoice_id: Option<String>,
     #[serde(rename = "replacesInvoiceIds", skip_serializing_if = "Option::is_none")]
@@ -426,6 +428,7 @@ impl CreateInvoiceResult {
             early_payment_credit_note_id: None,
             last_reminded_at: None,
             last_approver_reminded_at: None,
+            supplier_proposal: None,
             replaces_invoice_id: None,
             replaces_invoice_ids: None,
             replaced_by_invoice_ids: None,

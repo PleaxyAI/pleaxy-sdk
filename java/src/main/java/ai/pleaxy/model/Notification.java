@@ -287,6 +287,8 @@ public class Notification {
     
     INVOICE_COMMENT(String.valueOf("invoice_comment")),
     
+    INVOICE_RESOLUTION_PROPOSED(String.valueOf("invoice_resolution_proposed")),
+    
     PO_COMMENT(String.valueOf("po_comment")),
     
     CONTRACT_COMMENT(String.valueOf("contract_comment")),

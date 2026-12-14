@@ -411,18 +411,20 @@ module Pleaxy
       return data, status_code, headers
     end
 
-    # [Buyer] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there.
+    # [Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. A Supplier caller gets only the failures that cite records it already holds (its invoice, the purchase order, receipts against it, its own contract, public price lists): no usage group or record, no tolerances, no approval detail, a receipt group only when one of its failures is shown, and a status worked out from what it is shown. Takes the same ?buyer= qualifier as GetInvoice.
     # @param invoice_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
     # @return [GetInvoiceReconciliationResult]
     def get_invoice_reconciliation(invoice_id, opts = {})
       data, _status_code, _headers = get_invoice_reconciliation_with_http_info(invoice_id, opts)
       data
     end
 
-    # [Buyer] An invoice&#39;s match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group&#39;s result, every failure by check name with Pleaxy&#39;s code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there.
+    # [Both] An invoice&#39;s match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group&#39;s result, every failure by check name with Pleaxy&#39;s code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. A Supplier caller gets only the failures that cite records it already holds (its invoice, the purchase order, receipts against it, its own contract, public price lists): no usage group or record, no tolerances, no approval detail, a receipt group only when one of its failures is shown, and a status worked out from what it is shown. Takes the same ?buyer&#x3D; qualifier as GetInvoice.
     # @param invoice_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :buyer 
     # @return [Array<(GetInvoiceReconciliationResult, Integer, Hash)>] GetInvoiceReconciliationResult data, response status code and response headers
     def get_invoice_reconciliation_with_http_info(invoice_id, opts = {})
       if @api_client.config.debugging
@@ -437,6 +439,7 @@ module Pleaxy
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'buyer'] = opts[:'buyer'] if !opts[:'buyer'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

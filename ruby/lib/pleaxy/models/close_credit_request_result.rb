@@ -45,6 +45,8 @@ module Pleaxy
 
     attr_accessor :history
 
+    attr_accessor :findings
+
     attr_accessor :clauses
 
     attr_accessor :created_by
@@ -54,8 +56,6 @@ module Pleaxy
     attr_accessor :report_id
 
     attr_accessor :audit_period
-
-    attr_accessor :findings
 
     attr_accessor :decline_reason
 
@@ -113,12 +113,12 @@ module Pleaxy
         :'outcome' => :'outcome',
         :'tax' => :'tax',
         :'history' => :'history',
+        :'findings' => :'findings',
         :'clauses' => :'clauses',
         :'created_by' => :'createdBy',
         :'created_by_name' => :'createdByName',
         :'report_id' => :'reportId',
         :'audit_period' => :'auditPeriod',
-        :'findings' => :'findings',
         :'decline_reason' => :'declineReason',
         :'requested_on' => :'requestedOn',
         :'credit_notes' => :'creditNotes',
@@ -153,12 +153,12 @@ module Pleaxy
         :'outcome' => :'String',
         :'tax' => :'Float',
         :'history' => :'Array<CreditRequestHistoryEntry>',
+        :'findings' => :'Array<BillingAuditFinding>',
         :'clauses' => :'Array<BillingAuditClause>',
         :'created_by' => :'String',
         :'created_by_name' => :'String',
         :'report_id' => :'String',
         :'audit_period' => :'ListCreditRequestsResultCreditRequestsInnerAuditPeriod',
-        :'findings' => :'Array<BillingAuditFinding>',
         :'decline_reason' => :'String',
         :'requested_on' => :'String',
         :'credit_notes' => :'Array<CreditRequestCreditNote>',
@@ -257,6 +257,12 @@ module Pleaxy
         end
       end
 
+      if attributes.key?(:'findings')
+        if (value = attributes[:'findings']).is_a?(Array)
+          self.findings = value
+        end
+      end
+
       if attributes.key?(:'clauses')
         if (value = attributes[:'clauses']).is_a?(Array)
           self.clauses = value
@@ -277,12 +283,6 @@ module Pleaxy
 
       if attributes.key?(:'audit_period')
         self.audit_period = attributes[:'audit_period']
-      end
-
-      if attributes.key?(:'findings')
-        if (value = attributes[:'findings']).is_a?(Array)
-          self.findings = value
-        end
       end
 
       if attributes.key?(:'decline_reason')
@@ -398,12 +398,12 @@ module Pleaxy
           outcome == o.outcome &&
           tax == o.tax &&
           history == o.history &&
+          findings == o.findings &&
           clauses == o.clauses &&
           created_by == o.created_by &&
           created_by_name == o.created_by_name &&
           report_id == o.report_id &&
           audit_period == o.audit_period &&
-          findings == o.findings &&
           decline_reason == o.decline_reason &&
           requested_on == o.requested_on &&
           credit_notes == o.credit_notes &&
@@ -423,7 +423,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [finding_keys, supplier, id, status, created_at, amount, answer, updated_at, currency, invoice_id, version, source, outcome, tax, history, clauses, created_by, created_by_name, report_id, audit_period, findings, decline_reason, requested_on, credit_notes, credited, delivery, follow_up, protest, replies].hash
+      [finding_keys, supplier, id, status, created_at, amount, answer, updated_at, currency, invoice_id, version, source, outcome, tax, history, findings, clauses, created_by, created_by_name, report_id, audit_period, decline_reason, requested_on, credit_notes, credited, delivery, follow_up, protest, replies].hash
     end
 
     # Builds the object from hash

@@ -787,7 +787,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** [Buyer] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. */
+        /** [Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. A Supplier caller gets only the failures that cite records it already holds (its invoice, the purchase order, receipts against it, its own contract, public price lists): no usage group or record, no tolerances, no approval detail, a receipt group only when one of its failures is shown, and a status worked out from what it is shown. Takes the same ?buyer= qualifier as GetInvoice. */
         get: operations["GetInvoiceReconciliation"];
         put?: never;
         post?: never;
@@ -5693,7 +5693,7 @@ export interface components {
             audience?: "buyer" | "supplier";
             recipientEmployeeKey?: string;
             /** @enum {string} */
-            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "statement_documents_requested" | "statement_payments_sent" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "supplier_document_expiring" | "supplier_document_renewed" | "own_document_expiring" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
+            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "statement_documents_requested" | "statement_payments_sent" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "supplier_document_expiring" | "supplier_document_renewed" | "own_document_expiring" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "invoice_resolution_proposed" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
             title?: string;
             body?: string;
             titleMessageId?: string;
@@ -6536,6 +6536,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -6865,6 +6866,14 @@ export interface components {
             reason?: string;
             at?: string;
         };
+        InvoiceResolutionProposal: {
+            /** @enum {string} */
+            kind?: "credit_note" | "corrected_invoice" | "explanation";
+            note?: string;
+            codes?: ("usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_rate_above_contract" | "usage_discount_missing" | "usage_credit_missing" | "usage_above_list" | "reseller_price_above_formula" | "reseller_above_public_price" | "reseller_credit_not_passed_on")[];
+            byName?: string;
+            at?: string;
+        };
         InvoiceDuplicateRef: {
             id: string;
             externalInvoiceNumber?: string;
@@ -7132,6 +7141,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -7518,6 +7528,7 @@ export interface components {
                 lastRemindedAt?: string;
                 lastApproverRemindedAt?: string;
                 rejection?: components["schemas"]["InvoiceRejection"];
+                supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
                 replacesInvoiceId?: string;
                 replacesInvoiceIds?: string[];
                 replacedByInvoiceIds?: string[];
@@ -10287,21 +10298,6 @@ export interface components {
             /** @enum {string} */
             reason?: "contested" | "replied" | "no_answer" | "no_credit_note" | "invoice_due" | "no_channel" | "email_off" | "email_refused";
         };
-        BillingAuditClause: {
-            contractId?: string;
-            contractTitle?: string;
-            supplier?: string;
-            /** @enum {string} */
-            kind?: "other" | "credit" | "discount" | "early_payment_discount" | "minimum_commitment" | "tiered_pricing" | "payment_terms" | "renewal" | "termination" | "price_increase";
-            summary?: string;
-            /** Format: double */
-            page?: number;
-            quote?: string;
-            /** Format: double */
-            checkedPercent?: number;
-            tracked?: boolean;
-            checked?: boolean;
-        };
         BillingAuditFinding: {
             invoiceId?: string;
             invoiceNumber?: string;
@@ -10378,6 +10374,21 @@ export interface components {
                 start?: string;
                 end?: string;
             };
+        };
+        BillingAuditClause: {
+            contractId?: string;
+            contractTitle?: string;
+            supplier?: string;
+            /** @enum {string} */
+            kind?: "other" | "credit" | "discount" | "early_payment_discount" | "minimum_commitment" | "tiered_pricing" | "payment_terms" | "renewal" | "termination" | "price_increase";
+            summary?: string;
+            /** Format: double */
+            page?: number;
+            quote?: string;
+            /** Format: double */
+            checkedPercent?: number;
+            tracked?: boolean;
+            checked?: boolean;
         };
         CreditRequestCreditNote: {
             creditNoteId?: string;
@@ -12112,6 +12123,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -12211,6 +12223,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -12751,6 +12764,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -12850,6 +12864,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -13230,6 +13245,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -13329,6 +13345,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -13551,6 +13568,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -13703,6 +13721,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -13860,6 +13879,7 @@ export interface components {
             lastRemindedAt?: string;
             lastApproverRemindedAt?: string;
             rejection?: components["schemas"]["InvoiceRejection"];
+            supplierProposal?: components["schemas"]["InvoiceResolutionProposal"];
             replacesInvoiceId?: string;
             replacesInvoiceIds?: string[];
             replacedByInvoiceIds?: string[];
@@ -14295,6 +14315,7 @@ export interface components {
                 /** Format: double */
                 tax?: number;
                 history?: components["schemas"]["CreditRequestHistoryEntry"][];
+                findings?: components["schemas"]["BillingAuditFinding"][];
                 clauses?: components["schemas"]["BillingAuditClause"][];
                 createdBy?: string;
                 createdByName?: string;
@@ -14303,7 +14324,6 @@ export interface components {
                     start?: string;
                     end?: string;
                 };
-                findings?: components["schemas"]["BillingAuditFinding"][];
                 declineReason?: string;
                 requestedOn?: string;
                 creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14337,6 +14357,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14345,7 +14366,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14381,6 +14401,7 @@ export interface components {
                 /** Format: double */
                 tax?: number;
                 history?: components["schemas"]["CreditRequestHistoryEntry"][];
+                findings?: components["schemas"]["BillingAuditFinding"][];
                 clauses?: components["schemas"]["BillingAuditClause"][];
                 createdBy?: string;
                 createdByName?: string;
@@ -14389,7 +14410,6 @@ export interface components {
                     start?: string;
                     end?: string;
                 };
-                findings?: components["schemas"]["BillingAuditFinding"][];
                 declineReason?: string;
                 requestedOn?: string;
                 creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14424,6 +14444,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14432,7 +14453,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14465,6 +14485,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14473,7 +14494,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14506,6 +14526,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14514,7 +14535,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14547,6 +14567,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14555,7 +14576,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14588,6 +14608,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14596,7 +14617,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14629,6 +14649,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14637,7 +14658,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14670,6 +14690,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14678,7 +14699,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -14711,6 +14731,7 @@ export interface components {
             /** Format: double */
             tax?: number;
             history?: components["schemas"]["CreditRequestHistoryEntry"][];
+            findings?: components["schemas"]["BillingAuditFinding"][];
             clauses?: components["schemas"]["BillingAuditClause"][];
             createdBy?: string;
             createdByName?: string;
@@ -14719,7 +14740,6 @@ export interface components {
                 start?: string;
                 end?: string;
             };
-            findings?: components["schemas"]["BillingAuditFinding"][];
             declineReason?: string;
             requestedOn?: string;
             creditNotes?: components["schemas"]["CreditRequestCreditNote"][];
@@ -16548,7 +16568,9 @@ export interface operations {
     };
     GetInvoiceReconciliation: {
         parameters: {
-            query?: never;
+            query?: {
+                buyer?: string;
+            };
             header?: never;
             path: {
                 invoiceId: string;

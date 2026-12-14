@@ -38,6 +38,7 @@ import ai.pleaxy.model.InvoiceLineItem;
 import ai.pleaxy.model.InvoiceRateWarning;
 import ai.pleaxy.model.InvoiceRejection;
 import ai.pleaxy.model.InvoiceReplacementCheck;
+import ai.pleaxy.model.InvoiceResolutionProposal;
 import ai.pleaxy.model.InvoiceSourceDocument;
 import ai.pleaxy.model.InvoiceSupplierView;
 import ai.pleaxy.model.InvoiceSupplierViewPayment;

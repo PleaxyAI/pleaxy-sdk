@@ -91,6 +91,8 @@ pub struct SubmitFeedInvoiceResult {
     pub last_approver_reminded_at: Option<String>,
     #[serde(rename = "rejection", skip_serializing_if = "Option::is_none")]
     pub rejection: Option<models::SupplierCreditNoteViewRejection>,
+    #[serde(rename = "supplierProposal", skip_serializing_if = "Option::is_none")]
+    pub supplier_proposal: Option<models::InvoiceResolutionProposal>,
     #[serde(rename = "replacesInvoiceId", skip_serializing_if = "Option::is_none")]
     pub replaces_invoice_id: Option<String>,
     #[serde(rename = "replacesInvoiceIds", skip_serializing_if = "Option::is_none")]
@@ -285,6 +287,7 @@ impl SubmitFeedInvoiceResult {
             last_reminded_at: None,
             last_approver_reminded_at: None,
             rejection: None,
+            supplier_proposal: None,
             replaces_invoice_id: None,
             replaces_invoice_ids: None,
             replaced_by_invoice_ids: None,

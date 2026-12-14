@@ -832,6 +832,8 @@ pub mod invoice_remittance_file;
 pub use self::invoice_remittance_file::InvoiceRemittanceFile;
 pub mod invoice_replacement_check;
 pub use self::invoice_replacement_check::InvoiceReplacementCheck;
+pub mod invoice_resolution_proposal;
+pub use self::invoice_resolution_proposal::InvoiceResolutionProposal;
 pub mod invoice_settlement;
 pub use self::invoice_settlement::InvoiceSettlement;
 pub mod invoice_source_document;

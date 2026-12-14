@@ -1575,6 +1575,9 @@ from .invoice_remittance import InvoiceRemittance
 from .invoice_remittance_file import InvoiceRemittanceFile
 from .invoice_remittance_file_content_type import InvoiceRemittanceFileContentType
 from .invoice_replacement_check import InvoiceReplacementCheck
+from .invoice_resolution_proposal import InvoiceResolutionProposal
+from .invoice_resolution_proposal_codes_item import InvoiceResolutionProposalCodesItem
+from .invoice_resolution_proposal_kind import InvoiceResolutionProposalKind
 from .invoice_settlement import InvoiceSettlement
 from .invoice_settlement_source import InvoiceSettlementSource
 from .invoice_source_document import InvoiceSourceDocument
@@ -4062,6 +4065,9 @@ __all__ = (
     "InvoiceRemittanceFile",
     "InvoiceRemittanceFileContentType",
     "InvoiceReplacementCheck",
+    "InvoiceResolutionProposal",
+    "InvoiceResolutionProposalCodesItem",
+    "InvoiceResolutionProposalKind",
     "InvoiceSettlement",
     "InvoiceSettlementSource",
     "InvoiceSourceDocument",

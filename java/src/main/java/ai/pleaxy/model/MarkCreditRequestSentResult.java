@@ -60,12 +60,12 @@ import ai.pleaxy.client.ApiClient;
   MarkCreditRequestSentResult.JSON_PROPERTY_OUTCOME,
   MarkCreditRequestSentResult.JSON_PROPERTY_TAX,
   MarkCreditRequestSentResult.JSON_PROPERTY_HISTORY,
+  MarkCreditRequestSentResult.JSON_PROPERTY_FINDINGS,
   MarkCreditRequestSentResult.JSON_PROPERTY_CLAUSES,
   MarkCreditRequestSentResult.JSON_PROPERTY_CREATED_BY,
   MarkCreditRequestSentResult.JSON_PROPERTY_CREATED_BY_NAME,
   MarkCreditRequestSentResult.JSON_PROPERTY_REPORT_ID,
   MarkCreditRequestSentResult.JSON_PROPERTY_AUDIT_PERIOD,
-  MarkCreditRequestSentResult.JSON_PROPERTY_FINDINGS,
   MarkCreditRequestSentResult.JSON_PROPERTY_DECLINE_REASON,
   MarkCreditRequestSentResult.JSON_PROPERTY_REQUESTED_ON,
   MarkCreditRequestSentResult.JSON_PROPERTY_CREDIT_NOTES,
@@ -248,6 +248,10 @@ public class MarkCreditRequestSentResult {
   @javax.annotation.Nullable
   private List<CreditRequestHistoryEntry> history = new ArrayList<>();
 
+  public static final String JSON_PROPERTY_FINDINGS = "findings";
+  @javax.annotation.Nullable
+  private List<BillingAuditFinding> findings = new ArrayList<>();
+
   public static final String JSON_PROPERTY_CLAUSES = "clauses";
   @javax.annotation.Nullable
   private List<BillingAuditClause> clauses = new ArrayList<>();
@@ -267,10 +271,6 @@ public class MarkCreditRequestSentResult {
   public static final String JSON_PROPERTY_AUDIT_PERIOD = "auditPeriod";
   @javax.annotation.Nullable
   private ListCreditRequestsResultCreditRequestsInnerAuditPeriod auditPeriod;
-
-  public static final String JSON_PROPERTY_FINDINGS = "findings";
-  @javax.annotation.Nullable
-  private List<BillingAuditFinding> findings = new ArrayList<>();
 
   public static final String JSON_PROPERTY_DECLINE_REASON = "declineReason";
   @javax.annotation.Nullable
@@ -683,6 +683,38 @@ public class MarkCreditRequestSentResult {
   }
 
 
+  public MarkCreditRequestSentResult findings(@javax.annotation.Nullable List<BillingAuditFinding> findings) {
+    this.findings = findings;
+    return this;
+  }
+
+  public MarkCreditRequestSentResult addFindingsItem(BillingAuditFinding findingsItem) {
+    if (this.findings == null) {
+      this.findings = new ArrayList<>();
+    }
+    this.findings.add(findingsItem);
+    return this;
+  }
+
+  /**
+   * Get findings
+   * @return findings
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_FINDINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<BillingAuditFinding> getFindings() {
+    return findings;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_FINDINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFindings(@javax.annotation.Nullable List<BillingAuditFinding> findings) {
+    this.findings = findings;
+  }
+
+
   public MarkCreditRequestSentResult clauses(@javax.annotation.Nullable List<BillingAuditClause> clauses) {
     this.clauses = clauses;
     return this;
@@ -808,38 +840,6 @@ public class MarkCreditRequestSentResult {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setAuditPeriod(@javax.annotation.Nullable ListCreditRequestsResultCreditRequestsInnerAuditPeriod auditPeriod) {
     this.auditPeriod = auditPeriod;
-  }
-
-
-  public MarkCreditRequestSentResult findings(@javax.annotation.Nullable List<BillingAuditFinding> findings) {
-    this.findings = findings;
-    return this;
-  }
-
-  public MarkCreditRequestSentResult addFindingsItem(BillingAuditFinding findingsItem) {
-    if (this.findings == null) {
-      this.findings = new ArrayList<>();
-    }
-    this.findings.add(findingsItem);
-    return this;
-  }
-
-  /**
-   * Get findings
-   * @return findings
-   */
-  @javax.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FINDINGS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<BillingAuditFinding> getFindings() {
-    return findings;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_FINDINGS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFindings(@javax.annotation.Nullable List<BillingAuditFinding> findings) {
-    this.findings = findings;
   }
 
 
@@ -1078,12 +1078,12 @@ public class MarkCreditRequestSentResult {
         Objects.equals(this.outcome, markCreditRequestSentResult.outcome) &&
         Objects.equals(this.tax, markCreditRequestSentResult.tax) &&
         Objects.equals(this.history, markCreditRequestSentResult.history) &&
+        Objects.equals(this.findings, markCreditRequestSentResult.findings) &&
         Objects.equals(this.clauses, markCreditRequestSentResult.clauses) &&
         Objects.equals(this.createdBy, markCreditRequestSentResult.createdBy) &&
         Objects.equals(this.createdByName, markCreditRequestSentResult.createdByName) &&
         Objects.equals(this.reportId, markCreditRequestSentResult.reportId) &&
         Objects.equals(this.auditPeriod, markCreditRequestSentResult.auditPeriod) &&
-        Objects.equals(this.findings, markCreditRequestSentResult.findings) &&
         Objects.equals(this.declineReason, markCreditRequestSentResult.declineReason) &&
         Objects.equals(this.requestedOn, markCreditRequestSentResult.requestedOn) &&
         Objects.equals(this.creditNotes, markCreditRequestSentResult.creditNotes) &&
@@ -1096,7 +1096,7 @@ public class MarkCreditRequestSentResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(findingKeys, supplier, id, status, createdAt, amount, answer, updatedAt, currency, invoiceId, version, source, outcome, tax, history, clauses, createdBy, createdByName, reportId, auditPeriod, findings, declineReason, requestedOn, creditNotes, credited, delivery, followUp, protest, replies);
+    return Objects.hash(findingKeys, supplier, id, status, createdAt, amount, answer, updatedAt, currency, invoiceId, version, source, outcome, tax, history, findings, clauses, createdBy, createdByName, reportId, auditPeriod, declineReason, requestedOn, creditNotes, credited, delivery, followUp, protest, replies);
   }
 
   @Override
@@ -1118,12 +1118,12 @@ public class MarkCreditRequestSentResult {
     sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
     sb.append("    tax: ").append(toIndentedString(tax)).append("\n");
     sb.append("    history: ").append(toIndentedString(history)).append("\n");
+    sb.append("    findings: ").append(toIndentedString(findings)).append("\n");
     sb.append("    clauses: ").append(toIndentedString(clauses)).append("\n");
     sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
     sb.append("    createdByName: ").append(toIndentedString(createdByName)).append("\n");
     sb.append("    reportId: ").append(toIndentedString(reportId)).append("\n");
     sb.append("    auditPeriod: ").append(toIndentedString(auditPeriod)).append("\n");
-    sb.append("    findings: ").append(toIndentedString(findings)).append("\n");
     sb.append("    declineReason: ").append(toIndentedString(declineReason)).append("\n");
     sb.append("    requestedOn: ").append(toIndentedString(requestedOn)).append("\n");
     sb.append("    creditNotes: ").append(toIndentedString(creditNotes)).append("\n");
@@ -1263,6 +1263,16 @@ public class MarkCreditRequestSentResult {
       }
     }
 
+    // add `findings` to the URL query string
+    if (getFindings() != null) {
+      for (int i = 0; i < getFindings().size(); i++) {
+        if (getFindings().get(i) != null) {
+          joiner.add(getFindings().get(i).toUrlQueryString(String.format("%sfindings%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
     // add `clauses` to the URL query string
     if (getClauses() != null) {
       for (int i = 0; i < getClauses().size(); i++) {
@@ -1291,16 +1301,6 @@ public class MarkCreditRequestSentResult {
     // add `auditPeriod` to the URL query string
     if (getAuditPeriod() != null) {
       joiner.add(getAuditPeriod().toUrlQueryString(prefix + "auditPeriod" + suffix));
-    }
-
-    // add `findings` to the URL query string
-    if (getFindings() != null) {
-      for (int i = 0; i < getFindings().size(); i++) {
-        if (getFindings().get(i) != null) {
-          joiner.add(getFindings().get(i).toUrlQueryString(String.format("%sfindings%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
-        }
-      }
     }
 
     // add `declineReason` to the URL query string

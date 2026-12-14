@@ -43,6 +43,7 @@ import ai.pleaxy.model.InvoiceRateWarning;
 import ai.pleaxy.model.InvoiceRejection;
 import ai.pleaxy.model.InvoiceRemittance;
 import ai.pleaxy.model.InvoiceReplacementCheck;
+import ai.pleaxy.model.InvoiceResolutionProposal;
 import ai.pleaxy.model.InvoiceSettlement;
 import ai.pleaxy.model.InvoiceSourceDocument;
 import ai.pleaxy.model.InvoiceUsageLine;
@@ -126,6 +127,7 @@ import ai.pleaxy.client.ApiClient;
   RecordPaymentResult.JSON_PROPERTY_LAST_REMINDED_AT,
   RecordPaymentResult.JSON_PROPERTY_LAST_APPROVER_REMINDED_AT,
   RecordPaymentResult.JSON_PROPERTY_REJECTION,
+  RecordPaymentResult.JSON_PROPERTY_SUPPLIER_PROPOSAL,
   RecordPaymentResult.JSON_PROPERTY_REPLACES_INVOICE_ID,
   RecordPaymentResult.JSON_PROPERTY_REPLACES_INVOICE_IDS,
   RecordPaymentResult.JSON_PROPERTY_REPLACED_BY_INVOICE_IDS,
@@ -756,6 +758,10 @@ public class RecordPaymentResult {
   public static final String JSON_PROPERTY_REJECTION = "rejection";
   @javax.annotation.Nullable
   private InvoiceRejection rejection;
+
+  public static final String JSON_PROPERTY_SUPPLIER_PROPOSAL = "supplierProposal";
+  @javax.annotation.Nullable
+  private InvoiceResolutionProposal supplierProposal;
 
   public static final String JSON_PROPERTY_REPLACES_INVOICE_ID = "replacesInvoiceId";
   @javax.annotation.Nullable
@@ -2569,6 +2575,30 @@ public class RecordPaymentResult {
   }
 
 
+  public RecordPaymentResult supplierProposal(@javax.annotation.Nullable InvoiceResolutionProposal supplierProposal) {
+    this.supplierProposal = supplierProposal;
+    return this;
+  }
+
+  /**
+   * Get supplierProposal
+   * @return supplierProposal
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PROPOSAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public InvoiceResolutionProposal getSupplierProposal() {
+    return supplierProposal;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PROPOSAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupplierProposal(@javax.annotation.Nullable InvoiceResolutionProposal supplierProposal) {
+    this.supplierProposal = supplierProposal;
+  }
+
+
   public RecordPaymentResult replacesInvoiceId(@javax.annotation.Nullable String replacesInvoiceId) {
     this.replacesInvoiceId = replacesInvoiceId;
     return this;
@@ -3871,6 +3901,7 @@ public class RecordPaymentResult {
         Objects.equals(this.lastRemindedAt, recordPaymentResult.lastRemindedAt) &&
         Objects.equals(this.lastApproverRemindedAt, recordPaymentResult.lastApproverRemindedAt) &&
         Objects.equals(this.rejection, recordPaymentResult.rejection) &&
+        Objects.equals(this.supplierProposal, recordPaymentResult.supplierProposal) &&
         Objects.equals(this.replacesInvoiceId, recordPaymentResult.replacesInvoiceId) &&
         Objects.equals(this.replacesInvoiceIds, recordPaymentResult.replacesInvoiceIds) &&
         Objects.equals(this.replacedByInvoiceIds, recordPaymentResult.replacedByInvoiceIds) &&
@@ -3922,7 +3953,7 @@ public class RecordPaymentResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(alreadyRecorded, supplier, id, buyerOrgId, supplierOrgId, createdAt, cloudProvider, lateFeeTerms, amount, settlement, approvalVersion, approval, supplierConnectionId, currency, buyerOrgName, buyerRegionName, supplierRegionName, contractId, lineItems, po, poLineNo, billsNoPoLine, partyDetails, usageAmount, usageAmountSimulated, usageSimulatedAfterDisconnect, usageCurrency, usageSource, usageLines, tolerancePct, matchStatus, unverifiedReason, matchBasis, noPoComparison, paymentRoute, receiptCheckSkipped, receiptToleranceApplied, matchType, discrepancyReason, controlFindings, paid, dueInDays, dueDate, paidAt, payment, remittances, paymentHistory, paymentProblem, receiptConfirmationRemindedAt, exportAvailableFrom, previousExportedAt, dueDateSource, earlyPayment, contractEarlyPayment, earlyPaymentCreditNoteId, lastRemindedAt, lastApproverRemindedAt, rejection, replacesInvoiceId, replacesInvoiceIds, replacedByInvoiceIds, possibleDuplicates, duplicatesChecked, hasLookupRows, source, cloudConnectionId, enteredBy, invoiceDate, sodExcludedKeys, submittedFormat, eInvoice, eInvoiceDetails, eInvoiceBuyerDownloadedAt, issuedInBillingSoftware, submittedBy, feedPayloadHash, externalInvoiceNumber, adjustments, taxAmount, taxBreakdown, withholdings, documentType, amendsInvoiceId, amendsExternalInvoiceNumber, debitNoteIds, invoiceKind, deductions, creditApplications, heldBack, creditNoteIds, creditVersion, paymentCurrencyAmount, taxCurrencyAmount, rateWarnings, remittanceInstructions, remittanceCheck, bankDetailsConfirmation, bankLane, sourceDocument, hasOriginalPdf, baseCurrencyAmount, viewerIsSupplierMember, nextApproverReminderAt, replacement, uncreditedOriginals);
+    return Objects.hash(alreadyRecorded, supplier, id, buyerOrgId, supplierOrgId, createdAt, cloudProvider, lateFeeTerms, amount, settlement, approvalVersion, approval, supplierConnectionId, currency, buyerOrgName, buyerRegionName, supplierRegionName, contractId, lineItems, po, poLineNo, billsNoPoLine, partyDetails, usageAmount, usageAmountSimulated, usageSimulatedAfterDisconnect, usageCurrency, usageSource, usageLines, tolerancePct, matchStatus, unverifiedReason, matchBasis, noPoComparison, paymentRoute, receiptCheckSkipped, receiptToleranceApplied, matchType, discrepancyReason, controlFindings, paid, dueInDays, dueDate, paidAt, payment, remittances, paymentHistory, paymentProblem, receiptConfirmationRemindedAt, exportAvailableFrom, previousExportedAt, dueDateSource, earlyPayment, contractEarlyPayment, earlyPaymentCreditNoteId, lastRemindedAt, lastApproverRemindedAt, rejection, supplierProposal, replacesInvoiceId, replacesInvoiceIds, replacedByInvoiceIds, possibleDuplicates, duplicatesChecked, hasLookupRows, source, cloudConnectionId, enteredBy, invoiceDate, sodExcludedKeys, submittedFormat, eInvoice, eInvoiceDetails, eInvoiceBuyerDownloadedAt, issuedInBillingSoftware, submittedBy, feedPayloadHash, externalInvoiceNumber, adjustments, taxAmount, taxBreakdown, withholdings, documentType, amendsInvoiceId, amendsExternalInvoiceNumber, debitNoteIds, invoiceKind, deductions, creditApplications, heldBack, creditNoteIds, creditVersion, paymentCurrencyAmount, taxCurrencyAmount, rateWarnings, remittanceInstructions, remittanceCheck, bankDetailsConfirmation, bankLane, sourceDocument, hasOriginalPdf, baseCurrencyAmount, viewerIsSupplierMember, nextApproverReminderAt, replacement, uncreditedOriginals);
   }
 
   @Override
@@ -3987,6 +4018,7 @@ public class RecordPaymentResult {
     sb.append("    lastRemindedAt: ").append(toIndentedString(lastRemindedAt)).append("\n");
     sb.append("    lastApproverRemindedAt: ").append(toIndentedString(lastApproverRemindedAt)).append("\n");
     sb.append("    rejection: ").append(toIndentedString(rejection)).append("\n");
+    sb.append("    supplierProposal: ").append(toIndentedString(supplierProposal)).append("\n");
     sb.append("    replacesInvoiceId: ").append(toIndentedString(replacesInvoiceId)).append("\n");
     sb.append("    replacesInvoiceIds: ").append(toIndentedString(replacesInvoiceIds)).append("\n");
     sb.append("    replacedByInvoiceIds: ").append(toIndentedString(replacedByInvoiceIds)).append("\n");
@@ -4394,6 +4426,11 @@ public class RecordPaymentResult {
     // add `rejection` to the URL query string
     if (getRejection() != null) {
       joiner.add(getRejection().toUrlQueryString(prefix + "rejection" + suffix));
+    }
+
+    // add `supplierProposal` to the URL query string
+    if (getSupplierProposal() != null) {
+      joiner.add(getSupplierProposal().toUrlQueryString(prefix + "supplierProposal" + suffix));
     }
 
     // add `replacesInvoiceId` to the URL query string

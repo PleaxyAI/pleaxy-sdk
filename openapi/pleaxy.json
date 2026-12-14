@@ -2577,12 +2577,20 @@
     "/invoices/{invoiceId}/reconciliation": {
       "get": {
         "operationId": "GetInvoiceReconciliation",
-        "summary": "[Buyer] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there.",
+        "summary": "[Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. A Supplier caller gets only the failures that cite records it already holds (its invoice, the purchase order, receipts against it, its own contract, public price lists): no usage group or record, no tolerances, no approval detail, a receipt group only when one of its failures is shown, and a status worked out from what it is shown. Takes the same ?buyer= qualifier as GetInvoice.",
         "parameters": [
           {
             "name": "invoiceId",
             "required": true,
             "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "buyer",
+            "required": false,
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -17888,6 +17896,7 @@
               "credit_note_rejected",
               "credit_note_applied",
               "invoice_comment",
+              "invoice_resolution_proposed",
               "po_comment",
               "contract_comment",
               "invoice_feed_changed",
@@ -20594,6 +20603,9 @@
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
           },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
+          },
           "replacesInvoiceId": {
             "type": "string"
           },
@@ -21700,6 +21712,80 @@
           }
         }
       },
+      "InvoiceResolutionProposal": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "credit_note",
+              "corrected_invoice",
+              "explanation"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "usage_grew",
+                "po_balance_exceeded",
+                "po_line_amount_exceeded",
+                "po_line_qty_exceeded",
+                "po_line_price_exceeded",
+                "po_line_unassigned",
+                "po_line_missing",
+                "contract_rate_exceeded",
+                "contract_max_unit_price_exceeded",
+                "contract_outside_term",
+                "contract_cap_exceeded",
+                "contract_not_active",
+                "contract_check_failed",
+                "contract_rate_not_checked",
+                "receipt_missing",
+                "receipt_qty_exceeded",
+                "receipt_amount_exceeded",
+                "tier_price_exceeded",
+                "contract_discount_missing",
+                "fixed_discount_missing",
+                "commitment_shortfall_overbilled",
+                "contract_milestone_unknown",
+                "contract_milestone_already_billed",
+                "contract_milestone_exceeded",
+                "contract_milestone_unconfirmed",
+                "contract_milestone_billed_early",
+                "ai_rate_above_contract",
+                "ai_rate_above_list",
+                "ai_price_cut_not_applied",
+                "ai_cache_discount_missing",
+                "ai_batch_discount_missing",
+                "ai_tokens_mismatch",
+                "ai_capacity_underused",
+                "ai_double_billed",
+                "ai_commitment_exceeded",
+                "ai_seats_above_active",
+                "usage_billed_mismatch",
+                "usage_rate_above_contract",
+                "usage_discount_missing",
+                "usage_credit_missing",
+                "usage_above_list",
+                "reseller_price_above_formula",
+                "reseller_above_public_price",
+                "reseller_credit_not_passed_on"
+              ]
+            }
+          },
+          "byName": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      },
       "InvoiceDuplicateRef": {
         "type": "object",
         "properties": {
@@ -22520,6 +22606,9 @@
           },
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
+          },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
           },
           "replacesInvoiceId": {
             "type": "string"
@@ -23799,6 +23888,9 @@
               },
               "rejection": {
                 "$ref": "#/components/schemas/InvoiceRejection"
+              },
+              "supplierProposal": {
+                "$ref": "#/components/schemas/InvoiceResolutionProposal"
               },
               "replacesInvoiceId": {
                 "type": "string"
@@ -32888,55 +32980,6 @@
           }
         }
       },
-      "BillingAuditClause": {
-        "type": "object",
-        "properties": {
-          "contractId": {
-            "type": "string"
-          },
-          "contractTitle": {
-            "type": "string"
-          },
-          "supplier": {
-            "type": "string"
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "other",
-              "credit",
-              "discount",
-              "early_payment_discount",
-              "minimum_commitment",
-              "tiered_pricing",
-              "payment_terms",
-              "renewal",
-              "termination",
-              "price_increase"
-            ]
-          },
-          "summary": {
-            "type": "string"
-          },
-          "page": {
-            "type": "number",
-            "format": "double"
-          },
-          "quote": {
-            "type": "string"
-          },
-          "checkedPercent": {
-            "type": "number",
-            "format": "double"
-          },
-          "tracked": {
-            "type": "boolean"
-          },
-          "checked": {
-            "type": "boolean"
-          }
-        }
-      },
       "BillingAuditFinding": {
         "type": "object",
         "properties": {
@@ -33178,6 +33221,55 @@
                 "type": "string"
               }
             }
+          }
+        }
+      },
+      "BillingAuditClause": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "type": "string"
+          },
+          "contractTitle": {
+            "type": "string"
+          },
+          "supplier": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "other",
+              "credit",
+              "discount",
+              "early_payment_discount",
+              "minimum_commitment",
+              "tiered_pricing",
+              "payment_terms",
+              "renewal",
+              "termination",
+              "price_increase"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number",
+            "format": "double"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "checkedPercent": {
+            "type": "number",
+            "format": "double"
+          },
+          "tracked": {
+            "type": "boolean"
+          },
+          "checked": {
+            "type": "boolean"
           }
         }
       },
@@ -38711,6 +38803,9 @@
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
           },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
+          },
           "replacesInvoiceId": {
             "type": "string"
           },
@@ -39060,6 +39155,9 @@
           },
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
+          },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
           },
           "replacesInvoiceId": {
             "type": "string"
@@ -40894,6 +40992,9 @@
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
           },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
+          },
           "replacesInvoiceId": {
             "type": "string"
           },
@@ -41244,6 +41345,9 @@
           },
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
+          },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
           },
           "replacesInvoiceId": {
             "type": "string"
@@ -42542,6 +42646,9 @@
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
           },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
+          },
           "replacesInvoiceId": {
             "type": "string"
           },
@@ -42892,6 +42999,9 @@
           },
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
+          },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
           },
           "replacesInvoiceId": {
             "type": "string"
@@ -43642,6 +43752,9 @@
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
           },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
+          },
           "replacesInvoiceId": {
             "type": "string"
           },
@@ -44166,6 +44279,9 @@
           },
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
+          },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
           },
           "replacesInvoiceId": {
             "type": "string"
@@ -44703,6 +44819,9 @@
           },
           "rejection": {
             "$ref": "#/components/schemas/InvoiceRejection"
+          },
+          "supplierProposal": {
+            "$ref": "#/components/schemas/InvoiceResolutionProposal"
           },
           "replacesInvoiceId": {
             "type": "string"
@@ -46282,6 +46401,12 @@
                     "$ref": "#/components/schemas/CreditRequestHistoryEntry"
                   }
                 },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BillingAuditFinding"
+                  }
+                },
                 "clauses": {
                   "type": "array",
                   "items": {
@@ -46306,12 +46431,6 @@
                     "end": {
                       "type": "string"
                     }
-                  }
-                },
-                "findings": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BillingAuditFinding"
                   }
                 },
                 "declineReason": {
@@ -46425,6 +46544,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -46449,12 +46574,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -46574,6 +46693,12 @@
                   "$ref": "#/components/schemas/CreditRequestHistoryEntry"
                 }
               },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BillingAuditFinding"
+                }
+              },
               "clauses": {
                 "type": "array",
                 "items": {
@@ -46598,12 +46723,6 @@
                   "end": {
                     "type": "string"
                   }
-                }
-              },
-              "findings": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/BillingAuditFinding"
                 }
               },
               "declineReason": {
@@ -46722,6 +46841,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -46746,12 +46871,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -46862,6 +46981,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -46886,12 +47011,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -47002,6 +47121,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -47026,12 +47151,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -47142,6 +47261,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -47166,12 +47291,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -47282,6 +47401,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -47306,12 +47431,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -47422,6 +47541,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -47446,12 +47571,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -47562,6 +47681,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -47586,12 +47711,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {
@@ -47702,6 +47821,12 @@
               "$ref": "#/components/schemas/CreditRequestHistoryEntry"
             }
           },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingAuditFinding"
+            }
+          },
           "clauses": {
             "type": "array",
             "items": {
@@ -47726,12 +47851,6 @@
               "end": {
                 "type": "string"
               }
-            }
-          },
-          "findings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BillingAuditFinding"
             }
           },
           "declineReason": {

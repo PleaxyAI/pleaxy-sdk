@@ -87,6 +87,8 @@ module Pleaxy
 
     attr_accessor :rejection
 
+    attr_accessor :supplier_proposal
+
     attr_accessor :replaces_invoice_id
 
     attr_accessor :replaces_invoice_ids
@@ -228,6 +230,7 @@ module Pleaxy
         :'last_reminded_at' => :'lastRemindedAt',
         :'last_approver_reminded_at' => :'lastApproverRemindedAt',
         :'rejection' => :'rejection',
+        :'supplier_proposal' => :'supplierProposal',
         :'replaces_invoice_id' => :'replacesInvoiceId',
         :'replaces_invoice_ids' => :'replacesInvoiceIds',
         :'replaced_by_invoice_ids' => :'replacedByInvoiceIds',
@@ -315,6 +318,7 @@ module Pleaxy
         :'last_reminded_at' => :'String',
         :'last_approver_reminded_at' => :'String',
         :'rejection' => :'InvoiceRejection',
+        :'supplier_proposal' => :'InvoiceResolutionProposal',
         :'replaces_invoice_id' => :'String',
         :'replaces_invoice_ids' => :'Array<String>',
         :'replaced_by_invoice_ids' => :'Array<String>',
@@ -525,6 +529,10 @@ module Pleaxy
 
       if attributes.key?(:'rejection')
         self.rejection = attributes[:'rejection']
+      end
+
+      if attributes.key?(:'supplier_proposal')
+        self.supplier_proposal = attributes[:'supplier_proposal']
       end
 
       if attributes.key?(:'replaces_invoice_id')
@@ -860,6 +868,7 @@ module Pleaxy
           last_reminded_at == o.last_reminded_at &&
           last_approver_reminded_at == o.last_approver_reminded_at &&
           rejection == o.rejection &&
+          supplier_proposal == o.supplier_proposal &&
           replaces_invoice_id == o.replaces_invoice_id &&
           replaces_invoice_ids == o.replaces_invoice_ids &&
           replaced_by_invoice_ids == o.replaced_by_invoice_ids &&
@@ -911,7 +920,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [supplier, buyer_org_id, supplier_org_id, cloud_provider, late_fee_terms, amount, settlement, approval, supplier_connection_id, currency, buyer_org_name, buyer_region_name, supplier_region_name, contract_id, line_items, po, po_line_no, bills_no_po_line, party_details, match_status, no_po_comparison, payment_route, paid, due_in_days, due_date, paid_at, payment, remittances, payment_problem, due_date_source, early_payment, contract_early_payment, early_payment_credit_note_id, last_reminded_at, last_approver_reminded_at, rejection, replaces_invoice_id, replaces_invoice_ids, replaced_by_invoice_ids, possible_duplicates, duplicates_checked, has_lookup_rows, entered_by, invoice_date, submitted_format, e_invoice, e_invoice_details, e_invoice_buyer_downloaded_at, issued_in_billing_software, external_invoice_number, adjustments, tax_amount, tax_breakdown, withholdings, document_type, amends_invoice_id, amends_external_invoice_number, debit_note_ids, invoice_kind, deductions, credit_applications, held_back, credit_note_ids, credit_version, payment_currency_amount, tax_currency_amount, remittance_instructions, bank_details_confirmation, bank_lane, source_document, has_original_pdf, can_offer_early_payment, base_currency_amount, withdrawn_payment, buyer_workspace_id, next_reminder_at].hash
+      [supplier, buyer_org_id, supplier_org_id, cloud_provider, late_fee_terms, amount, settlement, approval, supplier_connection_id, currency, buyer_org_name, buyer_region_name, supplier_region_name, contract_id, line_items, po, po_line_no, bills_no_po_line, party_details, match_status, no_po_comparison, payment_route, paid, due_in_days, due_date, paid_at, payment, remittances, payment_problem, due_date_source, early_payment, contract_early_payment, early_payment_credit_note_id, last_reminded_at, last_approver_reminded_at, rejection, supplier_proposal, replaces_invoice_id, replaces_invoice_ids, replaced_by_invoice_ids, possible_duplicates, duplicates_checked, has_lookup_rows, entered_by, invoice_date, submitted_format, e_invoice, e_invoice_details, e_invoice_buyer_downloaded_at, issued_in_billing_software, external_invoice_number, adjustments, tax_amount, tax_breakdown, withholdings, document_type, amends_invoice_id, amends_external_invoice_number, debit_note_ids, invoice_kind, deductions, credit_applications, held_back, credit_note_ids, credit_version, payment_currency_amount, tax_currency_amount, remittance_instructions, bank_details_confirmation, bank_lane, source_document, has_original_pdf, can_offer_early_payment, base_currency_amount, withdrawn_payment, buyer_workspace_id, next_reminder_at].hash
     end
 
     # Builds the object from hash

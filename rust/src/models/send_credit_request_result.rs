@@ -43,6 +43,8 @@ pub struct SendCreditRequestResult {
     pub tax: Option<f64>,
     #[serde(rename = "history", skip_serializing_if = "Option::is_none")]
     pub history: Option<Vec<models::CreditRequestHistoryEntry>>,
+    #[serde(rename = "findings", skip_serializing_if = "Option::is_none")]
+    pub findings: Option<Vec<models::BillingAuditFinding>>,
     #[serde(rename = "clauses", skip_serializing_if = "Option::is_none")]
     pub clauses: Option<Vec<models::BillingAuditClause>>,
     #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none")]
@@ -53,8 +55,6 @@ pub struct SendCreditRequestResult {
     pub report_id: Option<String>,
     #[serde(rename = "auditPeriod", skip_serializing_if = "Option::is_none")]
     pub audit_period: Option<models::ListCreditRequestsResultCreditRequestsInnerAuditPeriod>,
-    #[serde(rename = "findings", skip_serializing_if = "Option::is_none")]
-    pub findings: Option<Vec<models::BillingAuditFinding>>,
     #[serde(rename = "declineReason", skip_serializing_if = "Option::is_none")]
     pub decline_reason: Option<String>,
     #[serde(rename = "requestedOn", skip_serializing_if = "Option::is_none")]
@@ -91,12 +91,12 @@ impl SendCreditRequestResult {
             outcome: None,
             tax: None,
             history: None,
+            findings: None,
             clauses: None,
             created_by: None,
             created_by_name: None,
             report_id: None,
             audit_period: None,
-            findings: None,
             decline_reason: None,
             requested_on: None,
             credit_notes: None,

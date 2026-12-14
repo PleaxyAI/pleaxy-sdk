@@ -54,12 +54,12 @@ class ListCreditRequestsResultCreditRequestsItem:
         outcome (Union[Unset, ListCreditRequestsResultCreditRequestsItemOutcome]):
         tax (Union[Unset, float]):
         history (Union[Unset, List['CreditRequestHistoryEntry']]):
+        findings (Union[Unset, List['BillingAuditFinding']]):
         clauses (Union[Unset, List['BillingAuditClause']]):
         created_by (Union[Unset, str]):
         created_by_name (Union[Unset, str]):
         report_id (Union[Unset, str]):
         audit_period (Union[Unset, ListCreditRequestsResultCreditRequestsItemAuditPeriod]):
-        findings (Union[Unset, List['BillingAuditFinding']]):
         decline_reason (Union[Unset, str]):
         requested_on (Union[Unset, str]):
         credit_notes (Union[Unset, List['CreditRequestCreditNote']]):
@@ -85,6 +85,7 @@ class ListCreditRequestsResultCreditRequestsItem:
     outcome: Union[Unset, ListCreditRequestsResultCreditRequestsItemOutcome] = UNSET
     tax: Union[Unset, float] = UNSET
     history: Union[Unset, List["CreditRequestHistoryEntry"]] = UNSET
+    findings: Union[Unset, List["BillingAuditFinding"]] = UNSET
     clauses: Union[Unset, List["BillingAuditClause"]] = UNSET
     created_by: Union[Unset, str] = UNSET
     created_by_name: Union[Unset, str] = UNSET
@@ -92,7 +93,6 @@ class ListCreditRequestsResultCreditRequestsItem:
     audit_period: Union[
         Unset, "ListCreditRequestsResultCreditRequestsItemAuditPeriod"
     ] = UNSET
-    findings: Union[Unset, List["BillingAuditFinding"]] = UNSET
     decline_reason: Union[Unset, str] = UNSET
     requested_on: Union[Unset, str] = UNSET
     credit_notes: Union[Unset, List["CreditRequestCreditNote"]] = UNSET
@@ -149,6 +149,13 @@ class ListCreditRequestsResultCreditRequestsItem:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
+        findings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        if not isinstance(self.findings, Unset):
+            findings = []
+            for findings_item_data in self.findings:
+                findings_item = findings_item_data.to_dict()
+                findings.append(findings_item)
+
         clauses: Union[Unset, List[Dict[str, Any]]] = UNSET
         if not isinstance(self.clauses, Unset):
             clauses = []
@@ -165,13 +172,6 @@ class ListCreditRequestsResultCreditRequestsItem:
         audit_period: Union[Unset, Dict[str, Any]] = UNSET
         if not isinstance(self.audit_period, Unset):
             audit_period = self.audit_period.to_dict()
-
-        findings: Union[Unset, List[Dict[str, Any]]] = UNSET
-        if not isinstance(self.findings, Unset):
-            findings = []
-            for findings_item_data in self.findings:
-                findings_item = findings_item_data.to_dict()
-                findings.append(findings_item)
 
         decline_reason = self.decline_reason
 
@@ -240,6 +240,8 @@ class ListCreditRequestsResultCreditRequestsItem:
             field_dict["tax"] = tax
         if history is not UNSET:
             field_dict["history"] = history
+        if findings is not UNSET:
+            field_dict["findings"] = findings
         if clauses is not UNSET:
             field_dict["clauses"] = clauses
         if created_by is not UNSET:
@@ -250,8 +252,6 @@ class ListCreditRequestsResultCreditRequestsItem:
             field_dict["reportId"] = report_id
         if audit_period is not UNSET:
             field_dict["auditPeriod"] = audit_period
-        if findings is not UNSET:
-            field_dict["findings"] = findings
         if decline_reason is not UNSET:
             field_dict["declineReason"] = decline_reason
         if requested_on is not UNSET:
@@ -348,6 +348,13 @@ class ListCreditRequestsResultCreditRequestsItem:
 
             history.append(history_item)
 
+        findings = []
+        _findings = d.pop("findings", UNSET)
+        for findings_item_data in _findings or []:
+            findings_item = BillingAuditFinding.from_dict(findings_item_data)
+
+            findings.append(findings_item)
+
         clauses = []
         _clauses = d.pop("clauses", UNSET)
         for clauses_item_data in _clauses or []:
@@ -373,13 +380,6 @@ class ListCreditRequestsResultCreditRequestsItem:
                     _audit_period
                 )
             )
-
-        findings = []
-        _findings = d.pop("findings", UNSET)
-        for findings_item_data in _findings or []:
-            findings_item = BillingAuditFinding.from_dict(findings_item_data)
-
-            findings.append(findings_item)
 
         decline_reason = d.pop("declineReason", UNSET)
 
@@ -440,12 +440,12 @@ class ListCreditRequestsResultCreditRequestsItem:
             outcome=outcome,
             tax=tax,
             history=history,
+            findings=findings,
             clauses=clauses,
             created_by=created_by,
             created_by_name=created_by_name,
             report_id=report_id,
             audit_period=audit_period,
-            findings=findings,
             decline_reason=decline_reason,
             requested_on=requested_on,
             credit_notes=credit_notes,

@@ -1036,9 +1036,9 @@ func (c *Client) GetInvoiceDocument(ctx context.Context, invoiceId string, param
 	return resp.Body, nil
 }
 
-// GetInvoiceReconciliation - [Buyer] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there.
-func (c *Client) GetInvoiceReconciliation(ctx context.Context, invoiceId string) (*GetInvoiceReconciliationResult, error) {
-	resp, err := c.api.GetInvoiceReconciliationWithResponse(ctx, invoiceId)
+// GetInvoiceReconciliation - [Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. A Supplier caller gets only the failures that cite records it already holds (its invoice, the purchase order, receipts against it, its own contract, public price lists): no usage group or record, no tolerances, no approval detail, a receipt group only when one of its failures is shown, and a status worked out from what it is shown. Takes the same ?buyer= qualifier as GetInvoice.
+func (c *Client) GetInvoiceReconciliation(ctx context.Context, invoiceId string, params *GetInvoiceReconciliationParams) (*GetInvoiceReconciliationResult, error) {
+	resp, err := c.api.GetInvoiceReconciliationWithResponse(ctx, invoiceId, params)
 	if err != nil {
 		return nil, err
 	}

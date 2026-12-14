@@ -4311,50 +4311,50 @@ const (
 
 // Defines values for InvoiceControlFindingCode.
 const (
-	AiBatchDiscountMissing         InvoiceControlFindingCode = "ai_batch_discount_missing"
-	AiCacheDiscountMissing         InvoiceControlFindingCode = "ai_cache_discount_missing"
-	AiCapacityUnderused            InvoiceControlFindingCode = "ai_capacity_underused"
-	AiCommitmentExceeded           InvoiceControlFindingCode = "ai_commitment_exceeded"
-	AiDoubleBilled                 InvoiceControlFindingCode = "ai_double_billed"
-	AiPriceCutNotApplied           InvoiceControlFindingCode = "ai_price_cut_not_applied"
-	AiRateAboveContract            InvoiceControlFindingCode = "ai_rate_above_contract"
-	AiRateAboveList                InvoiceControlFindingCode = "ai_rate_above_list"
-	AiSeatsAboveActive             InvoiceControlFindingCode = "ai_seats_above_active"
-	AiTokensMismatch               InvoiceControlFindingCode = "ai_tokens_mismatch"
-	CommitmentShortfallOverbilled  InvoiceControlFindingCode = "commitment_shortfall_overbilled"
-	ContractCapExceeded            InvoiceControlFindingCode = "contract_cap_exceeded"
-	ContractCheckFailed            InvoiceControlFindingCode = "contract_check_failed"
-	ContractDiscountMissing        InvoiceControlFindingCode = "contract_discount_missing"
-	ContractMaxUnitPriceExceeded   InvoiceControlFindingCode = "contract_max_unit_price_exceeded"
-	ContractMilestoneAlreadyBilled InvoiceControlFindingCode = "contract_milestone_already_billed"
-	ContractMilestoneBilledEarly   InvoiceControlFindingCode = "contract_milestone_billed_early"
-	ContractMilestoneExceeded      InvoiceControlFindingCode = "contract_milestone_exceeded"
-	ContractMilestoneUnconfirmed   InvoiceControlFindingCode = "contract_milestone_unconfirmed"
-	ContractMilestoneUnknown       InvoiceControlFindingCode = "contract_milestone_unknown"
-	ContractNotActive              InvoiceControlFindingCode = "contract_not_active"
-	ContractOutsideTerm            InvoiceControlFindingCode = "contract_outside_term"
-	ContractRateExceeded           InvoiceControlFindingCode = "contract_rate_exceeded"
-	ContractRateNotChecked         InvoiceControlFindingCode = "contract_rate_not_checked"
-	FixedDiscountMissing           InvoiceControlFindingCode = "fixed_discount_missing"
-	PoBalanceExceeded              InvoiceControlFindingCode = "po_balance_exceeded"
-	PoLineAmountExceeded           InvoiceControlFindingCode = "po_line_amount_exceeded"
-	PoLineMissing                  InvoiceControlFindingCode = "po_line_missing"
-	PoLinePriceExceeded            InvoiceControlFindingCode = "po_line_price_exceeded"
-	PoLineQtyExceeded              InvoiceControlFindingCode = "po_line_qty_exceeded"
-	PoLineUnassigned               InvoiceControlFindingCode = "po_line_unassigned"
-	ReceiptAmountExceeded          InvoiceControlFindingCode = "receipt_amount_exceeded"
-	ReceiptMissing                 InvoiceControlFindingCode = "receipt_missing"
-	ReceiptQtyExceeded             InvoiceControlFindingCode = "receipt_qty_exceeded"
-	ResellerAbovePublicPrice       InvoiceControlFindingCode = "reseller_above_public_price"
-	ResellerCreditNotPassedOn      InvoiceControlFindingCode = "reseller_credit_not_passed_on"
-	ResellerPriceAboveFormula      InvoiceControlFindingCode = "reseller_price_above_formula"
-	TierPriceExceeded              InvoiceControlFindingCode = "tier_price_exceeded"
-	UsageAboveList                 InvoiceControlFindingCode = "usage_above_list"
-	UsageBilledMismatch            InvoiceControlFindingCode = "usage_billed_mismatch"
-	UsageCreditMissing             InvoiceControlFindingCode = "usage_credit_missing"
-	UsageDiscountMissing           InvoiceControlFindingCode = "usage_discount_missing"
-	UsageGrew                      InvoiceControlFindingCode = "usage_grew"
-	UsageRateAboveContract         InvoiceControlFindingCode = "usage_rate_above_contract"
+	InvoiceControlFindingCodeAiBatchDiscountMissing         InvoiceControlFindingCode = "ai_batch_discount_missing"
+	InvoiceControlFindingCodeAiCacheDiscountMissing         InvoiceControlFindingCode = "ai_cache_discount_missing"
+	InvoiceControlFindingCodeAiCapacityUnderused            InvoiceControlFindingCode = "ai_capacity_underused"
+	InvoiceControlFindingCodeAiCommitmentExceeded           InvoiceControlFindingCode = "ai_commitment_exceeded"
+	InvoiceControlFindingCodeAiDoubleBilled                 InvoiceControlFindingCode = "ai_double_billed"
+	InvoiceControlFindingCodeAiPriceCutNotApplied           InvoiceControlFindingCode = "ai_price_cut_not_applied"
+	InvoiceControlFindingCodeAiRateAboveContract            InvoiceControlFindingCode = "ai_rate_above_contract"
+	InvoiceControlFindingCodeAiRateAboveList                InvoiceControlFindingCode = "ai_rate_above_list"
+	InvoiceControlFindingCodeAiSeatsAboveActive             InvoiceControlFindingCode = "ai_seats_above_active"
+	InvoiceControlFindingCodeAiTokensMismatch               InvoiceControlFindingCode = "ai_tokens_mismatch"
+	InvoiceControlFindingCodeCommitmentShortfallOverbilled  InvoiceControlFindingCode = "commitment_shortfall_overbilled"
+	InvoiceControlFindingCodeContractCapExceeded            InvoiceControlFindingCode = "contract_cap_exceeded"
+	InvoiceControlFindingCodeContractCheckFailed            InvoiceControlFindingCode = "contract_check_failed"
+	InvoiceControlFindingCodeContractDiscountMissing        InvoiceControlFindingCode = "contract_discount_missing"
+	InvoiceControlFindingCodeContractMaxUnitPriceExceeded   InvoiceControlFindingCode = "contract_max_unit_price_exceeded"
+	InvoiceControlFindingCodeContractMilestoneAlreadyBilled InvoiceControlFindingCode = "contract_milestone_already_billed"
+	InvoiceControlFindingCodeContractMilestoneBilledEarly   InvoiceControlFindingCode = "contract_milestone_billed_early"
+	InvoiceControlFindingCodeContractMilestoneExceeded      InvoiceControlFindingCode = "contract_milestone_exceeded"
+	InvoiceControlFindingCodeContractMilestoneUnconfirmed   InvoiceControlFindingCode = "contract_milestone_unconfirmed"
+	InvoiceControlFindingCodeContractMilestoneUnknown       InvoiceControlFindingCode = "contract_milestone_unknown"
+	InvoiceControlFindingCodeContractNotActive              InvoiceControlFindingCode = "contract_not_active"
+	InvoiceControlFindingCodeContractOutsideTerm            InvoiceControlFindingCode = "contract_outside_term"
+	InvoiceControlFindingCodeContractRateExceeded           InvoiceControlFindingCode = "contract_rate_exceeded"
+	InvoiceControlFindingCodeContractRateNotChecked         InvoiceControlFindingCode = "contract_rate_not_checked"
+	InvoiceControlFindingCodeFixedDiscountMissing           InvoiceControlFindingCode = "fixed_discount_missing"
+	InvoiceControlFindingCodePoBalanceExceeded              InvoiceControlFindingCode = "po_balance_exceeded"
+	InvoiceControlFindingCodePoLineAmountExceeded           InvoiceControlFindingCode = "po_line_amount_exceeded"
+	InvoiceControlFindingCodePoLineMissing                  InvoiceControlFindingCode = "po_line_missing"
+	InvoiceControlFindingCodePoLinePriceExceeded            InvoiceControlFindingCode = "po_line_price_exceeded"
+	InvoiceControlFindingCodePoLineQtyExceeded              InvoiceControlFindingCode = "po_line_qty_exceeded"
+	InvoiceControlFindingCodePoLineUnassigned               InvoiceControlFindingCode = "po_line_unassigned"
+	InvoiceControlFindingCodeReceiptAmountExceeded          InvoiceControlFindingCode = "receipt_amount_exceeded"
+	InvoiceControlFindingCodeReceiptMissing                 InvoiceControlFindingCode = "receipt_missing"
+	InvoiceControlFindingCodeReceiptQtyExceeded             InvoiceControlFindingCode = "receipt_qty_exceeded"
+	InvoiceControlFindingCodeResellerAbovePublicPrice       InvoiceControlFindingCode = "reseller_above_public_price"
+	InvoiceControlFindingCodeResellerCreditNotPassedOn      InvoiceControlFindingCode = "reseller_credit_not_passed_on"
+	InvoiceControlFindingCodeResellerPriceAboveFormula      InvoiceControlFindingCode = "reseller_price_above_formula"
+	InvoiceControlFindingCodeTierPriceExceeded              InvoiceControlFindingCode = "tier_price_exceeded"
+	InvoiceControlFindingCodeUsageAboveList                 InvoiceControlFindingCode = "usage_above_list"
+	InvoiceControlFindingCodeUsageBilledMismatch            InvoiceControlFindingCode = "usage_billed_mismatch"
+	InvoiceControlFindingCodeUsageCreditMissing             InvoiceControlFindingCode = "usage_credit_missing"
+	InvoiceControlFindingCodeUsageDiscountMissing           InvoiceControlFindingCode = "usage_discount_missing"
+	InvoiceControlFindingCodeUsageGrew                      InvoiceControlFindingCode = "usage_grew"
+	InvoiceControlFindingCodeUsageRateAboveContract         InvoiceControlFindingCode = "usage_rate_above_contract"
 )
 
 // Defines values for InvoiceCounterpartyCloudProvider.
@@ -4533,6 +4533,61 @@ const (
 	InvoiceRemittanceFileContentTypeApplicationpdf InvoiceRemittanceFileContentType = "application/pdf"
 	InvoiceRemittanceFileContentTypeImagejpeg      InvoiceRemittanceFileContentType = "image/jpeg"
 	InvoiceRemittanceFileContentTypeImagepng       InvoiceRemittanceFileContentType = "image/png"
+)
+
+// Defines values for InvoiceResolutionProposalCodes.
+const (
+	InvoiceResolutionProposalCodesAiBatchDiscountMissing         InvoiceResolutionProposalCodes = "ai_batch_discount_missing"
+	InvoiceResolutionProposalCodesAiCacheDiscountMissing         InvoiceResolutionProposalCodes = "ai_cache_discount_missing"
+	InvoiceResolutionProposalCodesAiCapacityUnderused            InvoiceResolutionProposalCodes = "ai_capacity_underused"
+	InvoiceResolutionProposalCodesAiCommitmentExceeded           InvoiceResolutionProposalCodes = "ai_commitment_exceeded"
+	InvoiceResolutionProposalCodesAiDoubleBilled                 InvoiceResolutionProposalCodes = "ai_double_billed"
+	InvoiceResolutionProposalCodesAiPriceCutNotApplied           InvoiceResolutionProposalCodes = "ai_price_cut_not_applied"
+	InvoiceResolutionProposalCodesAiRateAboveContract            InvoiceResolutionProposalCodes = "ai_rate_above_contract"
+	InvoiceResolutionProposalCodesAiRateAboveList                InvoiceResolutionProposalCodes = "ai_rate_above_list"
+	InvoiceResolutionProposalCodesAiSeatsAboveActive             InvoiceResolutionProposalCodes = "ai_seats_above_active"
+	InvoiceResolutionProposalCodesAiTokensMismatch               InvoiceResolutionProposalCodes = "ai_tokens_mismatch"
+	InvoiceResolutionProposalCodesCommitmentShortfallOverbilled  InvoiceResolutionProposalCodes = "commitment_shortfall_overbilled"
+	InvoiceResolutionProposalCodesContractCapExceeded            InvoiceResolutionProposalCodes = "contract_cap_exceeded"
+	InvoiceResolutionProposalCodesContractCheckFailed            InvoiceResolutionProposalCodes = "contract_check_failed"
+	InvoiceResolutionProposalCodesContractDiscountMissing        InvoiceResolutionProposalCodes = "contract_discount_missing"
+	InvoiceResolutionProposalCodesContractMaxUnitPriceExceeded   InvoiceResolutionProposalCodes = "contract_max_unit_price_exceeded"
+	InvoiceResolutionProposalCodesContractMilestoneAlreadyBilled InvoiceResolutionProposalCodes = "contract_milestone_already_billed"
+	InvoiceResolutionProposalCodesContractMilestoneBilledEarly   InvoiceResolutionProposalCodes = "contract_milestone_billed_early"
+	InvoiceResolutionProposalCodesContractMilestoneExceeded      InvoiceResolutionProposalCodes = "contract_milestone_exceeded"
+	InvoiceResolutionProposalCodesContractMilestoneUnconfirmed   InvoiceResolutionProposalCodes = "contract_milestone_unconfirmed"
+	InvoiceResolutionProposalCodesContractMilestoneUnknown       InvoiceResolutionProposalCodes = "contract_milestone_unknown"
+	InvoiceResolutionProposalCodesContractNotActive              InvoiceResolutionProposalCodes = "contract_not_active"
+	InvoiceResolutionProposalCodesContractOutsideTerm            InvoiceResolutionProposalCodes = "contract_outside_term"
+	InvoiceResolutionProposalCodesContractRateExceeded           InvoiceResolutionProposalCodes = "contract_rate_exceeded"
+	InvoiceResolutionProposalCodesContractRateNotChecked         InvoiceResolutionProposalCodes = "contract_rate_not_checked"
+	InvoiceResolutionProposalCodesFixedDiscountMissing           InvoiceResolutionProposalCodes = "fixed_discount_missing"
+	InvoiceResolutionProposalCodesPoBalanceExceeded              InvoiceResolutionProposalCodes = "po_balance_exceeded"
+	InvoiceResolutionProposalCodesPoLineAmountExceeded           InvoiceResolutionProposalCodes = "po_line_amount_exceeded"
+	InvoiceResolutionProposalCodesPoLineMissing                  InvoiceResolutionProposalCodes = "po_line_missing"
+	InvoiceResolutionProposalCodesPoLinePriceExceeded            InvoiceResolutionProposalCodes = "po_line_price_exceeded"
+	InvoiceResolutionProposalCodesPoLineQtyExceeded              InvoiceResolutionProposalCodes = "po_line_qty_exceeded"
+	InvoiceResolutionProposalCodesPoLineUnassigned               InvoiceResolutionProposalCodes = "po_line_unassigned"
+	InvoiceResolutionProposalCodesReceiptAmountExceeded          InvoiceResolutionProposalCodes = "receipt_amount_exceeded"
+	InvoiceResolutionProposalCodesReceiptMissing                 InvoiceResolutionProposalCodes = "receipt_missing"
+	InvoiceResolutionProposalCodesReceiptQtyExceeded             InvoiceResolutionProposalCodes = "receipt_qty_exceeded"
+	InvoiceResolutionProposalCodesResellerAbovePublicPrice       InvoiceResolutionProposalCodes = "reseller_above_public_price"
+	InvoiceResolutionProposalCodesResellerCreditNotPassedOn      InvoiceResolutionProposalCodes = "reseller_credit_not_passed_on"
+	InvoiceResolutionProposalCodesResellerPriceAboveFormula      InvoiceResolutionProposalCodes = "reseller_price_above_formula"
+	InvoiceResolutionProposalCodesTierPriceExceeded              InvoiceResolutionProposalCodes = "tier_price_exceeded"
+	InvoiceResolutionProposalCodesUsageAboveList                 InvoiceResolutionProposalCodes = "usage_above_list"
+	InvoiceResolutionProposalCodesUsageBilledMismatch            InvoiceResolutionProposalCodes = "usage_billed_mismatch"
+	InvoiceResolutionProposalCodesUsageCreditMissing             InvoiceResolutionProposalCodes = "usage_credit_missing"
+	InvoiceResolutionProposalCodesUsageDiscountMissing           InvoiceResolutionProposalCodes = "usage_discount_missing"
+	InvoiceResolutionProposalCodesUsageGrew                      InvoiceResolutionProposalCodes = "usage_grew"
+	InvoiceResolutionProposalCodesUsageRateAboveContract         InvoiceResolutionProposalCodes = "usage_rate_above_contract"
+)
+
+// Defines values for InvoiceResolutionProposalKind.
+const (
+	InvoiceResolutionProposalKindCorrectedInvoice InvoiceResolutionProposalKind = "corrected_invoice"
+	InvoiceResolutionProposalKindCreditNote       InvoiceResolutionProposalKind = "credit_note"
+	InvoiceResolutionProposalKindExplanation      InvoiceResolutionProposalKind = "explanation"
 )
 
 // Defines values for InvoiceSettlementSource.
@@ -5529,6 +5584,7 @@ const (
 	NotificationTypeInvoiceRejected                  NotificationType = "invoice_rejected"
 	NotificationTypeInvoiceReminder                  NotificationType = "invoice_reminder"
 	NotificationTypeInvoiceRemittanceSent            NotificationType = "invoice_remittance_sent"
+	NotificationTypeInvoiceResolutionProposed        NotificationType = "invoice_resolution_proposed"
 	NotificationTypeInvoiceSubmitted                 NotificationType = "invoice_submitted"
 	NotificationTypeOwnDocumentExpiring              NotificationType = "own_document_expiring"
 	NotificationTypePaymentProblemAnswered           NotificationType = "payment_problem_answered"
@@ -6574,12 +6630,12 @@ const (
 
 // Defines values for RemoveInvoiceReplacementLinkResultUnverifiedReason.
 const (
-	RemoveInvoiceReplacementLinkResultUnverifiedReasonDebitNote           RemoveInvoiceReplacementLinkResultUnverifiedReason = "debit_note"
-	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoBillingConnection RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_billing_connection"
-	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoPoFirstInvoice    RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_po_first_invoice"
-	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoPurchaseOrder     RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_purchase_order"
-	RemoveInvoiceReplacementLinkResultUnverifiedReasonNoUsageFigure       RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_usage_figure"
-	RemoveInvoiceReplacementLinkResultUnverifiedReasonPayerAccountUnclear RemoveInvoiceReplacementLinkResultUnverifiedReason = "payer_account_unclear"
+	DebitNote           RemoveInvoiceReplacementLinkResultUnverifiedReason = "debit_note"
+	NoBillingConnection RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_billing_connection"
+	NoPoFirstInvoice    RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_po_first_invoice"
+	NoPurchaseOrder     RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_purchase_order"
+	NoUsageFigure       RemoveInvoiceReplacementLinkResultUnverifiedReason = "no_usage_figure"
+	PayerAccountUnclear RemoveInvoiceReplacementLinkResultUnverifiedReason = "payer_account_unclear"
 )
 
 // Defines values for RemoveInvoiceReplacementLinkResultUsageSource.
@@ -8561,6 +8617,7 @@ type AddInvoiceReplacementLinksResult struct {
 	Supplier                      *string                                           `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                                           `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                                           `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal                        `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                                           `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                                          `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry                          `json:"taxBreakdown,omitempty"`
@@ -12170,6 +12227,7 @@ type CreateInvoiceResultBuyerInvoice struct {
 	Supplier                      *string                                          `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                                          `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                                          `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal                       `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                                          `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                                         `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry                         `json:"taxBreakdown,omitempty"`
@@ -12420,6 +12478,7 @@ type CreateInvoiceResultSupplierInvoice struct {
 	Supplier               *string                                              `json:"supplier,omitempty"`
 	SupplierConnectionId   *string                                              `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId          *string                                              `json:"supplierOrgId,omitempty"`
+	SupplierProposal       *InvoiceResolutionProposal                           `json:"supplierProposal,omitempty"`
 	SupplierRegionName     *string                                              `json:"supplierRegionName,omitempty"`
 	TaxAmount              *float64                                             `json:"taxAmount,omitempty"`
 	TaxBreakdown           *[]InvoiceBreakdownEntry                             `json:"taxBreakdown,omitempty"`
@@ -13626,6 +13685,7 @@ type FeedValidationResult struct {
 		Supplier               *string                                        `json:"supplier,omitempty"`
 		SupplierConnectionId   *string                                        `json:"supplierConnectionId,omitempty"`
 		SupplierOrgId          *string                                        `json:"supplierOrgId,omitempty"`
+		SupplierProposal       *InvoiceResolutionProposal                     `json:"supplierProposal,omitempty"`
 		SupplierRegionName     *string                                        `json:"supplierRegionName,omitempty"`
 		TaxAmount              *float64                                       `json:"taxAmount,omitempty"`
 		TaxBreakdown           *[]InvoiceBreakdownEntry                       `json:"taxBreakdown,omitempty"`
@@ -14394,6 +14454,7 @@ type GetInvoiceResultBuyerInvoice struct {
 	Supplier                      *string                                       `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                                       `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                                       `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal                    `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                                       `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                                      `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry                      `json:"taxBreakdown,omitempty"`
@@ -14645,6 +14706,7 @@ type GetInvoiceResultSupplierInvoice struct {
 	Supplier               *string                                           `json:"supplier,omitempty"`
 	SupplierConnectionId   *string                                           `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId          *string                                           `json:"supplierOrgId,omitempty"`
+	SupplierProposal       *InvoiceResolutionProposal                        `json:"supplierProposal,omitempty"`
 	SupplierRegionName     *string                                           `json:"supplierRegionName,omitempty"`
 	TaxAmount              *float64                                          `json:"taxAmount,omitempty"`
 	TaxBreakdown           *[]InvoiceBreakdownEntry                          `json:"taxBreakdown,omitempty"`
@@ -15273,6 +15335,7 @@ type InvoiceBuyerView struct {
 	Supplier                      *string                           `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                           `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                           `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal        `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                           `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                          `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry          `json:"taxBreakdown,omitempty"`
@@ -15703,6 +15766,21 @@ type InvoiceReplacementCheck struct {
 	Uncredited     *float64 `json:"uncredited,omitempty"`
 }
 
+// InvoiceResolutionProposal defines model for InvoiceResolutionProposal.
+type InvoiceResolutionProposal struct {
+	At     *string                           `json:"at,omitempty"`
+	ByName *string                           `json:"byName,omitempty"`
+	Codes  *[]InvoiceResolutionProposalCodes `json:"codes,omitempty"`
+	Kind   *InvoiceResolutionProposalKind    `json:"kind,omitempty"`
+	Note   *string                           `json:"note,omitempty"`
+}
+
+// InvoiceResolutionProposalCodes defines model for InvoiceResolutionProposal.Codes.
+type InvoiceResolutionProposalCodes string
+
+// InvoiceResolutionProposalKind defines model for InvoiceResolutionProposal.Kind.
+type InvoiceResolutionProposalKind string
+
 // InvoiceSettlement defines model for InvoiceSettlement.
 type InvoiceSettlement struct {
 	At        *string                  `json:"at,omitempty"`
@@ -15879,6 +15957,7 @@ type InvoiceSupplierView struct {
 	Supplier               *string                               `json:"supplier,omitempty"`
 	SupplierConnectionId   *string                               `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId          *string                               `json:"supplierOrgId,omitempty"`
+	SupplierProposal       *InvoiceResolutionProposal            `json:"supplierProposal,omitempty"`
 	SupplierRegionName     *string                               `json:"supplierRegionName,omitempty"`
 	TaxAmount              *float64                              `json:"taxAmount,omitempty"`
 	TaxBreakdown           *[]InvoiceBreakdownEntry              `json:"taxBreakdown,omitempty"`
@@ -16625,6 +16704,7 @@ type ListInvoicesItemBuyerInvoice struct {
 	Supplier                      *string                                       `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                                       `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                                       `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal                    `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                                       `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                                      `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry                      `json:"taxBreakdown,omitempty"`
@@ -16875,6 +16955,7 @@ type ListInvoicesItemSupplierInvoice struct {
 	Supplier               *string                                           `json:"supplier,omitempty"`
 	SupplierConnectionId   *string                                           `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId          *string                                           `json:"supplierOrgId,omitempty"`
+	SupplierProposal       *InvoiceResolutionProposal                        `json:"supplierProposal,omitempty"`
 	SupplierRegionName     *string                                           `json:"supplierRegionName,omitempty"`
 	TaxAmount              *float64                                          `json:"taxAmount,omitempty"`
 	TaxBreakdown           *[]InvoiceBreakdownEntry                          `json:"taxBreakdown,omitempty"`
@@ -18624,6 +18705,7 @@ type RecordPaymentResult struct {
 	Supplier                      *string                              `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                              `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                              `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal           `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                              `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                             `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry             `json:"taxBreakdown,omitempty"`
@@ -19027,6 +19109,7 @@ type RemoveInvoiceReplacementLinkResult struct {
 	Supplier                      *string                                             `json:"supplier,omitempty"`
 	SupplierConnectionId          *string                                             `json:"supplierConnectionId,omitempty"`
 	SupplierOrgId                 *string                                             `json:"supplierOrgId,omitempty"`
+	SupplierProposal              *InvoiceResolutionProposal                          `json:"supplierProposal,omitempty"`
 	SupplierRegionName            *string                                             `json:"supplierRegionName,omitempty"`
 	TaxAmount                     *float64                                            `json:"taxAmount,omitempty"`
 	TaxBreakdown                  *[]InvoiceBreakdownEntry                            `json:"taxBreakdown,omitempty"`
@@ -22211,6 +22294,11 @@ type GetInvoiceDocumentParams struct {
 
 // GetInvoiceDocumentParamsFormat defines parameters for GetInvoiceDocument.
 type GetInvoiceDocumentParamsFormat string
+
+// GetInvoiceReconciliationParams defines parameters for GetInvoiceReconciliation.
+type GetInvoiceReconciliationParams struct {
+	Buyer *string `form:"buyer,omitempty" json:"buyer,omitempty"`
+}
 
 // RemindInvoiceParams defines parameters for RemindInvoice.
 type RemindInvoiceParams struct {
@@ -27670,7 +27758,7 @@ type ClientInterface interface {
 	RecordPayment(ctx context.Context, invoiceId string, body RecordPaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetInvoiceReconciliation request
-	GetInvoiceReconciliation(ctx context.Context, invoiceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetInvoiceReconciliation(ctx context.Context, invoiceId string, params *GetInvoiceReconciliationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RejectInvoiceWithBody request with any body
 	RejectInvoiceWithBody(ctx context.Context, invoiceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -30225,8 +30313,8 @@ func (c *RawClient) RecordPayment(ctx context.Context, invoiceId string, body Re
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) GetInvoiceReconciliation(ctx context.Context, invoiceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInvoiceReconciliationRequest(c.Server, invoiceId)
+func (c *RawClient) GetInvoiceReconciliation(ctx context.Context, invoiceId string, params *GetInvoiceReconciliationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInvoiceReconciliationRequest(c.Server, invoiceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -37698,7 +37786,7 @@ func NewRecordPaymentRequestWithBody(server string, invoiceId string, contentTyp
 }
 
 // NewGetInvoiceReconciliationRequest generates requests for GetInvoiceReconciliation
-func NewGetInvoiceReconciliationRequest(server string, invoiceId string) (*http.Request, error) {
+func NewGetInvoiceReconciliationRequest(server string, invoiceId string, params *GetInvoiceReconciliationParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -37721,6 +37809,28 @@ func NewGetInvoiceReconciliationRequest(server string, invoiceId string) (*http.
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Buyer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "buyer", runtime.ParamLocationQuery, *params.Buyer); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
@@ -43379,7 +43489,7 @@ type ClientWithResponsesInterface interface {
 	RecordPaymentWithResponse(ctx context.Context, invoiceId string, body RecordPaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordPaymentResponse, error)
 
 	// GetInvoiceReconciliationWithResponse request
-	GetInvoiceReconciliationWithResponse(ctx context.Context, invoiceId string, reqEditors ...RequestEditorFn) (*GetInvoiceReconciliationResponse, error)
+	GetInvoiceReconciliationWithResponse(ctx context.Context, invoiceId string, params *GetInvoiceReconciliationParams, reqEditors ...RequestEditorFn) (*GetInvoiceReconciliationResponse, error)
 
 	// RejectInvoiceWithBodyWithResponse request with any body
 	RejectInvoiceWithBodyWithResponse(ctx context.Context, invoiceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectInvoiceResponse, error)
@@ -50854,8 +50964,8 @@ func (c *ClientWithResponses) RecordPaymentWithResponse(ctx context.Context, inv
 }
 
 // GetInvoiceReconciliationWithResponse request returning *GetInvoiceReconciliationResponse
-func (c *ClientWithResponses) GetInvoiceReconciliationWithResponse(ctx context.Context, invoiceId string, reqEditors ...RequestEditorFn) (*GetInvoiceReconciliationResponse, error) {
-	rsp, err := c.GetInvoiceReconciliation(ctx, invoiceId, reqEditors...)
+func (c *ClientWithResponses) GetInvoiceReconciliationWithResponse(ctx context.Context, invoiceId string, params *GetInvoiceReconciliationParams, reqEditors ...RequestEditorFn) (*GetInvoiceReconciliationResponse, error) {
+	rsp, err := c.GetInvoiceReconciliation(ctx, invoiceId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}

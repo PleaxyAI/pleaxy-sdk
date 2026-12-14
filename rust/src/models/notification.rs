@@ -269,6 +269,8 @@ pub enum Type {
     CreditNoteApplied,
     #[serde(rename = "invoice_comment")]
     InvoiceComment,
+    #[serde(rename = "invoice_resolution_proposed")]
+    InvoiceResolutionProposed,
     #[serde(rename = "po_comment")]
     PoComment,
     #[serde(rename = "contract_comment")]

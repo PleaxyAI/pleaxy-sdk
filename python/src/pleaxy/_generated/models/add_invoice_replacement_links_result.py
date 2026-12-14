@@ -92,6 +92,7 @@ if TYPE_CHECKING:
     from ..models.invoice_rejection import InvoiceRejection
     from ..models.invoice_remittance import InvoiceRemittance
     from ..models.invoice_replacement_check import InvoiceReplacementCheck
+    from ..models.invoice_resolution_proposal import InvoiceResolutionProposal
     from ..models.invoice_settlement import InvoiceSettlement
     from ..models.invoice_source_document import InvoiceSourceDocument
     from ..models.invoice_usage_line import InvoiceUsageLine
@@ -169,6 +170,7 @@ class AddInvoiceReplacementLinksResult:
         last_reminded_at (Union[Unset, str]):
         last_approver_reminded_at (Union[Unset, str]):
         rejection (Union[Unset, InvoiceRejection]):
+        supplier_proposal (Union[Unset, InvoiceResolutionProposal]):
         replaces_invoice_id (Union[Unset, str]):
         replaces_invoice_ids (Union[Unset, List[str]]):
         replaced_by_invoice_ids (Union[Unset, List[str]]):
@@ -283,6 +285,7 @@ class AddInvoiceReplacementLinksResult:
     last_reminded_at: Union[Unset, str] = UNSET
     last_approver_reminded_at: Union[Unset, str] = UNSET
     rejection: Union[Unset, "InvoiceRejection"] = UNSET
+    supplier_proposal: Union[Unset, "InvoiceResolutionProposal"] = UNSET
     replaces_invoice_id: Union[Unset, str] = UNSET
     replaces_invoice_ids: Union[Unset, List[str]] = UNSET
     replaced_by_invoice_ids: Union[Unset, List[str]] = UNSET
@@ -524,6 +527,10 @@ class AddInvoiceReplacementLinksResult:
         rejection: Union[Unset, Dict[str, Any]] = UNSET
         if not isinstance(self.rejection, Unset):
             rejection = self.rejection.to_dict()
+
+        supplier_proposal: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.supplier_proposal, Unset):
+            supplier_proposal = self.supplier_proposal.to_dict()
 
         replaces_invoice_id = self.replaces_invoice_id
 
@@ -817,6 +824,8 @@ class AddInvoiceReplacementLinksResult:
             field_dict["lastApproverRemindedAt"] = last_approver_reminded_at
         if rejection is not UNSET:
             field_dict["rejection"] = rejection
+        if supplier_proposal is not UNSET:
+            field_dict["supplierProposal"] = supplier_proposal
         if replaces_invoice_id is not UNSET:
             field_dict["replacesInvoiceId"] = replaces_invoice_id
         if replaces_invoice_ids is not UNSET:
@@ -942,6 +951,7 @@ class AddInvoiceReplacementLinksResult:
         from ..models.invoice_rejection import InvoiceRejection
         from ..models.invoice_remittance import InvoiceRemittance
         from ..models.invoice_replacement_check import InvoiceReplacementCheck
+        from ..models.invoice_resolution_proposal import InvoiceResolutionProposal
         from ..models.invoice_settlement import InvoiceSettlement
         from ..models.invoice_source_document import InvoiceSourceDocument
         from ..models.invoice_usage_line import InvoiceUsageLine
@@ -1261,6 +1271,13 @@ class AddInvoiceReplacementLinksResult:
         else:
             rejection = InvoiceRejection.from_dict(_rejection)
 
+        _supplier_proposal = d.pop("supplierProposal", UNSET)
+        supplier_proposal: Union[Unset, InvoiceResolutionProposal]
+        if isinstance(_supplier_proposal, Unset):
+            supplier_proposal = UNSET
+        else:
+            supplier_proposal = InvoiceResolutionProposal.from_dict(_supplier_proposal)
+
         replaces_invoice_id = d.pop("replacesInvoiceId", UNSET)
 
         replaces_invoice_ids = cast(List[str], d.pop("replacesInvoiceIds", UNSET))
@@ -1545,6 +1562,7 @@ class AddInvoiceReplacementLinksResult:
             last_reminded_at=last_reminded_at,
             last_approver_reminded_at=last_approver_reminded_at,
             rejection=rejection,
+            supplier_proposal=supplier_proposal,
             replaces_invoice_id=replaces_invoice_id,
             replaces_invoice_ids=replaces_invoice_ids,
             replaced_by_invoice_ids=replaced_by_invoice_ids,

@@ -32,6 +32,7 @@ import ai.pleaxy.model.InvoiceDuplicateRef;
 import ai.pleaxy.model.InvoiceEInvoiceDetails;
 import ai.pleaxy.model.InvoiceEarlyPayment;
 import ai.pleaxy.model.InvoiceLineItem;
+import ai.pleaxy.model.InvoiceResolutionProposal;
 import ai.pleaxy.model.InvoiceSourceDocument;
 import ai.pleaxy.model.InvoiceSupplierView;
 import ai.pleaxy.model.InvoiceSupplierViewPayment;

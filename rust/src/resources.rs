@@ -2181,11 +2181,13 @@ impl<'a> Invoices<'a> {
     pub async fn get_invoice_reconciliation(
         &self,
         invoice_id: &str,
+        buyer: Option<&str>,
     ) -> Result<
         crate::models::GetInvoiceReconciliationResult,
         crate::apis::Error<crate::apis::invoices_api::GetInvoiceReconciliationError>,
     > {
-        crate::apis::invoices_api::get_invoice_reconciliation(&self.0.config, invoice_id).await
+        crate::apis::invoices_api::get_invoice_reconciliation(&self.0.config, invoice_id, buyer)
+            .await
     }
 
     pub async fn get_payment_export(
