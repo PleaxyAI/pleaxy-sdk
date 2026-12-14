@@ -3,6 +3,10 @@ from typing import Any, Dict, List, Type, TypeVar, Union
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.remittance_instructions_account_type import (
+    RemittanceInstructionsAccountType,
+    check_remittance_instructions_account_type,
+)
 from ..models.remittance_instructions_method import (
     RemittanceInstructionsMethod,
     check_remittance_instructions_method,
@@ -23,6 +27,7 @@ class RemittanceInstructions:
         account_number (Union[Unset, str]):
         bic (Union[Unset, str]):
         routing_number (Union[Unset, str]):
+        account_type (Union[Unset, RemittanceInstructionsAccountType]):
         mailing_address (Union[Unset, str]):
         payment_reference (Union[Unset, str]):
         notes (Union[Unset, str]):
@@ -35,6 +40,7 @@ class RemittanceInstructions:
     account_number: Union[Unset, str] = UNSET
     bic: Union[Unset, str] = UNSET
     routing_number: Union[Unset, str] = UNSET
+    account_type: Union[Unset, RemittanceInstructionsAccountType] = UNSET
     mailing_address: Union[Unset, str] = UNSET
     payment_reference: Union[Unset, str] = UNSET
     notes: Union[Unset, str] = UNSET
@@ -56,6 +62,10 @@ class RemittanceInstructions:
         bic = self.bic
 
         routing_number = self.routing_number
+
+        account_type: Union[Unset, str] = UNSET
+        if not isinstance(self.account_type, Unset):
+            account_type = self.account_type
 
         mailing_address = self.mailing_address
 
@@ -80,6 +90,8 @@ class RemittanceInstructions:
             field_dict["bic"] = bic
         if routing_number is not UNSET:
             field_dict["routingNumber"] = routing_number
+        if account_type is not UNSET:
+            field_dict["accountType"] = account_type
         if mailing_address is not UNSET:
             field_dict["mailingAddress"] = mailing_address
         if payment_reference is not UNSET:
@@ -111,6 +123,13 @@ class RemittanceInstructions:
 
         routing_number = d.pop("routingNumber", UNSET)
 
+        _account_type = d.pop("accountType", UNSET)
+        account_type: Union[Unset, RemittanceInstructionsAccountType]
+        if isinstance(_account_type, Unset):
+            account_type = UNSET
+        else:
+            account_type = check_remittance_instructions_account_type(_account_type)
+
         mailing_address = d.pop("mailingAddress", UNSET)
 
         payment_reference = d.pop("paymentReference", UNSET)
@@ -125,6 +144,7 @@ class RemittanceInstructions:
             account_number=account_number,
             bic=bic,
             routing_number=routing_number,
+            account_type=account_type,
             mailing_address=mailing_address,
             payment_reference=payment_reference,
             notes=notes,

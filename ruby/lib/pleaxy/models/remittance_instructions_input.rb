@@ -36,6 +36,9 @@ module Pleaxy
     # ABA routing number, sort code, BSB or similar: digits, spaces and '-', at most 20 characters
     attr_accessor :routing_number
 
+    # ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods.
+    attr_accessor :account_type
+
     # Where to mail a check. At most 300 characters.
     attr_accessor :mailing_address
 
@@ -77,6 +80,7 @@ module Pleaxy
         :'account_number' => :'accountNumber',
         :'bic' => :'bic',
         :'routing_number' => :'routingNumber',
+        :'account_type' => :'accountType',
         :'mailing_address' => :'mailingAddress',
         :'payment_reference' => :'paymentReference',
         :'notes' => :'notes'
@@ -98,6 +102,7 @@ module Pleaxy
         :'account_number' => :'String',
         :'bic' => :'String',
         :'routing_number' => :'String',
+        :'account_type' => :'String',
         :'mailing_address' => :'String',
         :'payment_reference' => :'String',
         :'notes' => :'String'
@@ -155,6 +160,10 @@ module Pleaxy
 
       if attributes.key?(:'routing_number')
         self.routing_number = attributes[:'routing_number']
+      end
+
+      if attributes.key?(:'account_type')
+        self.account_type = attributes[:'account_type']
       end
 
       if attributes.key?(:'mailing_address')
@@ -236,6 +245,8 @@ module Pleaxy
       return false if !@account_number.nil? && @account_number.to_s.length > 40
       return false if !@bic.nil? && @bic.to_s.length > 20
       return false if !@routing_number.nil? && @routing_number.to_s.length > 30
+      account_type_validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      return false unless account_type_validator.valid?(@account_type)
       return false if !@mailing_address.nil? && @mailing_address.to_s.length > 300
       return false if !@payment_reference.nil? && @payment_reference.to_s.length > 140
       return false if !@notes.nil? && @notes.to_s.length > 500
@@ -336,6 +347,16 @@ module Pleaxy
       @routing_number = routing_number
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] account_type Object to be assigned
+    def account_type=(account_type)
+      validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      unless validator.valid?(account_type)
+        fail ArgumentError, "invalid value for \"account_type\", must be one of #{validator.allowable_values}."
+      end
+      @account_type = account_type
+    end
+
     # Custom attribute writer method with validation
     # @param [Object] mailing_address Value to be assigned
     def mailing_address=(mailing_address)
@@ -390,6 +411,7 @@ module Pleaxy
           account_number == o.account_number &&
           bic == o.bic &&
           routing_number == o.routing_number &&
+          account_type == o.account_type &&
           mailing_address == o.mailing_address &&
           payment_reference == o.payment_reference &&
           notes == o.notes
@@ -404,7 +426,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [method, payee_name, bank_name, iban, account_number, bic, routing_number, mailing_address, payment_reference, notes].hash
+      [method, payee_name, bank_name, iban, account_number, bic, routing_number, account_type, mailing_address, payment_reference, notes].hash
     end
 
     # Builds the object from hash

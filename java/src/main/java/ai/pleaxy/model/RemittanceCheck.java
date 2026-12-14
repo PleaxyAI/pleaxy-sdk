@@ -109,6 +109,8 @@ public class RemittanceCheck {
     
     ROUTING_NUMBER(String.valueOf("routingNumber")),
     
+    ACCOUNT_TYPE(String.valueOf("accountType")),
+    
     MAILING_ADDRESS(String.valueOf("mailingAddress"));
 
     private String value;

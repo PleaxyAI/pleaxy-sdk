@@ -8,6 +8,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.supplier_risk_bank import SupplierRiskBank
+    from ..models.supplier_risk_expiring_documents import SupplierRiskExpiringDocuments
     from ..models.supplier_risk_flagged_answers import SupplierRiskFlaggedAnswers
     from ..models.supplier_risk_missing_documents import SupplierRiskMissingDocuments
     from ..models.supplier_risk_screening import SupplierRiskScreening
@@ -27,6 +28,7 @@ class SupplierRisk:
         screening (Union[Unset, SupplierRiskScreening]):
         flagged_answers (Union[Unset, SupplierRiskFlaggedAnswers]):
         missing_documents (Union[Unset, SupplierRiskMissingDocuments]):
+        expiring_documents (Union[Unset, SupplierRiskExpiringDocuments]):
     """
 
     connection_id: Union[Unset, str] = UNSET
@@ -36,6 +38,7 @@ class SupplierRisk:
     screening: Union[Unset, "SupplierRiskScreening"] = UNSET
     flagged_answers: Union[Unset, "SupplierRiskFlaggedAnswers"] = UNSET
     missing_documents: Union[Unset, "SupplierRiskMissingDocuments"] = UNSET
+    expiring_documents: Union[Unset, "SupplierRiskExpiringDocuments"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -63,6 +66,10 @@ class SupplierRisk:
         if not isinstance(self.missing_documents, Unset):
             missing_documents = self.missing_documents.to_dict()
 
+        expiring_documents: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.expiring_documents, Unset):
+            expiring_documents = self.expiring_documents.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -80,12 +87,17 @@ class SupplierRisk:
             field_dict["flaggedAnswers"] = flagged_answers
         if missing_documents is not UNSET:
             field_dict["missingDocuments"] = missing_documents
+        if expiring_documents is not UNSET:
+            field_dict["expiringDocuments"] = expiring_documents
 
         return field_dict
 
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.supplier_risk_bank import SupplierRiskBank
+        from ..models.supplier_risk_expiring_documents import (
+            SupplierRiskExpiringDocuments,
+        )
         from ..models.supplier_risk_flagged_answers import SupplierRiskFlaggedAnswers
         from ..models.supplier_risk_missing_documents import (
             SupplierRiskMissingDocuments,
@@ -134,6 +146,15 @@ class SupplierRisk:
                 _missing_documents
             )
 
+        _expiring_documents = d.pop("expiringDocuments", UNSET)
+        expiring_documents: Union[Unset, SupplierRiskExpiringDocuments]
+        if isinstance(_expiring_documents, Unset):
+            expiring_documents = UNSET
+        else:
+            expiring_documents = SupplierRiskExpiringDocuments.from_dict(
+                _expiring_documents
+            )
+
         supplier_risk = cls(
             connection_id=connection_id,
             supplier_name=supplier_name,
@@ -142,6 +163,7 @@ class SupplierRisk:
             screening=screening,
             flagged_answers=flagged_answers,
             missing_documents=missing_documents,
+            expiring_documents=expiring_documents,
         )
 
         supplier_risk.additional_properties = d

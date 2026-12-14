@@ -40,6 +40,7 @@ import ai.pleaxy.client.ApiClient;
   RemittanceInstructionsInput.JSON_PROPERTY_ACCOUNT_NUMBER,
   RemittanceInstructionsInput.JSON_PROPERTY_BIC,
   RemittanceInstructionsInput.JSON_PROPERTY_ROUTING_NUMBER,
+  RemittanceInstructionsInput.JSON_PROPERTY_ACCOUNT_TYPE,
   RemittanceInstructionsInput.JSON_PROPERTY_MAILING_ADDRESS,
   RemittanceInstructionsInput.JSON_PROPERTY_PAYMENT_REFERENCE,
   RemittanceInstructionsInput.JSON_PROPERTY_NOTES
@@ -114,6 +115,45 @@ public class RemittanceInstructionsInput {
   public static final String JSON_PROPERTY_ROUTING_NUMBER = "routingNumber";
   @javax.annotation.Nullable
   private String routingNumber;
+
+  /**
+   * ach only: the receiving account&#39;s kind. Left out, a checking account. Ignored for other methods.
+   */
+  public enum AccountTypeEnum {
+    CHECKING(String.valueOf("checking")),
+    
+    SAVINGS(String.valueOf("savings"));
+
+    private String value;
+
+    AccountTypeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static AccountTypeEnum fromValue(String value) {
+      for (AccountTypeEnum b : AccountTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_ACCOUNT_TYPE = "accountType";
+  @javax.annotation.Nullable
+  private AccountTypeEnum accountType;
 
   public static final String JSON_PROPERTY_MAILING_ADDRESS = "mailingAddress";
   @javax.annotation.Nullable
@@ -298,6 +338,30 @@ public class RemittanceInstructionsInput {
   }
 
 
+  public RemittanceInstructionsInput accountType(@javax.annotation.Nullable AccountTypeEnum accountType) {
+    this.accountType = accountType;
+    return this;
+  }
+
+  /**
+   * ach only: the receiving account&#39;s kind. Left out, a checking account. Ignored for other methods.
+   * @return accountType
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccountTypeEnum getAccountType() {
+    return accountType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccountType(@javax.annotation.Nullable AccountTypeEnum accountType) {
+    this.accountType = accountType;
+  }
+
+
   public RemittanceInstructionsInput mailingAddress(@javax.annotation.Nullable String mailingAddress) {
     this.mailingAddress = mailingAddress;
     return this;
@@ -389,6 +453,7 @@ public class RemittanceInstructionsInput {
         Objects.equals(this.accountNumber, remittanceInstructionsInput.accountNumber) &&
         Objects.equals(this.bic, remittanceInstructionsInput.bic) &&
         Objects.equals(this.routingNumber, remittanceInstructionsInput.routingNumber) &&
+        Objects.equals(this.accountType, remittanceInstructionsInput.accountType) &&
         Objects.equals(this.mailingAddress, remittanceInstructionsInput.mailingAddress) &&
         Objects.equals(this.paymentReference, remittanceInstructionsInput.paymentReference) &&
         Objects.equals(this.notes, remittanceInstructionsInput.notes);
@@ -396,7 +461,7 @@ public class RemittanceInstructionsInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(method, payeeName, bankName, iban, accountNumber, bic, routingNumber, mailingAddress, paymentReference, notes);
+    return Objects.hash(method, payeeName, bankName, iban, accountNumber, bic, routingNumber, accountType, mailingAddress, paymentReference, notes);
   }
 
   @Override
@@ -410,6 +475,7 @@ public class RemittanceInstructionsInput {
     sb.append("    accountNumber: ").append(toIndentedString(accountNumber)).append("\n");
     sb.append("    bic: ").append(toIndentedString(bic)).append("\n");
     sb.append("    routingNumber: ").append(toIndentedString(routingNumber)).append("\n");
+    sb.append("    accountType: ").append(toIndentedString(accountType)).append("\n");
     sb.append("    mailingAddress: ").append(toIndentedString(mailingAddress)).append("\n");
     sb.append("    paymentReference: ").append(toIndentedString(paymentReference)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
@@ -493,6 +559,11 @@ public class RemittanceInstructionsInput {
     // add `routingNumber` to the URL query string
     if (getRoutingNumber() != null) {
       joiner.add(String.format("%sroutingNumber%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getRoutingNumber()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `accountType` to the URL query string
+    if (getAccountType() != null) {
+      joiner.add(String.format("%saccountType%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getAccountType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     // add `mailingAddress` to the URL query string

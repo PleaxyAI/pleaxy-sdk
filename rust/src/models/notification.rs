@@ -231,6 +231,12 @@ pub enum Type {
     SupplierBankDetailsChanged,
     #[serde(rename = "directory_sponsorship_ending")]
     DirectorySponsorshipEnding,
+    #[serde(rename = "supplier_document_expiring")]
+    SupplierDocumentExpiring,
+    #[serde(rename = "supplier_document_renewed")]
+    SupplierDocumentRenewed,
+    #[serde(rename = "own_document_expiring")]
+    OwnDocumentExpiring,
     #[serde(rename = "invoice_needs_approver")]
     InvoiceNeedsApprover,
     #[serde(rename = "ses_approval_requested")]

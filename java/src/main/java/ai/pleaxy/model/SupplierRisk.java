@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.pleaxy.model.SupplierRiskBank;
+import ai.pleaxy.model.SupplierRiskExpiringDocuments;
 import ai.pleaxy.model.SupplierRiskFlaggedAnswers;
 import ai.pleaxy.model.SupplierRiskMissingDocuments;
 import ai.pleaxy.model.SupplierRiskScreening;
@@ -43,7 +44,8 @@ import ai.pleaxy.client.ApiClient;
   SupplierRisk.JSON_PROPERTY_BANK,
   SupplierRisk.JSON_PROPERTY_SCREENING,
   SupplierRisk.JSON_PROPERTY_FLAGGED_ANSWERS,
-  SupplierRisk.JSON_PROPERTY_MISSING_DOCUMENTS
+  SupplierRisk.JSON_PROPERTY_MISSING_DOCUMENTS,
+  SupplierRisk.JSON_PROPERTY_EXPIRING_DOCUMENTS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class SupplierRisk {
@@ -111,6 +113,10 @@ public class SupplierRisk {
   public static final String JSON_PROPERTY_MISSING_DOCUMENTS = "missingDocuments";
   @javax.annotation.Nullable
   private SupplierRiskMissingDocuments missingDocuments;
+
+  public static final String JSON_PROPERTY_EXPIRING_DOCUMENTS = "expiringDocuments";
+  @javax.annotation.Nullable
+  private SupplierRiskExpiringDocuments expiringDocuments;
 
   public SupplierRisk() { 
   }
@@ -283,6 +289,30 @@ public class SupplierRisk {
   }
 
 
+  public SupplierRisk expiringDocuments(@javax.annotation.Nullable SupplierRiskExpiringDocuments expiringDocuments) {
+    this.expiringDocuments = expiringDocuments;
+    return this;
+  }
+
+  /**
+   * Get expiringDocuments
+   * @return expiringDocuments
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EXPIRING_DOCUMENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SupplierRiskExpiringDocuments getExpiringDocuments() {
+    return expiringDocuments;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_EXPIRING_DOCUMENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setExpiringDocuments(@javax.annotation.Nullable SupplierRiskExpiringDocuments expiringDocuments) {
+    this.expiringDocuments = expiringDocuments;
+  }
+
+
   /**
    * Return true if this SupplierRisk object is equal to o.
    */
@@ -301,12 +331,13 @@ public class SupplierRisk {
         Objects.equals(this.bank, supplierRisk.bank) &&
         Objects.equals(this.screening, supplierRisk.screening) &&
         Objects.equals(this.flaggedAnswers, supplierRisk.flaggedAnswers) &&
-        Objects.equals(this.missingDocuments, supplierRisk.missingDocuments);
+        Objects.equals(this.missingDocuments, supplierRisk.missingDocuments) &&
+        Objects.equals(this.expiringDocuments, supplierRisk.expiringDocuments);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(connectionId, supplierName, level, bank, screening, flaggedAnswers, missingDocuments);
+    return Objects.hash(connectionId, supplierName, level, bank, screening, flaggedAnswers, missingDocuments, expiringDocuments);
   }
 
   @Override
@@ -320,6 +351,7 @@ public class SupplierRisk {
     sb.append("    screening: ").append(toIndentedString(screening)).append("\n");
     sb.append("    flaggedAnswers: ").append(toIndentedString(flaggedAnswers)).append("\n");
     sb.append("    missingDocuments: ").append(toIndentedString(missingDocuments)).append("\n");
+    sb.append("    expiringDocuments: ").append(toIndentedString(expiringDocuments)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -400,6 +432,11 @@ public class SupplierRisk {
     // add `missingDocuments` to the URL query string
     if (getMissingDocuments() != null) {
       joiner.add(getMissingDocuments().toUrlQueryString(prefix + "missingDocuments" + suffix));
+    }
+
+    // add `expiringDocuments` to the URL query string
+    if (getExpiringDocuments() != null) {
+      joiner.add(getExpiringDocuments().toUrlQueryString(prefix + "expiringDocuments" + suffix));
     }
 
     return joiner.toString();

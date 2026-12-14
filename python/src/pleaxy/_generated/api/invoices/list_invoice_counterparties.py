@@ -64,8 +64,9 @@ def sync_detailed(
     and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and,
     when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets
     its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not
-    (offPlatform: true, cloudProvider for a cloud provider, no POs). For those, currency is only the
-    default: the invoice takes its own currency. Human session only.
+    (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for
+    any other supplier the ones that name its entry). For those, currency is only the default: the
+    invoice takes its own currency. Human session only.
 
     Args:
         per_connection (Union[Unset, str]):
@@ -101,8 +102,9 @@ def sync(
     and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and,
     when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets
     its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not
-    (offPlatform: true, cloudProvider for a cloud provider, no POs). For those, currency is only the
-    default: the invoice takes its own currency. Human session only.
+    (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for
+    any other supplier the ones that name its entry). For those, currency is only the default: the
+    invoice takes its own currency. Human session only.
 
     Args:
         per_connection (Union[Unset, str]):
@@ -133,8 +135,9 @@ async def asyncio_detailed(
     and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and,
     when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets
     its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not
-    (offPlatform: true, cloudProvider for a cloud provider, no POs). For those, currency is only the
-    default: the invoice takes its own currency. Human session only.
+    (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for
+    any other supplier the ones that name its entry). For those, currency is only the default: the
+    invoice takes its own currency. Human session only.
 
     Args:
         per_connection (Union[Unset, str]):
@@ -168,8 +171,9 @@ async def asyncio(
     and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and,
     when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets
     its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not
-    (offPlatform: true, cloudProvider for a cloud provider, no POs). For those, currency is only the
-    default: the invoice takes its own currency. Human session only.
+    (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for
+    any other supplier the ones that name its entry). For those, currency is only the default: the
+    invoice takes its own currency. Human session only.
 
     Args:
         per_connection (Union[Unset, str]):

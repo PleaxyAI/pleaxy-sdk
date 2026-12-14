@@ -29,6 +29,8 @@ module Pleaxy
 
     attr_accessor :missing_documents
 
+    attr_accessor :expiring_documents
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -60,7 +62,8 @@ module Pleaxy
         :'bank' => :'bank',
         :'screening' => :'screening',
         :'flagged_answers' => :'flaggedAnswers',
-        :'missing_documents' => :'missingDocuments'
+        :'missing_documents' => :'missingDocuments',
+        :'expiring_documents' => :'expiringDocuments'
       }
     end
 
@@ -78,7 +81,8 @@ module Pleaxy
         :'bank' => :'SupplierRiskBank',
         :'screening' => :'SupplierRiskScreening',
         :'flagged_answers' => :'SupplierRiskFlaggedAnswers',
-        :'missing_documents' => :'SupplierRiskMissingDocuments'
+        :'missing_documents' => :'SupplierRiskMissingDocuments',
+        :'expiring_documents' => :'SupplierRiskExpiringDocuments'
       }
     end
 
@@ -130,6 +134,10 @@ module Pleaxy
       if attributes.key?(:'missing_documents')
         self.missing_documents = attributes[:'missing_documents']
       end
+
+      if attributes.key?(:'expiring_documents')
+        self.expiring_documents = attributes[:'expiring_documents']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -170,7 +178,8 @@ module Pleaxy
           bank == o.bank &&
           screening == o.screening &&
           flagged_answers == o.flagged_answers &&
-          missing_documents == o.missing_documents
+          missing_documents == o.missing_documents &&
+          expiring_documents == o.expiring_documents
     end
 
     # @see the `==` method
@@ -182,7 +191,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [connection_id, supplier_name, level, bank, screening, flagged_answers, missing_documents].hash
+      [connection_id, supplier_name, level, bank, screening, flagged_answers, missing_documents, expiring_documents].hash
     end
 
     # Builds the object from hash

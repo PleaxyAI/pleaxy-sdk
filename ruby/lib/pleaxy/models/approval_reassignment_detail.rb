@@ -146,7 +146,7 @@ module Pleaxy
       warn '[DEPRECATED] the `valid?` method is obsolete'
       on_rebuild_validator = EnumAttributeValidator.new('String', ["carried", "not-carried"])
       return false unless on_rebuild_validator.valid?(@on_rebuild)
-      by_policy_validator = EnumAttributeValidator.new('String', ["requester_rule"])
+      by_policy_validator = EnumAttributeValidator.new('String', ["requester_rule", "away"])
       return false unless by_policy_validator.valid?(@by_policy)
       true
     end
@@ -164,7 +164,7 @@ module Pleaxy
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] by_policy Object to be assigned
     def by_policy=(by_policy)
-      validator = EnumAttributeValidator.new('String', ["requester_rule"])
+      validator = EnumAttributeValidator.new('String', ["requester_rule", "away"])
       unless validator.valid?(by_policy)
         fail ArgumentError, "invalid value for \"by_policy\", must be one of #{validator.allowable_values}."
       end

@@ -2313,7 +2313,11 @@ from .remittance_check_changed_fields_item import RemittanceCheckChangedFieldsIt
 from .remittance_check_status import RemittanceCheckStatus
 from .remittance_file_input import RemittanceFileInput
 from .remittance_instructions import RemittanceInstructions
+from .remittance_instructions_account_type import RemittanceInstructionsAccountType
 from .remittance_instructions_input import RemittanceInstructionsInput
+from .remittance_instructions_input_account_type import (
+    RemittanceInstructionsInputAccountType,
+)
 from .remittance_instructions_input_method import RemittanceInstructionsInputMethod
 from .remittance_instructions_method import RemittanceInstructionsMethod
 from .remittance_view import RemittanceView
@@ -2801,6 +2805,11 @@ from .supplier_risk import SupplierRisk
 from .supplier_risk_bank import SupplierRiskBank
 from .supplier_risk_bank_state import SupplierRiskBankState
 from .supplier_risk_bank_status import SupplierRiskBankStatus
+from .supplier_risk_expiring_documents import SupplierRiskExpiringDocuments
+from .supplier_risk_expiring_documents_documents_item import (
+    SupplierRiskExpiringDocumentsDocumentsItem,
+)
+from .supplier_risk_expiring_documents_state import SupplierRiskExpiringDocumentsState
 from .supplier_risk_flagged_answers import SupplierRiskFlaggedAnswers
 from .supplier_risk_flagged_answers_state import SupplierRiskFlaggedAnswersState
 from .supplier_risk_level import SupplierRiskLevel
@@ -4491,7 +4500,9 @@ __all__ = (
     "RemittanceCheckStatus",
     "RemittanceFileInput",
     "RemittanceInstructions",
+    "RemittanceInstructionsAccountType",
     "RemittanceInstructionsInput",
+    "RemittanceInstructionsInputAccountType",
     "RemittanceInstructionsInputMethod",
     "RemittanceInstructionsMethod",
     "RemittanceView",
@@ -4823,6 +4834,9 @@ __all__ = (
     "SupplierRiskBank",
     "SupplierRiskBankState",
     "SupplierRiskBankStatus",
+    "SupplierRiskExpiringDocuments",
+    "SupplierRiskExpiringDocumentsDocumentsItem",
+    "SupplierRiskExpiringDocumentsState",
     "SupplierRiskFlaggedAnswers",
     "SupplierRiskFlaggedAnswersState",
     "SupplierRiskLevel",

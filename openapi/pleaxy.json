@@ -2487,7 +2487,7 @@
     "/invoices/counterparties": {
       "get": {
         "operationId": "ListInvoiceCounterparties",
-        "summary": "[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId - connection id, display name, the buyer's currency, and the open POs between exactly that pair; a Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass ?perConnection=true to list every approved connection instead, each with approvedAt, feedReadiness and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and, when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not (offPlatform: true, cloudProvider for a cloud provider, no POs). For those, currency is only the default: the invoice takes its own currency. Human session only.",
+        "summary": "[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId - connection id, display name, the buyer's currency, and the open POs between exactly that pair; a Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass ?perConnection=true to list every approved connection instead, each with approvedAt, feedReadiness and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and, when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for any other supplier the ones that name its entry). For those, currency is only the default: the invoice takes its own currency. Human session only.",
         "parameters": [
           {
             "name": "perConnection",
@@ -12819,6 +12819,14 @@
             "maxLength": 30,
             "description": "ABA routing number, sort code, BSB or similar: digits, spaces and '-', at most 20 characters"
           },
+          "accountType": {
+            "type": "string",
+            "enum": [
+              "checking",
+              "savings"
+            ],
+            "description": "ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods."
+          },
           "mailingAddress": {
             "type": "string",
             "maxLength": 300,
@@ -17861,6 +17869,9 @@
               "invoice_bank_details_changed",
               "supplier_bank_details_changed",
               "directory_sponsorship_ending",
+              "supplier_document_expiring",
+              "supplier_document_renewed",
+              "own_document_expiring",
               "invoice_needs_approver",
               "ses_approval_requested",
               "ses_auto_approved",
@@ -19437,7 +19448,8 @@
           "byPolicy": {
             "type": "string",
             "enum": [
-              "requester_rule"
+              "requester_rule",
+              "away"
             ]
           }
         }
@@ -22142,6 +22154,13 @@
           "routingNumber": {
             "type": "string"
           },
+          "accountType": {
+            "type": "string",
+            "enum": [
+              "checking",
+              "savings"
+            ]
+          },
           "mailingAddress": {
             "type": "string"
           },
@@ -22182,6 +22201,7 @@
                 "accountNumber",
                 "bic",
                 "routingNumber",
+                "accountType",
                 "mailingAddress"
               ]
             }
@@ -23070,6 +23090,7 @@
                 "accountNumber",
                 "bic",
                 "routingNumber",
+                "accountType",
                 "mailingAddress"
               ]
             }
@@ -32715,6 +32736,38 @@
                 "type": "array",
                 "items": {
                   "type": "string"
+                }
+              }
+            }
+          },
+          "expiringDocuments": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "none",
+                  "attention",
+                  "blocked"
+                ]
+              },
+              "documents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "expiresOn": {
+                      "type": "string"
+                    },
+                    "daysLeft": {
+                      "type": "number",
+                      "format": "double"
+                    }
+                  }
                 }
               }
             }

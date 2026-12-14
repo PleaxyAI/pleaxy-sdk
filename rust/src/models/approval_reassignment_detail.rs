@@ -61,6 +61,8 @@ impl Default for OnRebuild {
 pub enum ByPolicy {
     #[serde(rename = "requester_rule")]
     RequesterRule,
+    #[serde(rename = "away")]
+    Away,
 }
 
 impl Default for ByPolicy {

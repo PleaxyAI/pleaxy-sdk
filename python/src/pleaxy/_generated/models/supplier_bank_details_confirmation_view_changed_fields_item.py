@@ -2,6 +2,7 @@ from typing import Literal, Set, cast
 
 SupplierBankDetailsConfirmationViewChangedFieldsItem = Literal[
     "accountNumber",
+    "accountType",
     "bic",
     "iban",
     "mailingAddress",
@@ -15,6 +16,7 @@ SUPPLIER_BANK_DETAILS_CONFIRMATION_VIEW_CHANGED_FIELDS_ITEM_VALUES: Set[
     SupplierBankDetailsConfirmationViewChangedFieldsItem
 ] = {
     "accountNumber",
+    "accountType",
     "bic",
     "iban",
     "mailingAddress",

@@ -1146,6 +1146,7 @@ const (
 
 // Defines values for ApprovalReassignmentDetailByPolicy.
 const (
+	Away          ApprovalReassignmentDetailByPolicy = "away"
 	RequesterRule ApprovalReassignmentDetailByPolicy = "requester_rule"
 )
 
@@ -5529,6 +5530,7 @@ const (
 	NotificationTypeInvoiceReminder                  NotificationType = "invoice_reminder"
 	NotificationTypeInvoiceRemittanceSent            NotificationType = "invoice_remittance_sent"
 	NotificationTypeInvoiceSubmitted                 NotificationType = "invoice_submitted"
+	NotificationTypeOwnDocumentExpiring              NotificationType = "own_document_expiring"
 	NotificationTypePaymentProblemAnswered           NotificationType = "payment_problem_answered"
 	NotificationTypePaymentProblemReported           NotificationType = "payment_problem_reported"
 	NotificationTypePaymentReceiptToConfirm          NotificationType = "payment_receipt_to_confirm"
@@ -5583,6 +5585,8 @@ const (
 	NotificationTypeSupplierConnectionRegionMismatch NotificationType = "supplier_connection_region_mismatch"
 	NotificationTypeSupplierConnectionRejected       NotificationType = "supplier_connection_rejected"
 	NotificationTypeSupplierConnectionSubmitted      NotificationType = "supplier_connection_submitted"
+	NotificationTypeSupplierDocumentExpiring         NotificationType = "supplier_document_expiring"
+	NotificationTypeSupplierDocumentRenewed          NotificationType = "supplier_document_renewed"
 	NotificationTypeSupplierEarlyPaymentOfferChanged NotificationType = "supplier_early_payment_offer_changed"
 	NotificationTypeSupplierInviteBounced            NotificationType = "supplier_invite_bounced"
 	NotificationTypeSupplierLateFeeTermsChanged      NotificationType = "supplier_late_fee_terms_changed"
@@ -6400,6 +6404,7 @@ const (
 // Defines values for RemittanceCheckChangedFields.
 const (
 	RemittanceCheckChangedFieldsAccountNumber  RemittanceCheckChangedFields = "accountNumber"
+	RemittanceCheckChangedFieldsAccountType    RemittanceCheckChangedFields = "accountType"
 	RemittanceCheckChangedFieldsBic            RemittanceCheckChangedFields = "bic"
 	RemittanceCheckChangedFieldsIban           RemittanceCheckChangedFields = "iban"
 	RemittanceCheckChangedFieldsMailingAddress RemittanceCheckChangedFields = "mailingAddress"
@@ -6416,6 +6421,12 @@ const (
 	Same    RemittanceCheckStatus = "same"
 )
 
+// Defines values for RemittanceInstructionsAccountType.
+const (
+	RemittanceInstructionsAccountTypeChecking RemittanceInstructionsAccountType = "checking"
+	RemittanceInstructionsAccountTypeSavings  RemittanceInstructionsAccountType = "savings"
+)
+
 // Defines values for RemittanceInstructionsMethod.
 const (
 	RemittanceInstructionsMethodAch          RemittanceInstructionsMethod = "ach"
@@ -6423,6 +6434,12 @@ const (
 	RemittanceInstructionsMethodCheck        RemittanceInstructionsMethod = "check"
 	RemittanceInstructionsMethodOther        RemittanceInstructionsMethod = "other"
 	RemittanceInstructionsMethodWire         RemittanceInstructionsMethod = "wire"
+)
+
+// Defines values for RemittanceInstructionsInputAccountType.
+const (
+	RemittanceInstructionsInputAccountTypeChecking RemittanceInstructionsInputAccountType = "checking"
+	RemittanceInstructionsInputAccountTypeSavings  RemittanceInstructionsInputAccountType = "savings"
 )
 
 // Defines values for RemittanceInstructionsInputMethod.
@@ -7516,6 +7533,7 @@ const (
 // Defines values for SupplierBankDetailsConfirmationViewChangedFields.
 const (
 	SupplierBankDetailsConfirmationViewChangedFieldsAccountNumber  SupplierBankDetailsConfirmationViewChangedFields = "accountNumber"
+	SupplierBankDetailsConfirmationViewChangedFieldsAccountType    SupplierBankDetailsConfirmationViewChangedFields = "accountType"
 	SupplierBankDetailsConfirmationViewChangedFieldsBic            SupplierBankDetailsConfirmationViewChangedFields = "bic"
 	SupplierBankDetailsConfirmationViewChangedFieldsIban           SupplierBankDetailsConfirmationViewChangedFields = "iban"
 	SupplierBankDetailsConfirmationViewChangedFieldsMailingAddress SupplierBankDetailsConfirmationViewChangedFields = "mailingAddress"
@@ -7691,6 +7709,14 @@ const (
 	SupplierRiskBankStatusWaiting  SupplierRiskBankStatus = "waiting"
 )
 
+// Defines values for SupplierRiskExpiringDocumentsState.
+const (
+	SupplierRiskExpiringDocumentsStateAttention SupplierRiskExpiringDocumentsState = "attention"
+	SupplierRiskExpiringDocumentsStateBlocked   SupplierRiskExpiringDocumentsState = "blocked"
+	SupplierRiskExpiringDocumentsStateNone      SupplierRiskExpiringDocumentsState = "none"
+	SupplierRiskExpiringDocumentsStateOk        SupplierRiskExpiringDocumentsState = "ok"
+)
+
 // Defines values for SupplierRiskFlaggedAnswersState.
 const (
 	SupplierRiskFlaggedAnswersStateAttention SupplierRiskFlaggedAnswersState = "attention"
@@ -7716,10 +7742,10 @@ const (
 
 // Defines values for SupplierRiskScreeningState.
 const (
-	SupplierRiskScreeningStateAttention SupplierRiskScreeningState = "attention"
-	SupplierRiskScreeningStateBlocked   SupplierRiskScreeningState = "blocked"
-	SupplierRiskScreeningStateNone      SupplierRiskScreeningState = "none"
-	SupplierRiskScreeningStateOk        SupplierRiskScreeningState = "ok"
+	Attention SupplierRiskScreeningState = "attention"
+	Blocked   SupplierRiskScreeningState = "blocked"
+	None      SupplierRiskScreeningState = "none"
+	Ok        SupplierRiskScreeningState = "ok"
 )
 
 // Defines values for SupplierRiskScreeningStatus.
@@ -18760,17 +18786,21 @@ type RemittanceFileInput struct {
 
 // RemittanceInstructions defines model for RemittanceInstructions.
 type RemittanceInstructions struct {
-	AccountNumber    *string                       `json:"accountNumber,omitempty"`
-	BankName         *string                       `json:"bankName,omitempty"`
-	Bic              *string                       `json:"bic,omitempty"`
-	Iban             *string                       `json:"iban,omitempty"`
-	MailingAddress   *string                       `json:"mailingAddress,omitempty"`
-	Method           *RemittanceInstructionsMethod `json:"method,omitempty"`
-	Notes            *string                       `json:"notes,omitempty"`
-	PayeeName        *string                       `json:"payeeName,omitempty"`
-	PaymentReference *string                       `json:"paymentReference,omitempty"`
-	RoutingNumber    *string                       `json:"routingNumber,omitempty"`
+	AccountNumber    *string                            `json:"accountNumber,omitempty"`
+	AccountType      *RemittanceInstructionsAccountType `json:"accountType,omitempty"`
+	BankName         *string                            `json:"bankName,omitempty"`
+	Bic              *string                            `json:"bic,omitempty"`
+	Iban             *string                            `json:"iban,omitempty"`
+	MailingAddress   *string                            `json:"mailingAddress,omitempty"`
+	Method           *RemittanceInstructionsMethod      `json:"method,omitempty"`
+	Notes            *string                            `json:"notes,omitempty"`
+	PayeeName        *string                            `json:"payeeName,omitempty"`
+	PaymentReference *string                            `json:"paymentReference,omitempty"`
+	RoutingNumber    *string                            `json:"routingNumber,omitempty"`
 }
+
+// RemittanceInstructionsAccountType defines model for RemittanceInstructions.AccountType.
+type RemittanceInstructionsAccountType string
 
 // RemittanceInstructionsMethod defines model for RemittanceInstructions.Method.
 type RemittanceInstructionsMethod string
@@ -18779,6 +18809,9 @@ type RemittanceInstructionsMethod string
 type RemittanceInstructionsInput struct {
 	// AccountNumber Letters, digits, spaces and '-', at most 34 characters
 	AccountNumber *string `json:"accountNumber,omitempty"`
+
+	// AccountType ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods.
+	AccountType *RemittanceInstructionsInputAccountType `json:"accountType,omitempty"`
 
 	// BankName At most 140 characters
 	BankName *string `json:"bankName,omitempty"`
@@ -18807,6 +18840,9 @@ type RemittanceInstructionsInput struct {
 	// RoutingNumber ABA routing number, sort code, BSB or similar: digits, spaces and '-', at most 20 characters
 	RoutingNumber *string `json:"routingNumber,omitempty"`
 }
+
+// RemittanceInstructionsInputAccountType ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods.
+type RemittanceInstructionsInputAccountType string
 
 // RemittanceInstructionsInputMethod bank_transfer needs iban or accountNumber. wire needs iban or accountNumber, plus bic or routingNumber. ach needs accountNumber and a 9-digit ABA routingNumber. check needs mailingAddress. other needs notes.
 type RemittanceInstructionsInputMethod string
@@ -21098,7 +21134,15 @@ type SupplierRisk struct {
 		Status  *SupplierRiskBankStatus `json:"status,omitempty"`
 		Waiting *float64                `json:"waiting,omitempty"`
 	} `json:"bank,omitempty"`
-	ConnectionId   *string `json:"connectionId,omitempty"`
+	ConnectionId      *string `json:"connectionId,omitempty"`
+	ExpiringDocuments *struct {
+		Documents *[]struct {
+			DaysLeft  *float64 `json:"daysLeft,omitempty"`
+			ExpiresOn *string  `json:"expiresOn,omitempty"`
+			Label     *string  `json:"label,omitempty"`
+		} `json:"documents,omitempty"`
+		State *SupplierRiskExpiringDocumentsState `json:"state,omitempty"`
+	} `json:"expiringDocuments,omitempty"`
 	FlaggedAnswers *struct {
 		Count *float64                         `json:"count,omitempty"`
 		State *SupplierRiskFlaggedAnswersState `json:"state,omitempty"`
@@ -21121,6 +21165,9 @@ type SupplierRiskBankState string
 
 // SupplierRiskBankStatus defines model for SupplierRisk.Bank.Status.
 type SupplierRiskBankStatus string
+
+// SupplierRiskExpiringDocumentsState defines model for SupplierRisk.ExpiringDocuments.State.
+type SupplierRiskExpiringDocumentsState string
 
 // SupplierRiskFlaggedAnswersState defines model for SupplierRisk.FlaggedAnswers.State.
 type SupplierRiskFlaggedAnswersState string

@@ -27,6 +27,8 @@ pub struct SupplierRisk {
     pub flagged_answers: Option<models::SupplierRiskFlaggedAnswers>,
     #[serde(rename = "missingDocuments", skip_serializing_if = "Option::is_none")]
     pub missing_documents: Option<models::SupplierRiskMissingDocuments>,
+    #[serde(rename = "expiringDocuments", skip_serializing_if = "Option::is_none")]
+    pub expiring_documents: Option<models::SupplierRiskExpiringDocuments>,
 }
 
 impl SupplierRisk {
@@ -39,6 +41,7 @@ impl SupplierRisk {
             screening: None,
             flagged_answers: None,
             missing_documents: None,
+            expiring_documents: None,
         }
     }
 }

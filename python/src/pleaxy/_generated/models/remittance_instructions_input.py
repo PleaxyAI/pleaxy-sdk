@@ -3,6 +3,10 @@ from typing import Any, Dict, List, Type, TypeVar, Union
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.remittance_instructions_input_account_type import (
+    RemittanceInstructionsInputAccountType,
+    check_remittance_instructions_input_account_type,
+)
 from ..models.remittance_instructions_input_method import (
     RemittanceInstructionsInputMethod,
     check_remittance_instructions_input_method,
@@ -26,6 +30,8 @@ class RemittanceInstructionsInput:
         bic (Union[Unset, str]): SWIFT/BIC, 8 or 11 characters
         routing_number (Union[Unset, str]): ABA routing number, sort code, BSB or similar: digits, spaces and '-', at
             most 20 characters
+        account_type (Union[Unset, RemittanceInstructionsInputAccountType]): ach only: the receiving account's kind.
+            Left out, a checking account. Ignored for other methods.
         mailing_address (Union[Unset, str]): Where to mail a check. At most 300 characters.
         payment_reference (Union[Unset, str]): What the buyer should quote with the payment. At most 140 characters.
         notes (Union[Unset, str]): Anything else the buyer needs to pay. At most 500 characters.
@@ -38,6 +44,7 @@ class RemittanceInstructionsInput:
     account_number: Union[Unset, str] = UNSET
     bic: Union[Unset, str] = UNSET
     routing_number: Union[Unset, str] = UNSET
+    account_type: Union[Unset, RemittanceInstructionsInputAccountType] = UNSET
     mailing_address: Union[Unset, str] = UNSET
     payment_reference: Union[Unset, str] = UNSET
     notes: Union[Unset, str] = UNSET
@@ -57,6 +64,10 @@ class RemittanceInstructionsInput:
         bic = self.bic
 
         routing_number = self.routing_number
+
+        account_type: Union[Unset, str] = UNSET
+        if not isinstance(self.account_type, Unset):
+            account_type = self.account_type
 
         mailing_address = self.mailing_address
 
@@ -82,6 +93,8 @@ class RemittanceInstructionsInput:
             field_dict["bic"] = bic
         if routing_number is not UNSET:
             field_dict["routingNumber"] = routing_number
+        if account_type is not UNSET:
+            field_dict["accountType"] = account_type
         if mailing_address is not UNSET:
             field_dict["mailingAddress"] = mailing_address
         if payment_reference is not UNSET:
@@ -108,6 +121,15 @@ class RemittanceInstructionsInput:
 
         routing_number = d.pop("routingNumber", UNSET)
 
+        _account_type = d.pop("accountType", UNSET)
+        account_type: Union[Unset, RemittanceInstructionsInputAccountType]
+        if isinstance(_account_type, Unset):
+            account_type = UNSET
+        else:
+            account_type = check_remittance_instructions_input_account_type(
+                _account_type
+            )
+
         mailing_address = d.pop("mailingAddress", UNSET)
 
         payment_reference = d.pop("paymentReference", UNSET)
@@ -122,6 +144,7 @@ class RemittanceInstructionsInput:
             account_number=account_number,
             bic=bic,
             routing_number=routing_number,
+            account_type=account_type,
             mailing_address=mailing_address,
             payment_reference=payment_reference,
             notes=notes,

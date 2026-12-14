@@ -249,6 +249,12 @@ public class Notification {
     
     DIRECTORY_SPONSORSHIP_ENDING(String.valueOf("directory_sponsorship_ending")),
     
+    SUPPLIER_DOCUMENT_EXPIRING(String.valueOf("supplier_document_expiring")),
+    
+    SUPPLIER_DOCUMENT_RENEWED(String.valueOf("supplier_document_renewed")),
+    
+    OWN_DOCUMENT_EXPIRING(String.valueOf("own_document_expiring")),
+    
     INVOICE_NEEDS_APPROVER(String.valueOf("invoice_needs_approver")),
     
     SES_APPROVAL_REQUESTED(String.valueOf("ses_approval_requested")),

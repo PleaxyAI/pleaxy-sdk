@@ -753,7 +753,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** [Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId - connection id, display name, the buyer's currency, and the open POs between exactly that pair; a Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass ?perConnection=true to list every approved connection instead, each with approvedAt, feedReadiness and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and, when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not (offPlatform: true, cloudProvider for a cloud provider, no POs). For those, currency is only the default: the invoice takes its own currency. Human session only. */
+        /** [Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId - connection id, display name, the buyer's currency, and the open POs between exactly that pair; a Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass ?perConnection=true to list every approved connection instead, each with approvedAt, feedReadiness and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and, when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for any other supplier the ones that name its entry). For those, currency is only the default: the invoice takes its own currency. Human session only. */
         get: operations["ListInvoiceCounterparties"];
         put?: never;
         post?: never;
@@ -3952,6 +3952,11 @@ export interface components {
             bic?: string;
             /** @description ABA routing number, sort code, BSB or similar: digits, spaces and '-', at most 20 characters */
             routingNumber?: string;
+            /**
+             * @description ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods.
+             * @enum {string}
+             */
+            accountType?: "checking" | "savings";
             /** @description Where to mail a check. At most 300 characters. */
             mailingAddress?: string;
             /** @description What the buyer should quote with the payment. At most 140 characters. */
@@ -5688,7 +5693,7 @@ export interface components {
             audience?: "buyer" | "supplier";
             recipientEmployeeKey?: string;
             /** @enum {string} */
-            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "statement_documents_requested" | "statement_payments_sent" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
+            type?: "ai_forecast_over_budget" | "usage_anomaly" | "usage_contract_projection" | "ai_drafts_ready" | "report_ready" | "company_report_ready" | "po_approved" | "po_rejected" | "po_canceled" | "po_changed" | "po_approval_requested" | "request_approval_requested" | "request_approved" | "request_rejected" | "request_ordered" | "rfq_invited" | "rfq_due_soon" | "rfq_deadline_moved" | "rfq_canceled" | "rfq_awarded" | "rfq_not_selected" | "rfq_question_answered" | "rfq_answer_received" | "rfq_deadline_passed" | "rfq_declined" | "rfq_question_asked" | "rfq_not_shortlisted" | "rfq_evaluate" | "rfq_evaluation_complete" | "po_store_order_problem" | "po_supplier_confirmed" | "po_supplier_exception" | "po_shipped" | "po_supplier_email" | "po_changes_declined" | "po_needs_approver" | "invoice_submitted" | "invoice_ready_for_approval" | "invoice_approval_requested" | "invoice_discrepancy" | "invoice_approved" | "invoice_paid" | "invoice_payment_withdrawn" | "payment_problem_reported" | "payment_problem_answered" | "payment_receipt_to_confirm" | "payments_recorded_by_key" | "accounting_sync_failed" | "invoice_remittance_sent" | "invoice_payment_failed" | "invoice_reminder" | "invoice_rejected" | "invoice_on_hold" | "invoice_hold_released" | "credit_request_received" | "statement_documents_requested" | "statement_payments_sent" | "credit_request_answered" | "credit_request_attention" | "recovery_weekly_digest" | "invoice_payment_reminder" | "invoice_entered_by_buyer" | "invoice_bank_details_to_confirm" | "invoice_bank_details_confirmed" | "invoice_early_payment_offer" | "invoice_bank_account_to_approve" | "supplier_screening_match" | "invoice_bank_details_disputed" | "invoice_bank_details_changed" | "supplier_bank_details_changed" | "directory_sponsorship_ending" | "supplier_document_expiring" | "supplier_document_renewed" | "own_document_expiring" | "invoice_needs_approver" | "ses_approval_requested" | "ses_auto_approved" | "ses_approved" | "ses_rejected" | "receipt_return_recorded" | "po_line_due" | "po_line_due_asked" | "po_receipt_requested" | "invoice_held_due_soon" | "ses_approval_overdue" | "credit_note_received" | "credit_note_accepted" | "credit_note_rejected" | "credit_note_applied" | "invoice_comment" | "po_comment" | "contract_comment" | "invoice_feed_changed" | "supplier_connection_invited" | "supplier_connection_submitted" | "supplier_invite_bounced" | "supplier_connection_approved" | "supplier_connection_rejected" | "supplier_connection_region_mismatch" | "agent_request" | "support_case_opened" | "support_case_updated" | "supplier_late_fee_terms_changed" | "supplier_early_payment_offer_changed" | "contract_terms_to_acknowledge" | "contract_terms_acknowledged" | "contract_terms_disputed" | "contract_recheck_requested" | "contract_sent_to_joined_supplier" | "contract_renewal_notice_due" | "contract_termination_notice_due" | "contract_seat_review_due" | "copilot_allowance_80" | "copilot_allowance_100" | "copilot_degraded" | "copilot_packs_low" | "copilot_packs_empty" | "copilot_payg_cap" | "agent_connected" | "agent_signed_out";
             title?: string;
             body?: string;
             titleMessageId?: string;
@@ -6161,7 +6166,7 @@ export interface components {
             /** @enum {string} */
             onRebuild?: "carried" | "not-carried";
             /** @enum {string} */
-            byPolicy?: "requester_rule";
+            byPolicy?: "requester_rule" | "away";
         };
         SelfApprovalRecord: {
             /** @enum {string} */
@@ -7007,6 +7012,8 @@ export interface components {
             accountNumber?: string;
             bic?: string;
             routingNumber?: string;
+            /** @enum {string} */
+            accountType?: "checking" | "savings";
             mailingAddress?: string;
             paymentReference?: string;
             notes?: string;
@@ -7016,7 +7023,7 @@ export interface components {
             status?: "first" | "same" | "changed";
             comparedInvoiceId?: string;
             comparedInvoiceNumber?: string;
-            changedFields?: ("notes" | "method" | "payeeName" | "iban" | "accountNumber" | "bic" | "routingNumber" | "mailingAddress")[];
+            changedFields?: ("notes" | "method" | "payeeName" | "iban" | "accountNumber" | "bic" | "routingNumber" | "accountType" | "mailingAddress")[];
         };
         BankDetailsConfirmation: {
             /** @enum {string} */
@@ -7290,7 +7297,7 @@ export interface components {
                 at?: string;
                 byName?: string;
             };
-            changedFields?: ("notes" | "method" | "payeeName" | "iban" | "accountNumber" | "bic" | "routingNumber" | "mailingAddress")[];
+            changedFields?: ("notes" | "method" | "payeeName" | "iban" | "accountNumber" | "bic" | "routingNumber" | "accountType" | "mailingAddress")[];
         };
         SupplierRemittanceView: {
             id: string;
@@ -10238,6 +10245,16 @@ export interface components {
                 /** @enum {string} */
                 state?: "ok" | "none" | "attention" | "blocked";
                 fields?: string[];
+            };
+            expiringDocuments?: {
+                /** @enum {string} */
+                state?: "ok" | "none" | "attention" | "blocked";
+                documents?: {
+                    label?: string;
+                    expiresOn?: string;
+                    /** Format: double */
+                    daysLeft?: number;
+                }[];
             };
         };
         CreditRequestAnswer: {

@@ -69,6 +69,8 @@ pub enum ChangedFields {
     Bic,
     #[serde(rename = "routingNumber")]
     RoutingNumber,
+    #[serde(rename = "accountType")]
+    AccountType,
     #[serde(rename = "mailingAddress")]
     MailingAddress,
 }

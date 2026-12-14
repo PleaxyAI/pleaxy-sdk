@@ -34,6 +34,9 @@ pub struct RemittanceInstructionsInput {
     /// ABA routing number, sort code, BSB or similar: digits, spaces and '-', at most 20 characters
     #[serde(rename = "routingNumber", skip_serializing_if = "Option::is_none")]
     pub routing_number: Option<String>,
+    /// ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods.
+    #[serde(rename = "accountType", skip_serializing_if = "Option::is_none")]
+    pub account_type: Option<AccountType>,
     /// Where to mail a check. At most 300 characters.
     #[serde(rename = "mailingAddress", skip_serializing_if = "Option::is_none")]
     pub mailing_address: Option<String>,
@@ -55,6 +58,7 @@ impl RemittanceInstructionsInput {
             account_number: None,
             bic: None,
             routing_number: None,
+            account_type: None,
             mailing_address: None,
             payment_reference: None,
             notes: None,
@@ -79,5 +83,19 @@ pub enum Method {
 impl Default for Method {
     fn default() -> Method {
         Self::BankTransfer
+    }
+}
+/// ach only: the receiving account's kind. Left out, a checking account. Ignored for other methods.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AccountType {
+    #[serde(rename = "checking")]
+    Checking,
+    #[serde(rename = "savings")]
+    Savings,
+}
+
+impl Default for AccountType {
+    fn default() -> AccountType {
+        Self::Checking
     }
 }

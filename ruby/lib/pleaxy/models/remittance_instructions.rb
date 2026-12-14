@@ -29,6 +29,8 @@ module Pleaxy
 
     attr_accessor :routing_number
 
+    attr_accessor :account_type
+
     attr_accessor :mailing_address
 
     attr_accessor :payment_reference
@@ -67,6 +69,7 @@ module Pleaxy
         :'account_number' => :'accountNumber',
         :'bic' => :'bic',
         :'routing_number' => :'routingNumber',
+        :'account_type' => :'accountType',
         :'mailing_address' => :'mailingAddress',
         :'payment_reference' => :'paymentReference',
         :'notes' => :'notes'
@@ -88,6 +91,7 @@ module Pleaxy
         :'account_number' => :'String',
         :'bic' => :'String',
         :'routing_number' => :'String',
+        :'account_type' => :'String',
         :'mailing_address' => :'String',
         :'payment_reference' => :'String',
         :'notes' => :'String'
@@ -143,6 +147,10 @@ module Pleaxy
         self.routing_number = attributes[:'routing_number']
       end
 
+      if attributes.key?(:'account_type')
+        self.account_type = attributes[:'account_type']
+      end
+
       if attributes.key?(:'mailing_address')
         self.mailing_address = attributes[:'mailing_address']
       end
@@ -170,6 +178,8 @@ module Pleaxy
       warn '[DEPRECATED] the `valid?` method is obsolete'
       method_validator = EnumAttributeValidator.new('String', ["other", "ach", "wire", "check", "bank_transfer"])
       return false unless method_validator.valid?(@method)
+      account_type_validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      return false unless account_type_validator.valid?(@account_type)
       true
     end
 
@@ -181,6 +191,16 @@ module Pleaxy
         fail ArgumentError, "invalid value for \"method\", must be one of #{validator.allowable_values}."
       end
       @method = method
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] account_type Object to be assigned
+    def account_type=(account_type)
+      validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      unless validator.valid?(account_type)
+        fail ArgumentError, "invalid value for \"account_type\", must be one of #{validator.allowable_values}."
+      end
+      @account_type = account_type
     end
 
     # Checks equality by comparing each attribute.
@@ -195,6 +215,7 @@ module Pleaxy
           account_number == o.account_number &&
           bic == o.bic &&
           routing_number == o.routing_number &&
+          account_type == o.account_type &&
           mailing_address == o.mailing_address &&
           payment_reference == o.payment_reference &&
           notes == o.notes
@@ -209,7 +230,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [method, payee_name, bank_name, iban, account_number, bic, routing_number, mailing_address, payment_reference, notes].hash
+      [method, payee_name, bank_name, iban, account_number, bic, routing_number, account_type, mailing_address, payment_reference, notes].hash
     end
 
     # Builds the object from hash

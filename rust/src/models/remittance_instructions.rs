@@ -27,6 +27,8 @@ pub struct RemittanceInstructions {
     pub bic: Option<String>,
     #[serde(rename = "routingNumber", skip_serializing_if = "Option::is_none")]
     pub routing_number: Option<String>,
+    #[serde(rename = "accountType", skip_serializing_if = "Option::is_none")]
+    pub account_type: Option<AccountType>,
     #[serde(rename = "mailingAddress", skip_serializing_if = "Option::is_none")]
     pub mailing_address: Option<String>,
     #[serde(rename = "paymentReference", skip_serializing_if = "Option::is_none")]
@@ -45,6 +47,7 @@ impl RemittanceInstructions {
             account_number: None,
             bic: None,
             routing_number: None,
+            account_type: None,
             mailing_address: None,
             payment_reference: None,
             notes: None,
@@ -69,5 +72,19 @@ pub enum Method {
 impl Default for Method {
     fn default() -> Method {
         Self::Other
+    }
+}
+///
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AccountType {
+    #[serde(rename = "checking")]
+    Checking,
+    #[serde(rename = "savings")]
+    Savings,
+}
+
+impl Default for AccountType {
+    fn default() -> AccountType {
+        Self::Checking
     }
 }

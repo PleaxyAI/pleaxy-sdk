@@ -106,7 +106,9 @@ public class ApprovalReassignmentDetail {
    * Gets or Sets byPolicy
    */
   public enum ByPolicyEnum {
-    REQUESTER_RULE(String.valueOf("requester_rule"));
+    REQUESTER_RULE(String.valueOf("requester_rule")),
+    
+    AWAY(String.valueOf("away"));
 
     private String value;
 
