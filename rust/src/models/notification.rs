@@ -305,6 +305,8 @@ pub enum Type {
     ContractTermsAcknowledged,
     #[serde(rename = "contract_terms_disputed")]
     ContractTermsDisputed,
+    #[serde(rename = "expected_bill_flagged")]
+    ExpectedBillFlagged,
     #[serde(rename = "contract_recheck_requested")]
     ContractRecheckRequested,
     #[serde(rename = "contract_sent_to_joined_supplier")]

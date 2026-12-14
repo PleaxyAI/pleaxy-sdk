@@ -5560,6 +5560,7 @@ const (
 	NotificationTypeCreditRequestAttention           NotificationType = "credit_request_attention"
 	NotificationTypeCreditRequestReceived            NotificationType = "credit_request_received"
 	NotificationTypeDirectorySponsorshipEnding       NotificationType = "directory_sponsorship_ending"
+	NotificationTypeExpectedBillFlagged              NotificationType = "expected_bill_flagged"
 	NotificationTypeInvoiceApprovalRequested         NotificationType = "invoice_approval_requested"
 	NotificationTypeInvoiceApproved                  NotificationType = "invoice_approved"
 	NotificationTypeInvoiceBankAccountToApprove      NotificationType = "invoice_bank_account_to_approve"
