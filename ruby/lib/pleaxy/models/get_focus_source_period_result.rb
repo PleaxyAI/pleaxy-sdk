@@ -33,6 +33,10 @@ module Pleaxy
 
     attr_accessor :as_of
 
+    attr_accessor :rated_chunks
+
+    attr_accessor :provider
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -66,7 +70,9 @@ module Pleaxy
         :'totals' => :'totals',
         :'issuers' => :'issuers',
         :'version' => :'version',
-        :'as_of' => :'asOf'
+        :'as_of' => :'asOf',
+        :'rated_chunks' => :'ratedChunks',
+        :'provider' => :'provider'
       }
     end
 
@@ -86,7 +92,9 @@ module Pleaxy
         :'totals' => :'Hash<String, GetFocusSourcePeriodResultTotalsValue>',
         :'issuers' => :'Hash<String, Hash<String, Float>>',
         :'version' => :'String',
-        :'as_of' => :'String'
+        :'as_of' => :'String',
+        :'rated_chunks' => :'Float',
+        :'provider' => :'String'
       }
     end
 
@@ -154,6 +162,14 @@ module Pleaxy
       if attributes.key?(:'as_of')
         self.as_of = attributes[:'as_of']
       end
+
+      if attributes.key?(:'rated_chunks')
+        self.rated_chunks = attributes[:'rated_chunks']
+      end
+
+      if attributes.key?(:'provider')
+        self.provider = attributes[:'provider']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -196,7 +212,9 @@ module Pleaxy
           totals == o.totals &&
           issuers == o.issuers &&
           version == o.version &&
-          as_of == o.as_of
+          as_of == o.as_of &&
+          rated_chunks == o.rated_chunks &&
+          provider == o.provider
     end
 
     # @see the `==` method
@@ -208,7 +226,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [invoices, cost_centers, source_id, period, rows, totals, issuers, version, as_of].hash
+      [invoices, cost_centers, source_id, period, rows, totals, issuers, version, as_of, rated_chunks, provider].hash
     end
 
     # Builds the object from hash

@@ -47,6 +47,9 @@ pub struct CreateContractInput {
     /// The price tolerance, in percent. Left out: the workspace's contract settings' default (5% unless changed).
     #[serde(rename = "tolerancePct", skip_serializing_if = "Option::is_none")]
     pub tolerance_pct: Option<f64>,
+    /// The supplier resells a provider's metered usage under this contract: its invoices are held to the buyer's own usage, priced by this formula.
+    #[serde(rename = "resale", skip_serializing_if = "Option::is_none")]
+    pub resale: Option<models::ContractResaleInput>,
     #[serde(rename = "terms")]
     pub terms: Vec<models::ContractTermInput>,
     /// Default payment terms, Net N days (0 = due on receipt, at most 365). Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those POs; each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
@@ -98,6 +101,7 @@ impl CreateContractInput {
             currency,
             total_cap_amount: None,
             tolerance_pct: None,
+            resale: None,
             terms,
             default_payment_terms_days: None,
             payment_terms_rule: None,

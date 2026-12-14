@@ -1409,10 +1409,17 @@ const (
 	BillingAuditFindingCodeReceiptAmountExceeded          BillingAuditFindingCode = "receipt_amount_exceeded"
 	BillingAuditFindingCodeReceiptMissing                 BillingAuditFindingCode = "receipt_missing"
 	BillingAuditFindingCodeReceiptQtyExceeded             BillingAuditFindingCode = "receipt_qty_exceeded"
+	BillingAuditFindingCodeResellerAbovePublicPrice       BillingAuditFindingCode = "reseller_above_public_price"
+	BillingAuditFindingCodeResellerCreditNotPassedOn      BillingAuditFindingCode = "reseller_credit_not_passed_on"
+	BillingAuditFindingCodeResellerPriceAboveFormula      BillingAuditFindingCode = "reseller_price_above_formula"
 	BillingAuditFindingCodeTierPriceExceeded              BillingAuditFindingCode = "tier_price_exceeded"
+	BillingAuditFindingCodeUsageAboveList                 BillingAuditFindingCode = "usage_above_list"
 	BillingAuditFindingCodeUsageBilledMismatch            BillingAuditFindingCode = "usage_billed_mismatch"
+	BillingAuditFindingCodeUsageCreditMissing             BillingAuditFindingCode = "usage_credit_missing"
+	BillingAuditFindingCodeUsageDiscountMissing           BillingAuditFindingCode = "usage_discount_missing"
 	BillingAuditFindingCodeUsageDiscrepancy               BillingAuditFindingCode = "usage_discrepancy"
 	BillingAuditFindingCodeUsageGrew                      BillingAuditFindingCode = "usage_grew"
+	BillingAuditFindingCodeUsageRateAboveContract         BillingAuditFindingCode = "usage_rate_above_contract"
 )
 
 // Defines values for BillingAuditFindingFixedDiscountPer.
@@ -2077,6 +2084,20 @@ const (
 const (
 	ContractDocumentContentTypeImagejpeg ContractDocumentContentType = "image/jpeg"
 	ContractDocumentContentTypeImagepng  ContractDocumentContentType = "image/png"
+)
+
+// Defines values for ContractResaleFormula.
+const (
+	ContractResaleFormulaCostPlus   ContractResaleFormula = "cost_plus"
+	ContractResaleFormulaFixedRate  ContractResaleFormula = "fixed_rate"
+	ContractResaleFormulaPublicLess ContractResaleFormula = "public_less"
+)
+
+// Defines values for ContractResaleInputFormula.
+const (
+	ContractResaleInputFormulaCostPlus   ContractResaleInputFormula = "cost_plus"
+	ContractResaleInputFormulaFixedRate  ContractResaleInputFormula = "fixed_rate"
+	ContractResaleInputFormulaPublicLess ContractResaleInputFormula = "public_less"
 )
 
 // Defines values for ContractSupplierViewClausesRereadStatus.
@@ -3240,9 +3261,16 @@ const (
 	FeedValidationResultFindingsCodeReceiptAmountExceeded          FeedValidationResultFindingsCode = "receipt_amount_exceeded"
 	FeedValidationResultFindingsCodeReceiptMissing                 FeedValidationResultFindingsCode = "receipt_missing"
 	FeedValidationResultFindingsCodeReceiptQtyExceeded             FeedValidationResultFindingsCode = "receipt_qty_exceeded"
+	FeedValidationResultFindingsCodeResellerAbovePublicPrice       FeedValidationResultFindingsCode = "reseller_above_public_price"
+	FeedValidationResultFindingsCodeResellerCreditNotPassedOn      FeedValidationResultFindingsCode = "reseller_credit_not_passed_on"
+	FeedValidationResultFindingsCodeResellerPriceAboveFormula      FeedValidationResultFindingsCode = "reseller_price_above_formula"
 	FeedValidationResultFindingsCodeTierPriceExceeded              FeedValidationResultFindingsCode = "tier_price_exceeded"
+	FeedValidationResultFindingsCodeUsageAboveList                 FeedValidationResultFindingsCode = "usage_above_list"
 	FeedValidationResultFindingsCodeUsageBilledMismatch            FeedValidationResultFindingsCode = "usage_billed_mismatch"
+	FeedValidationResultFindingsCodeUsageCreditMissing             FeedValidationResultFindingsCode = "usage_credit_missing"
+	FeedValidationResultFindingsCodeUsageDiscountMissing           FeedValidationResultFindingsCode = "usage_discount_missing"
 	FeedValidationResultFindingsCodeUsageGrew                      FeedValidationResultFindingsCode = "usage_grew"
+	FeedValidationResultFindingsCodeUsageRateAboveContract         FeedValidationResultFindingsCode = "usage_rate_above_contract"
 )
 
 // Defines values for FeedValidationResultInvoiceCloudProvider.
@@ -4316,9 +4344,16 @@ const (
 	ReceiptAmountExceeded          InvoiceControlFindingCode = "receipt_amount_exceeded"
 	ReceiptMissing                 InvoiceControlFindingCode = "receipt_missing"
 	ReceiptQtyExceeded             InvoiceControlFindingCode = "receipt_qty_exceeded"
+	ResellerAbovePublicPrice       InvoiceControlFindingCode = "reseller_above_public_price"
+	ResellerCreditNotPassedOn      InvoiceControlFindingCode = "reseller_credit_not_passed_on"
+	ResellerPriceAboveFormula      InvoiceControlFindingCode = "reseller_price_above_formula"
 	TierPriceExceeded              InvoiceControlFindingCode = "tier_price_exceeded"
+	UsageAboveList                 InvoiceControlFindingCode = "usage_above_list"
 	UsageBilledMismatch            InvoiceControlFindingCode = "usage_billed_mismatch"
+	UsageCreditMissing             InvoiceControlFindingCode = "usage_credit_missing"
+	UsageDiscountMissing           InvoiceControlFindingCode = "usage_discount_missing"
 	UsageGrew                      InvoiceControlFindingCode = "usage_grew"
+	UsageRateAboveContract         InvoiceControlFindingCode = "usage_rate_above_contract"
 )
 
 // Defines values for InvoiceCounterpartyCloudProvider.
@@ -10856,6 +10891,7 @@ type Contract struct {
 	PaymentTermsRule                *Contract_PaymentTermsRule `json:"paymentTermsRule,omitempty"`
 	RequireSupplierAcceptance       *bool                      `json:"requireSupplierAcceptance,omitempty"`
 	RequireSupplierAcceptanceOnJoin *bool                      `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+	Resale                          *ContractResale            `json:"resale,omitempty"`
 	SourceEventId                   *string                    `json:"sourceEventId,omitempty"`
 	SourceQuote                     *struct {
 		AddedAt       *string `json:"addedAt,omitempty"`
@@ -11127,6 +11163,35 @@ type ContractMilestoneInput struct {
 	Percent *float64 `json:"percent,omitempty"`
 }
 
+// ContractResale defines model for ContractResale.
+type ContractResale struct {
+	Fee         *float64               `json:"fee,omitempty"`
+	Formula     *ContractResaleFormula `json:"formula,omitempty"`
+	PassCredits *bool                  `json:"passCredits,omitempty"`
+	Percent     *float64               `json:"percent,omitempty"`
+}
+
+// ContractResaleFormula defines model for ContractResale.Formula.
+type ContractResaleFormula string
+
+// ContractResaleInput defines model for ContractResaleInput.
+type ContractResaleInput struct {
+	// Fee A fixed management fee per month, in the contract's currency.
+	Fee *float64 `json:"fee,omitempty"`
+
+	// Formula How the reseller prices the usage: the public price less percent, its own cost plus percent (checked as a ceiling only), or the contract's usage terms.
+	Formula ContractResaleInputFormula `json:"formula"`
+
+	// PassCredits Whether credits the provider gives on the buyer's usage must reach the buyer's invoice.
+	PassCredits *bool `json:"passCredits,omitempty"`
+
+	// Percent The percentage off the public price (public_less) or on top of the reseller's cost (cost_plus), 0-100.
+	Percent *float64 `json:"percent,omitempty"`
+}
+
+// ContractResaleInputFormula How the reseller prices the usage: the public price less percent, its own cost plus percent (checked as a ceiling only), or the contract's usage terms.
+type ContractResaleInputFormula string
+
 // ContractSettingsView defines model for ContractSettingsView.
 type ContractSettingsView struct {
 	AcknowledgementRequired *bool    `json:"acknowledgementRequired,omitempty"`
@@ -11164,6 +11229,7 @@ type ContractSupplierView struct {
 	PaymentTermsRule                *ContractSupplierView_PaymentTermsRule `json:"paymentTermsRule,omitempty"`
 	RequireSupplierAcceptance       *bool                                  `json:"requireSupplierAcceptance,omitempty"`
 	RequireSupplierAcceptanceOnJoin *bool                                  `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+	Resale                          *ContractResale                        `json:"resale,omitempty"`
 	SourceEventId                   *string                                `json:"sourceEventId,omitempty"`
 	SourceQuote                     *struct {
 		AddedAt       *string `json:"addedAt,omitempty"`
@@ -11227,13 +11293,14 @@ type ContractTerm struct {
 		Currency *string                      `json:"currency,omitempty"`
 		Kind     *ContractTermCreditPriceKind `json:"kind,omitempty"`
 	} `json:"creditPrice,omitempty"`
-	Currency            *string  `json:"currency,omitempty"`
-	Description         *string  `json:"description,omitempty"`
-	DiscountPct         *float64 `json:"discountPct,omitempty"`
-	Id                  string   `json:"id"`
-	MaxAmount           *float64 `json:"maxAmount,omitempty"`
-	MaxUnitPrice        *float64 `json:"maxUnitPrice,omitempty"`
-	NegotiatedUnitPrice *float64 `json:"negotiatedUnitPrice,omitempty"`
+	Currency            *string             `json:"currency,omitempty"`
+	Description         *string             `json:"description,omitempty"`
+	DiscountPct         *float64            `json:"discountPct,omitempty"`
+	Id                  string              `json:"id"`
+	MaxAmount           *float64            `json:"maxAmount,omitempty"`
+	MaxUnitPrice        *float64            `json:"maxUnitPrice,omitempty"`
+	NegotiatedUnitPrice *float64            `json:"negotiatedUnitPrice,omitempty"`
+	Usage               *ContractUsageScope `json:"usage,omitempty"`
 }
 
 // ContractTermAiInvoicer defines model for ContractTerm.Ai.Invoicer.
@@ -11273,6 +11340,32 @@ type ContractTermInput struct {
 
 	// NegotiatedUnitPrice The agreed per-unit rate for `catalogItemId`, in this term's currency. A price, not a ceiling - requesters see it instead of the supplier's list price.
 	NegotiatedUnitPrice *float64 `json:"negotiatedUnitPrice,omitempty"`
+
+	// Usage A usage term: the SKU of the supplier's metered bill this term prices, at negotiatedUnitPrice (else maxUnitPrice) per pricing unit.
+	Usage *ContractUsageScopeInput `json:"usage,omitempty"`
+}
+
+// ContractUsageScope defines model for ContractUsageScope.
+type ContractUsageScope struct {
+	Region  *string `json:"region,omitempty"`
+	Service *string `json:"service,omitempty"`
+	Sku     *string `json:"sku,omitempty"`
+	Unit    *string `json:"unit,omitempty"`
+}
+
+// ContractUsageScopeInput defines model for ContractUsageScopeInput.
+type ContractUsageScopeInput struct {
+	// Region Only for this region (FOCUS RegionId).
+	Region *string `json:"region,omitempty"`
+
+	// Service Only for this service, as the bill names it (FOCUS ServiceName).
+	Service *string `json:"service,omitempty"`
+
+	// Sku The SKU as the supplier's bill names it (AWS's usage type, a FOCUS SKU meter or id); * stands for any run of characters.
+	Sku string `json:"sku"`
+
+	// Unit The unit the rate is per, for the reader (e.g. Hours, GB).
+	Unit *string `json:"unit,omitempty"`
 }
 
 // ContractVersion defines model for ContractVersion.
@@ -11567,6 +11660,9 @@ type CreateContractInput struct {
 
 	// RequireSupplierAcceptanceOnJoin For a supplier not on Pleaxy yet: once it joins and the contract is linked to its account, require its acceptance before the terms apply. Default false - a contract with a supplier off Pleaxy was usually agreed outside it, so by default it keeps applying when the supplier joins (the supplier is still asked to acknowledge it). Only for a contract without a supplier account (400 otherwise).
 	RequireSupplierAcceptanceOnJoin *bool `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+
+	// Resale The supplier resells a provider's metered usage under this contract: its invoices are held to the buyer's own usage, priced by this formula.
+	Resale *ContractResaleInput `json:"resale,omitempty"`
 
 	// SourceImportId The contract import (an uploaded PDF, scan or photo, read and reviewed) this was saved from: the document is kept with the contract and the version it creates.
 	SourceImportId *string                    `json:"sourceImportId,omitempty"`
@@ -14010,6 +14106,8 @@ type GetFocusSourcePeriodResult struct {
 	Invoices    *[]FocusInvoiceTotal           `json:"invoices,omitempty"`
 	Issuers     *map[string]map[string]float64 `json:"issuers,omitempty"`
 	Period      *string                        `json:"period,omitempty"`
+	Provider    *string                        `json:"provider,omitempty"`
+	RatedChunks *float64                       `json:"ratedChunks,omitempty"`
 	Rows        *float64                       `json:"rows,omitempty"`
 	SourceId    *string                        `json:"sourceId,omitempty"`
 	Totals      *map[string]struct {
@@ -21553,6 +21651,9 @@ type UpdateContractInput struct {
 
 	// RequireSupplierAcceptanceOnJoin For a contract not linked to a supplier account yet: whether linking it - when the invited supplier joins, or by hand - requires the supplier's acceptance from then on. 400 on a linked contract, or with supplierRegionId in the same request.
 	RequireSupplierAcceptanceOnJoin *bool `json:"requireSupplierAcceptanceOnJoin,omitempty"`
+
+	// Resale The supplier resells a provider's metered usage under this contract; null clears it. Edited in place: it adds no version.
+	Resale *ContractResaleInput `json:"resale"`
 
 	// SourceImportId The contract import (an amendment PDF, scan or photo, read and reviewed) this change was saved from: kept with the contract and the version it creates.
 	SourceImportId *string                    `json:"sourceImportId,omitempty"`

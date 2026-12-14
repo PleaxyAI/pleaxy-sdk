@@ -49,6 +49,8 @@ module Pleaxy
 
     attr_accessor :payment_terms_rule
 
+    attr_accessor :resale
+
     attr_accessor :notes
 
     attr_accessor :supplier_contact_email
@@ -125,6 +127,7 @@ module Pleaxy
         :'terms' => :'terms',
         :'default_payment_terms_days' => :'defaultPaymentTermsDays',
         :'payment_terms_rule' => :'paymentTermsRule',
+        :'resale' => :'resale',
         :'notes' => :'notes',
         :'supplier_contact_email' => :'supplierContactEmail',
         :'supplier_invite' => :'supplierInvite',
@@ -170,6 +173,7 @@ module Pleaxy
         :'terms' => :'Array<ContractTerm>',
         :'default_payment_terms_days' => :'Float',
         :'payment_terms_rule' => :'InvoiceCounterpartyOpenPurchaseOrdersInnerDefaultDueRule',
+        :'resale' => :'ContractResale',
         :'notes' => :'String',
         :'supplier_contact_email' => :'String',
         :'supplier_invite' => :'PurchaseOrderSupplierInvite',
@@ -281,6 +285,10 @@ module Pleaxy
 
       if attributes.key?(:'payment_terms_rule')
         self.payment_terms_rule = attributes[:'payment_terms_rule']
+      end
+
+      if attributes.key?(:'resale')
+        self.resale = attributes[:'resale']
       end
 
       if attributes.key?(:'notes')
@@ -412,6 +420,7 @@ module Pleaxy
           terms == o.terms &&
           default_payment_terms_days == o.default_payment_terms_days &&
           payment_terms_rule == o.payment_terms_rule &&
+          resale == o.resale &&
           notes == o.notes &&
           supplier_contact_email == o.supplier_contact_email &&
           supplier_invite == o.supplier_invite &&
@@ -440,7 +449,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, buyer_org_id, buyer_name, supplier_org_id, supplier_name, buyer_region_name, supplier_region_name, title, status, start_date, end_date, currency, total_cap_amount, tolerance_pct, terms, default_payment_terms_days, payment_terms_rule, notes, supplier_contact_email, supplier_invite, supplier_connection_id, created_at, version, documents, clauses, clauses_rev, milestone_confirmations, clauses_reread, acknowledgement, require_supplier_acceptance, require_supplier_acceptance_on_join, accepted_version, source_event_id, source_quote].hash
+      [id, buyer_org_id, buyer_name, supplier_org_id, supplier_name, buyer_region_name, supplier_region_name, title, status, start_date, end_date, currency, total_cap_amount, tolerance_pct, terms, default_payment_terms_days, payment_terms_rule, resale, notes, supplier_contact_email, supplier_invite, supplier_connection_id, created_at, version, documents, clauses, clauses_rev, milestone_confirmations, clauses_reread, acknowledgement, require_supplier_acceptance, require_supplier_acceptance_on_join, accepted_version, source_event_id, source_quote].hash
     end
 
     # Builds the object from hash

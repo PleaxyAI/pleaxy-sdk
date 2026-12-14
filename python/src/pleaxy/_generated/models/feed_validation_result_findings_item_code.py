@@ -35,9 +35,16 @@ FeedValidationResultFindingsItemCode = Literal[
     "receipt_amount_exceeded",
     "receipt_missing",
     "receipt_qty_exceeded",
+    "reseller_above_public_price",
+    "reseller_credit_not_passed_on",
+    "reseller_price_above_formula",
     "tier_price_exceeded",
+    "usage_above_list",
     "usage_billed_mismatch",
+    "usage_credit_missing",
+    "usage_discount_missing",
     "usage_grew",
+    "usage_rate_above_contract",
 ]
 
 FEED_VALIDATION_RESULT_FINDINGS_ITEM_CODE_VALUES: Set[
@@ -77,9 +84,16 @@ FEED_VALIDATION_RESULT_FINDINGS_ITEM_CODE_VALUES: Set[
     "receipt_amount_exceeded",
     "receipt_missing",
     "receipt_qty_exceeded",
+    "reseller_above_public_price",
+    "reseller_credit_not_passed_on",
+    "reseller_price_above_formula",
     "tier_price_exceeded",
+    "usage_above_list",
     "usage_billed_mismatch",
+    "usage_credit_missing",
+    "usage_discount_missing",
     "usage_grew",
+    "usage_rate_above_contract",
 }
 
 

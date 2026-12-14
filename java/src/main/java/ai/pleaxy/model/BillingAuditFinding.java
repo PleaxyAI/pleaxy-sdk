@@ -163,6 +163,20 @@ public class BillingAuditFinding {
     
     USAGE_BILLED_MISMATCH(String.valueOf("usage_billed_mismatch")),
     
+    USAGE_RATE_ABOVE_CONTRACT(String.valueOf("usage_rate_above_contract")),
+    
+    USAGE_DISCOUNT_MISSING(String.valueOf("usage_discount_missing")),
+    
+    USAGE_CREDIT_MISSING(String.valueOf("usage_credit_missing")),
+    
+    USAGE_ABOVE_LIST(String.valueOf("usage_above_list")),
+    
+    RESELLER_PRICE_ABOVE_FORMULA(String.valueOf("reseller_price_above_formula")),
+    
+    RESELLER_ABOVE_PUBLIC_PRICE(String.valueOf("reseller_above_public_price")),
+    
+    RESELLER_CREDIT_NOT_PASSED_ON(String.valueOf("reseller_credit_not_passed_on")),
+    
     USAGE_DISCREPANCY(String.valueOf("usage_discrepancy")),
     
     POSSIBLE_DUPLICATE(String.valueOf("possible_duplicate"));

@@ -43,6 +43,9 @@ module Pleaxy
     # The price tolerance, in percent. Left out: the workspace's contract settings' default (5% unless changed).
     attr_accessor :tolerance_pct
 
+    # The supplier resells a provider's metered usage under this contract: its invoices are held to the buyer's own usage, priced by this formula.
+    attr_accessor :resale
+
     attr_accessor :terms
 
     # Default payment terms, Net N days (0 = due on receipt, at most 365). Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those POs; each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
@@ -98,6 +101,7 @@ module Pleaxy
         :'currency' => :'currency',
         :'total_cap_amount' => :'totalCapAmount',
         :'tolerance_pct' => :'tolerancePct',
+        :'resale' => :'resale',
         :'terms' => :'terms',
         :'default_payment_terms_days' => :'defaultPaymentTermsDays',
         :'payment_terms_rule' => :'paymentTermsRule',
@@ -127,6 +131,7 @@ module Pleaxy
         :'currency' => :'String',
         :'total_cap_amount' => :'Float',
         :'tolerance_pct' => :'Float',
+        :'resale' => :'ContractResaleInput',
         :'terms' => :'Array<ContractTermInput>',
         :'default_payment_terms_days' => :'Float',
         :'payment_terms_rule' => :'DueRuleInput',
@@ -210,6 +215,10 @@ module Pleaxy
 
       if attributes.key?(:'tolerance_pct')
         self.tolerance_pct = attributes[:'tolerance_pct']
+      end
+
+      if attributes.key?(:'resale')
+        self.resale = attributes[:'resale']
       end
 
       if attributes.key?(:'terms')
@@ -422,6 +431,7 @@ module Pleaxy
           currency == o.currency &&
           total_cap_amount == o.total_cap_amount &&
           tolerance_pct == o.tolerance_pct &&
+          resale == o.resale &&
           terms == o.terms &&
           default_payment_terms_days == o.default_payment_terms_days &&
           payment_terms_rule == o.payment_terms_rule &&
@@ -440,7 +450,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [supplier_name, supplier_connection_id, supplier_region_id, supplier_contact_email, title, status, start_date, end_date, currency, total_cap_amount, tolerance_pct, terms, default_payment_terms_days, payment_terms_rule, notes, require_supplier_acceptance, require_supplier_acceptance_on_join, source_import_id].hash
+      [supplier_name, supplier_connection_id, supplier_region_id, supplier_contact_email, title, status, start_date, end_date, currency, total_cap_amount, tolerance_pct, resale, terms, default_payment_terms_days, payment_terms_rule, notes, require_supplier_acceptance, require_supplier_acceptance_on_join, source_import_id].hash
     end
 
     # Builds the object from hash

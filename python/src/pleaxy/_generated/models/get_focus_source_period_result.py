@@ -36,6 +36,8 @@ class GetFocusSourcePeriodResult:
         issuers (Union[Unset, GetFocusSourcePeriodResultIssuers]):
         version (Union[Unset, GetFocusSourcePeriodResultVersion]):
         as_of (Union[Unset, str]):
+        rated_chunks (Union[Unset, float]):
+        provider (Union[Unset, str]):
     """
 
     invoices: Union[Unset, List["FocusInvoiceTotal"]] = UNSET
@@ -47,6 +49,8 @@ class GetFocusSourcePeriodResult:
     issuers: Union[Unset, "GetFocusSourcePeriodResultIssuers"] = UNSET
     version: Union[Unset, GetFocusSourcePeriodResultVersion] = UNSET
     as_of: Union[Unset, str] = UNSET
+    rated_chunks: Union[Unset, float] = UNSET
+    provider: Union[Unset, str] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -84,6 +88,10 @@ class GetFocusSourcePeriodResult:
 
         as_of = self.as_of
 
+        rated_chunks = self.rated_chunks
+
+        provider = self.provider
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -105,6 +113,10 @@ class GetFocusSourcePeriodResult:
             field_dict["version"] = version
         if as_of is not UNSET:
             field_dict["asOf"] = as_of
+        if rated_chunks is not UNSET:
+            field_dict["ratedChunks"] = rated_chunks
+        if provider is not UNSET:
+            field_dict["provider"] = provider
 
         return field_dict
 
@@ -163,6 +175,10 @@ class GetFocusSourcePeriodResult:
 
         as_of = d.pop("asOf", UNSET)
 
+        rated_chunks = d.pop("ratedChunks", UNSET)
+
+        provider = d.pop("provider", UNSET)
+
         get_focus_source_period_result = cls(
             invoices=invoices,
             cost_centers=cost_centers,
@@ -173,6 +189,8 @@ class GetFocusSourcePeriodResult:
             issuers=issuers,
             version=version,
             as_of=as_of,
+            rated_chunks=rated_chunks,
+            provider=provider,
         )
 
         get_focus_source_period_result.additional_properties = d

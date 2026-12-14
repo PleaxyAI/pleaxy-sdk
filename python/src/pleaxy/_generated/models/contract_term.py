@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from ..models.ai_commitment import AiCommitment
     from ..models.contract_term_ai import ContractTermAi
     from ..models.contract_term_credit_price import ContractTermCreditPrice
+    from ..models.contract_usage_scope import ContractUsageScope
 
 
 T = TypeVar("T", bound="ContractTerm")
@@ -29,6 +30,7 @@ class ContractTerm:
         discount_pct (Union[Unset, float]):
         commitment (Union[Unset, AiCommitment]):
         credit_price (Union[Unset, ContractTermCreditPrice]):
+        usage (Union[Unset, ContractUsageScope]):
     """
 
     id: str
@@ -42,6 +44,7 @@ class ContractTerm:
     discount_pct: Union[Unset, float] = UNSET
     commitment: Union[Unset, "AiCommitment"] = UNSET
     credit_price: Union[Unset, "ContractTermCreditPrice"] = UNSET
+    usage: Union[Unset, "ContractUsageScope"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -73,6 +76,10 @@ class ContractTerm:
         if not isinstance(self.credit_price, Unset):
             credit_price = self.credit_price.to_dict()
 
+        usage: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.usage, Unset):
+            usage = self.usage.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -100,6 +107,8 @@ class ContractTerm:
             field_dict["commitment"] = commitment
         if credit_price is not UNSET:
             field_dict["creditPrice"] = credit_price
+        if usage is not UNSET:
+            field_dict["usage"] = usage
 
         return field_dict
 
@@ -108,6 +117,7 @@ class ContractTerm:
         from ..models.ai_commitment import AiCommitment
         from ..models.contract_term_ai import ContractTermAi
         from ..models.contract_term_credit_price import ContractTermCreditPrice
+        from ..models.contract_usage_scope import ContractUsageScope
 
         d = src_dict.copy()
         id = d.pop("id")
@@ -147,6 +157,13 @@ class ContractTerm:
         else:
             credit_price = ContractTermCreditPrice.from_dict(_credit_price)
 
+        _usage = d.pop("usage", UNSET)
+        usage: Union[Unset, ContractUsageScope]
+        if isinstance(_usage, Unset):
+            usage = UNSET
+        else:
+            usage = ContractUsageScope.from_dict(_usage)
+
         contract_term = cls(
             id=id,
             description=description,
@@ -159,6 +176,7 @@ class ContractTerm:
             discount_pct=discount_pct,
             commitment=commitment,
             credit_price=credit_price,
+            usage=usage,
         )
 
         contract_term.additional_properties = d

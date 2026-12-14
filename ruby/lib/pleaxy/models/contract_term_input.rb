@@ -42,6 +42,9 @@ module Pleaxy
     # A credit-metered invoicer's price per credit (Snowflake) or DBCU (Databricks).
     attr_accessor :credit_price
 
+    # A usage term: the SKU of the supplier's metered bill this term prices, at negotiatedUnitPrice (else maxUnitPrice) per pricing unit.
+    attr_accessor :usage
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -54,7 +57,8 @@ module Pleaxy
         :'ai' => :'ai',
         :'discount_pct' => :'discountPct',
         :'commitment' => :'commitment',
-        :'credit_price' => :'creditPrice'
+        :'credit_price' => :'creditPrice',
+        :'usage' => :'usage'
       }
     end
 
@@ -75,7 +79,8 @@ module Pleaxy
         :'ai' => :'ContractAiScopeInput',
         :'discount_pct' => :'Float',
         :'commitment' => :'AiCommitmentInput',
-        :'credit_price' => :'CreditPriceInput'
+        :'credit_price' => :'CreditPriceInput',
+        :'usage' => :'ContractUsageScopeInput'
       }
     end
 
@@ -142,6 +147,10 @@ module Pleaxy
 
       if attributes.key?(:'credit_price')
         self.credit_price = attributes[:'credit_price']
+      end
+
+      if attributes.key?(:'usage')
+        self.usage = attributes[:'usage']
       end
     end
 
@@ -269,7 +278,8 @@ module Pleaxy
           ai == o.ai &&
           discount_pct == o.discount_pct &&
           commitment == o.commitment &&
-          credit_price == o.credit_price
+          credit_price == o.credit_price &&
+          usage == o.usage
     end
 
     # @see the `==` method
@@ -281,7 +291,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [description, max_unit_price, max_amount, currency, catalog_item_id, negotiated_unit_price, ai, discount_pct, commitment, credit_price].hash
+      [description, max_unit_price, max_amount, currency, catalog_item_id, negotiated_unit_price, ai, discount_pct, commitment, credit_price, usage].hash
     end
 
     # Builds the object from hash

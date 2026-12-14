@@ -48,7 +48,9 @@ import ai.pleaxy.client.ApiClient;
   GetFocusSourcePeriodResult.JSON_PROPERTY_TOTALS,
   GetFocusSourcePeriodResult.JSON_PROPERTY_ISSUERS,
   GetFocusSourcePeriodResult.JSON_PROPERTY_VERSION,
-  GetFocusSourcePeriodResult.JSON_PROPERTY_AS_OF
+  GetFocusSourcePeriodResult.JSON_PROPERTY_AS_OF,
+  GetFocusSourcePeriodResult.JSON_PROPERTY_RATED_CHUNKS,
+  GetFocusSourcePeriodResult.JSON_PROPERTY_PROVIDER
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class GetFocusSourcePeriodResult {
@@ -128,6 +130,14 @@ public class GetFocusSourcePeriodResult {
   public static final String JSON_PROPERTY_AS_OF = "asOf";
   @javax.annotation.Nullable
   private String asOf;
+
+  public static final String JSON_PROPERTY_RATED_CHUNKS = "ratedChunks";
+  @javax.annotation.Nullable
+  private Double ratedChunks;
+
+  public static final String JSON_PROPERTY_PROVIDER = "provider";
+  @javax.annotation.Nullable
+  private String provider;
 
   public GetFocusSourcePeriodResult() { 
   }
@@ -380,6 +390,54 @@ public class GetFocusSourcePeriodResult {
   }
 
 
+  public GetFocusSourcePeriodResult ratedChunks(@javax.annotation.Nullable Double ratedChunks) {
+    this.ratedChunks = ratedChunks;
+    return this;
+  }
+
+  /**
+   * Get ratedChunks
+   * @return ratedChunks
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RATED_CHUNKS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Double getRatedChunks() {
+    return ratedChunks;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RATED_CHUNKS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRatedChunks(@javax.annotation.Nullable Double ratedChunks) {
+    this.ratedChunks = ratedChunks;
+  }
+
+
+  public GetFocusSourcePeriodResult provider(@javax.annotation.Nullable String provider) {
+    this.provider = provider;
+    return this;
+  }
+
+  /**
+   * Get provider
+   * @return provider
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PROVIDER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getProvider() {
+    return provider;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_PROVIDER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setProvider(@javax.annotation.Nullable String provider) {
+    this.provider = provider;
+  }
+
+
   /**
    * Return true if this GetFocusSourcePeriodResult object is equal to o.
    */
@@ -400,12 +458,14 @@ public class GetFocusSourcePeriodResult {
         Objects.equals(this.totals, getFocusSourcePeriodResult.totals) &&
         Objects.equals(this.issuers, getFocusSourcePeriodResult.issuers) &&
         Objects.equals(this.version, getFocusSourcePeriodResult.version) &&
-        Objects.equals(this.asOf, getFocusSourcePeriodResult.asOf);
+        Objects.equals(this.asOf, getFocusSourcePeriodResult.asOf) &&
+        Objects.equals(this.ratedChunks, getFocusSourcePeriodResult.ratedChunks) &&
+        Objects.equals(this.provider, getFocusSourcePeriodResult.provider);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoices, costCenters, sourceId, period, rows, totals, issuers, version, asOf);
+    return Objects.hash(invoices, costCenters, sourceId, period, rows, totals, issuers, version, asOf, ratedChunks, provider);
   }
 
   @Override
@@ -421,6 +481,8 @@ public class GetFocusSourcePeriodResult {
     sb.append("    issuers: ").append(toIndentedString(issuers)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    asOf: ").append(toIndentedString(asOf)).append("\n");
+    sb.append("    ratedChunks: ").append(toIndentedString(ratedChunks)).append("\n");
+    sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -530,6 +592,16 @@ public class GetFocusSourcePeriodResult {
     // add `asOf` to the URL query string
     if (getAsOf() != null) {
       joiner.add(String.format("%sasOf%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getAsOf()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `ratedChunks` to the URL query string
+    if (getRatedChunks() != null) {
+      joiner.add(String.format("%sratedChunks%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getRatedChunks()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `provider` to the URL query string
+    if (getProvider() != null) {
+      joiner.add(String.format("%sprovider%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getProvider()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
     }
 
     return joiner.toString();

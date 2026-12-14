@@ -19,6 +19,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.contract_clause import ContractClause
+    from ..models.contract_resale import ContractResale
     from ..models.contract_supplier_view_clauses_reread import (
         ContractSupplierViewClausesReread,
     )
@@ -65,6 +66,7 @@ class ContractSupplierView:
         default_payment_terms_days (Union[Unset, float]):
         payment_terms_rule (Union['ContractSupplierViewPaymentTermsRuleType0',
             'ContractSupplierViewPaymentTermsRuleType1', Unset]):
+        resale (Union[Unset, ContractResale]):
         clauses (Union[Unset, List['ContractClause']]):
         clauses_rev (Union[Unset, float]):
         milestone_confirmations (Union[Unset, ContractSupplierViewMilestoneConfirmations]):
@@ -100,6 +102,7 @@ class ContractSupplierView:
         "ContractSupplierViewPaymentTermsRuleType1",
         Unset,
     ] = UNSET
+    resale: Union[Unset, "ContractResale"] = UNSET
     clauses: Union[Unset, List["ContractClause"]] = UNSET
     clauses_rev: Union[Unset, float] = UNSET
     milestone_confirmations: Union[
@@ -171,6 +174,10 @@ class ContractSupplierView:
             payment_terms_rule = self.payment_terms_rule.to_dict()
         else:
             payment_terms_rule = self.payment_terms_rule.to_dict()
+
+        resale: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.resale, Unset):
+            resale = self.resale.to_dict()
 
         clauses: Union[Unset, List[Dict[str, Any]]] = UNSET
         if not isinstance(self.clauses, Unset):
@@ -248,6 +255,8 @@ class ContractSupplierView:
             field_dict["defaultPaymentTermsDays"] = default_payment_terms_days
         if payment_terms_rule is not UNSET:
             field_dict["paymentTermsRule"] = payment_terms_rule
+        if resale is not UNSET:
+            field_dict["resale"] = resale
         if clauses is not UNSET:
             field_dict["clauses"] = clauses
         if clauses_rev is not UNSET:
@@ -276,6 +285,7 @@ class ContractSupplierView:
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.contract_clause import ContractClause
+        from ..models.contract_resale import ContractResale
         from ..models.contract_supplier_view_clauses_reread import (
             ContractSupplierViewClausesReread,
         )
@@ -372,6 +382,13 @@ class ContractSupplierView:
 
         payment_terms_rule = _parse_payment_terms_rule(d.pop("paymentTermsRule", UNSET))
 
+        _resale = d.pop("resale", UNSET)
+        resale: Union[Unset, ContractResale]
+        if isinstance(_resale, Unset):
+            resale = UNSET
+        else:
+            resale = ContractResale.from_dict(_resale)
+
         clauses = []
         _clauses = d.pop("clauses", UNSET)
         for clauses_item_data in _clauses or []:
@@ -447,6 +464,7 @@ class ContractSupplierView:
             terms=terms,
             default_payment_terms_days=default_payment_terms_days,
             payment_terms_rule=payment_terms_rule,
+            resale=resale,
             clauses=clauses,
             clauses_rev=clauses_rev,
             milestone_confirmations=milestone_confirmations,

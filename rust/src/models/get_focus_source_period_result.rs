@@ -32,6 +32,10 @@ pub struct GetFocusSourcePeriodResult {
     pub version: Option<Version>,
     #[serde(rename = "asOf", skip_serializing_if = "Option::is_none")]
     pub as_of: Option<String>,
+    #[serde(rename = "ratedChunks", skip_serializing_if = "Option::is_none")]
+    pub rated_chunks: Option<f64>,
+    #[serde(rename = "provider", skip_serializing_if = "Option::is_none")]
+    pub provider: Option<String>,
 }
 
 impl GetFocusSourcePeriodResult {
@@ -46,6 +50,8 @@ impl GetFocusSourcePeriodResult {
             issuers: None,
             version: None,
             as_of: None,
+            rated_chunks: None,
+            provider: None,
         }
     }
 }

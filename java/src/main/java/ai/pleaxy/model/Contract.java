@@ -23,6 +23,7 @@ import ai.pleaxy.model.ContractClause;
 import ai.pleaxy.model.ContractClausesReread;
 import ai.pleaxy.model.ContractDocument;
 import ai.pleaxy.model.ContractMilestoneConfirmationsValue;
+import ai.pleaxy.model.ContractResale;
 import ai.pleaxy.model.ContractSourceQuote;
 import ai.pleaxy.model.ContractTerm;
 import ai.pleaxy.model.ContractVersionAcknowledgement;
@@ -63,6 +64,7 @@ import ai.pleaxy.client.ApiClient;
   Contract.JSON_PROPERTY_TERMS,
   Contract.JSON_PROPERTY_DEFAULT_PAYMENT_TERMS_DAYS,
   Contract.JSON_PROPERTY_PAYMENT_TERMS_RULE,
+  Contract.JSON_PROPERTY_RESALE,
   Contract.JSON_PROPERTY_NOTES,
   Contract.JSON_PROPERTY_SUPPLIER_CONTACT_EMAIL,
   Contract.JSON_PROPERTY_SUPPLIER_INVITE,
@@ -189,6 +191,10 @@ public class Contract {
   public static final String JSON_PROPERTY_PAYMENT_TERMS_RULE = "paymentTermsRule";
   @javax.annotation.Nullable
   private InvoiceCounterpartyOpenPurchaseOrdersInnerDefaultDueRule paymentTermsRule;
+
+  public static final String JSON_PROPERTY_RESALE = "resale";
+  @javax.annotation.Nullable
+  private ContractResale resale;
 
   public static final String JSON_PROPERTY_NOTES = "notes";
   @javax.annotation.Nullable
@@ -677,6 +683,30 @@ public class Contract {
   }
 
 
+  public Contract resale(@javax.annotation.Nullable ContractResale resale) {
+    this.resale = resale;
+    return this;
+  }
+
+  /**
+   * Get resale
+   * @return resale
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ContractResale getResale() {
+    return resale;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setResale(@javax.annotation.Nullable ContractResale resale) {
+    this.resale = resale;
+  }
+
+
   public Contract notes(@javax.annotation.Nullable String notes) {
     this.notes = notes;
     return this;
@@ -1138,6 +1168,7 @@ public class Contract {
         Objects.equals(this.terms, contract.terms) &&
         Objects.equals(this.defaultPaymentTermsDays, contract.defaultPaymentTermsDays) &&
         Objects.equals(this.paymentTermsRule, contract.paymentTermsRule) &&
+        Objects.equals(this.resale, contract.resale) &&
         Objects.equals(this.notes, contract.notes) &&
         Objects.equals(this.supplierContactEmail, contract.supplierContactEmail) &&
         Objects.equals(this.supplierInvite, contract.supplierInvite) &&
@@ -1159,7 +1190,7 @@ public class Contract {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, buyerOrgId, buyerName, supplierOrgId, supplierName, buyerRegionName, supplierRegionName, title, status, startDate, endDate, currency, totalCapAmount, tolerancePct, terms, defaultPaymentTermsDays, paymentTermsRule, notes, supplierContactEmail, supplierInvite, supplierConnectionId, createdAt, version, documents, clauses, clausesRev, milestoneConfirmations, clausesReread, acknowledgement, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, acceptedVersion, sourceEventId, sourceQuote);
+    return Objects.hash(id, buyerOrgId, buyerName, supplierOrgId, supplierName, buyerRegionName, supplierRegionName, title, status, startDate, endDate, currency, totalCapAmount, tolerancePct, terms, defaultPaymentTermsDays, paymentTermsRule, resale, notes, supplierContactEmail, supplierInvite, supplierConnectionId, createdAt, version, documents, clauses, clausesRev, milestoneConfirmations, clausesReread, acknowledgement, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, acceptedVersion, sourceEventId, sourceQuote);
   }
 
   @Override
@@ -1183,6 +1214,7 @@ public class Contract {
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    defaultPaymentTermsDays: ").append(toIndentedString(defaultPaymentTermsDays)).append("\n");
     sb.append("    paymentTermsRule: ").append(toIndentedString(paymentTermsRule)).append("\n");
+    sb.append("    resale: ").append(toIndentedString(resale)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     sb.append("    supplierContactEmail: ").append(toIndentedString(supplierContactEmail)).append("\n");
     sb.append("    supplierInvite: ").append(toIndentedString(supplierInvite)).append("\n");
@@ -1335,6 +1367,11 @@ public class Contract {
     // add `paymentTermsRule` to the URL query string
     if (getPaymentTermsRule() != null) {
       joiner.add(getPaymentTermsRule().toUrlQueryString(prefix + "paymentTermsRule" + suffix));
+    }
+
+    // add `resale` to the URL query string
+    if (getResale() != null) {
+      joiner.add(getResale().toUrlQueryString(prefix + "resale" + suffix));
     }
 
     // add `notes` to the URL query string

@@ -128,6 +128,20 @@ pub enum Code {
     AiSeatsAboveActive,
     #[serde(rename = "usage_billed_mismatch")]
     UsageBilledMismatch,
+    #[serde(rename = "usage_rate_above_contract")]
+    UsageRateAboveContract,
+    #[serde(rename = "usage_discount_missing")]
+    UsageDiscountMissing,
+    #[serde(rename = "usage_credit_missing")]
+    UsageCreditMissing,
+    #[serde(rename = "usage_above_list")]
+    UsageAboveList,
+    #[serde(rename = "reseller_price_above_formula")]
+    ResellerPriceAboveFormula,
+    #[serde(rename = "reseller_above_public_price")]
+    ResellerAbovePublicPrice,
+    #[serde(rename = "reseller_credit_not_passed_on")]
+    ResellerCreditNotPassedOn,
 }
 
 impl Default for Code {

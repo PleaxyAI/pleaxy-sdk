@@ -37,6 +37,8 @@ module Pleaxy
 
     attr_accessor :credit_price
 
+    attr_accessor :usage
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -50,7 +52,8 @@ module Pleaxy
         :'ai' => :'ai',
         :'discount_pct' => :'discountPct',
         :'commitment' => :'commitment',
-        :'credit_price' => :'creditPrice'
+        :'credit_price' => :'creditPrice',
+        :'usage' => :'usage'
       }
     end
 
@@ -72,7 +75,8 @@ module Pleaxy
         :'ai' => :'ContractTermAi',
         :'discount_pct' => :'Float',
         :'commitment' => :'AiCommitment',
-        :'credit_price' => :'ContractTermCreditPrice'
+        :'credit_price' => :'ContractTermCreditPrice',
+        :'usage' => :'ContractUsageScope'
       }
     end
 
@@ -142,6 +146,10 @@ module Pleaxy
       if attributes.key?(:'credit_price')
         self.credit_price = attributes[:'credit_price']
       end
+
+      if attributes.key?(:'usage')
+        self.usage = attributes[:'usage']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -179,7 +187,8 @@ module Pleaxy
           ai == o.ai &&
           discount_pct == o.discount_pct &&
           commitment == o.commitment &&
-          credit_price == o.credit_price
+          credit_price == o.credit_price &&
+          usage == o.usage
     end
 
     # @see the `==` method
@@ -191,7 +200,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, description, max_unit_price, max_amount, currency, catalog_item_id, negotiated_unit_price, ai, discount_pct, commitment, credit_price].hash
+      [id, description, max_unit_price, max_amount, currency, catalog_item_id, negotiated_unit_price, ai, discount_pct, commitment, credit_price, usage].hash
     end
 
     # Builds the object from hash

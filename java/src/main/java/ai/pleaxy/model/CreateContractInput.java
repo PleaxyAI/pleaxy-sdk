@@ -19,6 +19,7 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.pleaxy.model.ContractResaleInput;
 import ai.pleaxy.model.ContractTermInput;
 import ai.pleaxy.model.DueRuleInput;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -48,6 +49,7 @@ import ai.pleaxy.client.ApiClient;
   CreateContractInput.JSON_PROPERTY_CURRENCY,
   CreateContractInput.JSON_PROPERTY_TOTAL_CAP_AMOUNT,
   CreateContractInput.JSON_PROPERTY_TOLERANCE_PCT,
+  CreateContractInput.JSON_PROPERTY_RESALE,
   CreateContractInput.JSON_PROPERTY_TERMS,
   CreateContractInput.JSON_PROPERTY_DEFAULT_PAYMENT_TERMS_DAYS,
   CreateContractInput.JSON_PROPERTY_PAYMENT_TERMS_RULE,
@@ -140,6 +142,10 @@ public class CreateContractInput {
   public static final String JSON_PROPERTY_TOLERANCE_PCT = "tolerancePct";
   @javax.annotation.Nullable
   private Double tolerancePct;
+
+  public static final String JSON_PROPERTY_RESALE = "resale";
+  @javax.annotation.Nullable
+  private ContractResaleInput resale;
 
   public static final String JSON_PROPERTY_TERMS = "terms";
   @javax.annotation.Nonnull
@@ -438,6 +444,30 @@ public class CreateContractInput {
   }
 
 
+  public CreateContractInput resale(@javax.annotation.Nullable ContractResaleInput resale) {
+    this.resale = resale;
+    return this;
+  }
+
+  /**
+   * The supplier resells a provider&#39;s metered usage under this contract: its invoices are held to the buyer&#39;s own usage, priced by this formula.
+   * @return resale
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ContractResaleInput getResale() {
+    return resale;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setResale(@javax.annotation.Nullable ContractResaleInput resale) {
+    this.resale = resale;
+  }
+
+
   public CreateContractInput terms(@javax.annotation.Nonnull List<ContractTermInput> terms) {
     this.terms = terms;
     return this;
@@ -639,6 +669,7 @@ public class CreateContractInput {
         Objects.equals(this.currency, createContractInput.currency) &&
         Objects.equals(this.totalCapAmount, createContractInput.totalCapAmount) &&
         Objects.equals(this.tolerancePct, createContractInput.tolerancePct) &&
+        Objects.equals(this.resale, createContractInput.resale) &&
         Objects.equals(this.terms, createContractInput.terms) &&
         Objects.equals(this.defaultPaymentTermsDays, createContractInput.defaultPaymentTermsDays) &&
         Objects.equals(this.paymentTermsRule, createContractInput.paymentTermsRule) &&
@@ -650,7 +681,7 @@ public class CreateContractInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(supplierName, supplierConnectionId, supplierRegionId, supplierContactEmail, title, status, startDate, endDate, currency, totalCapAmount, tolerancePct, terms, defaultPaymentTermsDays, paymentTermsRule, notes, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, sourceImportId);
+    return Objects.hash(supplierName, supplierConnectionId, supplierRegionId, supplierContactEmail, title, status, startDate, endDate, currency, totalCapAmount, tolerancePct, resale, terms, defaultPaymentTermsDays, paymentTermsRule, notes, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, sourceImportId);
   }
 
   @Override
@@ -668,6 +699,7 @@ public class CreateContractInput {
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    totalCapAmount: ").append(toIndentedString(totalCapAmount)).append("\n");
     sb.append("    tolerancePct: ").append(toIndentedString(tolerancePct)).append("\n");
+    sb.append("    resale: ").append(toIndentedString(resale)).append("\n");
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    defaultPaymentTermsDays: ").append(toIndentedString(defaultPaymentTermsDays)).append("\n");
     sb.append("    paymentTermsRule: ").append(toIndentedString(paymentTermsRule)).append("\n");
@@ -775,6 +807,11 @@ public class CreateContractInput {
     // add `tolerancePct` to the URL query string
     if (getTolerancePct() != null) {
       joiner.add(String.format("%stolerancePct%s=%s", prefix, suffix, URLEncoder.encode(ApiClient.valueToString(getTolerancePct()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+    }
+
+    // add `resale` to the URL query string
+    if (getResale() != null) {
+      joiner.add(getResale().toUrlQueryString(prefix + "resale" + suffix));
     }
 
     // add `terms` to the URL query string

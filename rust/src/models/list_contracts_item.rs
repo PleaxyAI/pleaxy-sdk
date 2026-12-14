@@ -51,6 +51,8 @@ pub struct ListContractsItem {
     #[serde(rename = "paymentTermsRule", skip_serializing_if = "Option::is_none")]
     pub payment_terms_rule:
         Option<models::InvoiceCounterpartyOpenPurchaseOrdersInnerDefaultDueRule>,
+    #[serde(rename = "resale", skip_serializing_if = "Option::is_none")]
+    pub resale: Option<models::ContractResale>,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
     #[serde(
@@ -123,6 +125,7 @@ impl ListContractsItem {
             terms: None,
             default_payment_terms_days: None,
             payment_terms_rule: None,
+            resale: None,
             notes: None,
             supplier_contact_email: None,
             supplier_invite: None,

@@ -549,6 +549,10 @@ from .contract_payment_terms_rule_type_0 import ContractPaymentTermsRuleType0
 from .contract_payment_terms_rule_type_0_from import ContractPaymentTermsRuleType0From
 from .contract_payment_terms_rule_type_1 import ContractPaymentTermsRuleType1
 from .contract_payment_terms_rule_type_1_from import ContractPaymentTermsRuleType1From
+from .contract_resale import ContractResale
+from .contract_resale_formula import ContractResaleFormula
+from .contract_resale_input import ContractResaleInput
+from .contract_resale_input_formula import ContractResaleInputFormula
 from .contract_settings_view import ContractSettingsView
 from .contract_source_quote import ContractSourceQuote
 from .contract_status import ContractStatus
@@ -585,6 +589,8 @@ from .contract_term_ai_vendor import ContractTermAiVendor
 from .contract_term_credit_price import ContractTermCreditPrice
 from .contract_term_credit_price_kind import ContractTermCreditPriceKind
 from .contract_term_input import ContractTermInput
+from .contract_usage_scope import ContractUsageScope
+from .contract_usage_scope_input import ContractUsageScopeInput
 from .contract_version import ContractVersion
 from .contract_version_acknowledgement import ContractVersionAcknowledgement
 from .contract_version_acknowledgement_status import (
@@ -3475,6 +3481,10 @@ __all__ = (
     "ContractPaymentTermsRuleType0From",
     "ContractPaymentTermsRuleType1",
     "ContractPaymentTermsRuleType1From",
+    "ContractResale",
+    "ContractResaleFormula",
+    "ContractResaleInput",
+    "ContractResaleInputFormula",
     "ContractSettingsView",
     "ContractSourceQuote",
     "ContractStatus",
@@ -3497,6 +3507,8 @@ __all__ = (
     "ContractTermCreditPrice",
     "ContractTermCreditPriceKind",
     "ContractTermInput",
+    "ContractUsageScope",
+    "ContractUsageScopeInput",
     "ContractVersion",
     "ContractVersionAcknowledgement",
     "ContractVersionAcknowledgementStatus",

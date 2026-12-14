@@ -22,6 +22,7 @@ import java.util.HashMap;
 import ai.pleaxy.model.ContractClause;
 import ai.pleaxy.model.ContractClausesReread;
 import ai.pleaxy.model.ContractMilestoneConfirmationsValue;
+import ai.pleaxy.model.ContractResale;
 import ai.pleaxy.model.ContractSourceQuote;
 import ai.pleaxy.model.ContractTerm;
 import ai.pleaxy.model.ContractVersionAcknowledgement;
@@ -63,6 +64,7 @@ import ai.pleaxy.client.ApiClient;
   ContractSupplierView.JSON_PROPERTY_TERMS,
   ContractSupplierView.JSON_PROPERTY_DEFAULT_PAYMENT_TERMS_DAYS,
   ContractSupplierView.JSON_PROPERTY_PAYMENT_TERMS_RULE,
+  ContractSupplierView.JSON_PROPERTY_RESALE,
   ContractSupplierView.JSON_PROPERTY_CLAUSES,
   ContractSupplierView.JSON_PROPERTY_CLAUSES_REV,
   ContractSupplierView.JSON_PROPERTY_MILESTONE_CONFIRMATIONS,
@@ -190,6 +192,10 @@ public class ContractSupplierView {
   public static final String JSON_PROPERTY_PAYMENT_TERMS_RULE = "paymentTermsRule";
   @javax.annotation.Nullable
   private InvoiceCounterpartyOpenPurchaseOrdersInnerDefaultDueRule paymentTermsRule;
+
+  public static final String JSON_PROPERTY_RESALE = "resale";
+  @javax.annotation.Nullable
+  private ContractResale resale;
 
   public static final String JSON_PROPERTY_CLAUSES = "clauses";
   @javax.annotation.Nullable
@@ -698,6 +704,30 @@ public class ContractSupplierView {
   }
 
 
+  public ContractSupplierView resale(@javax.annotation.Nullable ContractResale resale) {
+    this.resale = resale;
+    return this;
+  }
+
+  /**
+   * Get resale
+   * @return resale
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ContractResale getResale() {
+    return resale;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setResale(@javax.annotation.Nullable ContractResale resale) {
+    this.resale = resale;
+  }
+
+
   public ContractSupplierView clauses(@javax.annotation.Nullable List<ContractClause> clauses) {
     this.clauses = clauses;
     return this;
@@ -985,6 +1015,7 @@ public class ContractSupplierView {
         Objects.equals(this.terms, contractSupplierView.terms) &&
         Objects.equals(this.defaultPaymentTermsDays, contractSupplierView.defaultPaymentTermsDays) &&
         Objects.equals(this.paymentTermsRule, contractSupplierView.paymentTermsRule) &&
+        Objects.equals(this.resale, contractSupplierView.resale) &&
         Objects.equals(this.clauses, contractSupplierView.clauses) &&
         Objects.equals(this.clausesRev, contractSupplierView.clausesRev) &&
         Objects.equals(this.milestoneConfirmations, contractSupplierView.milestoneConfirmations) &&
@@ -999,7 +1030,7 @@ public class ContractSupplierView {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, buyerOrgId, buyerName, supplierOrgId, supplierName, status, createdAt, currency, buyerRegionName, supplierRegionName, version, tolerancePct, title, startDate, endDate, totalCapAmount, terms, defaultPaymentTermsDays, paymentTermsRule, clauses, clausesRev, milestoneConfirmations, clausesReread, acknowledgement, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, acceptedVersion, sourceEventId, sourceQuote);
+    return Objects.hash(id, buyerOrgId, buyerName, supplierOrgId, supplierName, status, createdAt, currency, buyerRegionName, supplierRegionName, version, tolerancePct, title, startDate, endDate, totalCapAmount, terms, defaultPaymentTermsDays, paymentTermsRule, resale, clauses, clausesRev, milestoneConfirmations, clausesReread, acknowledgement, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, acceptedVersion, sourceEventId, sourceQuote);
   }
 
   @Override
@@ -1025,6 +1056,7 @@ public class ContractSupplierView {
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    defaultPaymentTermsDays: ").append(toIndentedString(defaultPaymentTermsDays)).append("\n");
     sb.append("    paymentTermsRule: ").append(toIndentedString(paymentTermsRule)).append("\n");
+    sb.append("    resale: ").append(toIndentedString(resale)).append("\n");
     sb.append("    clauses: ").append(toIndentedString(clauses)).append("\n");
     sb.append("    clausesRev: ").append(toIndentedString(clausesRev)).append("\n");
     sb.append("    milestoneConfirmations: ").append(toIndentedString(milestoneConfirmations)).append("\n");
@@ -1180,6 +1212,11 @@ public class ContractSupplierView {
     // add `paymentTermsRule` to the URL query string
     if (getPaymentTermsRule() != null) {
       joiner.add(getPaymentTermsRule().toUrlQueryString(prefix + "paymentTermsRule" + suffix));
+    }
+
+    // add `resale` to the URL query string
+    if (getResale() != null) {
+      joiner.add(getResale().toUrlQueryString(prefix + "resale" + suffix));
     }
 
     // add `clauses` to the URL query string

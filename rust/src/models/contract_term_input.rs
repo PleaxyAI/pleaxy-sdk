@@ -43,6 +43,9 @@ pub struct ContractTermInput {
     /// A credit-metered invoicer's price per credit (Snowflake) or DBCU (Databricks).
     #[serde(rename = "creditPrice", skip_serializing_if = "Option::is_none")]
     pub credit_price: Option<models::CreditPriceInput>,
+    /// A usage term: the SKU of the supplier's metered bill this term prices, at negotiatedUnitPrice (else maxUnitPrice) per pricing unit.
+    #[serde(rename = "usage", skip_serializing_if = "Option::is_none")]
+    pub usage: Option<models::ContractUsageScopeInput>,
 }
 
 impl ContractTermInput {
@@ -58,6 +61,7 @@ impl ContractTermInput {
             discount_pct: None,
             commitment: None,
             credit_price: None,
+            usage: None,
         }
     }
 }

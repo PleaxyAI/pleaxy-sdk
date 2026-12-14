@@ -4158,6 +4158,25 @@ export interface components {
             /** @enum {string} */
             contentType: "application/pdf" | "image/png" | "image/jpeg";
         };
+        ContractResaleInput: {
+            /**
+             * @description How the reseller prices the usage: the public price less percent, its own cost plus percent (checked as a ceiling only), or the contract's usage terms.
+             * @enum {string}
+             */
+            formula: "public_less" | "cost_plus" | "fixed_rate";
+            /**
+             * Format: double
+             * @description The percentage off the public price (public_less) or on top of the reseller's cost (cost_plus), 0-100.
+             */
+            percent?: number;
+            /**
+             * Format: double
+             * @description A fixed management fee per month, in the contract's currency.
+             */
+            fee?: number;
+            /** @description Whether credits the provider gives on the buyer's usage must reach the buyer's invoice. */
+            passCredits?: boolean;
+        };
         ContractAiScopeInput: {
             /** @enum {string} */
             invoicer?: "aws" | "gcp" | "azure" | "oci" | "openai" | "anthropic" | "openrouter" | "mistral" | "cohere" | "xai" | "snowflake" | "databricks" | "coreweave" | "lambda" | "nebius" | "crusoe" | "cursor" | "github" | "microsoft" | "slack" | "zoom";
@@ -4208,6 +4227,16 @@ export interface components {
             /** @enum {string} */
             kind: "on_demand" | "capacity" | "commit";
         };
+        ContractUsageScopeInput: {
+            /** @description The SKU as the supplier's bill names it (AWS's usage type, a FOCUS SKU meter or id); * stands for any run of characters. */
+            sku: string;
+            /** @description Only for this service, as the bill names it (FOCUS ServiceName). */
+            service?: string;
+            /** @description Only for this region (FOCUS RegionId). */
+            region?: string;
+            /** @description The unit the rate is per, for the reader (e.g. Hours, GB). */
+            unit?: string;
+        };
         ContractTermInput: {
             description: string;
             /** Format: double */
@@ -4234,6 +4263,8 @@ export interface components {
             commitment?: components["schemas"]["AiCommitmentInput"];
             /** @description A credit-metered invoicer's price per credit (Snowflake) or DBCU (Databricks). */
             creditPrice?: components["schemas"]["CreditPriceInput"];
+            /** @description A usage term: the SKU of the supplier's metered bill this term prices, at negotiatedUnitPrice (else maxUnitPrice) per pricing unit. */
+            usage?: components["schemas"]["ContractUsageScopeInput"];
         };
         DueRuleInput: {
             /** @enum {string} */
@@ -4272,6 +4303,8 @@ export interface components {
              * @description The price tolerance, in percent. Left out: the workspace's contract settings' default (5% unless changed).
              */
             tolerancePct?: number;
+            /** @description The supplier resells a provider's metered usage under this contract: its invoices are held to the buyer's own usage, priced by this formula. */
+            resale?: components["schemas"]["ContractResaleInput"];
             terms: components["schemas"]["ContractTermInput"][];
             /**
              * Format: double
@@ -4303,6 +4336,8 @@ export interface components {
             /** Format: double */
             tolerancePct?: number;
             terms?: components["schemas"]["ContractTermInput"][];
+            /** @description The supplier resells a provider's metered usage under this contract; null clears it. Edited in place: it adds no version. */
+            resale?: components["schemas"]["ContractResaleInput"] | null;
             /**
              * Format: double
              * @description Default payment terms, Net N days (0–365); null clears them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs and invoices already recorded keep their terms.
@@ -6610,7 +6645,7 @@ export interface components {
         };
         InvoiceControlFinding: {
             /** @enum {string} */
-            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch";
+            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_rate_above_contract" | "usage_discount_missing" | "usage_credit_missing" | "usage_above_list" | "reseller_price_above_formula" | "reseller_above_public_price" | "reseller_credit_not_passed_on";
             message?: string;
             messageId?: string;
             params?: components["schemas"]["ServerMessageParams"];
@@ -7559,7 +7594,7 @@ export interface components {
                 /** Format: double */
                 poLineNo?: number;
                 /** @enum {string} */
-                code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch";
+                code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_rate_above_contract" | "usage_discount_missing" | "usage_credit_missing" | "usage_above_list" | "reseller_price_above_formula" | "reseller_above_public_price" | "reseller_credit_not_passed_on";
                 message?: string;
                 /** Format: double */
                 invoiceLine?: number;
@@ -7892,6 +7927,7 @@ export interface components {
                 /** Format: double */
                 day?: number;
             };
+            resale?: components["schemas"]["ContractResale"];
             notes?: string;
             supplierContactEmail?: string;
             supplierInvite?: components["schemas"]["PurchaseOrderSupplierInvite"];
@@ -7962,6 +7998,7 @@ export interface components {
                 /** @enum {string} */
                 kind?: "capacity" | "on_demand" | "commit";
             };
+            usage?: components["schemas"]["ContractUsageScope"];
         };
         AiCommitment: {
             /** @enum {string} */
@@ -7977,6 +8014,21 @@ export interface components {
             price?: number;
             /** Format: double */
             overagePrice?: number;
+        };
+        ContractUsageScope: {
+            sku?: string;
+            service?: string;
+            region?: string;
+            unit?: string;
+        };
+        ContractResale: {
+            /** @enum {string} */
+            formula?: "public_less" | "cost_plus" | "fixed_rate";
+            /** Format: double */
+            percent?: number;
+            /** Format: double */
+            fee?: number;
+            passCredits?: boolean;
         };
         ContractDocument: {
             importId?: string;
@@ -8118,6 +8170,7 @@ export interface components {
                 /** Format: double */
                 day?: number;
             };
+            resale?: components["schemas"]["ContractResale"];
             clauses?: components["schemas"]["ContractClause"][];
             /** Format: double */
             clausesRev?: number;
@@ -10238,7 +10291,7 @@ export interface components {
             supplier?: string;
             invoiceDate?: string;
             /** @enum {string} */
-            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_discrepancy" | "possible_duplicate";
+            code?: "usage_grew" | "po_balance_exceeded" | "po_line_amount_exceeded" | "po_line_qty_exceeded" | "po_line_price_exceeded" | "po_line_unassigned" | "po_line_missing" | "contract_rate_exceeded" | "contract_max_unit_price_exceeded" | "contract_outside_term" | "contract_cap_exceeded" | "contract_not_active" | "contract_check_failed" | "contract_rate_not_checked" | "receipt_missing" | "receipt_qty_exceeded" | "receipt_amount_exceeded" | "tier_price_exceeded" | "contract_discount_missing" | "fixed_discount_missing" | "commitment_shortfall_overbilled" | "contract_milestone_unknown" | "contract_milestone_already_billed" | "contract_milestone_exceeded" | "contract_milestone_unconfirmed" | "contract_milestone_billed_early" | "ai_rate_above_contract" | "ai_rate_above_list" | "ai_price_cut_not_applied" | "ai_cache_discount_missing" | "ai_batch_discount_missing" | "ai_tokens_mismatch" | "ai_capacity_underused" | "ai_double_billed" | "ai_commitment_exceeded" | "ai_seats_above_active" | "usage_billed_mismatch" | "usage_rate_above_contract" | "usage_discount_missing" | "usage_credit_missing" | "usage_above_list" | "reseller_price_above_formula" | "reseller_above_public_price" | "reseller_credit_not_passed_on" | "usage_discrepancy" | "possible_duplicate";
             /** @enum {string} */
             kind?: "recover" | "review";
             /** Format: double */
@@ -14186,6 +14239,9 @@ export interface components {
             /** @enum {string} */
             version?: "1.2" | "1.4" | "1.0" | "1.1" | "1.3";
             asOf?: string;
+            /** Format: double */
+            ratedChunks?: number;
+            provider?: string;
         };
         ListAiSpendLimitsResult: {
             credentials?: components["schemas"]["AiLimitCredential"][];

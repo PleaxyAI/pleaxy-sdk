@@ -10,6 +10,7 @@ from ..models.update_contract_input_status import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.contract_resale_input import ContractResaleInput
     from ..models.contract_term_input import ContractTermInput
     from ..models.due_rule_input import DueRuleInput
 
@@ -34,6 +35,7 @@ class UpdateContractInput:
         total_cap_amount (Union[Unset, float]):
         tolerance_pct (Union[Unset, float]):
         terms (Union[Unset, List['ContractTermInput']]):
+        resale (Union[Unset, ContractResaleInput]):
         default_payment_terms_days (Union[None, Unset, float]): Default payment terms, Net N days (0–365); null clears
             them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs
             and invoices already recorded keep their terms.
@@ -62,6 +64,7 @@ class UpdateContractInput:
     total_cap_amount: Union[Unset, float] = UNSET
     tolerance_pct: Union[Unset, float] = UNSET
     terms: Union[Unset, List["ContractTermInput"]] = UNSET
+    resale: Union[Unset, "ContractResaleInput"] = UNSET
     default_payment_terms_days: Union[None, Unset, float] = UNSET
     payment_terms_rule: Union[Unset, "DueRuleInput"] = UNSET
     notes: Union[Unset, str] = UNSET
@@ -96,6 +99,10 @@ class UpdateContractInput:
             for terms_item_data in self.terms:
                 terms_item = terms_item_data.to_dict()
                 terms.append(terms_item)
+
+        resale: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.resale, Unset):
+            resale = self.resale.to_dict()
 
         default_payment_terms_days: Union[None, Unset, float]
         if isinstance(self.default_payment_terms_days, Unset):
@@ -138,6 +145,8 @@ class UpdateContractInput:
             field_dict["tolerancePct"] = tolerance_pct
         if terms is not UNSET:
             field_dict["terms"] = terms
+        if resale is not UNSET:
+            field_dict["resale"] = resale
         if default_payment_terms_days is not UNSET:
             field_dict["defaultPaymentTermsDays"] = default_payment_terms_days
         if payment_terms_rule is not UNSET:
@@ -159,6 +168,7 @@ class UpdateContractInput:
 
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+        from ..models.contract_resale_input import ContractResaleInput
         from ..models.contract_term_input import ContractTermInput
         from ..models.due_rule_input import DueRuleInput
 
@@ -190,6 +200,13 @@ class UpdateContractInput:
             terms_item = ContractTermInput.from_dict(terms_item_data)
 
             terms.append(terms_item)
+
+        _resale = d.pop("resale", UNSET)
+        resale: Union[Unset, ContractResaleInput]
+        if isinstance(_resale, Unset):
+            resale = UNSET
+        else:
+            resale = ContractResaleInput.from_dict(_resale)
 
         def _parse_default_payment_terms_days(
             data: object,
@@ -233,6 +250,7 @@ class UpdateContractInput:
             total_cap_amount=total_cap_amount,
             tolerance_pct=tolerance_pct,
             terms=terms,
+            resale=resale,
             default_payment_terms_days=default_payment_terms_days,
             payment_terms_rule=payment_terms_rule,
             notes=notes,

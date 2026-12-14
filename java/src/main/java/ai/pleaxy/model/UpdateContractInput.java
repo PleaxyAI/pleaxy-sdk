@@ -19,6 +19,7 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.pleaxy.model.ContractResaleInput;
 import ai.pleaxy.model.ContractTermInput;
 import ai.pleaxy.model.DueRuleInput;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -46,6 +47,7 @@ import ai.pleaxy.client.ApiClient;
   UpdateContractInput.JSON_PROPERTY_TOTAL_CAP_AMOUNT,
   UpdateContractInput.JSON_PROPERTY_TOLERANCE_PCT,
   UpdateContractInput.JSON_PROPERTY_TERMS,
+  UpdateContractInput.JSON_PROPERTY_RESALE,
   UpdateContractInput.JSON_PROPERTY_DEFAULT_PAYMENT_TERMS_DAYS,
   UpdateContractInput.JSON_PROPERTY_PAYMENT_TERMS_RULE,
   UpdateContractInput.JSON_PROPERTY_NOTES,
@@ -130,6 +132,10 @@ public class UpdateContractInput {
   public static final String JSON_PROPERTY_TERMS = "terms";
   @javax.annotation.Nullable
   private List<ContractTermInput> terms = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_RESALE = "resale";
+  @javax.annotation.Nullable
+  private ContractResaleInput resale;
 
   public static final String JSON_PROPERTY_DEFAULT_PAYMENT_TERMS_DAYS = "defaultPaymentTermsDays";
   @javax.annotation.Nullable
@@ -388,6 +394,30 @@ public class UpdateContractInput {
   }
 
 
+  public UpdateContractInput resale(@javax.annotation.Nullable ContractResaleInput resale) {
+    this.resale = resale;
+    return this;
+  }
+
+  /**
+   * The supplier resells a provider&#39;s metered usage under this contract; null clears it. Edited in place: it adds no version.
+   * @return resale
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ContractResaleInput getResale() {
+    return resale;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RESALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setResale(@javax.annotation.Nullable ContractResaleInput resale) {
+    this.resale = resale;
+  }
+
+
   public UpdateContractInput defaultPaymentTermsDays(@javax.annotation.Nullable Double defaultPaymentTermsDays) {
     this.defaultPaymentTermsDays = defaultPaymentTermsDays;
     return this;
@@ -579,6 +609,7 @@ public class UpdateContractInput {
         Objects.equals(this.totalCapAmount, updateContractInput.totalCapAmount) &&
         Objects.equals(this.tolerancePct, updateContractInput.tolerancePct) &&
         Objects.equals(this.terms, updateContractInput.terms) &&
+        Objects.equals(this.resale, updateContractInput.resale) &&
         Objects.equals(this.defaultPaymentTermsDays, updateContractInput.defaultPaymentTermsDays) &&
         Objects.equals(this.paymentTermsRule, updateContractInput.paymentTermsRule) &&
         Objects.equals(this.notes, updateContractInput.notes) &&
@@ -590,7 +621,7 @@ public class UpdateContractInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(supplierRegionId, title, status, startDate, endDate, currency, totalCapAmount, tolerancePct, terms, defaultPaymentTermsDays, paymentTermsRule, notes, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, effectiveFrom, sourceImportId);
+    return Objects.hash(supplierRegionId, title, status, startDate, endDate, currency, totalCapAmount, tolerancePct, terms, resale, defaultPaymentTermsDays, paymentTermsRule, notes, requireSupplierAcceptance, requireSupplierAcceptanceOnJoin, effectiveFrom, sourceImportId);
   }
 
   @Override
@@ -606,6 +637,7 @@ public class UpdateContractInput {
     sb.append("    totalCapAmount: ").append(toIndentedString(totalCapAmount)).append("\n");
     sb.append("    tolerancePct: ").append(toIndentedString(tolerancePct)).append("\n");
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
+    sb.append("    resale: ").append(toIndentedString(resale)).append("\n");
     sb.append("    defaultPaymentTermsDays: ").append(toIndentedString(defaultPaymentTermsDays)).append("\n");
     sb.append("    paymentTermsRule: ").append(toIndentedString(paymentTermsRule)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
@@ -708,6 +740,11 @@ public class UpdateContractInput {
           "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
+    }
+
+    // add `resale` to the URL query string
+    if (getResale() != null) {
+      joiner.add(getResale().toUrlQueryString(prefix + "resale" + suffix));
     }
 
     // add `defaultPaymentTermsDays` to the URL query string

@@ -10,6 +10,7 @@ from ..models.create_contract_input_status import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.contract_resale_input import ContractResaleInput
     from ..models.contract_term_input import ContractTermInput
     from ..models.due_rule_input import DueRuleInput
 
@@ -42,6 +43,7 @@ class CreateContractInput:
         total_cap_amount (Union[Unset, float]):
         tolerance_pct (Union[Unset, float]): The price tolerance, in percent. Left out: the workspace's contract
             settings' default (5% unless changed).
+        resale (Union[Unset, ContractResaleInput]):
         default_payment_terms_days (Union[Unset, float]): Default payment terms, Net N days (0 = due on receipt, at most
             365). Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those
             POs; each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
@@ -73,6 +75,7 @@ class CreateContractInput:
     status: Union[Unset, CreateContractInputStatus] = UNSET
     total_cap_amount: Union[Unset, float] = UNSET
     tolerance_pct: Union[Unset, float] = UNSET
+    resale: Union[Unset, "ContractResaleInput"] = UNSET
     default_payment_terms_days: Union[Unset, float] = UNSET
     payment_terms_rule: Union[Unset, "DueRuleInput"] = UNSET
     notes: Union[Unset, str] = UNSET
@@ -110,6 +113,10 @@ class CreateContractInput:
         total_cap_amount = self.total_cap_amount
 
         tolerance_pct = self.tolerance_pct
+
+        resale: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.resale, Unset):
+            resale = self.resale.to_dict()
 
         default_payment_terms_days = self.default_payment_terms_days
 
@@ -149,6 +156,8 @@ class CreateContractInput:
             field_dict["totalCapAmount"] = total_cap_amount
         if tolerance_pct is not UNSET:
             field_dict["tolerancePct"] = tolerance_pct
+        if resale is not UNSET:
+            field_dict["resale"] = resale
         if default_payment_terms_days is not UNSET:
             field_dict["defaultPaymentTermsDays"] = default_payment_terms_days
         if payment_terms_rule is not UNSET:
@@ -168,6 +177,7 @@ class CreateContractInput:
 
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+        from ..models.contract_resale_input import ContractResaleInput
         from ..models.contract_term_input import ContractTermInput
         from ..models.due_rule_input import DueRuleInput
 
@@ -206,6 +216,13 @@ class CreateContractInput:
 
         tolerance_pct = d.pop("tolerancePct", UNSET)
 
+        _resale = d.pop("resale", UNSET)
+        resale: Union[Unset, ContractResaleInput]
+        if isinstance(_resale, Unset):
+            resale = UNSET
+        else:
+            resale = ContractResaleInput.from_dict(_resale)
+
         default_payment_terms_days = d.pop("defaultPaymentTermsDays", UNSET)
 
         _payment_terms_rule = d.pop("paymentTermsRule", UNSET)
@@ -238,6 +255,7 @@ class CreateContractInput:
             status=status,
             total_cap_amount=total_cap_amount,
             tolerance_pct=tolerance_pct,
+            resale=resale,
             default_payment_terms_days=default_payment_terms_days,
             payment_terms_rule=payment_terms_rule,
             notes=notes,

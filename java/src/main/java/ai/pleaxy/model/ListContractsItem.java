@@ -24,6 +24,7 @@ import ai.pleaxy.model.ContractClause;
 import ai.pleaxy.model.ContractClausesReread;
 import ai.pleaxy.model.ContractDocument;
 import ai.pleaxy.model.ContractMilestoneConfirmationsValue;
+import ai.pleaxy.model.ContractResale;
 import ai.pleaxy.model.ContractSourceQuote;
 import ai.pleaxy.model.ContractSupplierView;
 import ai.pleaxy.model.ContractTerm;

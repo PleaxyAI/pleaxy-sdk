@@ -22,6 +22,7 @@ import java.util.HashMap;
 import ai.pleaxy.model.AiCommitment;
 import ai.pleaxy.model.ContractTermAi;
 import ai.pleaxy.model.ContractTermCreditPrice;
+import ai.pleaxy.model.ContractUsageScope;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -46,7 +47,8 @@ import ai.pleaxy.client.ApiClient;
   ContractTerm.JSON_PROPERTY_AI,
   ContractTerm.JSON_PROPERTY_DISCOUNT_PCT,
   ContractTerm.JSON_PROPERTY_COMMITMENT,
-  ContractTerm.JSON_PROPERTY_CREDIT_PRICE
+  ContractTerm.JSON_PROPERTY_CREDIT_PRICE,
+  ContractTerm.JSON_PROPERTY_USAGE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.10.0")
 public class ContractTerm {
@@ -93,6 +95,10 @@ public class ContractTerm {
   public static final String JSON_PROPERTY_CREDIT_PRICE = "creditPrice";
   @javax.annotation.Nullable
   private ContractTermCreditPrice creditPrice;
+
+  public static final String JSON_PROPERTY_USAGE = "usage";
+  @javax.annotation.Nullable
+  private ContractUsageScope usage;
 
   public ContractTerm() { 
   }
@@ -361,6 +367,30 @@ public class ContractTerm {
   }
 
 
+  public ContractTerm usage(@javax.annotation.Nullable ContractUsageScope usage) {
+    this.usage = usage;
+    return this;
+  }
+
+  /**
+   * Get usage
+   * @return usage
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_USAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ContractUsageScope getUsage() {
+    return usage;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_USAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setUsage(@javax.annotation.Nullable ContractUsageScope usage) {
+    this.usage = usage;
+  }
+
+
   /**
    * Return true if this ContractTerm object is equal to o.
    */
@@ -383,12 +413,13 @@ public class ContractTerm {
         Objects.equals(this.ai, contractTerm.ai) &&
         Objects.equals(this.discountPct, contractTerm.discountPct) &&
         Objects.equals(this.commitment, contractTerm.commitment) &&
-        Objects.equals(this.creditPrice, contractTerm.creditPrice);
+        Objects.equals(this.creditPrice, contractTerm.creditPrice) &&
+        Objects.equals(this.usage, contractTerm.usage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, description, maxUnitPrice, maxAmount, currency, catalogItemId, negotiatedUnitPrice, ai, discountPct, commitment, creditPrice);
+    return Objects.hash(id, description, maxUnitPrice, maxAmount, currency, catalogItemId, negotiatedUnitPrice, ai, discountPct, commitment, creditPrice, usage);
   }
 
   @Override
@@ -406,6 +437,7 @@ public class ContractTerm {
     sb.append("    discountPct: ").append(toIndentedString(discountPct)).append("\n");
     sb.append("    commitment: ").append(toIndentedString(commitment)).append("\n");
     sb.append("    creditPrice: ").append(toIndentedString(creditPrice)).append("\n");
+    sb.append("    usage: ").append(toIndentedString(usage)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -506,6 +538,11 @@ public class ContractTerm {
     // add `creditPrice` to the URL query string
     if (getCreditPrice() != null) {
       joiner.add(getCreditPrice().toUrlQueryString(prefix + "creditPrice" + suffix));
+    }
+
+    // add `usage` to the URL query string
+    if (getUsage() != null) {
+      joiner.add(getUsage().toUrlQueryString(prefix + "usage" + suffix));
     }
 
     return joiner.toString();

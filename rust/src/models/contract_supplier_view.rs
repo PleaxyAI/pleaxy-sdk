@@ -55,6 +55,8 @@ pub struct ContractSupplierView {
     #[serde(rename = "paymentTermsRule", skip_serializing_if = "Option::is_none")]
     pub payment_terms_rule:
         Option<models::InvoiceCounterpartyOpenPurchaseOrdersInnerDefaultDueRule>,
+    #[serde(rename = "resale", skip_serializing_if = "Option::is_none")]
+    pub resale: Option<models::ContractResale>,
     #[serde(rename = "clauses", skip_serializing_if = "Option::is_none")]
     pub clauses: Option<Vec<models::ContractClause>>,
     #[serde(rename = "clausesRev", skip_serializing_if = "Option::is_none")]
@@ -109,6 +111,7 @@ impl ContractSupplierView {
             terms: None,
             default_payment_terms_days: None,
             payment_terms_rule: None,
+            resale: None,
             clauses: None,
             clauses_rev: None,
             milestone_confirmations: None,

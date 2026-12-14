@@ -8,6 +8,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.ai_commitment_input import AiCommitmentInput
     from ..models.contract_ai_scope_input import ContractAiScopeInput
+    from ..models.contract_usage_scope_input import ContractUsageScopeInput
     from ..models.credit_price_input import CreditPriceInput
 
 
@@ -31,6 +32,7 @@ class ContractTermInput:
             list.
         commitment (Union[Unset, AiCommitmentInput]):
         credit_price (Union[Unset, CreditPriceInput]):
+        usage (Union[Unset, ContractUsageScopeInput]):
     """
 
     description: str
@@ -43,6 +45,7 @@ class ContractTermInput:
     discount_pct: Union[Unset, float] = UNSET
     commitment: Union[Unset, "AiCommitmentInput"] = UNSET
     credit_price: Union[Unset, "CreditPriceInput"] = UNSET
+    usage: Union[Unset, "ContractUsageScopeInput"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -72,6 +75,10 @@ class ContractTermInput:
         if not isinstance(self.credit_price, Unset):
             credit_price = self.credit_price.to_dict()
 
+        usage: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.usage, Unset):
+            usage = self.usage.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -96,6 +103,8 @@ class ContractTermInput:
             field_dict["commitment"] = commitment
         if credit_price is not UNSET:
             field_dict["creditPrice"] = credit_price
+        if usage is not UNSET:
+            field_dict["usage"] = usage
 
         return field_dict
 
@@ -103,6 +112,7 @@ class ContractTermInput:
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.ai_commitment_input import AiCommitmentInput
         from ..models.contract_ai_scope_input import ContractAiScopeInput
+        from ..models.contract_usage_scope_input import ContractUsageScopeInput
         from ..models.credit_price_input import CreditPriceInput
 
         d = src_dict.copy()
@@ -141,6 +151,13 @@ class ContractTermInput:
         else:
             credit_price = CreditPriceInput.from_dict(_credit_price)
 
+        _usage = d.pop("usage", UNSET)
+        usage: Union[Unset, ContractUsageScopeInput]
+        if isinstance(_usage, Unset):
+            usage = UNSET
+        else:
+            usage = ContractUsageScopeInput.from_dict(_usage)
+
         contract_term_input = cls(
             description=description,
             currency=currency,
@@ -152,6 +169,7 @@ class ContractTermInput:
             discount_pct=discount_pct,
             commitment=commitment,
             credit_price=credit_price,
+            usage=usage,
         )
 
         contract_term_input.additional_properties = d

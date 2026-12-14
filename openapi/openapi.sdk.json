@@ -19896,6 +19896,12 @@
                     },
                     "asOf": {
                       "type": "string"
+                    },
+                    "ratedChunks": {
+                      "type": "number"
+                    },
+                    "provider": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -26906,6 +26912,38 @@
           "contentType"
         ]
       },
+      "ContractResaleDto": {
+        "type": "object",
+        "properties": {
+          "formula": {
+            "type": "string",
+            "enum": [
+              "public_less",
+              "cost_plus",
+              "fixed_rate"
+            ],
+            "description": "How the reseller prices the usage: the public price less percent, its own cost plus percent (checked as a ceiling only), or the contract's usage terms."
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The percentage off the public price (public_less) or on top of the reseller's cost (cost_plus), 0-100."
+          },
+          "fee": {
+            "type": "number",
+            "minimum": 0,
+            "description": "A fixed management fee per month, in the contract's currency."
+          },
+          "passCredits": {
+            "type": "boolean",
+            "description": "Whether credits the provider gives on the buyer's usage must reach the buyer's invoice."
+          }
+        },
+        "required": [
+          "formula"
+        ]
+      },
       "ContractAiScopeDto": {
         "type": "object",
         "properties": {
@@ -27069,6 +27107,34 @@
           "kind"
         ]
       },
+      "ContractUsageScopeDto": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "The SKU as the supplier's bill names it (AWS's usage type, a FOCUS SKU meter or id); * stands for any run of characters."
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Only for this service, as the bill names it (FOCUS ServiceName)."
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Only for this region (FOCUS RegionId)."
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "The unit the rate is per, for the reader (e.g. Hours, GB)."
+          }
+        },
+        "required": [
+          "sku"
+        ]
+      },
       "ContractTermDto": {
         "type": "object",
         "properties": {
@@ -27123,6 +27189,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/CreditPriceDto"
+              }
+            ]
+          },
+          "usage": {
+            "description": "A usage term: the SKU of the supplier's metered bill this term prices, at negotiatedUnitPrice (else maxUnitPrice) per pricing unit.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContractUsageScopeDto"
               }
             ]
           }
@@ -27212,6 +27286,14 @@
             "minimum": 0,
             "description": "The price tolerance, in percent. Left out: the workspace's contract settings' default (5% unless changed)."
           },
+          "resale": {
+            "description": "The supplier resells a provider's metered usage under this contract: its invoices are held to the buyer's own usage, priced by this formula.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContractResaleDto"
+              }
+            ]
+          },
           "terms": {
             "type": "array",
             "items": {
@@ -27299,6 +27381,16 @@
             "items": {
               "$ref": "#/components/schemas/ContractTermDto"
             }
+          },
+          "resale": {
+            "nullable": true,
+            "description": "The supplier resells a provider's metered usage under this contract; null clears it. Edited in place: it adds no version.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContractResaleDto"
+              }
+            ],
+            "type": "object"
           },
           "defaultPaymentTermsDays": {
             "type": "number",
@@ -34829,7 +34921,14 @@
               "ai_double_billed",
               "ai_commitment_exceeded",
               "ai_seats_above_active",
-              "usage_billed_mismatch"
+              "usage_billed_mismatch",
+              "usage_rate_above_contract",
+              "usage_discount_missing",
+              "usage_credit_missing",
+              "usage_above_list",
+              "reseller_price_above_formula",
+              "reseller_above_public_price",
+              "reseller_credit_not_passed_on"
             ]
           },
           "message": {
@@ -38206,7 +38305,14 @@
                     "ai_double_billed",
                     "ai_commitment_exceeded",
                     "ai_seats_above_active",
-                    "usage_billed_mismatch"
+                    "usage_billed_mismatch",
+                    "usage_rate_above_contract",
+                    "usage_discount_missing",
+                    "usage_credit_missing",
+                    "usage_above_list",
+                    "reseller_price_above_formula",
+                    "reseller_above_public_price",
+                    "reseller_credit_not_passed_on"
                   ]
                 },
                 "message": {
@@ -39422,6 +39528,9 @@
               }
             ]
           },
+          "resale": {
+            "$ref": "#/components/schemas/ContractResale"
+          },
           "notes": {
             "type": "string"
           },
@@ -39687,6 +39796,9 @@
               "currency",
               "kind"
             ]
+          },
+          "usage": {
+            "$ref": "#/components/schemas/ContractUsageScope"
           }
         },
         "required": [
@@ -39732,6 +39844,51 @@
           "kind",
           "termStart",
           "termEnd"
+        ]
+      },
+      "ContractUsageScope": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sku"
+        ]
+      },
+      "ContractResale": {
+        "type": "object",
+        "properties": {
+          "formula": {
+            "type": "string",
+            "enum": [
+              "public_less",
+              "cost_plus",
+              "fixed_rate"
+            ]
+          },
+          "percent": {
+            "type": "number"
+          },
+          "fee": {
+            "type": "number"
+          },
+          "passCredits": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "formula"
         ]
       },
       "ContractDocument": {
@@ -40168,6 +40325,9 @@
                 ]
               }
             ]
+          },
+          "resale": {
+            "$ref": "#/components/schemas/ContractResale"
           },
           "clauses": {
             "type": "array",
@@ -48106,6 +48266,13 @@
               "ai_commitment_exceeded",
               "ai_seats_above_active",
               "usage_billed_mismatch",
+              "usage_rate_above_contract",
+              "usage_discount_missing",
+              "usage_credit_missing",
+              "usage_above_list",
+              "reseller_price_above_formula",
+              "reseller_above_public_price",
+              "reseller_credit_not_passed_on",
               "usage_discrepancy",
               "possible_duplicate"
             ]

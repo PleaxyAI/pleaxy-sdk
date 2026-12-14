@@ -35,6 +35,9 @@ module Pleaxy
 
     attr_accessor :terms
 
+    # The supplier resells a provider's metered usage under this contract; null clears it. Edited in place: it adds no version.
+    attr_accessor :resale
+
     # Default payment terms, Net N days (0–365); null clears them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs and invoices already recorded keep their terms.
     attr_accessor :default_payment_terms_days
 
@@ -89,6 +92,7 @@ module Pleaxy
         :'total_cap_amount' => :'totalCapAmount',
         :'tolerance_pct' => :'tolerancePct',
         :'terms' => :'terms',
+        :'resale' => :'resale',
         :'default_payment_terms_days' => :'defaultPaymentTermsDays',
         :'payment_terms_rule' => :'paymentTermsRule',
         :'notes' => :'notes',
@@ -116,6 +120,7 @@ module Pleaxy
         :'total_cap_amount' => :'Float',
         :'tolerance_pct' => :'Float',
         :'terms' => :'Array<ContractTermInput>',
+        :'resale' => :'ContractResaleInput',
         :'default_payment_terms_days' => :'Float',
         :'payment_terms_rule' => :'DueRuleInput',
         :'notes' => :'String',
@@ -129,6 +134,7 @@ module Pleaxy
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'resale',
         :'default_payment_terms_days',
         :'payment_terms_rule',
       ])
@@ -185,6 +191,10 @@ module Pleaxy
         if (value = attributes[:'terms']).is_a?(Array)
           self.terms = value
         end
+      end
+
+      if attributes.key?(:'resale')
+        self.resale = attributes[:'resale']
       end
 
       if attributes.key?(:'default_payment_terms_days')
@@ -340,6 +350,7 @@ module Pleaxy
           total_cap_amount == o.total_cap_amount &&
           tolerance_pct == o.tolerance_pct &&
           terms == o.terms &&
+          resale == o.resale &&
           default_payment_terms_days == o.default_payment_terms_days &&
           payment_terms_rule == o.payment_terms_rule &&
           notes == o.notes &&
@@ -358,7 +369,7 @@ module Pleaxy
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [supplier_region_id, title, status, start_date, end_date, currency, total_cap_amount, tolerance_pct, terms, default_payment_terms_days, payment_terms_rule, notes, require_supplier_acceptance, require_supplier_acceptance_on_join, effective_from, source_import_id].hash
+      [supplier_region_id, title, status, start_date, end_date, currency, total_cap_amount, tolerance_pct, terms, resale, default_payment_terms_days, payment_terms_rule, notes, require_supplier_acceptance, require_supplier_acceptance_on_join, effective_from, source_import_id].hash
     end
 
     # Builds the object from hash

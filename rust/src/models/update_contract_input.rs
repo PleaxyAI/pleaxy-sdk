@@ -33,6 +33,14 @@ pub struct UpdateContractInput {
     pub tolerance_pct: Option<f64>,
     #[serde(rename = "terms", skip_serializing_if = "Option::is_none")]
     pub terms: Option<Vec<models::ContractTermInput>>,
+    /// The supplier resells a provider's metered usage under this contract; null clears it. Edited in place: it adds no version.
+    #[serde(
+        rename = "resale",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resale: Option<Option<models::ContractResaleInput>>,
     /// Default payment terms, Net N days (0–365); null clears them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs and invoices already recorded keep their terms.
     #[serde(
         rename = "defaultPaymentTermsDays",
@@ -83,6 +91,7 @@ impl UpdateContractInput {
             total_cap_amount: None,
             tolerance_pct: None,
             terms: None,
+            resale: None,
             default_payment_terms_days: None,
             payment_terms_rule: None,
             notes: None,

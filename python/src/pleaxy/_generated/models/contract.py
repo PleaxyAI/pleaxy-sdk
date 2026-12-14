@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from ..models.contract_payment_terms_rule_type_1 import (
         ContractPaymentTermsRuleType1,
     )
+    from ..models.contract_resale import ContractResale
     from ..models.contract_source_quote import ContractSourceQuote
     from ..models.contract_term import ContractTerm
     from ..models.contract_version_acknowledgement import ContractVersionAcknowledgement
@@ -55,6 +56,7 @@ class Contract:
         terms (Union[Unset, List['ContractTerm']]):
         default_payment_terms_days (Union[Unset, float]):
         payment_terms_rule (Union['ContractPaymentTermsRuleType0', 'ContractPaymentTermsRuleType1', Unset]):
+        resale (Union[Unset, ContractResale]):
         notes (Union[Unset, str]):
         supplier_contact_email (Union[Unset, str]):
         supplier_invite (Union[Unset, PurchaseOrderSupplierInvite]):
@@ -93,6 +95,7 @@ class Contract:
     payment_terms_rule: Union[
         "ContractPaymentTermsRuleType0", "ContractPaymentTermsRuleType1", Unset
     ] = UNSET
+    resale: Union[Unset, "ContractResale"] = UNSET
     notes: Union[Unset, str] = UNSET
     supplier_contact_email: Union[Unset, str] = UNSET
     supplier_invite: Union[Unset, "PurchaseOrderSupplierInvite"] = UNSET
@@ -163,6 +166,10 @@ class Contract:
             payment_terms_rule = self.payment_terms_rule.to_dict()
         else:
             payment_terms_rule = self.payment_terms_rule.to_dict()
+
+        resale: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.resale, Unset):
+            resale = self.resale.to_dict()
 
         notes = self.notes
 
@@ -257,6 +264,8 @@ class Contract:
             field_dict["defaultPaymentTermsDays"] = default_payment_terms_days
         if payment_terms_rule is not UNSET:
             field_dict["paymentTermsRule"] = payment_terms_rule
+        if resale is not UNSET:
+            field_dict["resale"] = resale
         if notes is not UNSET:
             field_dict["notes"] = notes
         if supplier_contact_email is not UNSET:
@@ -310,6 +319,7 @@ class Contract:
         from ..models.contract_payment_terms_rule_type_1 import (
             ContractPaymentTermsRuleType1,
         )
+        from ..models.contract_resale import ContractResale
         from ..models.contract_source_quote import ContractSourceQuote
         from ..models.contract_term import ContractTerm
         from ..models.contract_version_acknowledgement import (
@@ -384,6 +394,13 @@ class Contract:
             return payment_terms_rule_type_1
 
         payment_terms_rule = _parse_payment_terms_rule(d.pop("paymentTermsRule", UNSET))
+
+        _resale = d.pop("resale", UNSET)
+        resale: Union[Unset, ContractResale]
+        if isinstance(_resale, Unset):
+            resale = UNSET
+        else:
+            resale = ContractResale.from_dict(_resale)
 
         notes = d.pop("notes", UNSET)
 
@@ -476,6 +493,7 @@ class Contract:
             terms=terms,
             default_payment_terms_days=default_payment_terms_days,
             payment_terms_rule=payment_terms_rule,
+            resale=resale,
             notes=notes,
             supplier_contact_email=supplier_contact_email,
             supplier_invite=supplier_invite,

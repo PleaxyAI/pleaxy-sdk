@@ -38,6 +38,8 @@ pub struct ContractTerm {
     pub commitment: Option<models::AiCommitment>,
     #[serde(rename = "creditPrice", skip_serializing_if = "Option::is_none")]
     pub credit_price: Option<models::ContractTermCreditPrice>,
+    #[serde(rename = "usage", skip_serializing_if = "Option::is_none")]
+    pub usage: Option<models::ContractUsageScope>,
 }
 
 impl ContractTerm {
@@ -54,6 +56,7 @@ impl ContractTerm {
             discount_pct: None,
             commitment: None,
             credit_price: None,
+            usage: None,
         }
     }
 }
