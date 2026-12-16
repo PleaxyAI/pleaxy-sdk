@@ -1,0 +1,25 @@
+# Dependency updates and security fixes (pleaxy-docs docs/compliance/policies/05-vulnerability-management-policy.md),
+# one entry per SDK language. Security updates come as soon as an advisory is published; version updates monthly.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /typescript
+    schedule: { interval: monthly }
+  - package-ecosystem: pip
+    directory: /python
+    schedule: { interval: monthly }
+  - package-ecosystem: gomod
+    directory: /go
+    schedule: { interval: monthly }
+  - package-ecosystem: maven
+    directory: /java
+    schedule: { interval: monthly }
+  - package-ecosystem: bundler
+    directory: /ruby
+    schedule: { interval: monthly }
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule: { interval: monthly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
