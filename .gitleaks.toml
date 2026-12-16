@@ -1,0 +1,35 @@
+# Secret scanning in CI (gitleaks, MIT licence; pleaxy-docs docs/compliance/policies/04 and 05). The default rules, minus
+# what is known not to be a secret: test fixtures with made-up tokens, and values published on purpose. Add an entry
+# only with the reason; a real secret is rotated, never allowlisted (policy 07).
+title = "pleaxy"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Tests and fixtures: made-up tokens"
+paths = [
+  '''(^|/)(test|tests|__tests__|fixtures)/''',
+  '''\.(spec|test|e2e-spec)\.(ts|tsx|js|mjs)$''',
+]
+
+[[allowlists]]
+description = "Not secrets: a list of mail domains, and prose that mentions SKU and token names"
+paths = [
+  '''src/common/consumer-mail-domains\.json$''',
+  '''src/ai-spend/sku-text\.ts$''',
+]
+
+[[allowlists]]
+description = "Documentation examples: the API Reference's sample requests and responses (pleaxy-landing)"
+paths = [
+  '''src/(views|app)/api-reference/data\.ts$''',
+]
+
+[[allowlists]]
+description = "Published on purpose: the EU sanctions file's anonymous download token, Cloudflare Web Analytics' public beacon tokens (app and site)"
+regexes = [
+  '''dG9rZW4tMjAxNw''',
+  '''e8c6c6136afe4588bfb42431d3d59207''',
+  '''a19c7937e2eb4335ba2a3f084288f164''',
+]
