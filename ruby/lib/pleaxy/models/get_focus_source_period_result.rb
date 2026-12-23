@@ -184,7 +184,7 @@ module Pleaxy
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      version_validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.0", "1.1", "1.3"])
+      version_validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.5", "1.0", "1.1", "1.3"])
       return false unless version_validator.valid?(@version)
       true
     end
@@ -192,7 +192,7 @@ module Pleaxy
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] version Object to be assigned
     def version=(version)
-      validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.0", "1.1", "1.3"])
+      validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.5", "1.0", "1.1", "1.3"])
       unless validator.valid?(version)
         fail ArgumentError, "invalid value for \"version\", must be one of #{validator.allowable_values}."
       end

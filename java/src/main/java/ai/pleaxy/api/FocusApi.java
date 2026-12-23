@@ -167,7 +167,7 @@ public class FocusApi {
   }
 
   /**
-   * [Buyer] Export the workspace&#39;s invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes negative; amounts in each document&#39;s currency. include&#x3D;non_cloud leaves out cloud and AI providers&#39; invoices. Returns download links valid 15 minutes; the files are kept 7 days. &#39;view&#39; on invoices.
+   * [Buyer] Export the workspace&#39;s invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line&#39;s model, token direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit notes negative; amounts in each document&#39;s currency. include&#x3D;non_cloud leaves out cloud and AI providers&#39; invoices. Returns download links valid 15 minutes; the files are kept 7 days. &#39;view&#39; on invoices.
    * 
    * @param createFocusExportInput  (required)
    * @return FocusExport
@@ -179,7 +179,7 @@ public class FocusApi {
   }
 
   /**
-   * [Buyer] Export the workspace&#39;s invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes negative; amounts in each document&#39;s currency. include&#x3D;non_cloud leaves out cloud and AI providers&#39; invoices. Returns download links valid 15 minutes; the files are kept 7 days. &#39;view&#39; on invoices.
+   * [Buyer] Export the workspace&#39;s invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line&#39;s model, token direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit notes negative; amounts in each document&#39;s currency. include&#x3D;non_cloud leaves out cloud and AI providers&#39; invoices. Returns download links valid 15 minutes; the files are kept 7 days. &#39;view&#39; on invoices.
    * 
    * @param createFocusExportInput  (required)
    * @return ApiResponse&lt;FocusExport&gt;

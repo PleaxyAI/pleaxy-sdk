@@ -1,10 +1,11 @@
 from typing import Literal, Set, cast
 
-FocusExportSummaryVersion = Literal["1.2", "1.4"]
+FocusExportSummaryVersion = Literal["1.2", "1.4", "1.5"]
 
 FOCUS_EXPORT_SUMMARY_VERSION_VALUES: Set[FocusExportSummaryVersion] = {
     "1.2",
     "1.4",
+    "1.5",
 }
 
 
