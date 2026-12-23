@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: stable
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -105,7 +105,7 @@ jobs:
         working-directory: java
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -180,7 +180,7 @@ jobs:
           gem build pleaxy.gemspec
           files="$(tar -xOf pleaxy-*.gem data.tar.gz | tar -tz)"
           if echo "$files" | grep -Ev '^(lib/|README\.md$|LICENSE$)'; then echo "::error::The gem ships files outside lib/"; exit 1; fi
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
