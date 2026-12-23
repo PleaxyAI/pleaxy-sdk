@@ -175,6 +175,8 @@ public class FocusRun {
     
     _4(String.valueOf("1.4")),
     
+    _5(String.valueOf("1.5")),
+    
     _0(String.valueOf("1.0")),
     
     _1(String.valueOf("1.1")),

@@ -2576,7 +2576,7 @@ export interface paths {
         /** [Buyer] Whether FOCUS export is on for the workspace, and its exports of the last 7 days, newest first (at most 20): range, FOCUS version, rows and documents. 'view' on invoices. */
         get: operations["ListFocusExports"];
         put?: never;
-        /** [Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices. */
+        /** [Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices. */
         post: operations["CreateFocusExport"];
         delete?: never;
         options?: never;
@@ -5078,7 +5078,7 @@ export interface components {
             from: string;
             to: string;
             /** @enum {string} */
-            version?: "1.2" | "1.4";
+            version?: "1.2" | "1.4" | "1.5";
             /** @enum {string} */
             include?: "all" | "non_cloud";
             /** @enum {string} */
@@ -9491,7 +9491,7 @@ export interface components {
             status?: "ready";
             createdAt?: string;
             /** @enum {string} */
-            version?: "1.2" | "1.4";
+            version?: "1.2" | "1.4" | "1.5";
             /** @enum {string} */
             include?: "all" | "non_cloud";
             from?: string;
@@ -9512,7 +9512,7 @@ export interface components {
             status?: "ready";
             createdAt?: string;
             /** @enum {string} */
-            version?: "1.2" | "1.4";
+            version?: "1.2" | "1.4" | "1.5";
             /** @enum {string} */
             include?: "all" | "non_cloud";
             from?: string;
@@ -9595,7 +9595,7 @@ export interface components {
                 badChargePeriod?: number;
             };
             /** @enum {string} */
-            version?: "1.2" | "1.4" | "1.0" | "1.1" | "1.3";
+            version?: "1.2" | "1.4" | "1.5" | "1.0" | "1.1" | "1.3";
             /** Format: double */
             ignoredFiles?: number;
             failure?: {
@@ -14274,7 +14274,7 @@ export interface components {
                 };
             };
             /** @enum {string} */
-            version?: "1.2" | "1.4" | "1.0" | "1.1" | "1.3";
+            version?: "1.2" | "1.4" | "1.5" | "1.0" | "1.1" | "1.3";
             asOf?: string;
             /** Format: double */
             ratedChunks?: number;

@@ -193,7 +193,7 @@ module Pleaxy
       return false if @id.nil?
       status_validator = EnumAttributeValidator.new('String', ["ready"])
       return false unless status_validator.valid?(@status)
-      version_validator = EnumAttributeValidator.new('String', ["1.2", "1.4"])
+      version_validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.5"])
       return false unless version_validator.valid?(@version)
       include_validator = EnumAttributeValidator.new('String', ["all", "non_cloud"])
       return false unless include_validator.valid?(@include)
@@ -215,7 +215,7 @@ module Pleaxy
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] version Object to be assigned
     def version=(version)
-      validator = EnumAttributeValidator.new('String', ["1.2", "1.4"])
+      validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.5"])
       unless validator.valid?(version)
         fail ArgumentError, "invalid value for \"version\", must be one of #{validator.allowable_values}."
       end

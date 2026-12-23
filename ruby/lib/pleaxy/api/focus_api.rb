@@ -80,7 +80,7 @@ module Pleaxy
       return data, status_code, headers
     end
 
-    # [Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices.
+    # [Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices.
     # @param create_focus_export_input [CreateFocusExportInput] 
     # @param [Hash] opts the optional parameters
     # @return [FocusExport]
@@ -89,7 +89,7 @@ module Pleaxy
       data
     end
 
-    # [Buyer] Export the workspace&#39;s invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes negative; amounts in each document&#39;s currency. include&#x3D;non_cloud leaves out cloud and AI providers&#39; invoices. Returns download links valid 15 minutes; the files are kept 7 days. &#39;view&#39; on invoices.
+    # [Buyer] Export the workspace&#39;s invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line&#39;s model, token direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit notes negative; amounts in each document&#39;s currency. include&#x3D;non_cloud leaves out cloud and AI providers&#39; invoices. Returns download links valid 15 minutes; the files are kept 7 days. &#39;view&#39; on invoices.
     # @param create_focus_export_input [CreateFocusExportInput] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(FocusExport, Integer, Hash)>] FocusExport data, response status code and response headers
