@@ -1,6 +1,6 @@
 from typing import Literal, Set, cast
 
-GetFocusSourcePeriodResultVersion = Literal["1.0", "1.1", "1.2", "1.3", "1.4"]
+GetFocusSourcePeriodResultVersion = Literal["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]
 
 GET_FOCUS_SOURCE_PERIOD_RESULT_VERSION_VALUES: Set[
     GetFocusSourcePeriodResultVersion
@@ -10,6 +10,7 @@ GET_FOCUS_SOURCE_PERIOD_RESULT_VERSION_VALUES: Set[
     "1.2",
     "1.3",
     "1.4",
+    "1.5",
 }
 
 

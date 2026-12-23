@@ -39,13 +39,13 @@
     "test": "node --import tsx --test test/client.test.ts"
   },
   "dependencies": {
-    "openapi-fetch": "0.13.4"
+    "openapi-fetch": "0.17.0"
   },
   "devDependencies": {
     "@types/node": "22.10.2",
-    "openapi-typescript": "7.4.4",
+    "openapi-typescript": "7.13.0",
     "tsup": "8.3.5",
-    "tsx": "4.19.2",
+    "tsx": "4.23.16",
     "typescript": "5.6.3"
   }
 }

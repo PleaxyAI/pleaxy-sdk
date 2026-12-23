@@ -102,7 +102,9 @@ public class FocusExport {
   public enum VersionEnum {
     _2(String.valueOf("1.2")),
     
-    _4(String.valueOf("1.4"));
+    _4(String.valueOf("1.4")),
+    
+    _5(String.valueOf("1.5"));
 
     private String value;
 

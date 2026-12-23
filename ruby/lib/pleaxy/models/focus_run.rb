@@ -198,7 +198,7 @@ module Pleaxy
       return false unless status_validator.valid?(@status)
       trigger_validator = EnumAttributeValidator.new('String', ["manual", "upload", "schedule"])
       return false unless trigger_validator.valid?(@trigger)
-      version_validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.0", "1.1", "1.3"])
+      version_validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.5", "1.0", "1.1", "1.3"])
       return false unless version_validator.valid?(@version)
       true
     end
@@ -226,7 +226,7 @@ module Pleaxy
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] version Object to be assigned
     def version=(version)
-      validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.0", "1.1", "1.3"])
+      validator = EnumAttributeValidator.new('String', ["1.2", "1.4", "1.5", "1.0", "1.1", "1.3"])
       unless validator.valid?(version)
         fail ArgumentError, "invalid value for \"version\", must be one of #{validator.allowable_values}."
       end

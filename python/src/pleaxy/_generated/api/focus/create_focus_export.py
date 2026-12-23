@@ -61,9 +61,11 @@ def sync_detailed(
 ) -> Response[FocusExport]:
     """[Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods
     from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by
-    default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes
-    negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers'
-    invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices.
+    default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token
+    direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit
+    notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI
+    providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on
+    invoices.
 
     Args:
         body (CreateFocusExportInput):
@@ -94,9 +96,11 @@ def sync(
 ) -> Optional[FocusExport]:
     """[Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods
     from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by
-    default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes
-    negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers'
-    invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices.
+    default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token
+    direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit
+    notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI
+    providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on
+    invoices.
 
     Args:
         body (CreateFocusExportInput):
@@ -122,9 +126,11 @@ async def asyncio_detailed(
 ) -> Response[FocusExport]:
     """[Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods
     from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by
-    default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes
-    negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers'
-    invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices.
+    default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token
+    direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit
+    notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI
+    providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on
+    invoices.
 
     Args:
         body (CreateFocusExportInput):
@@ -153,9 +159,11 @@ async def asyncio(
 ) -> Optional[FocusExport]:
     """[Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods
     from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by
-    default, or 1.4), with a metadata file. One row per line, tax entry and adjustment; credit notes
-    negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers'
-    invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices.
+    default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token
+    direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit
+    notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI
+    providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on
+    invoices.
 
     Args:
         body (CreateFocusExportInput):
