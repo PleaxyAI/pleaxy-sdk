@@ -85,6 +85,8 @@ pub enum Version {
     Variant2,
     #[serde(rename = "1.4")]
     Variant4,
+    #[serde(rename = "1.5")]
+    Variant5,
 }
 
 impl Default for Version {
