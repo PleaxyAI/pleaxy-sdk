@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSavingRecommendationVendor = Literal[
     "amazon",
@@ -17,7 +17,7 @@ AiSavingRecommendationVendor = Literal[
     "xai",
 ]
 
-AI_SAVING_RECOMMENDATION_VENDOR_VALUES: Set[AiSavingRecommendationVendor] = {
+AI_SAVING_RECOMMENDATION_VENDOR_VALUES: set[AiSavingRecommendationVendor] = {
     "amazon",
     "anthropic",
     "cohere",

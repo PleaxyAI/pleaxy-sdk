@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalStageGroupDefInputMode = Literal["parallel", "sequential"]
 
-APPROVAL_STAGE_GROUP_DEF_INPUT_MODE_VALUES: Set[ApprovalStageGroupDefInputMode] = {
+APPROVAL_STAGE_GROUP_DEF_INPUT_MODE_VALUES: set[ApprovalStageGroupDefInputMode] = {
     "parallel",
     "sequential",
 }

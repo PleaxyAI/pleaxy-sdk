@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankDetailsConfirmationViewChangedFieldsItem = Literal[
     "accountNumber",
@@ -12,7 +12,7 @@ SupplierBankDetailsConfirmationViewChangedFieldsItem = Literal[
     "routingNumber",
 ]
 
-SUPPLIER_BANK_DETAILS_CONFIRMATION_VIEW_CHANGED_FIELDS_ITEM_VALUES: Set[
+SUPPLIER_BANK_DETAILS_CONFIRMATION_VIEW_CHANGED_FIELDS_ITEM_VALUES: set[
     SupplierBankDetailsConfirmationViewChangedFieldsItem
 ] = {
     "accountNumber",

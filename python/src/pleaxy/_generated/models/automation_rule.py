@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,27 +21,27 @@ class AutomationRule:
     """
     Attributes:
         id (str):
-        label (Union[Unset, str]):
-        conditions (Union[Unset, AutomationRuleCondition]):
-        auto_approve (Union[Unset, bool]):
-        enabled (Union[Unset, bool]):
-        created_at (Union[Unset, str]):
+        label (str | Unset):
+        conditions (AutomationRuleCondition | Unset):
+        auto_approve (bool | Unset):
+        enabled (bool | Unset):
+        created_at (str | Unset):
     """
 
     id: str
-    label: Union[Unset, str] = UNSET
-    conditions: Union[Unset, "AutomationRuleCondition"] = UNSET
-    auto_approve: Union[Unset, bool] = UNSET
-    enabled: Union[Unset, bool] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    label: str | Unset = UNSET
+    conditions: AutomationRuleCondition | Unset = UNSET
+    auto_approve: bool | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    created_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         label = self.label
 
-        conditions: Union[Unset, Dict[str, Any]] = UNSET
+        conditions: dict[str, Any] | Unset = UNSET
         if not isinstance(self.conditions, Unset):
             conditions = self.conditions.to_dict()
 
@@ -47,7 +51,7 @@ class AutomationRule:
 
         created_at = self.created_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -68,16 +72,16 @@ class AutomationRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.automation_rule_condition import AutomationRuleCondition
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         label = d.pop("label", UNSET)
 
         _conditions = d.pop("conditions", UNSET)
-        conditions: Union[Unset, AutomationRuleCondition]
+        conditions: AutomationRuleCondition | Unset
         if isinstance(_conditions, Unset):
             conditions = UNSET
         else:
@@ -102,7 +106,7 @@ class AutomationRule:
         return automation_rule
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

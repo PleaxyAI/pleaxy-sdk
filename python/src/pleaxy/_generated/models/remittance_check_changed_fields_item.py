@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemittanceCheckChangedFieldsItem = Literal[
     "accountNumber",
@@ -12,7 +12,7 @@ RemittanceCheckChangedFieldsItem = Literal[
     "routingNumber",
 ]
 
-REMITTANCE_CHECK_CHANGED_FIELDS_ITEM_VALUES: Set[RemittanceCheckChangedFieldsItem] = {
+REMITTANCE_CHECK_CHANGED_FIELDS_ITEM_VALUES: set[RemittanceCheckChangedFieldsItem] = {
     "accountNumber",
     "accountType",
     "bic",

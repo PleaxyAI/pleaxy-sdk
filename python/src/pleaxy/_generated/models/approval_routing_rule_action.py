@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalRoutingRuleAction = Literal["auto_approve", "require_approval"]
 
-APPROVAL_ROUTING_RULE_ACTION_VALUES: Set[ApprovalRoutingRuleAction] = {
+APPROVAL_ROUTING_RULE_ACTION_VALUES: set[ApprovalRoutingRuleAction] = {
     "auto_approve",
     "require_approval",
 }

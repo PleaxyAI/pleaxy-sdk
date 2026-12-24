@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddAiProviderSupplierResultOrigin = Literal["rfq"]
 
-ADD_AI_PROVIDER_SUPPLIER_RESULT_ORIGIN_VALUES: Set[
+ADD_AI_PROVIDER_SUPPLIER_RESULT_ORIGIN_VALUES: set[
     AddAiProviderSupplierResultOrigin
 ] = {
     "rfq",

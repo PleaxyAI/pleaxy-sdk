@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 QuestionnaireResponseItemStatus = Literal[
     "auto_filled", "manual", "missing", "not_applicable"
 ]
 
-QUESTIONNAIRE_RESPONSE_ITEM_STATUS_VALUES: Set[QuestionnaireResponseItemStatus] = {
+QUESTIONNAIRE_RESPONSE_ITEM_STATUS_VALUES: set[QuestionnaireResponseItemStatus] = {
     "auto_filled",
     "manual",
     "missing",

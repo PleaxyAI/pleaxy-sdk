@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_resale_formula import (
     ContractResaleFormula,
@@ -16,20 +20,20 @@ T = TypeVar("T", bound="ContractResale")
 class ContractResale:
     """
     Attributes:
-        formula (Union[Unset, ContractResaleFormula]):
-        percent (Union[Unset, float]):
-        fee (Union[Unset, float]):
-        pass_credits (Union[Unset, bool]):
+        formula (ContractResaleFormula | Unset):
+        percent (float | Unset):
+        fee (float | Unset):
+        pass_credits (bool | Unset):
     """
 
-    formula: Union[Unset, ContractResaleFormula] = UNSET
-    percent: Union[Unset, float] = UNSET
-    fee: Union[Unset, float] = UNSET
-    pass_credits: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    formula: ContractResaleFormula | Unset = UNSET
+    percent: float | Unset = UNSET
+    fee: float | Unset = UNSET
+    pass_credits: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        formula: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        formula: str | Unset = UNSET
         if not isinstance(self.formula, Unset):
             formula = self.formula
 
@@ -39,7 +43,7 @@ class ContractResale:
 
         pass_credits = self.pass_credits
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if formula is not UNSET:
@@ -54,10 +58,10 @@ class ContractResale:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _formula = d.pop("formula", UNSET)
-        formula: Union[Unset, ContractResaleFormula]
+        formula: ContractResaleFormula | Unset
         if isinstance(_formula, Unset):
             formula = UNSET
         else:
@@ -80,7 +84,7 @@ class ContractResale:
         return contract_resale
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderSupplierInviteStatus = Literal[
     "existing", "failed", "invited", "needs_permission"
 ]
 
-PURCHASE_ORDER_SUPPLIER_INVITE_STATUS_VALUES: Set[PurchaseOrderSupplierInviteStatus] = {
+PURCHASE_ORDER_SUPPLIER_INVITE_STATUS_VALUES: set[PurchaseOrderSupplierInviteStatus] = {
     "existing",
     "failed",
     "invited",

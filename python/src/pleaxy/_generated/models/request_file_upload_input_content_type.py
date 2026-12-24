@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RequestFileUploadInputContentType = Literal[
     "application/msword",
@@ -12,7 +12,7 @@ RequestFileUploadInputContentType = Literal[
     "text/plain",
 ]
 
-REQUEST_FILE_UPLOAD_INPUT_CONTENT_TYPE_VALUES: Set[
+REQUEST_FILE_UPLOAD_INPUT_CONTENT_TYPE_VALUES: set[
     RequestFileUploadInputContentType
 ] = {
     "application/msword",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractAcknowledgementStatus = Literal["acknowledged", "disputed", "pending"]
 
-CONTRACT_ACKNOWLEDGEMENT_STATUS_VALUES: Set[ContractAcknowledgementStatus] = {
+CONTRACT_ACKNOWLEDGEMENT_STATUS_VALUES: set[ContractAcknowledgementStatus] = {
     "acknowledged",
     "disputed",
     "pending",

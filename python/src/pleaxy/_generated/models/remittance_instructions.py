@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.remittance_instructions_account_type import (
     RemittanceInstructionsAccountType,
@@ -20,34 +24,34 @@ T = TypeVar("T", bound="RemittanceInstructions")
 class RemittanceInstructions:
     """
     Attributes:
-        method (Union[Unset, RemittanceInstructionsMethod]):
-        payee_name (Union[Unset, str]):
-        bank_name (Union[Unset, str]):
-        iban (Union[Unset, str]):
-        account_number (Union[Unset, str]):
-        bic (Union[Unset, str]):
-        routing_number (Union[Unset, str]):
-        account_type (Union[Unset, RemittanceInstructionsAccountType]):
-        mailing_address (Union[Unset, str]):
-        payment_reference (Union[Unset, str]):
-        notes (Union[Unset, str]):
+        method (RemittanceInstructionsMethod | Unset):
+        payee_name (str | Unset):
+        bank_name (str | Unset):
+        iban (str | Unset):
+        account_number (str | Unset):
+        bic (str | Unset):
+        routing_number (str | Unset):
+        account_type (RemittanceInstructionsAccountType | Unset):
+        mailing_address (str | Unset):
+        payment_reference (str | Unset):
+        notes (str | Unset):
     """
 
-    method: Union[Unset, RemittanceInstructionsMethod] = UNSET
-    payee_name: Union[Unset, str] = UNSET
-    bank_name: Union[Unset, str] = UNSET
-    iban: Union[Unset, str] = UNSET
-    account_number: Union[Unset, str] = UNSET
-    bic: Union[Unset, str] = UNSET
-    routing_number: Union[Unset, str] = UNSET
-    account_type: Union[Unset, RemittanceInstructionsAccountType] = UNSET
-    mailing_address: Union[Unset, str] = UNSET
-    payment_reference: Union[Unset, str] = UNSET
-    notes: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    method: RemittanceInstructionsMethod | Unset = UNSET
+    payee_name: str | Unset = UNSET
+    bank_name: str | Unset = UNSET
+    iban: str | Unset = UNSET
+    account_number: str | Unset = UNSET
+    bic: str | Unset = UNSET
+    routing_number: str | Unset = UNSET
+    account_type: RemittanceInstructionsAccountType | Unset = UNSET
+    mailing_address: str | Unset = UNSET
+    payment_reference: str | Unset = UNSET
+    notes: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        method: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method
 
@@ -63,7 +67,7 @@ class RemittanceInstructions:
 
         routing_number = self.routing_number
 
-        account_type: Union[Unset, str] = UNSET
+        account_type: str | Unset = UNSET
         if not isinstance(self.account_type, Unset):
             account_type = self.account_type
 
@@ -73,7 +77,7 @@ class RemittanceInstructions:
 
         notes = self.notes
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if method is not UNSET:
@@ -102,10 +106,10 @@ class RemittanceInstructions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _method = d.pop("method", UNSET)
-        method: Union[Unset, RemittanceInstructionsMethod]
+        method: RemittanceInstructionsMethod | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
@@ -124,7 +128,7 @@ class RemittanceInstructions:
         routing_number = d.pop("routingNumber", UNSET)
 
         _account_type = d.pop("accountType", UNSET)
-        account_type: Union[Unset, RemittanceInstructionsAccountType]
+        account_type: RemittanceInstructionsAccountType | Unset
         if isinstance(_account_type, Unset):
             account_type = UNSET
         else:
@@ -154,7 +158,7 @@ class RemittanceInstructions:
         return remittance_instructions
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_round_feedback import (
     SourcingRoundFeedback,
@@ -23,42 +27,42 @@ T = TypeVar("T", bound="SourcingRound")
 class SourcingRound:
     """
     Attributes:
-        round_ (Union[Unset, float]):
-        supplier_keys (Union[Unset, List[str]]):
-        due_at (Union[Unset, str]):
-        feedback (Union[Unset, SourcingRoundFeedback]):
-        feedback_by_supplier (Union[Unset, SourcingRoundFeedbackBySupplier]):
-        opened_at (Union[Unset, str]):
-        opened_by (Union[Unset, str]):
-        closed_at (Union[Unset, str]):
-        auction (Union[Unset, SourcingAuction]):
+        round_ (float | Unset):
+        supplier_keys (list[str] | Unset):
+        due_at (str | Unset):
+        feedback (SourcingRoundFeedback | Unset):
+        feedback_by_supplier (SourcingRoundFeedbackBySupplier | Unset):
+        opened_at (str | Unset):
+        opened_by (str | Unset):
+        closed_at (str | Unset):
+        auction (SourcingAuction | Unset):
     """
 
-    round_: Union[Unset, float] = UNSET
-    supplier_keys: Union[Unset, List[str]] = UNSET
-    due_at: Union[Unset, str] = UNSET
-    feedback: Union[Unset, SourcingRoundFeedback] = UNSET
-    feedback_by_supplier: Union[Unset, "SourcingRoundFeedbackBySupplier"] = UNSET
-    opened_at: Union[Unset, str] = UNSET
-    opened_by: Union[Unset, str] = UNSET
-    closed_at: Union[Unset, str] = UNSET
-    auction: Union[Unset, "SourcingAuction"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    round_: float | Unset = UNSET
+    supplier_keys: list[str] | Unset = UNSET
+    due_at: str | Unset = UNSET
+    feedback: SourcingRoundFeedback | Unset = UNSET
+    feedback_by_supplier: SourcingRoundFeedbackBySupplier | Unset = UNSET
+    opened_at: str | Unset = UNSET
+    opened_by: str | Unset = UNSET
+    closed_at: str | Unset = UNSET
+    auction: SourcingAuction | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         round_ = self.round_
 
-        supplier_keys: Union[Unset, List[str]] = UNSET
+        supplier_keys: list[str] | Unset = UNSET
         if not isinstance(self.supplier_keys, Unset):
             supplier_keys = self.supplier_keys
 
         due_at = self.due_at
 
-        feedback: Union[Unset, str] = UNSET
+        feedback: str | Unset = UNSET
         if not isinstance(self.feedback, Unset):
             feedback = self.feedback
 
-        feedback_by_supplier: Union[Unset, Dict[str, Any]] = UNSET
+        feedback_by_supplier: dict[str, Any] | Unset = UNSET
         if not isinstance(self.feedback_by_supplier, Unset):
             feedback_by_supplier = self.feedback_by_supplier.to_dict()
 
@@ -68,11 +72,11 @@ class SourcingRound:
 
         closed_at = self.closed_at
 
-        auction: Union[Unset, Dict[str, Any]] = UNSET
+        auction: dict[str, Any] | Unset = UNSET
         if not isinstance(self.auction, Unset):
             auction = self.auction.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if round_ is not UNSET:
@@ -97,28 +101,28 @@ class SourcingRound:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_auction import SourcingAuction
         from ..models.sourcing_round_feedback_by_supplier import (
             SourcingRoundFeedbackBySupplier,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         round_ = d.pop("round", UNSET)
 
-        supplier_keys = cast(List[str], d.pop("supplierKeys", UNSET))
+        supplier_keys = cast(list[str], d.pop("supplierKeys", UNSET))
 
         due_at = d.pop("dueAt", UNSET)
 
         _feedback = d.pop("feedback", UNSET)
-        feedback: Union[Unset, SourcingRoundFeedback]
+        feedback: SourcingRoundFeedback | Unset
         if isinstance(_feedback, Unset):
             feedback = UNSET
         else:
             feedback = check_sourcing_round_feedback(_feedback)
 
         _feedback_by_supplier = d.pop("feedbackBySupplier", UNSET)
-        feedback_by_supplier: Union[Unset, SourcingRoundFeedbackBySupplier]
+        feedback_by_supplier: SourcingRoundFeedbackBySupplier | Unset
         if isinstance(_feedback_by_supplier, Unset):
             feedback_by_supplier = UNSET
         else:
@@ -133,7 +137,7 @@ class SourcingRound:
         closed_at = d.pop("closedAt", UNSET)
 
         _auction = d.pop("auction", UNSET)
-        auction: Union[Unset, SourcingAuction]
+        auction: SourcingAuction | Unset
         if isinstance(_auction, Unset):
             auction = UNSET
         else:
@@ -155,7 +159,7 @@ class SourcingRound:
         return sourcing_round
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

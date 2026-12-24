@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.punchout_line_origin_kind import (
     PunchoutLineOriginKind,
@@ -22,36 +26,36 @@ T = TypeVar("T", bound="PunchoutLineOrigin")
 class PunchoutLineOrigin:
     """
     Attributes:
-        kind (Union[Unset, PunchoutLineOriginKind]):
-        store_id (Union[Unset, str]):
-        session_id (Union[Unset, str]):
-        cart_line_no (Union[Unset, float]):
-        supplier_part_id (Union[Unset, str]):
-        supplier_part_auxiliary_id (Union[Unset, str]):
-        manufacturer_part_id (Union[Unset, str]):
-        manufacturer_name (Union[Unset, str]):
-        classification (Union[Unset, PunchoutLineOriginClassification]):
-        evidence_unit_price (Union[Unset, float]):
-        evidence_quantity (Union[Unset, float]):
-        edited (Union[Unset, bool]):
+        kind (PunchoutLineOriginKind | Unset):
+        store_id (str | Unset):
+        session_id (str | Unset):
+        cart_line_no (float | Unset):
+        supplier_part_id (str | Unset):
+        supplier_part_auxiliary_id (str | Unset):
+        manufacturer_part_id (str | Unset):
+        manufacturer_name (str | Unset):
+        classification (PunchoutLineOriginClassification | Unset):
+        evidence_unit_price (float | Unset):
+        evidence_quantity (float | Unset):
+        edited (bool | Unset):
     """
 
-    kind: Union[Unset, PunchoutLineOriginKind] = UNSET
-    store_id: Union[Unset, str] = UNSET
-    session_id: Union[Unset, str] = UNSET
-    cart_line_no: Union[Unset, float] = UNSET
-    supplier_part_id: Union[Unset, str] = UNSET
-    supplier_part_auxiliary_id: Union[Unset, str] = UNSET
-    manufacturer_part_id: Union[Unset, str] = UNSET
-    manufacturer_name: Union[Unset, str] = UNSET
-    classification: Union[Unset, "PunchoutLineOriginClassification"] = UNSET
-    evidence_unit_price: Union[Unset, float] = UNSET
-    evidence_quantity: Union[Unset, float] = UNSET
-    edited: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: PunchoutLineOriginKind | Unset = UNSET
+    store_id: str | Unset = UNSET
+    session_id: str | Unset = UNSET
+    cart_line_no: float | Unset = UNSET
+    supplier_part_id: str | Unset = UNSET
+    supplier_part_auxiliary_id: str | Unset = UNSET
+    manufacturer_part_id: str | Unset = UNSET
+    manufacturer_name: str | Unset = UNSET
+    classification: PunchoutLineOriginClassification | Unset = UNSET
+    evidence_unit_price: float | Unset = UNSET
+    evidence_quantity: float | Unset = UNSET
+    edited: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -69,7 +73,7 @@ class PunchoutLineOrigin:
 
         manufacturer_name = self.manufacturer_name
 
-        classification: Union[Unset, Dict[str, Any]] = UNSET
+        classification: dict[str, Any] | Unset = UNSET
         if not isinstance(self.classification, Unset):
             classification = self.classification.to_dict()
 
@@ -79,7 +83,7 @@ class PunchoutLineOrigin:
 
         edited = self.edited
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -110,14 +114,14 @@ class PunchoutLineOrigin:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.punchout_line_origin_classification import (
             PunchoutLineOriginClassification,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, PunchoutLineOriginKind]
+        kind: PunchoutLineOriginKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -138,7 +142,7 @@ class PunchoutLineOrigin:
         manufacturer_name = d.pop("manufacturerName", UNSET)
 
         _classification = d.pop("classification", UNSET)
-        classification: Union[Unset, PunchoutLineOriginClassification]
+        classification: PunchoutLineOriginClassification | Unset
         if isinstance(_classification, Unset):
             classification = UNSET
         else:
@@ -169,7 +173,7 @@ class PunchoutLineOrigin:
         return punchout_line_origin
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

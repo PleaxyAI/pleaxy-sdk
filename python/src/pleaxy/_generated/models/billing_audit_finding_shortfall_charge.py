@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="BillingAuditFindingShortfallCharge")
 class BillingAuditFindingShortfallCharge:
     """
     Attributes:
-        start (Union[Unset, str]):
-        end (Union[Unset, str]):
-        committed (Union[Unset, float]):
-        spend (Union[Unset, float]):
+        start (str | Unset):
+        end (str | Unset):
+        committed (float | Unset):
+        spend (float | Unset):
     """
 
-    start: Union[Unset, str] = UNSET
-    end: Union[Unset, str] = UNSET
-    committed: Union[Unset, float] = UNSET
-    spend: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    start: str | Unset = UNSET
+    end: str | Unset = UNSET
+    committed: float | Unset = UNSET
+    spend: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         start = self.start
 
         end = self.end
@@ -33,7 +37,7 @@ class BillingAuditFindingShortfallCharge:
 
         spend = self.spend
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if start is not UNSET:
@@ -48,8 +52,8 @@ class BillingAuditFindingShortfallCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         start = d.pop("start", UNSET)
 
         end = d.pop("end", UNSET)
@@ -69,7 +73,7 @@ class BillingAuditFindingShortfallCharge:
         return billing_audit_finding_shortfall_charge
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

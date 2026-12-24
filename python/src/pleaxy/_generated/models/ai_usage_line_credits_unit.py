@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiUsageLineCreditsUnit = Literal["credits", "dbu"]
 
-AI_USAGE_LINE_CREDITS_UNIT_VALUES: Set[AiUsageLineCreditsUnit] = {
+AI_USAGE_LINE_CREDITS_UNIT_VALUES: set[AiUsageLineCreditsUnit] = {
     "credits",
     "dbu",
 }

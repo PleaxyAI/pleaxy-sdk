@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.credit_request_follow_up_escalated_reason import (
     CreditRequestFollowUpEscalatedReason,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="CreditRequestFollowUpEscalated")
 class CreditRequestFollowUpEscalated:
     """
     Attributes:
-        at (Union[Unset, str]):
-        reason (Union[Unset, CreditRequestFollowUpEscalatedReason]):
+        at (str | Unset):
+        reason (CreditRequestFollowUpEscalatedReason | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    reason: Union[Unset, CreditRequestFollowUpEscalatedReason] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    reason: CreditRequestFollowUpEscalatedReason | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -42,12 +46,12 @@ class CreditRequestFollowUpEscalated:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, CreditRequestFollowUpEscalatedReason]
+        reason: CreditRequestFollowUpEscalatedReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -62,7 +66,7 @@ class CreditRequestFollowUpEscalated:
         return credit_request_follow_up_escalated
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

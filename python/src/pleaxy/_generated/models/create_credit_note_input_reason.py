@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateCreditNoteInputReason = Literal[
     "early_payment_discount",
@@ -9,7 +9,7 @@ CreateCreditNoteInputReason = Literal[
     "service_credit",
 ]
 
-CREATE_CREDIT_NOTE_INPUT_REASON_VALUES: Set[CreateCreditNoteInputReason] = {
+CREATE_CREDIT_NOTE_INPUT_REASON_VALUES: set[CreateCreditNoteInputReason] = {
     "early_payment_discount",
     "other",
     "price_adjustment",

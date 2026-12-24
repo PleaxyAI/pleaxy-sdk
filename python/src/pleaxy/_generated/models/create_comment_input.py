@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_comment_input_visibility import (
     CreateCommentInputVisibility,
@@ -23,30 +27,30 @@ class CreateCommentInput:
         body (str): Plain text. Line breaks are kept; control, bidi and invisible characters are removed.
         visibility (CreateCommentInputVisibility): internal: your own team only. shared: the other side of the
             relationship reads and answers it too. A supplier's comments are always shared.
-        mentions (Union[Unset, List[str]]): Employee keys of people in your own workspace to notify.
-        meeting (Union[Unset, CommentMeetingInput]):
+        mentions (list[str] | Unset): Employee keys of people in your own workspace to notify.
+        meeting (CommentMeetingInput | Unset):
     """
 
     body: str
     visibility: CreateCommentInputVisibility
-    mentions: Union[Unset, List[str]] = UNSET
-    meeting: Union[Unset, "CommentMeetingInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    mentions: list[str] | Unset = UNSET
+    meeting: CommentMeetingInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         body = self.body
 
         visibility: str = self.visibility
 
-        mentions: Union[Unset, List[str]] = UNSET
+        mentions: list[str] | Unset = UNSET
         if not isinstance(self.mentions, Unset):
             mentions = self.mentions
 
-        meeting: Union[Unset, Dict[str, Any]] = UNSET
+        meeting: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meeting, Unset):
             meeting = self.meeting.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -62,18 +66,18 @@ class CreateCommentInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.comment_meeting_input import CommentMeetingInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         body = d.pop("body")
 
         visibility = check_create_comment_input_visibility(d.pop("visibility"))
 
-        mentions = cast(List[str], d.pop("mentions", UNSET))
+        mentions = cast(list[str], d.pop("mentions", UNSET))
 
         _meeting = d.pop("meeting", UNSET)
-        meeting: Union[Unset, CommentMeetingInput]
+        meeting: CommentMeetingInput | Unset
         if isinstance(_meeting, Unset):
             meeting = UNSET
         else:
@@ -90,7 +94,7 @@ class CreateCommentInput:
         return create_comment_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

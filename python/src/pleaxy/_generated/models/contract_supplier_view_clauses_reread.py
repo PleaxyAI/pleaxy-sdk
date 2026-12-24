@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_supplier_view_clauses_reread_status import (
     ContractSupplierViewClausesRereadStatus,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="ContractSupplierViewClausesReread")
 class ContractSupplierViewClausesReread:
     """
     Attributes:
-        status (Union[Unset, ContractSupplierViewClausesRereadStatus]):
-        started_at (Union[Unset, str]):
-        finished_at (Union[Unset, str]):
-        documents (Union[Unset, float]):
-        of (Union[Unset, float]):
+        status (ContractSupplierViewClausesRereadStatus | Unset):
+        started_at (str | Unset):
+        finished_at (str | Unset):
+        documents (float | Unset):
+        of (float | Unset):
     """
 
-    status: Union[Unset, ContractSupplierViewClausesRereadStatus] = UNSET
-    started_at: Union[Unset, str] = UNSET
-    finished_at: Union[Unset, str] = UNSET
-    documents: Union[Unset, float] = UNSET
-    of: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: ContractSupplierViewClausesRereadStatus | Unset = UNSET
+    started_at: str | Unset = UNSET
+    finished_at: str | Unset = UNSET
+    documents: float | Unset = UNSET
+    of: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -43,7 +47,7 @@ class ContractSupplierViewClausesReread:
 
         of = self.of
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -60,10 +64,10 @@ class ContractSupplierViewClausesReread:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ContractSupplierViewClausesRereadStatus]
+        status: ContractSupplierViewClausesRereadStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -89,7 +93,7 @@ class ContractSupplierViewClausesReread:
         return contract_supplier_view_clauses_reread
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

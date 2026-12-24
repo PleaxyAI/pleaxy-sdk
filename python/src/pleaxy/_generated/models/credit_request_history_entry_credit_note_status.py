@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHistoryEntryCreditNoteStatus = Literal["rejected", "void"]
 
-CREDIT_REQUEST_HISTORY_ENTRY_CREDIT_NOTE_STATUS_VALUES: Set[
+CREDIT_REQUEST_HISTORY_ENTRY_CREDIT_NOTE_STATUS_VALUES: set[
     CreditRequestHistoryEntryCreditNoteStatus
 ] = {
     "rejected",

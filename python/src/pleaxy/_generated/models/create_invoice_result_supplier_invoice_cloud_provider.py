@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultSupplierInvoiceCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-CREATE_INVOICE_RESULT_SUPPLIER_INVOICE_CLOUD_PROVIDER_VALUES: Set[
+CREATE_INVOICE_RESULT_SUPPLIER_INVOICE_CLOUD_PROVIDER_VALUES: set[
     CreateInvoiceResultSupplierInvoiceCloudProvider
 ] = {
     "aws",

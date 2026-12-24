@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.line_item_line_type import LineItemLineType, check_line_item_line_type
 from ..models.line_item_price_source import (
@@ -25,74 +29,74 @@ T = TypeVar("T", bound="LineItem")
 class LineItem:
     """
     Attributes:
-        line_no (Union[Unset, float]):
-        line_type (Union[Unset, LineItemLineType]):
-        scope_type (Union[Unset, LineItemScopeType]):
-        scope_id (Union[None, Unset, str]):
-        name (Union[Unset, str]):
-        rule_type (Union[Unset, LineItemRuleType]):
-        unit (Union[Unset, str]):
-        unit_price (Union[Unset, float]):
-        qty (Union[Unset, float]):
-        nte_amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        payment_terms (Union[Unset, str]):
-        valid_from (Union[Unset, str]):
-        valid_until (Union[Unset, str]):
-        due_date (Union[Unset, str]):
-        consumed (Union[Unset, float]):
-        supplier_sku (Union[Unset, str]):
-        price_source (Union[Unset, LineItemPriceSource]):
-        customer_line_no (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
-        contract_term_id (Union[Unset, str]):
-        quote_line_no (Union[Unset, float]):
-        sow_line_no (Union[Unset, float]):
-        origin (Union[Unset, PunchoutLineOrigin]):
-        punchout_ref (Union[Unset, LineItemPunchoutRef]):
-        ai (Union[Unset, AiLineScope]):
+        line_no (float | Unset):
+        line_type (LineItemLineType | Unset):
+        scope_type (LineItemScopeType | Unset):
+        scope_id (None | str | Unset):
+        name (str | Unset):
+        rule_type (LineItemRuleType | Unset):
+        unit (str | Unset):
+        unit_price (float | Unset):
+        qty (float | Unset):
+        nte_amount (float | Unset):
+        currency (str | Unset):
+        payment_terms (str | Unset):
+        valid_from (str | Unset):
+        valid_until (str | Unset):
+        due_date (str | Unset):
+        consumed (float | Unset):
+        supplier_sku (str | Unset):
+        price_source (LineItemPriceSource | Unset):
+        customer_line_no (str | Unset):
+        contract_id (str | Unset):
+        contract_term_id (str | Unset):
+        quote_line_no (float | Unset):
+        sow_line_no (float | Unset):
+        origin (PunchoutLineOrigin | Unset):
+        punchout_ref (LineItemPunchoutRef | Unset):
+        ai (AiLineScope | Unset):
     """
 
-    line_no: Union[Unset, float] = UNSET
-    line_type: Union[Unset, LineItemLineType] = UNSET
-    scope_type: Union[Unset, LineItemScopeType] = UNSET
-    scope_id: Union[None, Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    rule_type: Union[Unset, LineItemRuleType] = UNSET
-    unit: Union[Unset, str] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    qty: Union[Unset, float] = UNSET
-    nte_amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    payment_terms: Union[Unset, str] = UNSET
-    valid_from: Union[Unset, str] = UNSET
-    valid_until: Union[Unset, str] = UNSET
-    due_date: Union[Unset, str] = UNSET
-    consumed: Union[Unset, float] = UNSET
-    supplier_sku: Union[Unset, str] = UNSET
-    price_source: Union[Unset, LineItemPriceSource] = UNSET
-    customer_line_no: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_term_id: Union[Unset, str] = UNSET
-    quote_line_no: Union[Unset, float] = UNSET
-    sow_line_no: Union[Unset, float] = UNSET
-    origin: Union[Unset, "PunchoutLineOrigin"] = UNSET
-    punchout_ref: Union[Unset, "LineItemPunchoutRef"] = UNSET
-    ai: Union[Unset, "AiLineScope"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_no: float | Unset = UNSET
+    line_type: LineItemLineType | Unset = UNSET
+    scope_type: LineItemScopeType | Unset = UNSET
+    scope_id: None | str | Unset = UNSET
+    name: str | Unset = UNSET
+    rule_type: LineItemRuleType | Unset = UNSET
+    unit: str | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    qty: float | Unset = UNSET
+    nte_amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    payment_terms: str | Unset = UNSET
+    valid_from: str | Unset = UNSET
+    valid_until: str | Unset = UNSET
+    due_date: str | Unset = UNSET
+    consumed: float | Unset = UNSET
+    supplier_sku: str | Unset = UNSET
+    price_source: LineItemPriceSource | Unset = UNSET
+    customer_line_no: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_term_id: str | Unset = UNSET
+    quote_line_no: float | Unset = UNSET
+    sow_line_no: float | Unset = UNSET
+    origin: PunchoutLineOrigin | Unset = UNSET
+    punchout_ref: LineItemPunchoutRef | Unset = UNSET
+    ai: AiLineScope | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         line_no = self.line_no
 
-        line_type: Union[Unset, str] = UNSET
+        line_type: str | Unset = UNSET
         if not isinstance(self.line_type, Unset):
             line_type = self.line_type
 
-        scope_type: Union[Unset, str] = UNSET
+        scope_type: str | Unset = UNSET
         if not isinstance(self.scope_type, Unset):
             scope_type = self.scope_type
 
-        scope_id: Union[None, Unset, str]
+        scope_id: None | str | Unset
         if isinstance(self.scope_id, Unset):
             scope_id = UNSET
         else:
@@ -100,7 +104,7 @@ class LineItem:
 
         name = self.name
 
-        rule_type: Union[Unset, str] = UNSET
+        rule_type: str | Unset = UNSET
         if not isinstance(self.rule_type, Unset):
             rule_type = self.rule_type
 
@@ -126,7 +130,7 @@ class LineItem:
 
         supplier_sku = self.supplier_sku
 
-        price_source: Union[Unset, str] = UNSET
+        price_source: str | Unset = UNSET
         if not isinstance(self.price_source, Unset):
             price_source = self.price_source
 
@@ -140,19 +144,19 @@ class LineItem:
 
         sow_line_no = self.sow_line_no
 
-        origin: Union[Unset, Dict[str, Any]] = UNSET
+        origin: dict[str, Any] | Unset = UNSET
         if not isinstance(self.origin, Unset):
             origin = self.origin.to_dict()
 
-        punchout_ref: Union[Unset, Dict[str, Any]] = UNSET
+        punchout_ref: dict[str, Any] | Unset = UNSET
         if not isinstance(self.punchout_ref, Unset):
             punchout_ref = self.punchout_ref.to_dict()
 
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if line_no is not UNSET:
@@ -211,41 +215,41 @@ class LineItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_line_scope import AiLineScope
         from ..models.line_item_punchout_ref import LineItemPunchoutRef
         from ..models.punchout_line_origin import PunchoutLineOrigin
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         line_no = d.pop("lineNo", UNSET)
 
         _line_type = d.pop("lineType", UNSET)
-        line_type: Union[Unset, LineItemLineType]
+        line_type: LineItemLineType | Unset
         if isinstance(_line_type, Unset):
             line_type = UNSET
         else:
             line_type = check_line_item_line_type(_line_type)
 
         _scope_type = d.pop("scopeType", UNSET)
-        scope_type: Union[Unset, LineItemScopeType]
+        scope_type: LineItemScopeType | Unset
         if isinstance(_scope_type, Unset):
             scope_type = UNSET
         else:
             scope_type = check_line_item_scope_type(_scope_type)
 
-        def _parse_scope_id(data: object) -> Union[None, Unset, str]:
+        def _parse_scope_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         scope_id = _parse_scope_id(d.pop("scopeId", UNSET))
 
         name = d.pop("name", UNSET)
 
         _rule_type = d.pop("ruleType", UNSET)
-        rule_type: Union[Unset, LineItemRuleType]
+        rule_type: LineItemRuleType | Unset
         if isinstance(_rule_type, Unset):
             rule_type = UNSET
         else:
@@ -274,7 +278,7 @@ class LineItem:
         supplier_sku = d.pop("supplierSku", UNSET)
 
         _price_source = d.pop("priceSource", UNSET)
-        price_source: Union[Unset, LineItemPriceSource]
+        price_source: LineItemPriceSource | Unset
         if isinstance(_price_source, Unset):
             price_source = UNSET
         else:
@@ -291,21 +295,21 @@ class LineItem:
         sow_line_no = d.pop("sowLineNo", UNSET)
 
         _origin = d.pop("origin", UNSET)
-        origin: Union[Unset, PunchoutLineOrigin]
+        origin: PunchoutLineOrigin | Unset
         if isinstance(_origin, Unset):
             origin = UNSET
         else:
             origin = PunchoutLineOrigin.from_dict(_origin)
 
         _punchout_ref = d.pop("punchoutRef", UNSET)
-        punchout_ref: Union[Unset, LineItemPunchoutRef]
+        punchout_ref: LineItemPunchoutRef | Unset
         if isinstance(_punchout_ref, Unset):
             punchout_ref = UNSET
         else:
             punchout_ref = LineItemPunchoutRef.from_dict(_punchout_ref)
 
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, AiLineScope]
+        ai: AiLineScope | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
@@ -344,7 +348,7 @@ class LineItem:
         return line_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

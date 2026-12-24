@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultSupplierInvoiceDocumentType = Literal["debit_note", "invoice"]
 
-GET_INVOICE_RESULT_SUPPLIER_INVOICE_DOCUMENT_TYPE_VALUES: Set[
+GET_INVOICE_RESULT_SUPPLIER_INVOICE_DOCUMENT_TYPE_VALUES: set[
     GetInvoiceResultSupplierInvoiceDocumentType
 ] = {
     "debit_note",

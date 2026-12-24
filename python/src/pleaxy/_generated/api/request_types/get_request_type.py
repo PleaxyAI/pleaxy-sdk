@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.request_type import RequestType
 from ...types import Response
 
 
 def _get_kwargs(
     type_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/request-types/{type_id}".format(
-            type_id=type_id,
+            type_id=quote(str(type_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RequestType]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RequestType:
     if response.status_code == 200:
         response_200 = RequestType.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RequestType]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RequestType]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     type_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RequestType]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RequestType]:
     """[Buyer] One request type, active or not, with its intake form
 
     Args:
@@ -61,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RequestType]
+        Response[ApiError | RequestType]
     """
 
     kwargs = _get_kwargs(
@@ -78,8 +80,8 @@ def sync_detailed(
 def sync(
     type_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RequestType]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RequestType | None:
     """[Buyer] One request type, active or not, with its intake form
 
     Args:
@@ -90,7 +92,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RequestType
+        ApiError | RequestType
     """
 
     return sync_detailed(
@@ -102,8 +104,8 @@ def sync(
 async def asyncio_detailed(
     type_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RequestType]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RequestType]:
     """[Buyer] One request type, active or not, with its intake form
 
     Args:
@@ -114,7 +116,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RequestType]
+        Response[ApiError | RequestType]
     """
 
     kwargs = _get_kwargs(
@@ -129,8 +131,8 @@ async def asyncio_detailed(
 async def asyncio(
     type_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RequestType]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RequestType | None:
     """[Buyer] One request type, active or not, with its intake form
 
     Args:
@@ -141,7 +143,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RequestType
+        ApiError | RequestType
     """
 
     return (

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingAwardOrder = Literal["draft", "none", "submit"]
 
-SOURCING_AWARD_ORDER_VALUES: Set[SourcingAwardOrder] = {
+SOURCING_AWARD_ORDER_VALUES: set[SourcingAwardOrder] = {
     "draft",
     "none",
     "submit",

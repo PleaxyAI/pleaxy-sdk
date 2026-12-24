@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.budget_check import BudgetCheck
 from ...models.budget_check_input import BudgetCheckInput
 from ...types import Response
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: BudgetCheckInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/budget-control/check",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[BudgetCheck]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | BudgetCheck:
     if response.status_code == 200:
         response_200 = BudgetCheck.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[BudgetCheck]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | BudgetCheck]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BudgetCheckInput,
-) -> Response[BudgetCheck]:
+) -> Response[ApiError | BudgetCheck]:
     """[Buyer] Preview the budget check for an amount on a cost center, against its budget in the amount's
     currency: within, over, no_budget or off. Writes nothing.
 
@@ -70,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BudgetCheck]
+        Response[ApiError | BudgetCheck]
     """
 
     kwargs = _get_kwargs(
@@ -86,9 +85,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BudgetCheckInput,
-) -> Optional[BudgetCheck]:
+) -> ApiError | BudgetCheck | None:
     """[Buyer] Preview the budget check for an amount on a cost center, against its budget in the amount's
     currency: within, over, no_budget or off. Writes nothing.
 
@@ -100,7 +99,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BudgetCheck
+        ApiError | BudgetCheck
     """
 
     return sync_detailed(
@@ -111,9 +110,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BudgetCheckInput,
-) -> Response[BudgetCheck]:
+) -> Response[ApiError | BudgetCheck]:
     """[Buyer] Preview the budget check for an amount on a cost center, against its budget in the amount's
     currency: within, over, no_budget or off. Writes nothing.
 
@@ -125,7 +124,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BudgetCheck]
+        Response[ApiError | BudgetCheck]
     """
 
     kwargs = _get_kwargs(
@@ -139,9 +138,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BudgetCheckInput,
-) -> Optional[BudgetCheck]:
+) -> ApiError | BudgetCheck | None:
     """[Buyer] Preview the budget check for an amount on a cost center, against its budget in the amount's
     currency: within, over, no_budget or off. Writes nothing.
 
@@ -153,7 +152,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BudgetCheck
+        ApiError | BudgetCheck
     """
 
     return (

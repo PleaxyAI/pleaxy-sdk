@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingAwardOutcome = Literal["both", "contract", "order"]
 
-SOURCING_AWARD_OUTCOME_VALUES: Set[SourcingAwardOutcome] = {
+SOURCING_AWARD_OUTCOME_VALUES: set[SourcingAwardOutcome] = {
     "both",
     "contract",
     "order",

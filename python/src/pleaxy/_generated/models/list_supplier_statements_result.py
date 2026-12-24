@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,21 +20,21 @@ T = TypeVar("T", bound="ListSupplierStatementsResult")
 class ListSupplierStatementsResult:
     """
     Attributes:
-        statements (Union[Unset, List['SupplierStatementSummary']]):
+        statements (list[SupplierStatementSummary] | Unset):
     """
 
-    statements: Union[Unset, List["SupplierStatementSummary"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    statements: list[SupplierStatementSummary] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        statements: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        statements: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.statements, Unset):
             statements = []
             for statements_item_data in self.statements:
                 statements_item = statements_item_data.to_dict()
                 statements.append(statements_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if statements is not UNSET:
@@ -39,16 +43,20 @@ class ListSupplierStatementsResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_statement_summary import SupplierStatementSummary
 
-        d = src_dict.copy()
-        statements = []
+        d = dict(src_dict)
         _statements = d.pop("statements", UNSET)
-        for statements_item_data in _statements or []:
-            statements_item = SupplierStatementSummary.from_dict(statements_item_data)
+        statements: list[SupplierStatementSummary] | Unset = UNSET
+        if _statements is not UNSET:
+            statements = []
+            for statements_item_data in _statements:
+                statements_item = SupplierStatementSummary.from_dict(
+                    statements_item_data
+                )
 
-            statements.append(statements_item)
+                statements.append(statements_item)
 
         list_supplier_statements_result = cls(
             statements=statements,
@@ -58,7 +66,7 @@ class ListSupplierStatementsResult:
         return list_supplier_statements_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

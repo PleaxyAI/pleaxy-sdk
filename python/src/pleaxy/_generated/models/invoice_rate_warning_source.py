@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceRateWarningSource = Literal["override", "provider"]
 
-INVOICE_RATE_WARNING_SOURCE_VALUES: Set[InvoiceRateWarningSource] = {
+INVOICE_RATE_WARNING_SOURCE_VALUES: set[InvoiceRateWarningSource] = {
     "override",
     "provider",
 }

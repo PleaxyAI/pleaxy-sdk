@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierReceiptViewSource = Literal["api", "app", "assistant", "import", "supplier"]
 
-SUPPLIER_RECEIPT_VIEW_SOURCE_VALUES: Set[SupplierReceiptViewSource] = {
+SUPPLIER_RECEIPT_VIEW_SOURCE_VALUES: set[SupplierReceiptViewSource] = {
     "api",
     "app",
     "assistant",

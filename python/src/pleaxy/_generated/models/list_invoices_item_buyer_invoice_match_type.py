@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerInvoiceMatchType = Literal["three_way", "two_way", "usage"]
 
-LIST_INVOICES_ITEM_BUYER_INVOICE_MATCH_TYPE_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_INVOICE_MATCH_TYPE_VALUES: set[
     ListInvoicesItemBuyerInvoiceMatchType
 ] = {
     "three_way",

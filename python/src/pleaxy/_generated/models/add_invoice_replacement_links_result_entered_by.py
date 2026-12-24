@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddInvoiceReplacementLinksResultEnteredBy = Literal["buyer", "supplier"]
 
-ADD_INVOICE_REPLACEMENT_LINKS_RESULT_ENTERED_BY_VALUES: Set[
+ADD_INVOICE_REPLACEMENT_LINKS_RESULT_ENTERED_BY_VALUES: set[
     AddInvoiceReplacementLinksResultEnteredBy
 ] = {
     "buyer",

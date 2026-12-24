@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateContractInputStatus = Literal["active", "draft", "expired", "terminated"]
 
-CREATE_CONTRACT_INPUT_STATUS_VALUES: Set[CreateContractInputStatus] = {
+CREATE_CONTRACT_INPUT_STATUS_VALUES: set[CreateContractInputStatus] = {
     "active",
     "draft",
     "expired",

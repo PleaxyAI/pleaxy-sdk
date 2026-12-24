@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierScreeningStatus = Literal[
     "clear", "confirmed_match", "not_screened", "possible_match"
 ]
 
-SUPPLIER_SCREENING_STATUS_VALUES: Set[SupplierScreeningStatus] = {
+SUPPLIER_SCREENING_STATUS_VALUES: set[SupplierScreeningStatus] = {
     "clear",
     "confirmed_match",
     "not_screened",

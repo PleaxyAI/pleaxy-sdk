@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.cancel_purchase_order_input import CancelPurchaseOrderInput
 from ...models.purchase_order import PurchaseOrder
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     po_id: str,
     *,
     body: CancelPurchaseOrderInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/cancel".format(
-            po_id=po_id,
+            po_id=quote(str(po_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PurchaseOrder]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | PurchaseOrder:
     if response.status_code == 201:
         response_201 = PurchaseOrder.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PurchaseOrder]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | PurchaseOrder]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CancelPurchaseOrderInput,
-) -> Response[PurchaseOrder]:
+) -> Response[ApiError | PurchaseOrder]:
     """[Buyer] Cancel a purchase order
 
     Args:
@@ -74,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PurchaseOrder]
+        Response[ApiError | PurchaseOrder]
     """
 
     kwargs = _get_kwargs(
@@ -92,9 +92,9 @@ def sync_detailed(
 def sync(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CancelPurchaseOrderInput,
-) -> Optional[PurchaseOrder]:
+) -> ApiError | PurchaseOrder | None:
     """[Buyer] Cancel a purchase order
 
     Args:
@@ -106,7 +106,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PurchaseOrder
+        ApiError | PurchaseOrder
     """
 
     return sync_detailed(
@@ -119,9 +119,9 @@ def sync(
 async def asyncio_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CancelPurchaseOrderInput,
-) -> Response[PurchaseOrder]:
+) -> Response[ApiError | PurchaseOrder]:
     """[Buyer] Cancel a purchase order
 
     Args:
@@ -133,7 +133,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PurchaseOrder]
+        Response[ApiError | PurchaseOrder]
     """
 
     kwargs = _get_kwargs(
@@ -149,9 +149,9 @@ async def asyncio_detailed(
 async def asyncio(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CancelPurchaseOrderInput,
-) -> Optional[PurchaseOrder]:
+) -> ApiError | PurchaseOrder | None:
     """[Buyer] Cancel a purchase order
 
     Args:
@@ -163,7 +163,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PurchaseOrder
+        ApiError | PurchaseOrder
     """
 
     return (

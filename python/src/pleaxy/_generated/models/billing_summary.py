@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.billing_summary_interval import (
     BillingSummaryInterval,
@@ -41,68 +45,68 @@ T = TypeVar("T", bound="BillingSummary")
 class BillingSummary:
     """
     Attributes:
-        billing_enabled (Union[Unset, bool]):
-        plan (Union[Unset, BillingSummaryPlan]):
-        managed_by (Union[Unset, BillingSummaryManagedBy]):
-        aws_marketplace (Union[Unset, BillingSummaryAwsMarketplace]):
-        has_billing_account (Union[Unset, bool]):
-        subscription_status (Union[Unset, BillingSummarySubscriptionStatus]):
-        current_period_end (Union[Unset, str]):
-        cancel_at_period_end (Union[Unset, bool]):
-        past_due_since (Union[Unset, str]):
-        buyer_region_count (Union[Unset, float]):
-        supplier_region_count (Union[Unset, float]):
-        interval (Union[Unset, BillingSummaryInterval]):
-        available_plans (Union[Unset, List['BillingSummaryAvailablePlansItem']]):
-        current_price_label (Union[Unset, str]):
-        current_price (Union[Unset, PriceAmount]):
-        current_total_label (Union[Unset, str]):
-        current_total (Union[Unset, PriceAmount]):
-        modules (Union[Unset, List[BillingSummaryModulesItem]]):
-        module_offers (Union[Unset, List['ModuleOffer']]):
-        pending_module_removal (Union[Unset, BillingSummaryPendingModuleRemoval]):
+        billing_enabled (bool | Unset):
+        plan (BillingSummaryPlan | Unset):
+        managed_by (BillingSummaryManagedBy | Unset):
+        aws_marketplace (BillingSummaryAwsMarketplace | Unset):
+        has_billing_account (bool | Unset):
+        subscription_status (BillingSummarySubscriptionStatus | Unset):
+        current_period_end (str | Unset):
+        cancel_at_period_end (bool | Unset):
+        past_due_since (str | Unset):
+        buyer_region_count (float | Unset):
+        supplier_region_count (float | Unset):
+        interval (BillingSummaryInterval | Unset):
+        available_plans (list[BillingSummaryAvailablePlansItem] | Unset):
+        current_price_label (str | Unset):
+        current_price (PriceAmount | Unset):
+        current_total_label (str | Unset):
+        current_total (PriceAmount | Unset):
+        modules (list[BillingSummaryModulesItem] | Unset):
+        module_offers (list[ModuleOffer] | Unset):
+        pending_module_removal (BillingSummaryPendingModuleRemoval | Unset):
     """
 
-    billing_enabled: Union[Unset, bool] = UNSET
-    plan: Union[Unset, BillingSummaryPlan] = UNSET
-    managed_by: Union[Unset, BillingSummaryManagedBy] = UNSET
-    aws_marketplace: Union[Unset, "BillingSummaryAwsMarketplace"] = UNSET
-    has_billing_account: Union[Unset, bool] = UNSET
-    subscription_status: Union[Unset, BillingSummarySubscriptionStatus] = UNSET
-    current_period_end: Union[Unset, str] = UNSET
-    cancel_at_period_end: Union[Unset, bool] = UNSET
-    past_due_since: Union[Unset, str] = UNSET
-    buyer_region_count: Union[Unset, float] = UNSET
-    supplier_region_count: Union[Unset, float] = UNSET
-    interval: Union[Unset, BillingSummaryInterval] = UNSET
-    available_plans: Union[Unset, List["BillingSummaryAvailablePlansItem"]] = UNSET
-    current_price_label: Union[Unset, str] = UNSET
-    current_price: Union[Unset, "PriceAmount"] = UNSET
-    current_total_label: Union[Unset, str] = UNSET
-    current_total: Union[Unset, "PriceAmount"] = UNSET
-    modules: Union[Unset, List[BillingSummaryModulesItem]] = UNSET
-    module_offers: Union[Unset, List["ModuleOffer"]] = UNSET
-    pending_module_removal: Union[Unset, "BillingSummaryPendingModuleRemoval"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    billing_enabled: bool | Unset = UNSET
+    plan: BillingSummaryPlan | Unset = UNSET
+    managed_by: BillingSummaryManagedBy | Unset = UNSET
+    aws_marketplace: BillingSummaryAwsMarketplace | Unset = UNSET
+    has_billing_account: bool | Unset = UNSET
+    subscription_status: BillingSummarySubscriptionStatus | Unset = UNSET
+    current_period_end: str | Unset = UNSET
+    cancel_at_period_end: bool | Unset = UNSET
+    past_due_since: str | Unset = UNSET
+    buyer_region_count: float | Unset = UNSET
+    supplier_region_count: float | Unset = UNSET
+    interval: BillingSummaryInterval | Unset = UNSET
+    available_plans: list[BillingSummaryAvailablePlansItem] | Unset = UNSET
+    current_price_label: str | Unset = UNSET
+    current_price: PriceAmount | Unset = UNSET
+    current_total_label: str | Unset = UNSET
+    current_total: PriceAmount | Unset = UNSET
+    modules: list[BillingSummaryModulesItem] | Unset = UNSET
+    module_offers: list[ModuleOffer] | Unset = UNSET
+    pending_module_removal: BillingSummaryPendingModuleRemoval | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         billing_enabled = self.billing_enabled
 
-        plan: Union[Unset, str] = UNSET
+        plan: str | Unset = UNSET
         if not isinstance(self.plan, Unset):
             plan = self.plan
 
-        managed_by: Union[Unset, str] = UNSET
+        managed_by: str | Unset = UNSET
         if not isinstance(self.managed_by, Unset):
             managed_by = self.managed_by
 
-        aws_marketplace: Union[Unset, Dict[str, Any]] = UNSET
+        aws_marketplace: dict[str, Any] | Unset = UNSET
         if not isinstance(self.aws_marketplace, Unset):
             aws_marketplace = self.aws_marketplace.to_dict()
 
         has_billing_account = self.has_billing_account
 
-        subscription_status: Union[Unset, str] = UNSET
+        subscription_status: str | Unset = UNSET
         if not isinstance(self.subscription_status, Unset):
             subscription_status = self.subscription_status
 
@@ -116,11 +120,11 @@ class BillingSummary:
 
         supplier_region_count = self.supplier_region_count
 
-        interval: Union[Unset, str] = UNSET
+        interval: str | Unset = UNSET
         if not isinstance(self.interval, Unset):
             interval = self.interval
 
-        available_plans: Union[Unset, List[Dict[str, Any]]] = UNSET
+        available_plans: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.available_plans, Unset):
             available_plans = []
             for available_plans_item_data in self.available_plans:
@@ -129,35 +133,35 @@ class BillingSummary:
 
         current_price_label = self.current_price_label
 
-        current_price: Union[Unset, Dict[str, Any]] = UNSET
+        current_price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.current_price, Unset):
             current_price = self.current_price.to_dict()
 
         current_total_label = self.current_total_label
 
-        current_total: Union[Unset, Dict[str, Any]] = UNSET
+        current_total: dict[str, Any] | Unset = UNSET
         if not isinstance(self.current_total, Unset):
             current_total = self.current_total.to_dict()
 
-        modules: Union[Unset, List[str]] = UNSET
+        modules: list[str] | Unset = UNSET
         if not isinstance(self.modules, Unset):
             modules = []
             for modules_item_data in self.modules:
                 modules_item: str = modules_item_data
                 modules.append(modules_item)
 
-        module_offers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        module_offers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.module_offers, Unset):
             module_offers = []
             for module_offers_item_data in self.module_offers:
                 module_offers_item = module_offers_item_data.to_dict()
                 module_offers.append(module_offers_item)
 
-        pending_module_removal: Union[Unset, Dict[str, Any]] = UNSET
+        pending_module_removal: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pending_module_removal, Unset):
             pending_module_removal = self.pending_module_removal.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if billing_enabled is not UNSET:
@@ -204,7 +208,7 @@ class BillingSummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.billing_summary_available_plans_item import (
             BillingSummaryAvailablePlansItem,
         )
@@ -217,25 +221,25 @@ class BillingSummary:
         from ..models.module_offer import ModuleOffer
         from ..models.price_amount import PriceAmount
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         billing_enabled = d.pop("billingEnabled", UNSET)
 
         _plan = d.pop("plan", UNSET)
-        plan: Union[Unset, BillingSummaryPlan]
+        plan: BillingSummaryPlan | Unset
         if isinstance(_plan, Unset):
             plan = UNSET
         else:
             plan = check_billing_summary_plan(_plan)
 
         _managed_by = d.pop("managedBy", UNSET)
-        managed_by: Union[Unset, BillingSummaryManagedBy]
+        managed_by: BillingSummaryManagedBy | Unset
         if isinstance(_managed_by, Unset):
             managed_by = UNSET
         else:
             managed_by = check_billing_summary_managed_by(_managed_by)
 
         _aws_marketplace = d.pop("awsMarketplace", UNSET)
-        aws_marketplace: Union[Unset, BillingSummaryAwsMarketplace]
+        aws_marketplace: BillingSummaryAwsMarketplace | Unset
         if isinstance(_aws_marketplace, Unset):
             aws_marketplace = UNSET
         else:
@@ -244,7 +248,7 @@ class BillingSummary:
         has_billing_account = d.pop("hasBillingAccount", UNSET)
 
         _subscription_status = d.pop("subscriptionStatus", UNSET)
-        subscription_status: Union[Unset, BillingSummarySubscriptionStatus]
+        subscription_status: BillingSummarySubscriptionStatus | Unset
         if isinstance(_subscription_status, Unset):
             subscription_status = UNSET
         else:
@@ -263,25 +267,27 @@ class BillingSummary:
         supplier_region_count = d.pop("supplierRegionCount", UNSET)
 
         _interval = d.pop("interval", UNSET)
-        interval: Union[Unset, BillingSummaryInterval]
+        interval: BillingSummaryInterval | Unset
         if isinstance(_interval, Unset):
             interval = UNSET
         else:
             interval = check_billing_summary_interval(_interval)
 
-        available_plans = []
         _available_plans = d.pop("availablePlans", UNSET)
-        for available_plans_item_data in _available_plans or []:
-            available_plans_item = BillingSummaryAvailablePlansItem.from_dict(
-                available_plans_item_data
-            )
+        available_plans: list[BillingSummaryAvailablePlansItem] | Unset = UNSET
+        if _available_plans is not UNSET:
+            available_plans = []
+            for available_plans_item_data in _available_plans:
+                available_plans_item = BillingSummaryAvailablePlansItem.from_dict(
+                    available_plans_item_data
+                )
 
-            available_plans.append(available_plans_item)
+                available_plans.append(available_plans_item)
 
         current_price_label = d.pop("currentPriceLabel", UNSET)
 
         _current_price = d.pop("currentPrice", UNSET)
-        current_price: Union[Unset, PriceAmount]
+        current_price: PriceAmount | Unset
         if isinstance(_current_price, Unset):
             current_price = UNSET
         else:
@@ -290,28 +296,32 @@ class BillingSummary:
         current_total_label = d.pop("currentTotalLabel", UNSET)
 
         _current_total = d.pop("currentTotal", UNSET)
-        current_total: Union[Unset, PriceAmount]
+        current_total: PriceAmount | Unset
         if isinstance(_current_total, Unset):
             current_total = UNSET
         else:
             current_total = PriceAmount.from_dict(_current_total)
 
-        modules = []
         _modules = d.pop("modules", UNSET)
-        for modules_item_data in _modules or []:
-            modules_item = check_billing_summary_modules_item(modules_item_data)
+        modules: list[BillingSummaryModulesItem] | Unset = UNSET
+        if _modules is not UNSET:
+            modules = []
+            for modules_item_data in _modules:
+                modules_item = check_billing_summary_modules_item(modules_item_data)
 
-            modules.append(modules_item)
+                modules.append(modules_item)
 
-        module_offers = []
         _module_offers = d.pop("moduleOffers", UNSET)
-        for module_offers_item_data in _module_offers or []:
-            module_offers_item = ModuleOffer.from_dict(module_offers_item_data)
+        module_offers: list[ModuleOffer] | Unset = UNSET
+        if _module_offers is not UNSET:
+            module_offers = []
+            for module_offers_item_data in _module_offers:
+                module_offers_item = ModuleOffer.from_dict(module_offers_item_data)
 
-            module_offers.append(module_offers_item)
+                module_offers.append(module_offers_item)
 
         _pending_module_removal = d.pop("pendingModuleRemoval", UNSET)
-        pending_module_removal: Union[Unset, BillingSummaryPendingModuleRemoval]
+        pending_module_removal: BillingSummaryPendingModuleRemoval | Unset
         if isinstance(_pending_module_removal, Unset):
             pending_module_removal = UNSET
         else:
@@ -346,7 +356,7 @@ class BillingSummary:
         return billing_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

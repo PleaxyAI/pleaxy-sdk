@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,24 +23,24 @@ class AiAttributionRuleView:
     """
     Attributes:
         id (str):
-        invoicer_id (Union[Unset, str]):
-        dimension (Union[Unset, str]):
-        key (Union[Unset, str]):
-        value (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        matched (Union[Unset, List['AiAttributionRuleViewMatchedItem']]):
+        invoicer_id (str | Unset):
+        dimension (str | Unset):
+        key (str | Unset):
+        value (str | Unset):
+        cost_center (str | Unset):
+        matched (list[AiAttributionRuleViewMatchedItem] | Unset):
     """
 
     id: str
-    invoicer_id: Union[Unset, str] = UNSET
-    dimension: Union[Unset, str] = UNSET
-    key: Union[Unset, str] = UNSET
-    value: Union[Unset, str] = UNSET
-    cost_center: Union[Unset, str] = UNSET
-    matched: Union[Unset, List["AiAttributionRuleViewMatchedItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    dimension: str | Unset = UNSET
+    key: str | Unset = UNSET
+    value: str | Unset = UNSET
+    cost_center: str | Unset = UNSET
+    matched: list[AiAttributionRuleViewMatchedItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         invoicer_id = self.invoicer_id
@@ -49,14 +53,14 @@ class AiAttributionRuleView:
 
         cost_center = self.cost_center
 
-        matched: Union[Unset, List[Dict[str, Any]]] = UNSET
+        matched: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.matched, Unset):
             matched = []
             for matched_item_data in self.matched:
                 matched_item = matched_item_data.to_dict()
                 matched.append(matched_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -79,12 +83,12 @@ class AiAttributionRuleView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_attribution_rule_view_matched_item import (
             AiAttributionRuleViewMatchedItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         invoicer_id = d.pop("invoicerId", UNSET)
@@ -97,12 +101,16 @@ class AiAttributionRuleView:
 
         cost_center = d.pop("costCenter", UNSET)
 
-        matched = []
         _matched = d.pop("matched", UNSET)
-        for matched_item_data in _matched or []:
-            matched_item = AiAttributionRuleViewMatchedItem.from_dict(matched_item_data)
+        matched: list[AiAttributionRuleViewMatchedItem] | Unset = UNSET
+        if _matched is not UNSET:
+            matched = []
+            for matched_item_data in _matched:
+                matched_item = AiAttributionRuleViewMatchedItem.from_dict(
+                    matched_item_data
+                )
 
-            matched.append(matched_item)
+                matched.append(matched_item)
 
         ai_attribution_rule_view = cls(
             id=id,
@@ -118,7 +126,7 @@ class AiAttributionRuleView:
         return ai_attribution_rule_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

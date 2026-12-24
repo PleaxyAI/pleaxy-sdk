@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceAdjustmentInputType = Literal["charge", "discount"]
 
-INVOICE_ADJUSTMENT_INPUT_TYPE_VALUES: Set[InvoiceAdjustmentInputType] = {
+INVOICE_ADJUSTMENT_INPUT_TYPE_VALUES: set[InvoiceAdjustmentInputType] = {
     "charge",
     "discount",
 }

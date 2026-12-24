@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoicePaymentProblemKind = Literal["amount_differs", "not_received"]
 
-INVOICE_PAYMENT_PROBLEM_KIND_VALUES: Set[InvoicePaymentProblemKind] = {
+INVOICE_PAYMENT_PROBLEM_KIND_VALUES: set[InvoicePaymentProblemKind] = {
     "amount_differs",
     "not_received",
 }

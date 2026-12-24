@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_invoice_result_buyer_credit_note import (
     GetInvoiceResultBuyerCreditNote,
 )
@@ -21,18 +22,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     invoice_id: str,
     *,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/invoices/{invoice_id}".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
         "params": params,
     }
@@ -41,25 +43,24 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[
-    Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]
-]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> (
+    ApiError
+    | GetInvoiceResultBuyerCreditNote
+    | GetInvoiceResultBuyerInvoice
+    | GetInvoiceResultSupplierCreditNote
+    | GetInvoiceResultSupplierInvoice
+):
     if response.status_code == 200:
 
         def _parse_response_200(
             data: object,
-        ) -> Union[
-            "GetInvoiceResultBuyerCreditNote",
-            "GetInvoiceResultBuyerInvoice",
-            "GetInvoiceResultSupplierCreditNote",
-            "GetInvoiceResultSupplierInvoice",
-        ]:
+        ) -> (
+            GetInvoiceResultBuyerCreditNote
+            | GetInvoiceResultBuyerInvoice
+            | GetInvoiceResultSupplierCreditNote
+            | GetInvoiceResultSupplierInvoice
+        ):
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -68,7 +69,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_get_invoice_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -78,7 +79,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_get_invoice_result_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -88,7 +89,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_get_invoice_result_type_2
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -101,21 +102,20 @@ def _parse_response(
         response_200 = _parse_response_200(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]
+    ApiError
+    | GetInvoiceResultBuyerCreditNote
+    | GetInvoiceResultBuyerInvoice
+    | GetInvoiceResultSupplierCreditNote
+    | GetInvoiceResultSupplierInvoice
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -128,15 +128,14 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
 ) -> Response[
-    Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]
+    ApiError
+    | GetInvoiceResultBuyerCreditNote
+    | GetInvoiceResultBuyerInvoice
+    | GetInvoiceResultSupplierCreditNote
+    | GetInvoiceResultSupplierInvoice
 ]:
     """[Both] Get a single invoice, or with a credit note's id (CN-…) that credit note; documentType says
     which. A Supplier caller gets a reduced view - no approval workflow detail
@@ -148,14 +147,14 @@ def sync_detailed(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['GetInvoiceResultBuyerCreditNote', 'GetInvoiceResultBuyerInvoice', 'GetInvoiceResultSupplierCreditNote', 'GetInvoiceResultSupplierInvoice']]
+        Response[ApiError | GetInvoiceResultBuyerCreditNote | GetInvoiceResultBuyerInvoice | GetInvoiceResultSupplierCreditNote | GetInvoiceResultSupplierInvoice]
     """
 
     kwargs = _get_kwargs(
@@ -173,16 +172,16 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[
-    Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]
-]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> (
+    ApiError
+    | GetInvoiceResultBuyerCreditNote
+    | GetInvoiceResultBuyerInvoice
+    | GetInvoiceResultSupplierCreditNote
+    | GetInvoiceResultSupplierInvoice
+    | None
+):
     """[Both] Get a single invoice, or with a credit note's id (CN-…) that credit note; documentType says
     which. A Supplier caller gets a reduced view - no approval workflow detail
     (requester/stages/history/autonomy, collapsed to a bare status), no usageAmount/tolerancePct (the
@@ -193,14 +192,14 @@ def sync(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['GetInvoiceResultBuyerCreditNote', 'GetInvoiceResultBuyerInvoice', 'GetInvoiceResultSupplierCreditNote', 'GetInvoiceResultSupplierInvoice']
+        ApiError | GetInvoiceResultBuyerCreditNote | GetInvoiceResultBuyerInvoice | GetInvoiceResultSupplierCreditNote | GetInvoiceResultSupplierInvoice
     """
 
     return sync_detailed(
@@ -213,15 +212,14 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
 ) -> Response[
-    Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]
+    ApiError
+    | GetInvoiceResultBuyerCreditNote
+    | GetInvoiceResultBuyerInvoice
+    | GetInvoiceResultSupplierCreditNote
+    | GetInvoiceResultSupplierInvoice
 ]:
     """[Both] Get a single invoice, or with a credit note's id (CN-…) that credit note; documentType says
     which. A Supplier caller gets a reduced view - no approval workflow detail
@@ -233,14 +231,14 @@ async def asyncio_detailed(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['GetInvoiceResultBuyerCreditNote', 'GetInvoiceResultBuyerInvoice', 'GetInvoiceResultSupplierCreditNote', 'GetInvoiceResultSupplierInvoice']]
+        Response[ApiError | GetInvoiceResultBuyerCreditNote | GetInvoiceResultBuyerInvoice | GetInvoiceResultSupplierCreditNote | GetInvoiceResultSupplierInvoice]
     """
 
     kwargs = _get_kwargs(
@@ -256,16 +254,16 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[
-    Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]
-]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> (
+    ApiError
+    | GetInvoiceResultBuyerCreditNote
+    | GetInvoiceResultBuyerInvoice
+    | GetInvoiceResultSupplierCreditNote
+    | GetInvoiceResultSupplierInvoice
+    | None
+):
     """[Both] Get a single invoice, or with a credit note's id (CN-…) that credit note; documentType says
     which. A Supplier caller gets a reduced view - no approval workflow detail
     (requester/stages/history/autonomy, collapsed to a bare status), no usageAmount/tolerancePct (the
@@ -276,14 +274,14 @@ async def asyncio(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['GetInvoiceResultBuyerCreditNote', 'GetInvoiceResultBuyerInvoice', 'GetInvoiceResultSupplierCreditNote', 'GetInvoiceResultSupplierInvoice']
+        ApiError | GetInvoiceResultBuyerCreditNote | GetInvoiceResultBuyerInvoice | GetInvoiceResultSupplierCreditNote | GetInvoiceResultSupplierInvoice
     """
 
     return (

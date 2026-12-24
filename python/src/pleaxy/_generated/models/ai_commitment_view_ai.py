@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_commitment_view_ai_invoicer import (
     AiCommitmentViewAiInvoicer,
@@ -20,24 +24,24 @@ T = TypeVar("T", bound="AiCommitmentViewAi")
 class AiCommitmentViewAi:
     """
     Attributes:
-        invoicer (Union[Unset, AiCommitmentViewAiInvoicer]):
-        vendor (Union[Unset, AiCommitmentViewAiVendor]):
-        model (Union[Unset, str]):
-        meter (Union[Unset, str]):
+        invoicer (AiCommitmentViewAiInvoicer | Unset):
+        vendor (AiCommitmentViewAiVendor | Unset):
+        model (str | Unset):
+        meter (str | Unset):
     """
 
-    invoicer: Union[Unset, AiCommitmentViewAiInvoicer] = UNSET
-    vendor: Union[Unset, AiCommitmentViewAiVendor] = UNSET
-    model: Union[Unset, str] = UNSET
-    meter: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer: AiCommitmentViewAiInvoicer | Unset = UNSET
+    vendor: AiCommitmentViewAiVendor | Unset = UNSET
+    model: str | Unset = UNSET
+    meter: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        invoicer: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
-        vendor: Union[Unset, str] = UNSET
+        vendor: str | Unset = UNSET
         if not isinstance(self.vendor, Unset):
             vendor = self.vendor
 
@@ -45,7 +49,7 @@ class AiCommitmentViewAi:
 
         meter = self.meter
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer is not UNSET:
@@ -60,17 +64,17 @@ class AiCommitmentViewAi:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiCommitmentViewAiInvoicer]
+        invoicer: AiCommitmentViewAiInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
             invoicer = check_ai_commitment_view_ai_invoicer(_invoicer)
 
         _vendor = d.pop("vendor", UNSET)
-        vendor: Union[Unset, AiCommitmentViewAiVendor]
+        vendor: AiCommitmentViewAiVendor | Unset
         if isinstance(_vendor, Unset):
             vendor = UNSET
         else:
@@ -91,7 +95,7 @@ class AiCommitmentViewAi:
         return ai_commitment_view_ai
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

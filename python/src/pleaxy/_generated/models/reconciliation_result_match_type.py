@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReconciliationResultMatchType = Literal["three_way", "two_way", "usage"]
 
-RECONCILIATION_RESULT_MATCH_TYPE_VALUES: Set[ReconciliationResultMatchType] = {
+RECONCILIATION_RESULT_MATCH_TYPE_VALUES: set[ReconciliationResultMatchType] = {
     "three_way",
     "two_way",
     "usage",

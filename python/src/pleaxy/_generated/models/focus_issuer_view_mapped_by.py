@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusIssuerViewMappedBy = Literal["name", "person"]
 
-FOCUS_ISSUER_VIEW_MAPPED_BY_VALUES: Set[FocusIssuerViewMappedBy] = {
+FOCUS_ISSUER_VIEW_MAPPED_BY_VALUES: set[FocusIssuerViewMappedBy] = {
     "name",
     "person",
 }

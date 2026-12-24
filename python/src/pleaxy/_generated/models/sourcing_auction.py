@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_auction_show import (
     SourcingAuctionShow,
@@ -20,32 +24,32 @@ T = TypeVar("T", bound="SourcingAuction")
 class SourcingAuction:
     """
     Attributes:
-        starts_at (Union[Unset, str]):
-        min_decrement_pct (Union[Unset, float]):
-        extend_minutes (Union[Unset, float]):
-        show (Union[Unset, SourcingAuctionShow]):
-        scheduled_end_at (Union[Unset, str]):
-        extensions (Union[Unset, float]):
-        opening_totals (Union[Unset, SourcingAuctionOpeningTotals]):
+        starts_at (str | Unset):
+        min_decrement_pct (float | Unset):
+        extend_minutes (float | Unset):
+        show (SourcingAuctionShow | Unset):
+        scheduled_end_at (str | Unset):
+        extensions (float | Unset):
+        opening_totals (SourcingAuctionOpeningTotals | Unset):
     """
 
-    starts_at: Union[Unset, str] = UNSET
-    min_decrement_pct: Union[Unset, float] = UNSET
-    extend_minutes: Union[Unset, float] = UNSET
-    show: Union[Unset, SourcingAuctionShow] = UNSET
-    scheduled_end_at: Union[Unset, str] = UNSET
-    extensions: Union[Unset, float] = UNSET
-    opening_totals: Union[Unset, "SourcingAuctionOpeningTotals"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    starts_at: str | Unset = UNSET
+    min_decrement_pct: float | Unset = UNSET
+    extend_minutes: float | Unset = UNSET
+    show: SourcingAuctionShow | Unset = UNSET
+    scheduled_end_at: str | Unset = UNSET
+    extensions: float | Unset = UNSET
+    opening_totals: SourcingAuctionOpeningTotals | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         starts_at = self.starts_at
 
         min_decrement_pct = self.min_decrement_pct
 
         extend_minutes = self.extend_minutes
 
-        show: Union[Unset, str] = UNSET
+        show: str | Unset = UNSET
         if not isinstance(self.show, Unset):
             show = self.show
 
@@ -53,11 +57,11 @@ class SourcingAuction:
 
         extensions = self.extensions
 
-        opening_totals: Union[Unset, Dict[str, Any]] = UNSET
+        opening_totals: dict[str, Any] | Unset = UNSET
         if not isinstance(self.opening_totals, Unset):
             opening_totals = self.opening_totals.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if starts_at is not UNSET:
@@ -78,12 +82,12 @@ class SourcingAuction:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_auction_opening_totals import (
             SourcingAuctionOpeningTotals,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         starts_at = d.pop("startsAt", UNSET)
 
         min_decrement_pct = d.pop("minDecrementPct", UNSET)
@@ -91,7 +95,7 @@ class SourcingAuction:
         extend_minutes = d.pop("extendMinutes", UNSET)
 
         _show = d.pop("show", UNSET)
-        show: Union[Unset, SourcingAuctionShow]
+        show: SourcingAuctionShow | Unset
         if isinstance(_show, Unset):
             show = UNSET
         else:
@@ -102,7 +106,7 @@ class SourcingAuction:
         extensions = d.pop("extensions", UNSET)
 
         _opening_totals = d.pop("openingTotals", UNSET)
-        opening_totals: Union[Unset, SourcingAuctionOpeningTotals]
+        opening_totals: SourcingAuctionOpeningTotals | Unset
         if isinstance(_opening_totals, Unset):
             opening_totals = UNSET
         else:
@@ -122,7 +126,7 @@ class SourcingAuction:
         return sourcing_auction
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

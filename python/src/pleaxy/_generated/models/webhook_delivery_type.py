@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 WebhookDeliveryType = Literal[
     "credit_note.accepted",
@@ -23,7 +23,7 @@ WebhookDeliveryType = Literal[
     "purchase_order.updated",
 ]
 
-WEBHOOK_DELIVERY_TYPE_VALUES: Set[WebhookDeliveryType] = {
+WEBHOOK_DELIVERY_TYPE_VALUES: set[WebhookDeliveryType] = {
     "credit_note.accepted",
     "credit_note.received",
     "credit_note.rejected",

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiUsageLineSource = Literal[
     "billing_export",
@@ -10,7 +10,7 @@ AiUsageLineSource = Literal[
     "usage_report",
 ]
 
-AI_USAGE_LINE_SOURCE_VALUES: Set[AiUsageLineSource] = {
+AI_USAGE_LINE_SOURCE_VALUES: set[AiUsageLineSource] = {
     "billing_export",
     "cost_explorer",
     "cost_management",

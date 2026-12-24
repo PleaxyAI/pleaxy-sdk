@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_focus_sources_result import ListFocusSourcesResult
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/focus-sources",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ListFocusSourcesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ListFocusSourcesResult:
     if response.status_code == 200:
         response_200 = ListFocusSourcesResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ListFocusSourcesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ListFocusSourcesResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListFocusSourcesResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListFocusSourcesResult]:
     """[Buyer] Whether FOCUS import is on, and the workspace's FOCUS sources - uploads, an AWS Data Exports
     FOCUS export, an Azure Cost Management FOCUS export, Google Cloud's FOCUS table, Oracle Cloud's
     FOCUS reports or an S3-compatible bucket - each with its last run (months read, rows, skipped rows
@@ -56,7 +57,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListFocusSourcesResult]
+        Response[ApiError | ListFocusSourcesResult]
     """
 
     kwargs = _get_kwargs()
@@ -70,8 +71,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListFocusSourcesResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListFocusSourcesResult | None:
     """[Buyer] Whether FOCUS import is on, and the workspace's FOCUS sources - uploads, an AWS Data Exports
     FOCUS export, an Azure Cost Management FOCUS export, Google Cloud's FOCUS table, Oracle Cloud's
     FOCUS reports or an S3-compatible bucket - each with its last run (months read, rows, skipped rows
@@ -82,7 +83,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListFocusSourcesResult
+        ApiError | ListFocusSourcesResult
     """
 
     return sync_detailed(
@@ -92,8 +93,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListFocusSourcesResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListFocusSourcesResult]:
     """[Buyer] Whether FOCUS import is on, and the workspace's FOCUS sources - uploads, an AWS Data Exports
     FOCUS export, an Azure Cost Management FOCUS export, Google Cloud's FOCUS table, Oracle Cloud's
     FOCUS reports or an S3-compatible bucket - each with its last run (months read, rows, skipped rows
@@ -104,7 +105,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListFocusSourcesResult]
+        Response[ApiError | ListFocusSourcesResult]
     """
 
     kwargs = _get_kwargs()
@@ -116,8 +117,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListFocusSourcesResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListFocusSourcesResult | None:
     """[Buyer] Whether FOCUS import is on, and the workspace's FOCUS sources - uploads, an AWS Data Exports
     FOCUS export, an Azure Cost Management FOCUS export, Google Cloud's FOCUS table, Oracle Cloud's
     FOCUS reports or an S3-compatible bucket - each with its last run (months read, rows, skipped rows
@@ -128,7 +129,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListFocusSourcesResult
+        ApiError | ListFocusSourcesResult
     """
 
     return (

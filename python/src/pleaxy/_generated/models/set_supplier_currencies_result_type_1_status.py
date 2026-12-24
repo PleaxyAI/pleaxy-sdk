@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetSupplierCurrenciesResultType1Status = Literal[
     "approved", "in_progress", "invited", "pending_invite", "rejected", "submitted"
 ]
 
-SET_SUPPLIER_CURRENCIES_RESULT_TYPE_1_STATUS_VALUES: Set[
+SET_SUPPLIER_CURRENCIES_RESULT_TYPE_1_STATUS_VALUES: set[
     SetSupplierCurrenciesResultType1Status
 ] = {
     "approved",

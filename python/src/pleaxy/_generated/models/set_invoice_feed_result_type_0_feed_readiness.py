@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetInvoiceFeedResultType0FeedReadiness = Literal[
     "live", "no_key", "not_connected", "off", "tested", "untested"
 ]
 
-SET_INVOICE_FEED_RESULT_TYPE_0_FEED_READINESS_VALUES: Set[
+SET_INVOICE_FEED_RESULT_TYPE_0_FEED_READINESS_VALUES: set[
     SetInvoiceFeedResultType0FeedReadiness
 ] = {
     "live",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0From = Literal[
     "end_of_month"
 ]
 
-INVOICE_COUNTERPARTY_OPEN_PURCHASE_ORDERS_ITEM_DEFAULT_DUE_RULE_TYPE_0_FROM_VALUES: Set[
+INVOICE_COUNTERPARTY_OPEN_PURCHASE_ORDERS_ITEM_DEFAULT_DUE_RULE_TYPE_0_FROM_VALUES: set[
     InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0From
 ] = {
     "end_of_month",

@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.cloud_connection import CloudConnection
 from ...models.cloud_connection_page import CloudConnectionPage
 from ...types import UNSET, Response, Unset
@@ -12,10 +12,11 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["limit"] = limit
 
@@ -23,7 +24,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/cloud-connections",
         "params": params,
@@ -33,13 +34,13 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union["CloudConnectionPage", List["CloudConnection"]]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | CloudConnectionPage | list[CloudConnection]:
     if response.status_code == 200:
 
         def _parse_response_200(
             data: object,
-        ) -> Union["CloudConnectionPage", List["CloudConnection"]]:
+        ) -> CloudConnectionPage | list[CloudConnection]:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -48,7 +49,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_list_cloud_connections_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, list):
                 raise TypeError()
@@ -72,15 +73,15 @@ def _parse_response(
         response_200 = _parse_response_200(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union["CloudConnectionPage", List["CloudConnection"]]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | CloudConnectionPage | list[CloudConnection]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -91,25 +92,25 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Response[Union["CloudConnectionPage", List["CloudConnection"]]]:
+    client: AuthenticatedClient | Client,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Response[ApiError | CloudConnectionPage | list[CloudConnection]]:
     """[Buyer] List cloud provider connections. With `limit` (1–200): one page, `{ items, nextCursor? }`,
     oldest first - pass `cursor` back for the next page. Without it: every connection, as before
     (unbounded; a workspace with thousands of bulk-connected accounts should page). 'view' on suppliers
     or on invoices.
 
     Args:
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['CloudConnectionPage', List['CloudConnection']]]
+        Response[ApiError | CloudConnectionPage | list[CloudConnection]]
     """
 
     kwargs = _get_kwargs(
@@ -126,25 +127,25 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Optional[Union["CloudConnectionPage", List["CloudConnection"]]]:
+    client: AuthenticatedClient | Client,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> ApiError | CloudConnectionPage | list[CloudConnection] | None:
     """[Buyer] List cloud provider connections. With `limit` (1–200): one page, `{ items, nextCursor? }`,
     oldest first - pass `cursor` back for the next page. Without it: every connection, as before
     (unbounded; a workspace with thousands of bulk-connected accounts should page). 'view' on suppliers
     or on invoices.
 
     Args:
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['CloudConnectionPage', List['CloudConnection']]
+        ApiError | CloudConnectionPage | list[CloudConnection]
     """
 
     return sync_detailed(
@@ -156,25 +157,25 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Response[Union["CloudConnectionPage", List["CloudConnection"]]]:
+    client: AuthenticatedClient | Client,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Response[ApiError | CloudConnectionPage | list[CloudConnection]]:
     """[Buyer] List cloud provider connections. With `limit` (1–200): one page, `{ items, nextCursor? }`,
     oldest first - pass `cursor` back for the next page. Without it: every connection, as before
     (unbounded; a workspace with thousands of bulk-connected accounts should page). 'view' on suppliers
     or on invoices.
 
     Args:
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['CloudConnectionPage', List['CloudConnection']]]
+        Response[ApiError | CloudConnectionPage | list[CloudConnection]]
     """
 
     kwargs = _get_kwargs(
@@ -189,25 +190,25 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Optional[Union["CloudConnectionPage", List["CloudConnection"]]]:
+    client: AuthenticatedClient | Client,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> ApiError | CloudConnectionPage | list[CloudConnection] | None:
     """[Buyer] List cloud provider connections. With `limit` (1–200): one page, `{ items, nextCursor? }`,
     oldest first - pass `cursor` back for the next page. Without it: every connection, as before
     (unbounded; a workspace with thousands of bulk-connected accounts should page). 'view' on suppliers
     or on invoices.
 
     Args:
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['CloudConnectionPage', List['CloudConnection']]
+        ApiError | CloudConnectionPage | list[CloudConnection]
     """
 
     return (

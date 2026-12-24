@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.buyer_credit_note_view_po_effect_type_0_kind import (
     BuyerCreditNoteViewPoEffectType0Kind,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="BuyerCreditNoteViewPoEffectType0")
 class BuyerCreditNoteViewPoEffectType0:
     """
     Attributes:
-        kind (Union[Unset, BuyerCreditNoteViewPoEffectType0Kind]):
-        po (Union[Unset, str]):
-        po_line_no (Union[Unset, float]):
-        amount (Union[Unset, float]):
-        qty (Union[Unset, float]):
+        kind (BuyerCreditNoteViewPoEffectType0Kind | Unset):
+        po (str | Unset):
+        po_line_no (float | Unset):
+        amount (float | Unset):
+        qty (float | Unset):
     """
 
-    kind: Union[Unset, BuyerCreditNoteViewPoEffectType0Kind] = UNSET
-    po: Union[Unset, str] = UNSET
-    po_line_no: Union[Unset, float] = UNSET
-    amount: Union[Unset, float] = UNSET
-    qty: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: BuyerCreditNoteViewPoEffectType0Kind | Unset = UNSET
+    po: str | Unset = UNSET
+    po_line_no: float | Unset = UNSET
+    amount: float | Unset = UNSET
+    qty: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -43,7 +47,7 @@ class BuyerCreditNoteViewPoEffectType0:
 
         qty = self.qty
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -60,10 +64,10 @@ class BuyerCreditNoteViewPoEffectType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, BuyerCreditNoteViewPoEffectType0Kind]
+        kind: BuyerCreditNoteViewPoEffectType0Kind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -89,7 +93,7 @@ class BuyerCreditNoteViewPoEffectType0:
         return buyer_credit_note_view_po_effect_type_0
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

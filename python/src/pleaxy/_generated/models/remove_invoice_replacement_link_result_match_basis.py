@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultMatchBasis = Literal[
     "no_po_history", "purchase_order"
 ]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_MATCH_BASIS_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_MATCH_BASIS_VALUES: set[
     RemoveInvoiceReplacementLinkResultMatchBasis
 ] = {
     "no_po_history",

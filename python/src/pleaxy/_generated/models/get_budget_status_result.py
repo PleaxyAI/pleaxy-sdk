@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -22,54 +26,54 @@ T = TypeVar("T", bound="GetBudgetStatusResult")
 class GetBudgetStatusResult:
     """
     Attributes:
-        settings (Union[Unset, BudgetControlSettings]):
-        period (Union[Unset, BudgetPeriod]):
-        currency (Union[Unset, str]):
-        cost_centers (Union[Unset, List['BudgetStatus']]):
-        unassigned (Union[Unset, SpendFigures]):
-        unassigned_by_currency (Union[Unset, List['GetBudgetStatusResultUnassignedByCurrencyItem']]):
+        settings (BudgetControlSettings | Unset):
+        period (BudgetPeriod | Unset):
+        currency (str | Unset):
+        cost_centers (list[BudgetStatus] | Unset):
+        unassigned (SpendFigures | Unset):
+        unassigned_by_currency (list[GetBudgetStatusResultUnassignedByCurrencyItem] | Unset):
     """
 
-    settings: Union[Unset, "BudgetControlSettings"] = UNSET
-    period: Union[Unset, "BudgetPeriod"] = UNSET
-    currency: Union[Unset, str] = UNSET
-    cost_centers: Union[Unset, List["BudgetStatus"]] = UNSET
-    unassigned: Union[Unset, "SpendFigures"] = UNSET
-    unassigned_by_currency: Union[
-        Unset, List["GetBudgetStatusResultUnassignedByCurrencyItem"]
-    ] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    settings: BudgetControlSettings | Unset = UNSET
+    period: BudgetPeriod | Unset = UNSET
+    currency: str | Unset = UNSET
+    cost_centers: list[BudgetStatus] | Unset = UNSET
+    unassigned: SpendFigures | Unset = UNSET
+    unassigned_by_currency: (
+        list[GetBudgetStatusResultUnassignedByCurrencyItem] | Unset
+    ) = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        settings: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.settings, Unset):
             settings = self.settings.to_dict()
 
-        period: Union[Unset, Dict[str, Any]] = UNSET
+        period: dict[str, Any] | Unset = UNSET
         if not isinstance(self.period, Unset):
             period = self.period.to_dict()
 
         currency = self.currency
 
-        cost_centers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        cost_centers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.cost_centers, Unset):
             cost_centers = []
             for cost_centers_item_data in self.cost_centers:
                 cost_centers_item = cost_centers_item_data.to_dict()
                 cost_centers.append(cost_centers_item)
 
-        unassigned: Union[Unset, Dict[str, Any]] = UNSET
+        unassigned: dict[str, Any] | Unset = UNSET
         if not isinstance(self.unassigned, Unset):
             unassigned = self.unassigned.to_dict()
 
-        unassigned_by_currency: Union[Unset, List[Dict[str, Any]]] = UNSET
+        unassigned_by_currency: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.unassigned_by_currency, Unset):
             unassigned_by_currency = []
             for unassigned_by_currency_item_data in self.unassigned_by_currency:
                 unassigned_by_currency_item = unassigned_by_currency_item_data.to_dict()
                 unassigned_by_currency.append(unassigned_by_currency_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if settings is not UNSET:
@@ -88,7 +92,7 @@ class GetBudgetStatusResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.budget_control_settings import BudgetControlSettings
         from ..models.budget_period import BudgetPeriod
         from ..models.budget_status import BudgetStatus
@@ -97,16 +101,16 @@ class GetBudgetStatusResult:
         )
         from ..models.spend_figures import SpendFigures
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _settings = d.pop("settings", UNSET)
-        settings: Union[Unset, BudgetControlSettings]
+        settings: BudgetControlSettings | Unset
         if isinstance(_settings, Unset):
             settings = UNSET
         else:
             settings = BudgetControlSettings.from_dict(_settings)
 
         _period = d.pop("period", UNSET)
-        period: Union[Unset, BudgetPeriod]
+        period: BudgetPeriod | Unset
         if isinstance(_period, Unset):
             period = UNSET
         else:
@@ -114,30 +118,36 @@ class GetBudgetStatusResult:
 
         currency = d.pop("currency", UNSET)
 
-        cost_centers = []
         _cost_centers = d.pop("costCenters", UNSET)
-        for cost_centers_item_data in _cost_centers or []:
-            cost_centers_item = BudgetStatus.from_dict(cost_centers_item_data)
+        cost_centers: list[BudgetStatus] | Unset = UNSET
+        if _cost_centers is not UNSET:
+            cost_centers = []
+            for cost_centers_item_data in _cost_centers:
+                cost_centers_item = BudgetStatus.from_dict(cost_centers_item_data)
 
-            cost_centers.append(cost_centers_item)
+                cost_centers.append(cost_centers_item)
 
         _unassigned = d.pop("unassigned", UNSET)
-        unassigned: Union[Unset, SpendFigures]
+        unassigned: SpendFigures | Unset
         if isinstance(_unassigned, Unset):
             unassigned = UNSET
         else:
             unassigned = SpendFigures.from_dict(_unassigned)
 
-        unassigned_by_currency = []
         _unassigned_by_currency = d.pop("unassignedByCurrency", UNSET)
-        for unassigned_by_currency_item_data in _unassigned_by_currency or []:
-            unassigned_by_currency_item = (
-                GetBudgetStatusResultUnassignedByCurrencyItem.from_dict(
-                    unassigned_by_currency_item_data
+        unassigned_by_currency: (
+            list[GetBudgetStatusResultUnassignedByCurrencyItem] | Unset
+        ) = UNSET
+        if _unassigned_by_currency is not UNSET:
+            unassigned_by_currency = []
+            for unassigned_by_currency_item_data in _unassigned_by_currency:
+                unassigned_by_currency_item = (
+                    GetBudgetStatusResultUnassignedByCurrencyItem.from_dict(
+                        unassigned_by_currency_item_data
+                    )
                 )
-            )
 
-            unassigned_by_currency.append(unassigned_by_currency_item)
+                unassigned_by_currency.append(unassigned_by_currency_item)
 
         get_budget_status_result = cls(
             settings=settings,
@@ -152,7 +162,7 @@ class GetBudgetStatusResult:
         return get_budget_status_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

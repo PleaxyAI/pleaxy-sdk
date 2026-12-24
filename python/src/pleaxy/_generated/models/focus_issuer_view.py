@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.focus_issuer_view_mapped_by import (
     FocusIssuerViewMappedBy,
@@ -20,36 +24,36 @@ T = TypeVar("T", bound="FocusIssuerView")
 class FocusIssuerView:
     """
     Attributes:
-        issuer (Union[Unset, str]):
-        supplier_connection_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        mapped_by (Union[Unset, FocusIssuerViewMappedBy]):
-        totals (Union[Unset, FocusIssuerViewTotals]):
+        issuer (str | Unset):
+        supplier_connection_id (str | Unset):
+        supplier_name (str | Unset):
+        mapped_by (FocusIssuerViewMappedBy | Unset):
+        totals (FocusIssuerViewTotals | Unset):
     """
 
-    issuer: Union[Unset, str] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    mapped_by: Union[Unset, FocusIssuerViewMappedBy] = UNSET
-    totals: Union[Unset, "FocusIssuerViewTotals"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    issuer: str | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    mapped_by: FocusIssuerViewMappedBy | Unset = UNSET
+    totals: FocusIssuerViewTotals | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         issuer = self.issuer
 
         supplier_connection_id = self.supplier_connection_id
 
         supplier_name = self.supplier_name
 
-        mapped_by: Union[Unset, str] = UNSET
+        mapped_by: str | Unset = UNSET
         if not isinstance(self.mapped_by, Unset):
             mapped_by = self.mapped_by
 
-        totals: Union[Unset, Dict[str, Any]] = UNSET
+        totals: dict[str, Any] | Unset = UNSET
         if not isinstance(self.totals, Unset):
             totals = self.totals.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if issuer is not UNSET:
@@ -66,10 +70,10 @@ class FocusIssuerView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_issuer_view_totals import FocusIssuerViewTotals
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         issuer = d.pop("issuer", UNSET)
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
@@ -77,14 +81,14 @@ class FocusIssuerView:
         supplier_name = d.pop("supplierName", UNSET)
 
         _mapped_by = d.pop("mappedBy", UNSET)
-        mapped_by: Union[Unset, FocusIssuerViewMappedBy]
+        mapped_by: FocusIssuerViewMappedBy | Unset
         if isinstance(_mapped_by, Unset):
             mapped_by = UNSET
         else:
             mapped_by = check_focus_issuer_view_mapped_by(_mapped_by)
 
         _totals = d.pop("totals", UNSET)
-        totals: Union[Unset, FocusIssuerViewTotals]
+        totals: FocusIssuerViewTotals | Unset
         if isinstance(_totals, Unset):
             totals = UNSET
         else:
@@ -102,7 +106,7 @@ class FocusIssuerView:
         return focus_issuer_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

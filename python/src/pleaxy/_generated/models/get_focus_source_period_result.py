@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.get_focus_source_period_result_version import (
     GetFocusSourcePeriodResultVersion,
@@ -27,41 +31,41 @@ T = TypeVar("T", bound="GetFocusSourcePeriodResult")
 class GetFocusSourcePeriodResult:
     """
     Attributes:
-        invoices (Union[Unset, List['FocusInvoiceTotal']]):
-        cost_centers (Union[Unset, List['FocusCostCenterTotal']]):
-        source_id (Union[Unset, str]):
-        period (Union[Unset, str]):
-        rows (Union[Unset, float]):
-        totals (Union[Unset, GetFocusSourcePeriodResultTotals]):
-        issuers (Union[Unset, GetFocusSourcePeriodResultIssuers]):
-        version (Union[Unset, GetFocusSourcePeriodResultVersion]):
-        as_of (Union[Unset, str]):
-        rated_chunks (Union[Unset, float]):
-        provider (Union[Unset, str]):
+        invoices (list[FocusInvoiceTotal] | Unset):
+        cost_centers (list[FocusCostCenterTotal] | Unset):
+        source_id (str | Unset):
+        period (str | Unset):
+        rows (float | Unset):
+        totals (GetFocusSourcePeriodResultTotals | Unset):
+        issuers (GetFocusSourcePeriodResultIssuers | Unset):
+        version (GetFocusSourcePeriodResultVersion | Unset):
+        as_of (str | Unset):
+        rated_chunks (float | Unset):
+        provider (str | Unset):
     """
 
-    invoices: Union[Unset, List["FocusInvoiceTotal"]] = UNSET
-    cost_centers: Union[Unset, List["FocusCostCenterTotal"]] = UNSET
-    source_id: Union[Unset, str] = UNSET
-    period: Union[Unset, str] = UNSET
-    rows: Union[Unset, float] = UNSET
-    totals: Union[Unset, "GetFocusSourcePeriodResultTotals"] = UNSET
-    issuers: Union[Unset, "GetFocusSourcePeriodResultIssuers"] = UNSET
-    version: Union[Unset, GetFocusSourcePeriodResultVersion] = UNSET
-    as_of: Union[Unset, str] = UNSET
-    rated_chunks: Union[Unset, float] = UNSET
-    provider: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoices: list[FocusInvoiceTotal] | Unset = UNSET
+    cost_centers: list[FocusCostCenterTotal] | Unset = UNSET
+    source_id: str | Unset = UNSET
+    period: str | Unset = UNSET
+    rows: float | Unset = UNSET
+    totals: GetFocusSourcePeriodResultTotals | Unset = UNSET
+    issuers: GetFocusSourcePeriodResultIssuers | Unset = UNSET
+    version: GetFocusSourcePeriodResultVersion | Unset = UNSET
+    as_of: str | Unset = UNSET
+    rated_chunks: float | Unset = UNSET
+    provider: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        invoices: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        invoices: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.invoices, Unset):
             invoices = []
             for invoices_item_data in self.invoices:
                 invoices_item = invoices_item_data.to_dict()
                 invoices.append(invoices_item)
 
-        cost_centers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        cost_centers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.cost_centers, Unset):
             cost_centers = []
             for cost_centers_item_data in self.cost_centers:
@@ -74,15 +78,15 @@ class GetFocusSourcePeriodResult:
 
         rows = self.rows
 
-        totals: Union[Unset, Dict[str, Any]] = UNSET
+        totals: dict[str, Any] | Unset = UNSET
         if not isinstance(self.totals, Unset):
             totals = self.totals.to_dict()
 
-        issuers: Union[Unset, Dict[str, Any]] = UNSET
+        issuers: dict[str, Any] | Unset = UNSET
         if not isinstance(self.issuers, Unset):
             issuers = self.issuers.to_dict()
 
-        version: Union[Unset, str] = UNSET
+        version: str | Unset = UNSET
         if not isinstance(self.version, Unset):
             version = self.version
 
@@ -92,7 +96,7 @@ class GetFocusSourcePeriodResult:
 
         provider = self.provider
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoices is not UNSET:
@@ -121,7 +125,7 @@ class GetFocusSourcePeriodResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_cost_center_total import FocusCostCenterTotal
         from ..models.focus_invoice_total import FocusInvoiceTotal
         from ..models.get_focus_source_period_result_issuers import (
@@ -131,20 +135,26 @@ class GetFocusSourcePeriodResult:
             GetFocusSourcePeriodResultTotals,
         )
 
-        d = src_dict.copy()
-        invoices = []
+        d = dict(src_dict)
         _invoices = d.pop("invoices", UNSET)
-        for invoices_item_data in _invoices or []:
-            invoices_item = FocusInvoiceTotal.from_dict(invoices_item_data)
+        invoices: list[FocusInvoiceTotal] | Unset = UNSET
+        if _invoices is not UNSET:
+            invoices = []
+            for invoices_item_data in _invoices:
+                invoices_item = FocusInvoiceTotal.from_dict(invoices_item_data)
 
-            invoices.append(invoices_item)
+                invoices.append(invoices_item)
 
-        cost_centers = []
         _cost_centers = d.pop("costCenters", UNSET)
-        for cost_centers_item_data in _cost_centers or []:
-            cost_centers_item = FocusCostCenterTotal.from_dict(cost_centers_item_data)
+        cost_centers: list[FocusCostCenterTotal] | Unset = UNSET
+        if _cost_centers is not UNSET:
+            cost_centers = []
+            for cost_centers_item_data in _cost_centers:
+                cost_centers_item = FocusCostCenterTotal.from_dict(
+                    cost_centers_item_data
+                )
 
-            cost_centers.append(cost_centers_item)
+                cost_centers.append(cost_centers_item)
 
         source_id = d.pop("sourceId", UNSET)
 
@@ -153,21 +163,21 @@ class GetFocusSourcePeriodResult:
         rows = d.pop("rows", UNSET)
 
         _totals = d.pop("totals", UNSET)
-        totals: Union[Unset, GetFocusSourcePeriodResultTotals]
+        totals: GetFocusSourcePeriodResultTotals | Unset
         if isinstance(_totals, Unset):
             totals = UNSET
         else:
             totals = GetFocusSourcePeriodResultTotals.from_dict(_totals)
 
         _issuers = d.pop("issuers", UNSET)
-        issuers: Union[Unset, GetFocusSourcePeriodResultIssuers]
+        issuers: GetFocusSourcePeriodResultIssuers | Unset
         if isinstance(_issuers, Unset):
             issuers = UNSET
         else:
             issuers = GetFocusSourcePeriodResultIssuers.from_dict(_issuers)
 
         _version = d.pop("version", UNSET)
-        version: Union[Unset, GetFocusSourcePeriodResultVersion]
+        version: GetFocusSourcePeriodResultVersion | Unset
         if isinstance(_version, Unset):
             version = UNSET
         else:
@@ -197,7 +207,7 @@ class GetFocusSourcePeriodResult:
         return get_focus_source_period_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

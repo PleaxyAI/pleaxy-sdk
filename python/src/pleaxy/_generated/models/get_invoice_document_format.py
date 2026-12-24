@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceDocumentFormat = Literal["ubl"]
 
-GET_INVOICE_DOCUMENT_FORMAT_VALUES: Set[GetInvoiceDocumentFormat] = {
+GET_INVOICE_DOCUMENT_FORMAT_VALUES: set[GetInvoiceDocumentFormat] = {
     "ubl",
 }
 

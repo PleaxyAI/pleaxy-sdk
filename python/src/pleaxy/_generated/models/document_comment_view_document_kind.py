@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 DocumentCommentViewDocumentKind = Literal["contract", "invoice", "purchase_order"]
 
-DOCUMENT_COMMENT_VIEW_DOCUMENT_KIND_VALUES: Set[DocumentCommentViewDocumentKind] = {
+DOCUMENT_COMMENT_VIEW_DOCUMENT_KIND_VALUES: set[DocumentCommentViewDocumentKind] = {
     "contract",
     "invoice",
     "purchase_order",

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiRateCardEntryMeter = Literal[
     "audio_seconds",
@@ -19,7 +19,7 @@ AiRateCardEntryMeter = Literal[
     "seats",
 ]
 
-AI_RATE_CARD_ENTRY_METER_VALUES: Set[AiRateCardEntryMeter] = {
+AI_RATE_CARD_ENTRY_METER_VALUES: set[AiRateCardEntryMeter] = {
     "audio_seconds",
     "batch_input_tokens",
     "batch_output_tokens",

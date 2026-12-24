@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.remove_invoice_replacement_link_result_receipt_check_skipped_reason import (
     RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason,
@@ -20,33 +24,31 @@ T = TypeVar("T", bound="RemoveInvoiceReplacementLinkResultReceiptCheckSkipped")
 class RemoveInvoiceReplacementLinkResultReceiptCheckSkipped:
     """
     Attributes:
-        reason (Union[Unset, RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason]):
-        at (Union[Unset, str]):
-        findings (Union[Unset, List['InvoiceControlFinding']]):
+        reason (RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason | Unset):
+        at (str | Unset):
+        findings (list[InvoiceControlFinding] | Unset):
     """
 
-    reason: Union[
-        Unset, RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason
-    ] = UNSET
-    at: Union[Unset, str] = UNSET
-    findings: Union[Unset, List["InvoiceControlFinding"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    reason: RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason | Unset = UNSET
+    at: str | Unset = UNSET
+    findings: list[InvoiceControlFinding] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        reason: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
         at = self.at
 
-        findings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        findings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.findings, Unset):
             findings = []
             for findings_item_data in self.findings:
                 findings_item = findings_item_data.to_dict()
                 findings.append(findings_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if reason is not UNSET:
@@ -59,14 +61,12 @@ class RemoveInvoiceReplacementLinkResultReceiptCheckSkipped:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_control_finding import InvoiceControlFinding
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _reason = d.pop("reason", UNSET)
-        reason: Union[
-            Unset, RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason
-        ]
+        reason: RemoveInvoiceReplacementLinkResultReceiptCheckSkippedReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -76,12 +76,14 @@ class RemoveInvoiceReplacementLinkResultReceiptCheckSkipped:
 
         at = d.pop("at", UNSET)
 
-        findings = []
         _findings = d.pop("findings", UNSET)
-        for findings_item_data in _findings or []:
-            findings_item = InvoiceControlFinding.from_dict(findings_item_data)
+        findings: list[InvoiceControlFinding] | Unset = UNSET
+        if _findings is not UNSET:
+            findings = []
+            for findings_item_data in _findings:
+                findings_item = InvoiceControlFinding.from_dict(findings_item_data)
 
-            findings.append(findings_item)
+                findings.append(findings_item)
 
         remove_invoice_replacement_link_result_receipt_check_skipped = cls(
             reason=reason,
@@ -93,7 +95,7 @@ class RemoveInvoiceReplacementLinkResultReceiptCheckSkipped:
         return remove_invoice_replacement_link_result_receipt_check_skipped
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReconciliationResultCheckedItemGroup = Literal["agreement", "order", "receipt", "usage"]
 
-RECONCILIATION_RESULT_CHECKED_ITEM_GROUP_VALUES: Set[
+RECONCILIATION_RESULT_CHECKED_ITEM_GROUP_VALUES: set[
     ReconciliationResultCheckedItemGroup
 ] = {
     "agreement",

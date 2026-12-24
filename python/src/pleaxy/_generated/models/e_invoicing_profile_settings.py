@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,36 +22,34 @@ T = TypeVar("T", bound="EInvoicingProfileSettings")
 class EInvoicingProfileSettings:
     """
     Attributes:
-        contact_name (Union[Unset, str]):
-        contact_phone (Union[Unset, str]):
-        contact_email (Union[Unset, str]):
-        electronic_address (Union[Unset, EInvoicingProfileSettingsElectronicAddress]):
-        buyer_reference (Union[Unset, str]):
+        contact_name (str | Unset):
+        contact_phone (str | Unset):
+        contact_email (str | Unset):
+        electronic_address (EInvoicingProfileSettingsElectronicAddress | Unset):
+        buyer_reference (str | Unset):
     """
 
-    contact_name: Union[Unset, str] = UNSET
-    contact_phone: Union[Unset, str] = UNSET
-    contact_email: Union[Unset, str] = UNSET
-    electronic_address: Union[Unset, "EInvoicingProfileSettingsElectronicAddress"] = (
-        UNSET
-    )
-    buyer_reference: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contact_name: str | Unset = UNSET
+    contact_phone: str | Unset = UNSET
+    contact_email: str | Unset = UNSET
+    electronic_address: EInvoicingProfileSettingsElectronicAddress | Unset = UNSET
+    buyer_reference: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         contact_name = self.contact_name
 
         contact_phone = self.contact_phone
 
         contact_email = self.contact_email
 
-        electronic_address: Union[Unset, Dict[str, Any]] = UNSET
+        electronic_address: dict[str, Any] | Unset = UNSET
         if not isinstance(self.electronic_address, Unset):
             electronic_address = self.electronic_address.to_dict()
 
         buyer_reference = self.buyer_reference
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if contact_name is not UNSET:
@@ -64,12 +66,12 @@ class EInvoicingProfileSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.e_invoicing_profile_settings_electronic_address import (
             EInvoicingProfileSettingsElectronicAddress,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         contact_name = d.pop("contactName", UNSET)
 
         contact_phone = d.pop("contactPhone", UNSET)
@@ -77,7 +79,7 @@ class EInvoicingProfileSettings:
         contact_email = d.pop("contactEmail", UNSET)
 
         _electronic_address = d.pop("electronicAddress", UNSET)
-        electronic_address: Union[Unset, EInvoicingProfileSettingsElectronicAddress]
+        electronic_address: EInvoicingProfileSettingsElectronicAddress | Unset
         if isinstance(_electronic_address, Unset):
             electronic_address = UNSET
         else:
@@ -99,7 +101,7 @@ class EInvoicingProfileSettings:
         return e_invoicing_profile_settings
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

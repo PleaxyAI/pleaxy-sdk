@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceBankAccountResultHold = Literal["differs_from_file", "first_payment"]
 
-GET_INVOICE_BANK_ACCOUNT_RESULT_HOLD_VALUES: Set[GetInvoiceBankAccountResultHold] = {
+GET_INVOICE_BANK_ACCOUNT_RESULT_HOLD_VALUES: set[GetInvoiceBankAccountResultHold] = {
     "differs_from_file",
     "first_payment",
 }

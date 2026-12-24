@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_line_scope_input_invoicer import (
     AiLineScopeInputInvoicer,
@@ -29,17 +33,17 @@ class AiLineScopeInput:
         model (str): The model id as billed, e.g. claude-sonnet-4-5 (GET /ai-rate-cards lists them).
         meter (AiLineScopeInputMeter): The meter; prepaid_credit for a prepaid credit purchase drawn down by the cost
             report.
-        region (Union[Unset, str]): The region, where the model is priced by region.
+        region (str | Unset): The region, where the model is priced by region.
     """
 
     invoicer: AiLineScopeInputInvoicer
     vendor: AiLineScopeInputVendor
     model: str
     meter: AiLineScopeInputMeter
-    region: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    region: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer: str = self.invoicer
 
         vendor: str = self.vendor
@@ -50,7 +54,7 @@ class AiLineScopeInput:
 
         region = self.region
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -66,8 +70,8 @@ class AiLineScopeInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoicer = check_ai_line_scope_input_invoicer(d.pop("invoicer"))
 
         vendor = check_ai_line_scope_input_vendor(d.pop("vendor"))
@@ -90,7 +94,7 @@ class AiLineScopeInput:
         return ai_line_scope_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

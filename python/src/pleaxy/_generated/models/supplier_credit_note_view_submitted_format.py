@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierCreditNoteViewSubmittedFormat = Literal[
     "cii", "cxml", "facturae", "fatturapa", "json", "nfe", "nfse", "ubl"
 ]
 
-SUPPLIER_CREDIT_NOTE_VIEW_SUBMITTED_FORMAT_VALUES: Set[
+SUPPLIER_CREDIT_NOTE_VIEW_SUBMITTED_FORMAT_VALUES: set[
     SupplierCreditNoteViewSubmittedFormat
 ] = {
     "cii",

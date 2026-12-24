@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAvailableCreditsResultLocked = Literal[
     "exported", "otherCurrency", "paid", "rejected"
 ]
 
-LIST_AVAILABLE_CREDITS_RESULT_LOCKED_VALUES: Set[ListAvailableCreditsResultLocked] = {
+LIST_AVAILABLE_CREDITS_RESULT_LOCKED_VALUES: set[ListAvailableCreditsResultLocked] = {
     "exported",
     "otherCurrency",
     "paid",

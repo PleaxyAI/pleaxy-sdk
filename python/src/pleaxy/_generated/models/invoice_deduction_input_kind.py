@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceDeductionInputKind = Literal["credit", "prepayment"]
 
-INVOICE_DEDUCTION_INPUT_KIND_VALUES: Set[InvoiceDeductionInputKind] = {
+INVOICE_DEDUCTION_INPUT_KIND_VALUES: set[InvoiceDeductionInputKind] = {
     "credit",
     "prepayment",
 }

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiProviderLastSyncErrorCode = Literal[
     "access_revoked", "data_not_enabled", "platform_config", "throttled", "unknown"
 ]
 
-AI_PROVIDER_LAST_SYNC_ERROR_CODE_VALUES: Set[AiProviderLastSyncErrorCode] = {
+AI_PROVIDER_LAST_SYNC_ERROR_CODE_VALUES: set[AiProviderLastSyncErrorCode] = {
     "access_revoked",
     "data_not_enabled",
     "platform_config",

@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_credit_request_result import GetCreditRequestResult
 from ...types import Response
 
 
 def _get_kwargs(
     credit_request_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/credit-requests/{credit_request_id}".format(
-            credit_request_id=credit_request_id,
+            credit_request_id=quote(str(credit_request_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetCreditRequestResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetCreditRequestResult:
     if response.status_code == 200:
         response_200 = GetCreditRequestResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetCreditRequestResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetCreditRequestResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetCreditRequestResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetCreditRequestResult]:
     """[Buyer] One credit request, with the credit notes that could answer it while it waits for the
     supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back
     and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it
@@ -64,7 +66,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetCreditRequestResult]
+        Response[ApiError | GetCreditRequestResult]
     """
 
     kwargs = _get_kwargs(
@@ -81,8 +83,8 @@ def sync_detailed(
 def sync(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetCreditRequestResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetCreditRequestResult | None:
     """[Buyer] One credit request, with the credit notes that could answer it while it waits for the
     supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back
     and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it
@@ -96,7 +98,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetCreditRequestResult
+        ApiError | GetCreditRequestResult
     """
 
     return sync_detailed(
@@ -108,8 +110,8 @@ def sync(
 async def asyncio_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetCreditRequestResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetCreditRequestResult]:
     """[Buyer] One credit request, with the credit notes that could answer it while it waits for the
     supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back
     and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it
@@ -123,7 +125,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetCreditRequestResult]
+        Response[ApiError | GetCreditRequestResult]
     """
 
     kwargs = _get_kwargs(
@@ -138,8 +140,8 @@ async def asyncio_detailed(
 async def asyncio(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetCreditRequestResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetCreditRequestResult | None:
     """[Buyer] One credit request, with the credit notes that could answer it while it waits for the
     supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back
     and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it
@@ -153,7 +155,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetCreditRequestResult
+        ApiError | GetCreditRequestResult
     """
 
     return (

@@ -1,29 +1,29 @@
 from http import HTTPStatus
 from io import BytesIO
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.payment_export_input import PaymentExportInput
-from ...types import File, Response
+from ...types import UNSET, File, Response, Unset
 
 
 def _get_kwargs(
     *,
-    body: PaymentExportInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    body: PaymentExportInput | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/payment-export",
     }
 
-    _body = body.to_dict()
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +31,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[File]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | File:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.text))
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[File]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +56,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: PaymentExportInput,
-) -> Response[File]:
+    client: AuthenticatedClient | Client,
+    body: PaymentExportInput | Unset = UNSET,
+) -> Response[ApiError | File]:
     """[Buyer] Export approved, unpaid invoices as CSV for your own payment run, due date first, up to
     1,000. Send { invoiceIds: [...] } to export only those (a row's Export for payment); without it,
     every eligible invoice. A replaced invoice its credit notes don't cover in full is left out of a
@@ -74,14 +74,14 @@ def sync_detailed(
     discount). 422 NOTHING_TO_EXPORT when none are eligible. No bank details. Human session only.
 
     Args:
-        body (PaymentExportInput):
+        body (PaymentExportInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[File]
+        Response[ApiError | File]
     """
 
     kwargs = _get_kwargs(
@@ -97,9 +97,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: PaymentExportInput,
-) -> Optional[File]:
+    client: AuthenticatedClient | Client,
+    body: PaymentExportInput | Unset = UNSET,
+) -> ApiError | File | None:
     """[Buyer] Export approved, unpaid invoices as CSV for your own payment run, due date first, up to
     1,000. Send { invoiceIds: [...] } to export only those (a row's Export for payment); without it,
     every eligible invoice. A replaced invoice its credit notes don't cover in full is left out of a
@@ -115,14 +115,14 @@ def sync(
     discount). 422 NOTHING_TO_EXPORT when none are eligible. No bank details. Human session only.
 
     Args:
-        body (PaymentExportInput):
+        body (PaymentExportInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        File
+        ApiError | File
     """
 
     return sync_detailed(
@@ -133,9 +133,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: PaymentExportInput,
-) -> Response[File]:
+    client: AuthenticatedClient | Client,
+    body: PaymentExportInput | Unset = UNSET,
+) -> Response[ApiError | File]:
     """[Buyer] Export approved, unpaid invoices as CSV for your own payment run, due date first, up to
     1,000. Send { invoiceIds: [...] } to export only those (a row's Export for payment); without it,
     every eligible invoice. A replaced invoice its credit notes don't cover in full is left out of a
@@ -151,14 +151,14 @@ async def asyncio_detailed(
     discount). 422 NOTHING_TO_EXPORT when none are eligible. No bank details. Human session only.
 
     Args:
-        body (PaymentExportInput):
+        body (PaymentExportInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[File]
+        Response[ApiError | File]
     """
 
     kwargs = _get_kwargs(
@@ -172,9 +172,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: PaymentExportInput,
-) -> Optional[File]:
+    client: AuthenticatedClient | Client,
+    body: PaymentExportInput | Unset = UNSET,
+) -> ApiError | File | None:
     """[Buyer] Export approved, unpaid invoices as CSV for your own payment run, due date first, up to
     1,000. Send { invoiceIds: [...] } to export only those (a row's Export for payment); without it,
     every eligible invoice. A replaced invoice its credit notes don't cover in full is left out of a
@@ -190,14 +190,14 @@ async def asyncio(
     discount). 422 NOTHING_TO_EXPORT when none are eligible. No bank details. Human session only.
 
     Args:
-        body (PaymentExportInput):
+        body (PaymentExportInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        File
+        ApiError | File
     """
 
     return (

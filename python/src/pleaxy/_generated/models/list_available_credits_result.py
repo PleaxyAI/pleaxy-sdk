@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.list_available_credits_result_credit_settlement import (
     ListAvailableCreditsResultCreditSettlement,
@@ -29,37 +33,37 @@ T = TypeVar("T", bound="ListAvailableCreditsResult")
 class ListAvailableCreditsResult:
     """
     Attributes:
-        amount_due (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        credits_ (Union[Unset, List['ListAvailableCreditsResultCreditsItem']]):
-        pending (Union[Unset, List['ListAvailableCreditsResultPendingItem']]):
-        suggested_total (Union[Unset, float]):
-        locked (Union[Unset, ListAvailableCreditsResultLocked]):
-        credit_settlement (Union[Unset, ListAvailableCreditsResultCreditSettlement]):
+        amount_due (float | Unset):
+        currency (str | Unset):
+        credits_ (list[ListAvailableCreditsResultCreditsItem] | Unset):
+        pending (list[ListAvailableCreditsResultPendingItem] | Unset):
+        suggested_total (float | Unset):
+        locked (ListAvailableCreditsResultLocked | Unset):
+        credit_settlement (ListAvailableCreditsResultCreditSettlement | Unset):
     """
 
-    amount_due: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    credits_: Union[Unset, List["ListAvailableCreditsResultCreditsItem"]] = UNSET
-    pending: Union[Unset, List["ListAvailableCreditsResultPendingItem"]] = UNSET
-    suggested_total: Union[Unset, float] = UNSET
-    locked: Union[Unset, ListAvailableCreditsResultLocked] = UNSET
-    credit_settlement: Union[Unset, ListAvailableCreditsResultCreditSettlement] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount_due: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    credits_: list[ListAvailableCreditsResultCreditsItem] | Unset = UNSET
+    pending: list[ListAvailableCreditsResultPendingItem] | Unset = UNSET
+    suggested_total: float | Unset = UNSET
+    locked: ListAvailableCreditsResultLocked | Unset = UNSET
+    credit_settlement: ListAvailableCreditsResultCreditSettlement | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         amount_due = self.amount_due
 
         currency = self.currency
 
-        credits_: Union[Unset, List[Dict[str, Any]]] = UNSET
+        credits_: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credits_, Unset):
             credits_ = []
             for credits_item_data in self.credits_:
                 credits_item = credits_item_data.to_dict()
                 credits_.append(credits_item)
 
-        pending: Union[Unset, List[Dict[str, Any]]] = UNSET
+        pending: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.pending, Unset):
             pending = []
             for pending_item_data in self.pending:
@@ -68,15 +72,15 @@ class ListAvailableCreditsResult:
 
         suggested_total = self.suggested_total
 
-        locked: Union[Unset, str] = UNSET
+        locked: str | Unset = UNSET
         if not isinstance(self.locked, Unset):
             locked = self.locked
 
-        credit_settlement: Union[Unset, str] = UNSET
+        credit_settlement: str | Unset = UNSET
         if not isinstance(self.credit_settlement, Unset):
             credit_settlement = self.credit_settlement
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if amount_due is not UNSET:
@@ -97,7 +101,7 @@ class ListAvailableCreditsResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.list_available_credits_result_credits_item import (
             ListAvailableCreditsResultCreditsItem,
         )
@@ -105,40 +109,44 @@ class ListAvailableCreditsResult:
             ListAvailableCreditsResultPendingItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         amount_due = d.pop("amountDue", UNSET)
 
         currency = d.pop("currency", UNSET)
 
-        credits_ = []
         _credits_ = d.pop("credits", UNSET)
-        for credits_item_data in _credits_ or []:
-            credits_item = ListAvailableCreditsResultCreditsItem.from_dict(
-                credits_item_data
-            )
+        credits_: list[ListAvailableCreditsResultCreditsItem] | Unset = UNSET
+        if _credits_ is not UNSET:
+            credits_ = []
+            for credits_item_data in _credits_:
+                credits_item = ListAvailableCreditsResultCreditsItem.from_dict(
+                    credits_item_data
+                )
 
-            credits_.append(credits_item)
+                credits_.append(credits_item)
 
-        pending = []
         _pending = d.pop("pending", UNSET)
-        for pending_item_data in _pending or []:
-            pending_item = ListAvailableCreditsResultPendingItem.from_dict(
-                pending_item_data
-            )
+        pending: list[ListAvailableCreditsResultPendingItem] | Unset = UNSET
+        if _pending is not UNSET:
+            pending = []
+            for pending_item_data in _pending:
+                pending_item = ListAvailableCreditsResultPendingItem.from_dict(
+                    pending_item_data
+                )
 
-            pending.append(pending_item)
+                pending.append(pending_item)
 
         suggested_total = d.pop("suggestedTotal", UNSET)
 
         _locked = d.pop("locked", UNSET)
-        locked: Union[Unset, ListAvailableCreditsResultLocked]
+        locked: ListAvailableCreditsResultLocked | Unset
         if isinstance(_locked, Unset):
             locked = UNSET
         else:
             locked = check_list_available_credits_result_locked(_locked)
 
         _credit_settlement = d.pop("creditSettlement", UNSET)
-        credit_settlement: Union[Unset, ListAvailableCreditsResultCreditSettlement]
+        credit_settlement: ListAvailableCreditsResultCreditSettlement | Unset
         if isinstance(_credit_settlement, Unset):
             credit_settlement = UNSET
         else:
@@ -160,7 +168,7 @@ class ListAvailableCreditsResult:
         return list_available_credits_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

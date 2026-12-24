@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddAiProviderSupplierResultStatus = Literal[
     "approved", "in_progress", "invited", "pending_invite", "rejected", "submitted"
 ]
 
-ADD_AI_PROVIDER_SUPPLIER_RESULT_STATUS_VALUES: Set[
+ADD_AI_PROVIDER_SUPPLIER_RESULT_STATUS_VALUES: set[
     AddAiProviderSupplierResultStatus
 ] = {
     "approved",

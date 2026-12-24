@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceMatchStatus = Literal[
     "discrepancy", "matched", "pending", "unverified"
 ]
 
-FEED_VALIDATION_RESULT_INVOICE_MATCH_STATUS_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_MATCH_STATUS_VALUES: set[
     FeedValidationResultInvoiceMatchStatus
 ] = {
     "discrepancy",

@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.renewal_brief import RenewalBrief
 from ...types import Response
 
 
 def _get_kwargs(
     contract_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/contracts/{contract_id}/renewal-brief".format(
-            contract_id=contract_id,
+            contract_id=quote(str(contract_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RenewalBrief]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RenewalBrief:
     if response.status_code == 200:
         response_200 = RenewalBrief.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RenewalBrief]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RenewalBrief]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RenewalBrief]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RenewalBrief]:
     """[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to
     give notice and whether it renews by itself, spend against the cap and month by month for the last
     twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose
@@ -65,7 +67,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RenewalBrief]
+        Response[ApiError | RenewalBrief]
     """
 
     kwargs = _get_kwargs(
@@ -82,8 +84,8 @@ def sync_detailed(
 def sync(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RenewalBrief]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RenewalBrief | None:
     """[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to
     give notice and whether it renews by itself, spend against the cap and month by month for the last
     twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose
@@ -98,7 +100,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RenewalBrief
+        ApiError | RenewalBrief
     """
 
     return sync_detailed(
@@ -110,8 +112,8 @@ def sync(
 async def asyncio_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RenewalBrief]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RenewalBrief]:
     """[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to
     give notice and whether it renews by itself, spend against the cap and month by month for the last
     twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose
@@ -126,7 +128,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RenewalBrief]
+        Response[ApiError | RenewalBrief]
     """
 
     kwargs = _get_kwargs(
@@ -141,8 +143,8 @@ async def asyncio_detailed(
 async def asyncio(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RenewalBrief]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RenewalBrief | None:
     """[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to
     give notice and whether it renews by itself, spend against the cap and month by month for the last
     twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose
@@ -157,7 +159,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RenewalBrief
+        ApiError | RenewalBrief
     """
 
     return (

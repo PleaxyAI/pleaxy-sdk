@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.payment_history_entry_action import (
     PaymentHistoryEntryAction,
@@ -26,44 +30,44 @@ T = TypeVar("T", bound="PaymentHistoryEntry")
 class PaymentHistoryEntry:
     """
     Attributes:
-        action (Union[Unset, PaymentHistoryEntryAction]):
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        bank_file (Union[Unset, PaymentHistoryEntryBankFile]):
-        export_id (Union[Unset, str]):
-        confirmed_duplicate_of (Union[Unset, str]):
-        by_supplier (Union[Unset, bool]):
-        remittance_id (Union[Unset, str]):
-        credit_note_id (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        payment_date (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        sole_payer (Union[Unset, SolePayerWaiverRecord]):
-        approved_by_others (Union[Unset, ApprovedByOthersRecord]):
-        record (Union[Unset, PaymentHistoryEntryRecord]):
+        action (PaymentHistoryEntryAction | Unset):
+        at (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        bank_file (PaymentHistoryEntryBankFile | Unset):
+        export_id (str | Unset):
+        confirmed_duplicate_of (str | Unset):
+        by_supplier (bool | Unset):
+        remittance_id (str | Unset):
+        credit_note_id (str | Unset):
+        amount (float | Unset):
+        payment_date (str | Unset):
+        reference (str | Unset):
+        sole_payer (SolePayerWaiverRecord | Unset):
+        approved_by_others (ApprovedByOthersRecord | Unset):
+        record (PaymentHistoryEntryRecord | Unset):
     """
 
-    action: Union[Unset, PaymentHistoryEntryAction] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    bank_file: Union[Unset, PaymentHistoryEntryBankFile] = UNSET
-    export_id: Union[Unset, str] = UNSET
-    confirmed_duplicate_of: Union[Unset, str] = UNSET
-    by_supplier: Union[Unset, bool] = UNSET
-    remittance_id: Union[Unset, str] = UNSET
-    credit_note_id: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    sole_payer: Union[Unset, "SolePayerWaiverRecord"] = UNSET
-    approved_by_others: Union[Unset, "ApprovedByOthersRecord"] = UNSET
-    record: Union[Unset, "PaymentHistoryEntryRecord"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    action: PaymentHistoryEntryAction | Unset = UNSET
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    bank_file: PaymentHistoryEntryBankFile | Unset = UNSET
+    export_id: str | Unset = UNSET
+    confirmed_duplicate_of: str | Unset = UNSET
+    by_supplier: bool | Unset = UNSET
+    remittance_id: str | Unset = UNSET
+    credit_note_id: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    sole_payer: SolePayerWaiverRecord | Unset = UNSET
+    approved_by_others: ApprovedByOthersRecord | Unset = UNSET
+    record: PaymentHistoryEntryRecord | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        action: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
@@ -73,7 +77,7 @@ class PaymentHistoryEntry:
 
         by_name = self.by_name
 
-        bank_file: Union[Unset, str] = UNSET
+        bank_file: str | Unset = UNSET
         if not isinstance(self.bank_file, Unset):
             bank_file = self.bank_file
 
@@ -93,19 +97,19 @@ class PaymentHistoryEntry:
 
         reference = self.reference
 
-        sole_payer: Union[Unset, Dict[str, Any]] = UNSET
+        sole_payer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sole_payer, Unset):
             sole_payer = self.sole_payer.to_dict()
 
-        approved_by_others: Union[Unset, Dict[str, Any]] = UNSET
+        approved_by_others: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approved_by_others, Unset):
             approved_by_others = self.approved_by_others.to_dict()
 
-        record: Union[Unset, Dict[str, Any]] = UNSET
+        record: dict[str, Any] | Unset = UNSET
         if not isinstance(self.record, Unset):
             record = self.record.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if action is not UNSET:
@@ -144,14 +148,14 @@ class PaymentHistoryEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approved_by_others_record import ApprovedByOthersRecord
         from ..models.payment_history_entry_record import PaymentHistoryEntryRecord
         from ..models.sole_payer_waiver_record import SolePayerWaiverRecord
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _action = d.pop("action", UNSET)
-        action: Union[Unset, PaymentHistoryEntryAction]
+        action: PaymentHistoryEntryAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
@@ -164,7 +168,7 @@ class PaymentHistoryEntry:
         by_name = d.pop("byName", UNSET)
 
         _bank_file = d.pop("bankFile", UNSET)
-        bank_file: Union[Unset, PaymentHistoryEntryBankFile]
+        bank_file: PaymentHistoryEntryBankFile | Unset
         if isinstance(_bank_file, Unset):
             bank_file = UNSET
         else:
@@ -187,21 +191,21 @@ class PaymentHistoryEntry:
         reference = d.pop("reference", UNSET)
 
         _sole_payer = d.pop("solePayer", UNSET)
-        sole_payer: Union[Unset, SolePayerWaiverRecord]
+        sole_payer: SolePayerWaiverRecord | Unset
         if isinstance(_sole_payer, Unset):
             sole_payer = UNSET
         else:
             sole_payer = SolePayerWaiverRecord.from_dict(_sole_payer)
 
         _approved_by_others = d.pop("approvedByOthers", UNSET)
-        approved_by_others: Union[Unset, ApprovedByOthersRecord]
+        approved_by_others: ApprovedByOthersRecord | Unset
         if isinstance(_approved_by_others, Unset):
             approved_by_others = UNSET
         else:
             approved_by_others = ApprovedByOthersRecord.from_dict(_approved_by_others)
 
         _record = d.pop("record", UNSET)
-        record: Union[Unset, PaymentHistoryEntryRecord]
+        record: PaymentHistoryEntryRecord | Unset
         if isinstance(_record, Unset):
             record = UNSET
         else:
@@ -230,7 +234,7 @@ class PaymentHistoryEntry:
         return payment_history_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

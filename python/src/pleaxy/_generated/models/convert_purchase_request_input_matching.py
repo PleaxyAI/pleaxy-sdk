@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ConvertPurchaseRequestInputMatching = Literal["three_way", "two_way"]
 
-CONVERT_PURCHASE_REQUEST_INPUT_MATCHING_VALUES: Set[
+CONVERT_PURCHASE_REQUEST_INPUT_MATCHING_VALUES: set[
     ConvertPurchaseRequestInputMatching
 ] = {
     "three_way",

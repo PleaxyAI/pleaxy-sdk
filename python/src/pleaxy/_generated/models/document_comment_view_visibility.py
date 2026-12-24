@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 DocumentCommentViewVisibility = Literal["internal", "shared"]
 
-DOCUMENT_COMMENT_VIEW_VISIBILITY_VALUES: Set[DocumentCommentViewVisibility] = {
+DOCUMENT_COMMENT_VIEW_VISIBILITY_VALUES: set[DocumentCommentViewVisibility] = {
     "internal",
     "shared",
 }

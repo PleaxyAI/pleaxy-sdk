@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CommentMeetingViewStatus = Literal[
     "accepted", "cancelled", "declined", "expired", "open"
 ]
 
-COMMENT_MEETING_VIEW_STATUS_VALUES: Set[CommentMeetingViewStatus] = {
+COMMENT_MEETING_VIEW_STATUS_VALUES: set[CommentMeetingViewStatus] = {
     "accepted",
     "cancelled",
     "declined",

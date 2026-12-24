@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderReceiptState = Literal["full", "none", "partial"]
 
-PURCHASE_ORDER_RECEIPT_STATE_VALUES: Set[PurchaseOrderReceiptState] = {
+PURCHASE_ORDER_RECEIPT_STATE_VALUES: set[PurchaseOrderReceiptState] = {
     "full",
     "none",
     "partial",

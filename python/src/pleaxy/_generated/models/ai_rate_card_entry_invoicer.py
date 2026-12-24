@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiRateCardEntryInvoicer = Literal[
     "anthropic",
@@ -24,7 +24,7 @@ AiRateCardEntryInvoicer = Literal[
     "zoom",
 ]
 
-AI_RATE_CARD_ENTRY_INVOICER_VALUES: Set[AiRateCardEntryInvoicer] = {
+AI_RATE_CARD_ENTRY_INVOICER_VALUES: set[AiRateCardEntryInvoicer] = {
     "anthropic",
     "aws",
     "azure",

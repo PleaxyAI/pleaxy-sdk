@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,23 +16,23 @@ T = TypeVar("T", bound="FocusSourceViewS3")
 class FocusSourceViewS3:
     """
     Attributes:
-        endpoint (Union[Unset, str]):
-        region (Union[Unset, str]):
-        bucket (Union[Unset, str]):
-        prefix (Union[Unset, str]):
-        access_key_id (Union[Unset, str]):
-        key_hint (Union[Unset, str]):
+        endpoint (str | Unset):
+        region (str | Unset):
+        bucket (str | Unset):
+        prefix (str | Unset):
+        access_key_id (str | Unset):
+        key_hint (str | Unset):
     """
 
-    endpoint: Union[Unset, str] = UNSET
-    region: Union[Unset, str] = UNSET
-    bucket: Union[Unset, str] = UNSET
-    prefix: Union[Unset, str] = UNSET
-    access_key_id: Union[Unset, str] = UNSET
-    key_hint: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    endpoint: str | Unset = UNSET
+    region: str | Unset = UNSET
+    bucket: str | Unset = UNSET
+    prefix: str | Unset = UNSET
+    access_key_id: str | Unset = UNSET
+    key_hint: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         endpoint = self.endpoint
 
         region = self.region
@@ -41,7 +45,7 @@ class FocusSourceViewS3:
 
         key_hint = self.key_hint
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if endpoint is not UNSET:
@@ -60,8 +64,8 @@ class FocusSourceViewS3:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         endpoint = d.pop("endpoint", UNSET)
 
         region = d.pop("region", UNSET)
@@ -87,7 +91,7 @@ class FocusSourceViewS3:
         return focus_source_view_s3
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

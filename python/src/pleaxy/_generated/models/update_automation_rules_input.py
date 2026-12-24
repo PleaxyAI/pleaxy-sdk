@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 if TYPE_CHECKING:
     from ..models.automation_rule_input import AutomationRuleInput
@@ -14,19 +18,19 @@ T = TypeVar("T", bound="UpdateAutomationRulesInput")
 class UpdateAutomationRulesInput:
     """
     Attributes:
-        rules (List['AutomationRuleInput']):
+        rules (list[AutomationRuleInput]):
     """
 
-    rules: List["AutomationRuleInput"]
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    rules: list[AutomationRuleInput]
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         rules = []
         for rules_item_data in self.rules:
             rules_item = rules_item_data.to_dict()
             rules.append(rules_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -37,10 +41,10 @@ class UpdateAutomationRulesInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.automation_rule_input import AutomationRuleInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         rules = []
         _rules = d.pop("rules")
         for rules_item_data in _rules:
@@ -56,7 +60,7 @@ class UpdateAutomationRulesInput:
         return update_automation_rules_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

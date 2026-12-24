@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,36 +22,36 @@ T = TypeVar("T", bound="SupplierStatementSummarySummary")
 class SupplierStatementSummarySummary:
     """
     Attributes:
-        lines (Union[Unset, float]):
-        agreeing (Union[Unset, float]):
-        differences (Union[Unset, float]):
-        by_finding (Union[Unset, SupplierStatementSummarySummaryByFinding]):
-        statement_balance (Union[Unset, float]):
-        ledger_balance (Union[Unset, float]):
-        difference (Union[Unset, float]):
-        explained (Union[Unset, float]):
-        unexplained (Union[Unset, float]):
+        lines (float | Unset):
+        agreeing (float | Unset):
+        differences (float | Unset):
+        by_finding (SupplierStatementSummarySummaryByFinding | Unset):
+        statement_balance (float | Unset):
+        ledger_balance (float | Unset):
+        difference (float | Unset):
+        explained (float | Unset):
+        unexplained (float | Unset):
     """
 
-    lines: Union[Unset, float] = UNSET
-    agreeing: Union[Unset, float] = UNSET
-    differences: Union[Unset, float] = UNSET
-    by_finding: Union[Unset, "SupplierStatementSummarySummaryByFinding"] = UNSET
-    statement_balance: Union[Unset, float] = UNSET
-    ledger_balance: Union[Unset, float] = UNSET
-    difference: Union[Unset, float] = UNSET
-    explained: Union[Unset, float] = UNSET
-    unexplained: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    lines: float | Unset = UNSET
+    agreeing: float | Unset = UNSET
+    differences: float | Unset = UNSET
+    by_finding: SupplierStatementSummarySummaryByFinding | Unset = UNSET
+    statement_balance: float | Unset = UNSET
+    ledger_balance: float | Unset = UNSET
+    difference: float | Unset = UNSET
+    explained: float | Unset = UNSET
+    unexplained: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         lines = self.lines
 
         agreeing = self.agreeing
 
         differences = self.differences
 
-        by_finding: Union[Unset, Dict[str, Any]] = UNSET
+        by_finding: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by_finding, Unset):
             by_finding = self.by_finding.to_dict()
 
@@ -61,7 +65,7 @@ class SupplierStatementSummarySummary:
 
         unexplained = self.unexplained
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if lines is not UNSET:
@@ -86,12 +90,12 @@ class SupplierStatementSummarySummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_statement_summary_summary_by_finding import (
             SupplierStatementSummarySummaryByFinding,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         lines = d.pop("lines", UNSET)
 
         agreeing = d.pop("agreeing", UNSET)
@@ -99,7 +103,7 @@ class SupplierStatementSummarySummary:
         differences = d.pop("differences", UNSET)
 
         _by_finding = d.pop("byFinding", UNSET)
-        by_finding: Union[Unset, SupplierStatementSummarySummaryByFinding]
+        by_finding: SupplierStatementSummarySummaryByFinding | Unset
         if isinstance(_by_finding, Unset):
             by_finding = UNSET
         else:
@@ -131,7 +135,7 @@ class SupplierStatementSummarySummary:
         return supplier_statement_summary_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

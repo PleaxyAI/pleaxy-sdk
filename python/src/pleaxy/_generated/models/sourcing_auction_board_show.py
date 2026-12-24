@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingAuctionBoardShow = Literal["lead", "rank"]
 
-SOURCING_AUCTION_BOARD_SHOW_VALUES: Set[SourcingAuctionBoardShow] = {
+SOURCING_AUCTION_BOARD_SHOW_VALUES: set[SourcingAuctionBoardShow] = {
     "lead",
     "rank",
 }

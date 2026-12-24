@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PayCreditRequestUnderProtestResultOutcome = Literal[
     "credited", "declined", "partly_credited", "withdrawn"
 ]
 
-PAY_CREDIT_REQUEST_UNDER_PROTEST_RESULT_OUTCOME_VALUES: Set[
+PAY_CREDIT_REQUEST_UNDER_PROTEST_RESULT_OUTCOME_VALUES: set[
     PayCreditRequestUnderProtestResultOutcome
 ] = {
     "credited",

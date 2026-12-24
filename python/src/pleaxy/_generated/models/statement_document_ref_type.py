@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementDocumentRefType = Literal["credit_note", "invoice", "payment"]
 
-STATEMENT_DOCUMENT_REF_TYPE_VALUES: Set[StatementDocumentRefType] = {
+STATEMENT_DOCUMENT_REF_TYPE_VALUES: set[StatementDocumentRefType] = {
     "credit_note",
     "invoice",
     "payment",

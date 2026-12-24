@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SyncEventDocumentType = Literal["credit_note", "invoice", "purchase_order"]
 
-SYNC_EVENT_DOCUMENT_TYPE_VALUES: Set[SyncEventDocumentType] = {
+SYNC_EVENT_DOCUMENT_TYPE_VALUES: set[SyncEventDocumentType] = {
     "credit_note",
     "invoice",
     "purchase_order",

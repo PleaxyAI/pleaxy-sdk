@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,27 +16,27 @@ T = TypeVar("T", bound="AiSavingRecommendationDetail")
 class AiSavingRecommendationDetail:
     """
     Attributes:
-        interactive_rate (Union[Unset, float]):
-        batch_rate (Union[Unset, float]):
-        input_rate (Union[Unset, float]):
-        cached_rate (Union[Unset, float]):
-        cached_share (Union[Unset, float]):
-        days_used (Union[Unset, float]):
-        steady_hours_per_day (Union[Unset, float]):
-        reservable_units (Union[Unset, float]):
+        interactive_rate (float | Unset):
+        batch_rate (float | Unset):
+        input_rate (float | Unset):
+        cached_rate (float | Unset):
+        cached_share (float | Unset):
+        days_used (float | Unset):
+        steady_hours_per_day (float | Unset):
+        reservable_units (float | Unset):
     """
 
-    interactive_rate: Union[Unset, float] = UNSET
-    batch_rate: Union[Unset, float] = UNSET
-    input_rate: Union[Unset, float] = UNSET
-    cached_rate: Union[Unset, float] = UNSET
-    cached_share: Union[Unset, float] = UNSET
-    days_used: Union[Unset, float] = UNSET
-    steady_hours_per_day: Union[Unset, float] = UNSET
-    reservable_units: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    interactive_rate: float | Unset = UNSET
+    batch_rate: float | Unset = UNSET
+    input_rate: float | Unset = UNSET
+    cached_rate: float | Unset = UNSET
+    cached_share: float | Unset = UNSET
+    days_used: float | Unset = UNSET
+    steady_hours_per_day: float | Unset = UNSET
+    reservable_units: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         interactive_rate = self.interactive_rate
 
         batch_rate = self.batch_rate
@@ -49,7 +53,7 @@ class AiSavingRecommendationDetail:
 
         reservable_units = self.reservable_units
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if interactive_rate is not UNSET:
@@ -72,8 +76,8 @@ class AiSavingRecommendationDetail:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         interactive_rate = d.pop("interactiveRate", UNSET)
 
         batch_rate = d.pop("batchRate", UNSET)
@@ -105,7 +109,7 @@ class AiSavingRecommendationDetail:
         return ai_saving_recommendation_detail
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

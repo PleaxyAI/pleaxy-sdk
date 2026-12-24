@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentItemInputMethod = Literal["ach", "card", "check", "other", "wire"]
 
-RECORD_PAYMENT_ITEM_INPUT_METHOD_VALUES: Set[RecordPaymentItemInputMethod] = {
+RECORD_PAYMENT_ITEM_INPUT_METHOD_VALUES: set[RecordPaymentItemInputMethod] = {
     "ach",
     "card",
     "check",

@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.reverse_receipt_input import ReverseReceiptInput
 from ...models.reverse_receipt_result import ReverseReceiptResult
 from ...types import Response
@@ -15,20 +16,19 @@ def _get_kwargs(
     receipt_id: str,
     *,
     body: ReverseReceiptInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/receipts/{receipt_id}/reverse".format(
-            po_id=po_id,
-            receipt_id=receipt_id,
+            po_id=quote(str(po_id), safe=""),
+            receipt_id=quote(str(receipt_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ReverseReceiptResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ReverseReceiptResult:
     if response.status_code == 201:
         response_201 = ReverseReceiptResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ReverseReceiptResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ReverseReceiptResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,9 +63,9 @@ def sync_detailed(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReverseReceiptInput,
-) -> Response[ReverseReceiptResult]:
+) -> Response[ApiError | ReverseReceiptResult]:
     """[Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and
     stops counting as received. Refused while approved or paid invoices already billed more on a line
     than would be left.
@@ -80,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ReverseReceiptResult]
+        Response[ApiError | ReverseReceiptResult]
     """
 
     kwargs = _get_kwargs(
@@ -100,9 +100,9 @@ def sync(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReverseReceiptInput,
-) -> Optional[ReverseReceiptResult]:
+) -> ApiError | ReverseReceiptResult | None:
     """[Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and
     stops counting as received. Refused while approved or paid invoices already billed more on a line
     than would be left.
@@ -117,7 +117,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ReverseReceiptResult
+        ApiError | ReverseReceiptResult
     """
 
     return sync_detailed(
@@ -132,9 +132,9 @@ async def asyncio_detailed(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReverseReceiptInput,
-) -> Response[ReverseReceiptResult]:
+) -> Response[ApiError | ReverseReceiptResult]:
     """[Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and
     stops counting as received. Refused while approved or paid invoices already billed more on a line
     than would be left.
@@ -149,7 +149,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ReverseReceiptResult]
+        Response[ApiError | ReverseReceiptResult]
     """
 
     kwargs = _get_kwargs(
@@ -167,9 +167,9 @@ async def asyncio(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReverseReceiptInput,
-) -> Optional[ReverseReceiptResult]:
+) -> ApiError | ReverseReceiptResult | None:
     """[Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and
     stops counting as received. Refused while approved or paid invoices already billed more on a line
     than would be left.
@@ -184,7 +184,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ReverseReceiptResult
+        ApiError | ReverseReceiptResult
     """
 
     return (

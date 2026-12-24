@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.contract import Contract
 from ...models.contract_supplier_view import ContractSupplierView
 from ...types import Response
@@ -12,11 +13,12 @@ from ...types import Response
 
 def _get_kwargs(
     contract_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/contracts/{contract_id}".format(
-            contract_id=contract_id,
+            contract_id=quote(str(contract_id), safe=""),
         ),
     }
 
@@ -24,20 +26,18 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union["Contract", "ContractSupplierView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | Contract | ContractSupplierView:
     if response.status_code == 200:
 
-        def _parse_response_200(
-            data: object,
-        ) -> Union["Contract", "ContractSupplierView"]:
+        def _parse_response_200(data: object) -> Contract | ContractSupplierView:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
                 componentsschemas_get_contract_result_type_0 = Contract.from_dict(data)
 
                 return componentsschemas_get_contract_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -50,15 +50,15 @@ def _parse_response(
         response_200 = _parse_response_200(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union["Contract", "ContractSupplierView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | Contract | ContractSupplierView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -70,8 +70,8 @@ def _build_response(
 def sync_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union["Contract", "ContractSupplierView"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | Contract | ContractSupplierView]:
     """[Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes.
 
     Args:
@@ -82,7 +82,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['Contract', 'ContractSupplierView']]
+        Response[ApiError | Contract | ContractSupplierView]
     """
 
     kwargs = _get_kwargs(
@@ -99,8 +99,8 @@ def sync_detailed(
 def sync(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union["Contract", "ContractSupplierView"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | Contract | ContractSupplierView | None:
     """[Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes.
 
     Args:
@@ -111,7 +111,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['Contract', 'ContractSupplierView']
+        ApiError | Contract | ContractSupplierView
     """
 
     return sync_detailed(
@@ -123,8 +123,8 @@ def sync(
 async def asyncio_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union["Contract", "ContractSupplierView"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | Contract | ContractSupplierView]:
     """[Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes.
 
     Args:
@@ -135,7 +135,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['Contract', 'ContractSupplierView']]
+        Response[ApiError | Contract | ContractSupplierView]
     """
 
     kwargs = _get_kwargs(
@@ -150,8 +150,8 @@ async def asyncio_detailed(
 async def asyncio(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union["Contract", "ContractSupplierView"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | Contract | ContractSupplierView | None:
     """[Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes.
 
     Args:
@@ -162,7 +162,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['Contract', 'ContractSupplierView']
+        ApiError | Contract | ContractSupplierView
     """
 
     return (

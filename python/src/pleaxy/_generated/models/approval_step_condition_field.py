@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalStepConditionField = Literal[
     "amount", "answer", "costCenter", "glCode", "requester", "requestType", "supplier"
 ]
 
-APPROVAL_STEP_CONDITION_FIELD_VALUES: Set[ApprovalStepConditionField] = {
+APPROVAL_STEP_CONDITION_FIELD_VALUES: set[ApprovalStepConditionField] = {
     "amount",
     "answer",
     "costCenter",

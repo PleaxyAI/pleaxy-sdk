@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RejectInvoiceInputReasonCode = Literal[
     "amount_incorrect",
@@ -9,7 +9,7 @@ RejectInvoiceInputReasonCode = Literal[
     "wrong_billing_entity",
 ]
 
-REJECT_INVOICE_INPUT_REASON_CODE_VALUES: Set[RejectInvoiceInputReasonCode] = {
+REJECT_INVOICE_INPUT_REASON_CODE_VALUES: set[RejectInvoiceInputReasonCode] = {
     "amount_incorrect",
     "duplicate",
     "missing_or_wrong_po",

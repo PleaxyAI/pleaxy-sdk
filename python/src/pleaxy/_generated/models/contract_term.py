@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,34 +24,34 @@ class ContractTerm:
     """
     Attributes:
         id (str):
-        description (Union[Unset, str]):
-        max_unit_price (Union[Unset, float]):
-        max_amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        catalog_item_id (Union[Unset, str]):
-        negotiated_unit_price (Union[Unset, float]):
-        ai (Union[Unset, ContractTermAi]):
-        discount_pct (Union[Unset, float]):
-        commitment (Union[Unset, AiCommitment]):
-        credit_price (Union[Unset, ContractTermCreditPrice]):
-        usage (Union[Unset, ContractUsageScope]):
+        description (str | Unset):
+        max_unit_price (float | Unset):
+        max_amount (float | Unset):
+        currency (str | Unset):
+        catalog_item_id (str | Unset):
+        negotiated_unit_price (float | Unset):
+        ai (ContractTermAi | Unset):
+        discount_pct (float | Unset):
+        commitment (AiCommitment | Unset):
+        credit_price (ContractTermCreditPrice | Unset):
+        usage (ContractUsageScope | Unset):
     """
 
     id: str
-    description: Union[Unset, str] = UNSET
-    max_unit_price: Union[Unset, float] = UNSET
-    max_amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    catalog_item_id: Union[Unset, str] = UNSET
-    negotiated_unit_price: Union[Unset, float] = UNSET
-    ai: Union[Unset, "ContractTermAi"] = UNSET
-    discount_pct: Union[Unset, float] = UNSET
-    commitment: Union[Unset, "AiCommitment"] = UNSET
-    credit_price: Union[Unset, "ContractTermCreditPrice"] = UNSET
-    usage: Union[Unset, "ContractUsageScope"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    description: str | Unset = UNSET
+    max_unit_price: float | Unset = UNSET
+    max_amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    catalog_item_id: str | Unset = UNSET
+    negotiated_unit_price: float | Unset = UNSET
+    ai: ContractTermAi | Unset = UNSET
+    discount_pct: float | Unset = UNSET
+    commitment: AiCommitment | Unset = UNSET
+    credit_price: ContractTermCreditPrice | Unset = UNSET
+    usage: ContractUsageScope | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         description = self.description
@@ -62,25 +66,25 @@ class ContractTerm:
 
         negotiated_unit_price = self.negotiated_unit_price
 
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
         discount_pct = self.discount_pct
 
-        commitment: Union[Unset, Dict[str, Any]] = UNSET
+        commitment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.commitment, Unset):
             commitment = self.commitment.to_dict()
 
-        credit_price: Union[Unset, Dict[str, Any]] = UNSET
+        credit_price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_price, Unset):
             credit_price = self.credit_price.to_dict()
 
-        usage: Union[Unset, Dict[str, Any]] = UNSET
+        usage: dict[str, Any] | Unset = UNSET
         if not isinstance(self.usage, Unset):
             usage = self.usage.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -113,13 +117,13 @@ class ContractTerm:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_commitment import AiCommitment
         from ..models.contract_term_ai import ContractTermAi
         from ..models.contract_term_credit_price import ContractTermCreditPrice
         from ..models.contract_usage_scope import ContractUsageScope
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         description = d.pop("description", UNSET)
@@ -135,7 +139,7 @@ class ContractTerm:
         negotiated_unit_price = d.pop("negotiatedUnitPrice", UNSET)
 
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, ContractTermAi]
+        ai: ContractTermAi | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
@@ -144,21 +148,21 @@ class ContractTerm:
         discount_pct = d.pop("discountPct", UNSET)
 
         _commitment = d.pop("commitment", UNSET)
-        commitment: Union[Unset, AiCommitment]
+        commitment: AiCommitment | Unset
         if isinstance(_commitment, Unset):
             commitment = UNSET
         else:
             commitment = AiCommitment.from_dict(_commitment)
 
         _credit_price = d.pop("creditPrice", UNSET)
-        credit_price: Union[Unset, ContractTermCreditPrice]
+        credit_price: ContractTermCreditPrice | Unset
         if isinstance(_credit_price, Unset):
             credit_price = UNSET
         else:
             credit_price = ContractTermCreditPrice.from_dict(_credit_price)
 
         _usage = d.pop("usage", UNSET)
-        usage: Union[Unset, ContractUsageScope]
+        usage: ContractUsageScope | Unset
         if isinstance(_usage, Unset):
             usage = UNSET
         else:
@@ -183,7 +187,7 @@ class ContractTerm:
         return contract_term
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

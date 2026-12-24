@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreatePurchaseOrderInputMatching = Literal["three_way", "two_way"]
 
-CREATE_PURCHASE_ORDER_INPUT_MATCHING_VALUES: Set[CreatePurchaseOrderInputMatching] = {
+CREATE_PURCHASE_ORDER_INPUT_MATCHING_VALUES: set[CreatePurchaseOrderInputMatching] = {
     "three_way",
     "two_way",
 }

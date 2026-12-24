@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultSource = Literal[
     "cloud_sync", "direct", "feed", "manual", "po-flip"
 ]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_SOURCE_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_SOURCE_VALUES: set[
     RemoveInvoiceReplacementLinkResultSource
 ] = {
     "cloud_sync",

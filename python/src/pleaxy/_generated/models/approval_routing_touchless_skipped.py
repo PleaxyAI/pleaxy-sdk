@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalRoutingTouchlessSkipped = Literal[
     "flagged_answer", "human_only", "other_currency"
 ]
 
-APPROVAL_ROUTING_TOUCHLESS_SKIPPED_VALUES: Set[ApprovalRoutingTouchlessSkipped] = {
+APPROVAL_ROUTING_TOUCHLESS_SKIPPED_VALUES: set[ApprovalRoutingTouchlessSkipped] = {
     "flagged_answer",
     "human_only",
     "other_currency",

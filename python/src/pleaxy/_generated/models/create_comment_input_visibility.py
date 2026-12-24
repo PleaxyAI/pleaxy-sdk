@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateCommentInputVisibility = Literal["internal", "shared"]
 
-CREATE_COMMENT_INPUT_VISIBILITY_VALUES: Set[CreateCommentInputVisibility] = {
+CREATE_COMMENT_INPUT_VISIBILITY_VALUES: set[CreateCommentInputVisibility] = {
     "internal",
     "shared",
 }

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalRoutingBudgetOutcome = Literal["no_budget", "no_rate", "off", "over", "within"]
 
-APPROVAL_ROUTING_BUDGET_OUTCOME_VALUES: Set[ApprovalRoutingBudgetOutcome] = {
+APPROVAL_ROUTING_BUDGET_OUTCOME_VALUES: set[ApprovalRoutingBudgetOutcome] = {
     "no_budget",
     "no_rate",
     "off",

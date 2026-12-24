@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.remittance_view_remittances_item_file_content_type import (
     RemittanceViewRemittancesItemFileContentType,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="RemittanceViewRemittancesItemFile")
 class RemittanceViewRemittancesItemFile:
     """
     Attributes:
-        file_name (Union[Unset, str]):
-        content_type (Union[Unset, RemittanceViewRemittancesItemFileContentType]):
-        size_bytes (Union[Unset, float]):
+        file_name (str | Unset):
+        content_type (RemittanceViewRemittancesItemFileContentType | Unset):
+        size_bytes (float | Unset):
     """
 
-    file_name: Union[Unset, str] = UNSET
-    content_type: Union[Unset, RemittanceViewRemittancesItemFileContentType] = UNSET
-    size_bytes: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    file_name: str | Unset = UNSET
+    content_type: RemittanceViewRemittancesItemFileContentType | Unset = UNSET
+    size_bytes: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         file_name = self.file_name
 
-        content_type: Union[Unset, str] = UNSET
+        content_type: str | Unset = UNSET
         if not isinstance(self.content_type, Unset):
             content_type = self.content_type
 
         size_bytes = self.size_bytes
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if file_name is not UNSET:
@@ -48,12 +52,12 @@ class RemittanceViewRemittancesItemFile:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         file_name = d.pop("fileName", UNSET)
 
         _content_type = d.pop("contentType", UNSET)
-        content_type: Union[Unset, RemittanceViewRemittancesItemFileContentType]
+        content_type: RemittanceViewRemittancesItemFileContentType | Unset
         if isinstance(_content_type, Unset):
             content_type = UNSET
         else:
@@ -73,7 +77,7 @@ class RemittanceViewRemittancesItemFile:
         return remittance_view_remittances_item_file
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

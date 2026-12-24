@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,25 +20,25 @@ T = TypeVar("T", bound="FocusExportList")
 class FocusExportList:
     """
     Attributes:
-        enabled (Union[Unset, bool]):
-        exports (Union[Unset, List['FocusExportSummary']]):
+        enabled (bool | Unset):
+        exports (list[FocusExportSummary] | Unset):
     """
 
-    enabled: Union[Unset, bool] = UNSET
-    exports: Union[Unset, List["FocusExportSummary"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    enabled: bool | Unset = UNSET
+    exports: list[FocusExportSummary] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
-        exports: Union[Unset, List[Dict[str, Any]]] = UNSET
+        exports: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.exports, Unset):
             exports = []
             for exports_item_data in self.exports:
                 exports_item = exports_item_data.to_dict()
                 exports.append(exports_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enabled is not UNSET:
@@ -45,18 +49,20 @@ class FocusExportList:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_export_summary import FocusExportSummary
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
-        exports = []
         _exports = d.pop("exports", UNSET)
-        for exports_item_data in _exports or []:
-            exports_item = FocusExportSummary.from_dict(exports_item_data)
+        exports: list[FocusExportSummary] | Unset = UNSET
+        if _exports is not UNSET:
+            exports = []
+            for exports_item_data in _exports:
+                exports_item = FocusExportSummary.from_dict(exports_item_data)
 
-            exports.append(exports_item)
+                exports.append(exports_item)
 
         focus_export_list = cls(
             enabled=enabled,
@@ -67,7 +73,7 @@ class FocusExportList:
         return focus_export_list
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

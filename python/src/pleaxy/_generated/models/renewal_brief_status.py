@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RenewalBriefStatus = Literal["active", "draft", "expired", "terminated"]
 
-RENEWAL_BRIEF_STATUS_VALUES: Set[RenewalBriefStatus] = {
+RENEWAL_BRIEF_STATUS_VALUES: set[RenewalBriefStatus] = {
     "active",
     "draft",
     "expired",

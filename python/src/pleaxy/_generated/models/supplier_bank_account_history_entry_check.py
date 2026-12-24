@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountHistoryEntryCheck = Literal[
     "bank_letter", "call", "email", "none", "other", "supplier_portal"
 ]
 
-SUPPLIER_BANK_ACCOUNT_HISTORY_ENTRY_CHECK_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_HISTORY_ENTRY_CHECK_VALUES: set[
     SupplierBankAccountHistoryEntryCheck
 ] = {
     "bank_letter",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,31 +20,31 @@ T = TypeVar("T", bound="AiCostCenterRow")
 class AiCostCenterRow:
     """
     Attributes:
-        cost_center (Union[Unset, str]):
-        cost_center_name (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        budget (Union[Unset, float]):
-        committed (Union[Unset, float]):
-        actual (Union[Unset, float]):
-        accruing (Union[Unset, float]):
-        forecast (Union[Unset, float]):
-        pct_with_forecast (Union[Unset, float]):
-        alert (Union[Unset, AiCostCenterRowAlert]):
+        cost_center (str | Unset):
+        cost_center_name (str | Unset):
+        currency (str | Unset):
+        budget (float | Unset):
+        committed (float | Unset):
+        actual (float | Unset):
+        accruing (float | Unset):
+        forecast (float | Unset):
+        pct_with_forecast (float | Unset):
+        alert (AiCostCenterRowAlert | Unset):
     """
 
-    cost_center: Union[Unset, str] = UNSET
-    cost_center_name: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    budget: Union[Unset, float] = UNSET
-    committed: Union[Unset, float] = UNSET
-    actual: Union[Unset, float] = UNSET
-    accruing: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    pct_with_forecast: Union[Unset, float] = UNSET
-    alert: Union[Unset, "AiCostCenterRowAlert"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    cost_center: str | Unset = UNSET
+    cost_center_name: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    budget: float | Unset = UNSET
+    committed: float | Unset = UNSET
+    actual: float | Unset = UNSET
+    accruing: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    pct_with_forecast: float | Unset = UNSET
+    alert: AiCostCenterRowAlert | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         cost_center = self.cost_center
 
         cost_center_name = self.cost_center_name
@@ -59,11 +63,11 @@ class AiCostCenterRow:
 
         pct_with_forecast = self.pct_with_forecast
 
-        alert: Union[Unset, Dict[str, Any]] = UNSET
+        alert: dict[str, Any] | Unset = UNSET
         if not isinstance(self.alert, Unset):
             alert = self.alert.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if cost_center is not UNSET:
@@ -90,10 +94,10 @@ class AiCostCenterRow:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_cost_center_row_alert import AiCostCenterRowAlert
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         cost_center = d.pop("costCenter", UNSET)
 
         cost_center_name = d.pop("costCenterName", UNSET)
@@ -113,7 +117,7 @@ class AiCostCenterRow:
         pct_with_forecast = d.pop("pctWithForecast", UNSET)
 
         _alert = d.pop("alert", UNSET)
-        alert: Union[Unset, AiCostCenterRowAlert]
+        alert: AiCostCenterRowAlert | Unset
         if isinstance(_alert, Unset):
             alert = UNSET
         else:
@@ -136,7 +140,7 @@ class AiCostCenterRow:
         return ai_cost_center_row
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,20 +1,21 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_po_line_suggestions import AiPoLineSuggestions
+from ...models.api_error import ApiError
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    invoicer_id: Union[Unset, str] = UNSET,
-    period: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    invoicer_id: str | Unset = UNSET,
+    period: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["invoicerId"] = invoicer_id
 
@@ -22,7 +23,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/po-lines",
         "params": params,
@@ -32,21 +33,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiPoLineSuggestions]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiPoLineSuggestions | ApiError:
     if response.status_code == 200:
         response_200 = AiPoLineSuggestions.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiPoLineSuggestions]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiPoLineSuggestions | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -57,10 +58,10 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer_id: Union[Unset, str] = UNSET,
-    period: Union[Unset, str] = UNSET,
-) -> Response[AiPoLineSuggestions]:
+    client: AuthenticatedClient | Client,
+    invoicer_id: str | Unset = UNSET,
+    period: str | Unset = UNSET,
+) -> Response[AiPoLineSuggestions | ApiError]:
     """[Buyer] Purchase order lines for one invoicer's AI usage in a period (default the last closed
     month): one per model and meter, last month's volume rounded up, priced at the active contract
     term's rate (or its discount off list), else the list price today, else what the month was billed at
@@ -68,15 +69,15 @@ def sync_detailed(
     'view' on purchase orders.
 
     Args:
-        invoicer_id (Union[Unset, str]):
-        period (Union[Unset, str]):
+        invoicer_id (str | Unset):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiPoLineSuggestions]
+        Response[AiPoLineSuggestions | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -93,10 +94,10 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer_id: Union[Unset, str] = UNSET,
-    period: Union[Unset, str] = UNSET,
-) -> Optional[AiPoLineSuggestions]:
+    client: AuthenticatedClient | Client,
+    invoicer_id: str | Unset = UNSET,
+    period: str | Unset = UNSET,
+) -> AiPoLineSuggestions | ApiError | None:
     """[Buyer] Purchase order lines for one invoicer's AI usage in a period (default the last closed
     month): one per model and meter, last month's volume rounded up, priced at the active contract
     term's rate (or its discount off list), else the list price today, else what the month was billed at
@@ -104,15 +105,15 @@ def sync(
     'view' on purchase orders.
 
     Args:
-        invoicer_id (Union[Unset, str]):
-        period (Union[Unset, str]):
+        invoicer_id (str | Unset):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiPoLineSuggestions
+        AiPoLineSuggestions | ApiError
     """
 
     return sync_detailed(
@@ -124,10 +125,10 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer_id: Union[Unset, str] = UNSET,
-    period: Union[Unset, str] = UNSET,
-) -> Response[AiPoLineSuggestions]:
+    client: AuthenticatedClient | Client,
+    invoicer_id: str | Unset = UNSET,
+    period: str | Unset = UNSET,
+) -> Response[AiPoLineSuggestions | ApiError]:
     """[Buyer] Purchase order lines for one invoicer's AI usage in a period (default the last closed
     month): one per model and meter, last month's volume rounded up, priced at the active contract
     term's rate (or its discount off list), else the list price today, else what the month was billed at
@@ -135,15 +136,15 @@ async def asyncio_detailed(
     'view' on purchase orders.
 
     Args:
-        invoicer_id (Union[Unset, str]):
-        period (Union[Unset, str]):
+        invoicer_id (str | Unset):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiPoLineSuggestions]
+        Response[AiPoLineSuggestions | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -158,10 +159,10 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer_id: Union[Unset, str] = UNSET,
-    period: Union[Unset, str] = UNSET,
-) -> Optional[AiPoLineSuggestions]:
+    client: AuthenticatedClient | Client,
+    invoicer_id: str | Unset = UNSET,
+    period: str | Unset = UNSET,
+) -> AiPoLineSuggestions | ApiError | None:
     """[Buyer] Purchase order lines for one invoicer's AI usage in a period (default the last closed
     month): one per model and meter, last month's volume rounded up, priced at the active contract
     term's rate (or its discount off list), else the list price today, else what the month was billed at
@@ -169,15 +170,15 @@ async def asyncio(
     'view' on purchase orders.
 
     Args:
-        invoicer_id (Union[Unset, str]):
-        period (Union[Unset, str]):
+        invoicer_id (str | Unset):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiPoLineSuggestions
+        AiPoLineSuggestions | ApiError
     """
 
     return (

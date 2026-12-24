@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_ai_spend_limits_result import ListAiSpendLimitsResult
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/limits",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ListAiSpendLimitsResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ListAiSpendLimitsResult:
     if response.status_code == 200:
         response_200 = ListAiSpendLimitsResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ListAiSpendLimitsResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ListAiSpendLimitsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListAiSpendLimitsResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListAiSpendLimitsResult]:
     """[Buyer] The limits credentials (one per invoicer, never the key) and each order line's ceiling at
     its provider (amount, month, state, what reading it back gave, every write), and for each connected
     AWS account the values the limits template asks for: Pleaxy's account ID and the connection's
@@ -56,7 +57,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListAiSpendLimitsResult]
+        Response[ApiError | ListAiSpendLimitsResult]
     """
 
     kwargs = _get_kwargs()
@@ -70,8 +71,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListAiSpendLimitsResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListAiSpendLimitsResult | None:
     """[Buyer] The limits credentials (one per invoicer, never the key) and each order line's ceiling at
     its provider (amount, month, state, what reading it back gave, every write), and for each connected
     AWS account the values the limits template asks for: Pleaxy's account ID and the connection's
@@ -82,7 +83,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListAiSpendLimitsResult
+        ApiError | ListAiSpendLimitsResult
     """
 
     return sync_detailed(
@@ -92,8 +93,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListAiSpendLimitsResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListAiSpendLimitsResult]:
     """[Buyer] The limits credentials (one per invoicer, never the key) and each order line's ceiling at
     its provider (amount, month, state, what reading it back gave, every write), and for each connected
     AWS account the values the limits template asks for: Pleaxy's account ID and the connection's
@@ -104,7 +105,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListAiSpendLimitsResult]
+        Response[ApiError | ListAiSpendLimitsResult]
     """
 
     kwargs = _get_kwargs()
@@ -116,8 +117,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListAiSpendLimitsResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListAiSpendLimitsResult | None:
     """[Buyer] The limits credentials (one per invoicer, never the key) and each order line's ceiling at
     its provider (amount, month, state, what reading it back gave, every write), and for each connected
     AWS account the values the limits template asks for: Pleaxy's account ID and the connection's
@@ -128,7 +129,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListAiSpendLimitsResult
+        ApiError | ListAiSpendLimitsResult
     """
 
     return (

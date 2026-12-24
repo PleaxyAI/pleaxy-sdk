@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementMessageKind = Literal["documents_requested", "payment_details_sent"]
 
-STATEMENT_MESSAGE_KIND_VALUES: Set[StatementMessageKind] = {
+STATEMENT_MESSAGE_KIND_VALUES: set[StatementMessageKind] = {
     "documents_requested",
     "payment_details_sent",
 }

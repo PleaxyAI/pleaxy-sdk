@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EditContractClauseInputTierBasis = Literal["quantity", "spend"]
 
-EDIT_CONTRACT_CLAUSE_INPUT_TIER_BASIS_VALUES: Set[EditContractClauseInputTierBasis] = {
+EDIT_CONTRACT_CLAUSE_INPUT_TIER_BASIS_VALUES: set[EditContractClauseInputTierBasis] = {
     "quantity",
     "spend",
 }

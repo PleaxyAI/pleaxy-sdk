@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateCloudConnectionInputDataSourcesItem = Literal["current_cost", "invoices"]
 
-CREATE_CLOUD_CONNECTION_INPUT_DATA_SOURCES_ITEM_VALUES: Set[
+CREATE_CLOUD_CONNECTION_INPUT_DATA_SOURCES_ITEM_VALUES: set[
     CreateCloudConnectionInputDataSourcesItem
 ] = {
     "current_cost",

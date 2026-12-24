@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="RenewalBriefSpendMonthsItem")
 class RenewalBriefSpendMonthsItem:
     """
     Attributes:
-        month (Union[Unset, str]):
-        invoiced (Union[Unset, float]):
+        month (str | Unset):
+        invoiced (float | Unset):
     """
 
-    month: Union[Unset, str] = UNSET
-    invoiced: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    month: str | Unset = UNSET
+    invoiced: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         month = self.month
 
         invoiced = self.invoiced
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if month is not UNSET:
@@ -36,8 +40,8 @@ class RenewalBriefSpendMonthsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         month = d.pop("month", UNSET)
 
         invoiced = d.pop("invoiced", UNSET)
@@ -51,7 +55,7 @@ class RenewalBriefSpendMonthsItem:
         return renewal_brief_spend_months_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

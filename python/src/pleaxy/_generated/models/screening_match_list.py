@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ScreeningMatchList = Literal["eu", "jurisdiction", "ofac", "uk", "un"]
 
-SCREENING_MATCH_LIST_VALUES: Set[ScreeningMatchList] = {
+SCREENING_MATCH_LIST_VALUES: set[ScreeningMatchList] = {
     "eu",
     "jurisdiction",
     "ofac",

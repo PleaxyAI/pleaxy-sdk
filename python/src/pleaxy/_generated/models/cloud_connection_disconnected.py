@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.cloud_connection_disconnected_provider import (
     CloudConnectionDisconnectedProvider,
@@ -17,25 +21,25 @@ class CloudConnectionDisconnected:
     """
     Attributes:
         id (str):
-        provider (Union[Unset, CloudConnectionDisconnectedProvider]):
-        oci_key_fingerprint (Union[Unset, str]):
+        provider (CloudConnectionDisconnectedProvider | Unset):
+        oci_key_fingerprint (str | Unset):
     """
 
     id: str
-    provider: Union[Unset, CloudConnectionDisconnectedProvider] = UNSET
-    oci_key_fingerprint: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    provider: CloudConnectionDisconnectedProvider | Unset = UNSET
+    oci_key_fingerprint: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        provider: Union[Unset, str] = UNSET
+        provider: str | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider
 
         oci_key_fingerprint = self.oci_key_fingerprint
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -50,12 +54,12 @@ class CloudConnectionDisconnected:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, CloudConnectionDisconnectedProvider]
+        provider: CloudConnectionDisconnectedProvider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -73,7 +77,7 @@ class CloudConnectionDisconnected:
         return cloud_connection_disconnected
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

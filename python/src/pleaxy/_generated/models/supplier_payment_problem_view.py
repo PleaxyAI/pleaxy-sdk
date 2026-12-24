@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_payment_problem_view_kind import (
     SupplierPaymentProblemViewKind,
@@ -22,30 +26,30 @@ T = TypeVar("T", bound="SupplierPaymentProblemView")
 class SupplierPaymentProblemView:
     """
     Attributes:
-        at (Union[Unset, str]):
-        kind (Union[Unset, SupplierPaymentProblemViewKind]):
-        amount_received (Union[Unset, float]):
-        note (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        resolved_at (Union[Unset, str]):
-        answer (Union[Unset, SupplierPaymentProblemViewAnswer]):
+        at (str | Unset):
+        kind (SupplierPaymentProblemViewKind | Unset):
+        amount_received (float | Unset):
+        note (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        resolved_at (str | Unset):
+        answer (SupplierPaymentProblemViewAnswer | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    kind: Union[Unset, SupplierPaymentProblemViewKind] = UNSET
-    amount_received: Union[Unset, float] = UNSET
-    note: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    resolved_at: Union[Unset, str] = UNSET
-    answer: Union[Unset, "SupplierPaymentProblemViewAnswer"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    kind: SupplierPaymentProblemViewKind | Unset = UNSET
+    amount_received: float | Unset = UNSET
+    note: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    resolved_at: str | Unset = UNSET
+    answer: SupplierPaymentProblemViewAnswer | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -59,11 +63,11 @@ class SupplierPaymentProblemView:
 
         resolved_at = self.resolved_at
 
-        answer: Union[Unset, Dict[str, Any]] = UNSET
+        answer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.answer, Unset):
             answer = self.answer.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -86,16 +90,16 @@ class SupplierPaymentProblemView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_payment_problem_view_answer import (
             SupplierPaymentProblemViewAnswer,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, SupplierPaymentProblemViewKind]
+        kind: SupplierPaymentProblemViewKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -112,7 +116,7 @@ class SupplierPaymentProblemView:
         resolved_at = d.pop("resolvedAt", UNSET)
 
         _answer = d.pop("answer", UNSET)
-        answer: Union[Unset, SupplierPaymentProblemViewAnswer]
+        answer: SupplierPaymentProblemViewAnswer | Unset
         if isinstance(_answer, Unset):
             answer = UNSET
         else:
@@ -133,7 +137,7 @@ class SupplierPaymentProblemView:
         return supplier_payment_problem_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

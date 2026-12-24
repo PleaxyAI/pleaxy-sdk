@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.list_available_credits_result_pending_item_reason import (
     ListAvailableCreditsResultPendingItemReason,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="ListAvailableCreditsResultPendingItem")
 class ListAvailableCreditsResultPendingItem:
     """
     Attributes:
-        credit_note_id (Union[Unset, str]):
-        external_credit_note_number (Union[Unset, str]):
-        reason (Union[Unset, ListAvailableCreditsResultPendingItemReason]):
-        amount (Union[Unset, float]):
+        credit_note_id (str | Unset):
+        external_credit_note_number (str | Unset):
+        reason (ListAvailableCreditsResultPendingItemReason | Unset):
+        amount (float | Unset):
     """
 
-    credit_note_id: Union[Unset, str] = UNSET
-    external_credit_note_number: Union[Unset, str] = UNSET
-    reason: Union[Unset, ListAvailableCreditsResultPendingItemReason] = UNSET
-    amount: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    credit_note_id: str | Unset = UNSET
+    external_credit_note_number: str | Unset = UNSET
+    reason: ListAvailableCreditsResultPendingItemReason | Unset = UNSET
+    amount: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         credit_note_id = self.credit_note_id
 
         external_credit_note_number = self.external_credit_note_number
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
         amount = self.amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if credit_note_id is not UNSET:
@@ -54,14 +58,14 @@ class ListAvailableCreditsResultPendingItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         credit_note_id = d.pop("creditNoteId", UNSET)
 
         external_credit_note_number = d.pop("externalCreditNoteNumber", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, ListAvailableCreditsResultPendingItemReason]
+        reason: ListAvailableCreditsResultPendingItemReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -80,7 +84,7 @@ class ListAvailableCreditsResultPendingItem:
         return list_available_credits_result_pending_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

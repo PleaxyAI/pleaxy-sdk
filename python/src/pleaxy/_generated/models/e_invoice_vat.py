@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.e_invoice_vat_category import (
     EInvoiceVatCategory,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="EInvoiceVat")
 class EInvoiceVat:
     """
     Attributes:
-        category (Union[Unset, EInvoiceVatCategory]):
-        rate (Union[Unset, float]):
+        category (EInvoiceVatCategory | Unset):
+        rate (float | Unset):
     """
 
-    category: Union[Unset, EInvoiceVatCategory] = UNSET
-    rate: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    category: EInvoiceVatCategory | Unset = UNSET
+    rate: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        category: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category
 
         rate = self.rate
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if category is not UNSET:
@@ -42,10 +46,10 @@ class EInvoiceVat:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _category = d.pop("category", UNSET)
-        category: Union[Unset, EInvoiceVatCategory]
+        category: EInvoiceVatCategory | Unset
         if isinstance(_category, Unset):
             category = UNSET
         else:
@@ -62,7 +66,7 @@ class EInvoiceVat:
         return e_invoice_vat
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

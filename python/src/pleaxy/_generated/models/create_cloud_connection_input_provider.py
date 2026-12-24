@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateCloudConnectionInputProvider = Literal["aws", "azure", "gcp", "oci"]
 
-CREATE_CLOUD_CONNECTION_INPUT_PROVIDER_VALUES: Set[
+CREATE_CLOUD_CONNECTION_INPUT_PROVIDER_VALUES: set[
     CreateCloudConnectionInputProvider
 ] = {
     "aws",

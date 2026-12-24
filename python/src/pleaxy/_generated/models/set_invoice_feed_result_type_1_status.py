@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetInvoiceFeedResultType1Status = Literal[
     "approved", "in_progress", "invited", "pending_invite", "rejected", "submitted"
 ]
 
-SET_INVOICE_FEED_RESULT_TYPE_1_STATUS_VALUES: Set[SetInvoiceFeedResultType1Status] = {
+SET_INVOICE_FEED_RESULT_TYPE_1_STATUS_VALUES: set[SetInvoiceFeedResultType1Status] = {
     "approved",
     "in_progress",
     "invited",

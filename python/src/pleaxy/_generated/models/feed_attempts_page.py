@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,16 +20,16 @@ T = TypeVar("T", bound="FeedAttemptsPage")
 class FeedAttemptsPage:
     """
     Attributes:
-        attempts (Union[Unset, List['FeedAttempt']]):
-        before (Union[Unset, str]):
+        attempts (list[FeedAttempt] | Unset):
+        before (str | Unset):
     """
 
-    attempts: Union[Unset, List["FeedAttempt"]] = UNSET
-    before: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    attempts: list[FeedAttempt] | Unset = UNSET
+    before: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        attempts: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        attempts: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.attempts, Unset):
             attempts = []
             for attempts_item_data in self.attempts:
@@ -34,7 +38,7 @@ class FeedAttemptsPage:
 
         before = self.before
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if attempts is not UNSET:
@@ -45,16 +49,18 @@ class FeedAttemptsPage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.feed_attempt import FeedAttempt
 
-        d = src_dict.copy()
-        attempts = []
+        d = dict(src_dict)
         _attempts = d.pop("attempts", UNSET)
-        for attempts_item_data in _attempts or []:
-            attempts_item = FeedAttempt.from_dict(attempts_item_data)
+        attempts: list[FeedAttempt] | Unset = UNSET
+        if _attempts is not UNSET:
+            attempts = []
+            for attempts_item_data in _attempts:
+                attempts_item = FeedAttempt.from_dict(attempts_item_data)
 
-            attempts.append(attempts_item)
+                attempts.append(attempts_item)
 
         before = d.pop("before", UNSET)
 
@@ -67,7 +73,7 @@ class FeedAttemptsPage:
         return feed_attempts_page
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

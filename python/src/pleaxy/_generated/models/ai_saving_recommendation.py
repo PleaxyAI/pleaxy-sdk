@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_saving_recommendation_invoicer import (
     AiSavingRecommendationInvoicer,
@@ -28,44 +32,44 @@ T = TypeVar("T", bound="AiSavingRecommendation")
 class AiSavingRecommendation:
     """
     Attributes:
-        kind (Union[Unset, AiSavingRecommendationKind]):
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, AiSavingRecommendationInvoicer]):
-        label (Union[Unset, str]):
-        vendor (Union[Unset, AiSavingRecommendationVendor]):
-        model (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        spend (Union[Unset, float]):
-        saving (Union[Unset, float]):
-        detail (Union[Unset, AiSavingRecommendationDetail]):
+        kind (AiSavingRecommendationKind | Unset):
+        invoicer_id (str | Unset):
+        invoicer (AiSavingRecommendationInvoicer | Unset):
+        label (str | Unset):
+        vendor (AiSavingRecommendationVendor | Unset):
+        model (str | Unset):
+        currency (str | Unset):
+        spend (float | Unset):
+        saving (float | Unset):
+        detail (AiSavingRecommendationDetail | Unset):
     """
 
-    kind: Union[Unset, AiSavingRecommendationKind] = UNSET
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiSavingRecommendationInvoicer] = UNSET
-    label: Union[Unset, str] = UNSET
-    vendor: Union[Unset, AiSavingRecommendationVendor] = UNSET
-    model: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    spend: Union[Unset, float] = UNSET
-    saving: Union[Unset, float] = UNSET
-    detail: Union[Unset, "AiSavingRecommendationDetail"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: AiSavingRecommendationKind | Unset = UNSET
+    invoicer_id: str | Unset = UNSET
+    invoicer: AiSavingRecommendationInvoicer | Unset = UNSET
+    label: str | Unset = UNSET
+    vendor: AiSavingRecommendationVendor | Unset = UNSET
+    model: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    spend: float | Unset = UNSET
+    saving: float | Unset = UNSET
+    detail: AiSavingRecommendationDetail | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
         label = self.label
 
-        vendor: Union[Unset, str] = UNSET
+        vendor: str | Unset = UNSET
         if not isinstance(self.vendor, Unset):
             vendor = self.vendor
 
@@ -77,11 +81,11 @@ class AiSavingRecommendation:
 
         saving = self.saving
 
-        detail: Union[Unset, Dict[str, Any]] = UNSET
+        detail: dict[str, Any] | Unset = UNSET
         if not isinstance(self.detail, Unset):
             detail = self.detail.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -108,14 +112,14 @@ class AiSavingRecommendation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_saving_recommendation_detail import (
             AiSavingRecommendationDetail,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, AiSavingRecommendationKind]
+        kind: AiSavingRecommendationKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -124,7 +128,7 @@ class AiSavingRecommendation:
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiSavingRecommendationInvoicer]
+        invoicer: AiSavingRecommendationInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -133,7 +137,7 @@ class AiSavingRecommendation:
         label = d.pop("label", UNSET)
 
         _vendor = d.pop("vendor", UNSET)
-        vendor: Union[Unset, AiSavingRecommendationVendor]
+        vendor: AiSavingRecommendationVendor | Unset
         if isinstance(_vendor, Unset):
             vendor = UNSET
         else:
@@ -148,7 +152,7 @@ class AiSavingRecommendation:
         saving = d.pop("saving", UNSET)
 
         _detail = d.pop("detail", UNSET)
-        detail: Union[Unset, AiSavingRecommendationDetail]
+        detail: AiSavingRecommendationDetail | Unset
         if isinstance(_detail, Unset):
             detail = UNSET
         else:
@@ -171,7 +175,7 @@ class AiSavingRecommendation:
         return ai_saving_recommendation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

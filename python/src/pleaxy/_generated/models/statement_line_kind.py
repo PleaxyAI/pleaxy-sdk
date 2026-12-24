@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementLineKind = Literal["credit", "invoice", "payment"]
 
-STATEMENT_LINE_KIND_VALUES: Set[StatementLineKind] = {
+STATEMENT_LINE_KIND_VALUES: set[StatementLineKind] = {
     "credit",
     "invoice",
     "payment",

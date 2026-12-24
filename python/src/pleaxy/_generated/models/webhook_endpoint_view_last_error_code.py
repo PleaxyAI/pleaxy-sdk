@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 WebhookEndpointViewLastErrorCode = Literal[
     "blocked_address",
@@ -11,7 +11,7 @@ WebhookEndpointViewLastErrorCode = Literal[
     "unreachable",
 ]
 
-WEBHOOK_ENDPOINT_VIEW_LAST_ERROR_CODE_VALUES: Set[WebhookEndpointViewLastErrorCode] = {
+WEBHOOK_ENDPOINT_VIEW_LAST_ERROR_CODE_VALUES: set[WebhookEndpointViewLastErrorCode] = {
     "blocked_address",
     "endpoint_off",
     "failed",

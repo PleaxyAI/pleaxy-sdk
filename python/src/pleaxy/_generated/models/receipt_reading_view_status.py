@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReceiptReadingViewStatus = Literal["failed", "reading", "ready"]
 
-RECEIPT_READING_VIEW_STATUS_VALUES: Set[ReceiptReadingViewStatus] = {
+RECEIPT_READING_VIEW_STATUS_VALUES: set[ReceiptReadingViewStatus] = {
     "failed",
     "reading",
     "ready",

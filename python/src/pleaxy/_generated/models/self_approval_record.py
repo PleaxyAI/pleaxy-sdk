@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.self_approval_record_basis import (
     SelfApprovalRecordBasis,
@@ -20,20 +24,20 @@ T = TypeVar("T", bound="SelfApprovalRecord")
 class SelfApprovalRecord:
     """
     Attributes:
-        basis (Union[Unset, SelfApprovalRecordBasis]):
-        eligible_approver_count (Union[Unset, float]):
-        evaluated_at (Union[Unset, str]):
-        waived_exclusion (Union[Unset, SelfApprovalRecordWaivedExclusion]):
+        basis (SelfApprovalRecordBasis | Unset):
+        eligible_approver_count (float | Unset):
+        evaluated_at (str | Unset):
+        waived_exclusion (SelfApprovalRecordWaivedExclusion | Unset):
     """
 
-    basis: Union[Unset, SelfApprovalRecordBasis] = UNSET
-    eligible_approver_count: Union[Unset, float] = UNSET
-    evaluated_at: Union[Unset, str] = UNSET
-    waived_exclusion: Union[Unset, SelfApprovalRecordWaivedExclusion] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    basis: SelfApprovalRecordBasis | Unset = UNSET
+    eligible_approver_count: float | Unset = UNSET
+    evaluated_at: str | Unset = UNSET
+    waived_exclusion: SelfApprovalRecordWaivedExclusion | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        basis: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        basis: str | Unset = UNSET
         if not isinstance(self.basis, Unset):
             basis = self.basis
 
@@ -41,11 +45,11 @@ class SelfApprovalRecord:
 
         evaluated_at = self.evaluated_at
 
-        waived_exclusion: Union[Unset, str] = UNSET
+        waived_exclusion: str | Unset = UNSET
         if not isinstance(self.waived_exclusion, Unset):
             waived_exclusion = self.waived_exclusion
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if basis is not UNSET:
@@ -60,10 +64,10 @@ class SelfApprovalRecord:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _basis = d.pop("basis", UNSET)
-        basis: Union[Unset, SelfApprovalRecordBasis]
+        basis: SelfApprovalRecordBasis | Unset
         if isinstance(_basis, Unset):
             basis = UNSET
         else:
@@ -74,7 +78,7 @@ class SelfApprovalRecord:
         evaluated_at = d.pop("evaluatedAt", UNSET)
 
         _waived_exclusion = d.pop("waivedExclusion", UNSET)
-        waived_exclusion: Union[Unset, SelfApprovalRecordWaivedExclusion]
+        waived_exclusion: SelfApprovalRecordWaivedExclusion | Unset
         if isinstance(_waived_exclusion, Unset):
             waived_exclusion = UNSET
         else:
@@ -93,7 +97,7 @@ class SelfApprovalRecord:
         return self_approval_record
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

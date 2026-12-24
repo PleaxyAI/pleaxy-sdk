@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApiKeySummarySupplierRole = Literal[
     "accounts-receivable",
@@ -9,7 +9,7 @@ ApiKeySummarySupplierRole = Literal[
     "sales",
 ]
 
-API_KEY_SUMMARY_SUPPLIER_ROLE_VALUES: Set[ApiKeySummarySupplierRole] = {
+API_KEY_SUMMARY_SUPPLIER_ROLE_VALUES: set[ApiKeySummarySupplierRole] = {
     "accounts-receivable",
     "administrator",
     "fulfillment",

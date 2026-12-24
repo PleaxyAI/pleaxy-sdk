@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_clause_pay_by_type_2_from import (
     ContractClausePayByType2From,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="ContractClausePayByType2")
 class ContractClausePayByType2:
     """
     Attributes:
-        from_ (Union[Unset, ContractClausePayByType2From]):
-        day (Union[Unset, float]):
+        from_ (ContractClausePayByType2From | Unset):
+        day (float | Unset):
     """
 
-    from_: Union[Unset, ContractClausePayByType2From] = UNSET
-    day: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_: ContractClausePayByType2From | Unset = UNSET
+    day: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        from_: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        from_: str | Unset = UNSET
         if not isinstance(self.from_, Unset):
             from_ = self.from_
 
         day = self.day
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_ is not UNSET:
@@ -42,10 +46,10 @@ class ContractClausePayByType2:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _from_ = d.pop("from", UNSET)
-        from_: Union[Unset, ContractClausePayByType2From]
+        from_: ContractClausePayByType2From | Unset
         if isinstance(_from_, Unset):
             from_ = UNSET
         else:
@@ -62,7 +66,7 @@ class ContractClausePayByType2:
         return contract_clause_pay_by_type_2
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

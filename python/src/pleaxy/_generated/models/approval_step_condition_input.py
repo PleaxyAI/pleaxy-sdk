@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_step_condition_input_field import (
     ApprovalStepConditionInputField,
@@ -23,32 +27,31 @@ class ApprovalStepConditionInput:
         field (ApprovalStepConditionInputField): The document variable to test.
         operator (ApprovalStepConditionInputOperator): gt/gte/lt/lte for amount; is/is_not for supplier, requester,
             costCenter, glCode, requestType and answer.
-        value (Union[float, str]): A number for amount (in the region's currency), a supplier Workspace ID for supplier,
-            an employee key for requester, a code on the workspace's cost center list for costCenter, a GL account for
-            glCode (the order's own, else its cost center's), a request type id (rt_...) for requestType, an option id for
-            answer.
-        question_id (Union[Unset, str]): answer only: the question tested, as <requestTypeId>/<fieldId> (a yes/no or
-            choice question on that request type); value is one of its option ids (yes/no for a yes/no question).
-            requestType and answer conditions go on the purchase_request flow only.
+        value (float | str): A number for amount (in the region's currency), a supplier Workspace ID for supplier, an
+            employee key for requester, a code on the workspace's cost center list for costCenter, a GL account for glCode
+            (the order's own, else its cost center's), a request type id (rt_...) for requestType, an option id for answer.
+        question_id (str | Unset): answer only: the question tested, as <requestTypeId>/<fieldId> (a yes/no or choice
+            question on that request type); value is one of its option ids (yes/no for a yes/no question). requestType and
+            answer conditions go on the purchase_request flow only.
     """
 
     field: ApprovalStepConditionInputField
     operator: ApprovalStepConditionInputOperator
-    value: Union[float, str]
-    question_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    value: float | str
+    question_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         field: str = self.field
 
         operator: str = self.operator
 
-        value: Union[float, str]
+        value: float | str
         value = self.value
 
         question_id = self.question_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -63,14 +66,14 @@ class ApprovalStepConditionInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         field = check_approval_step_condition_input_field(d.pop("field"))
 
         operator = check_approval_step_condition_input_operator(d.pop("operator"))
 
-        def _parse_value(data: object) -> Union[float, str]:
-            return cast(Union[float, str], data)
+        def _parse_value(data: object) -> float | str:
+            return cast(float | str, data)
 
         value = _parse_value(d.pop("value"))
 
@@ -87,7 +90,7 @@ class ApprovalStepConditionInput:
         return approval_step_condition_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

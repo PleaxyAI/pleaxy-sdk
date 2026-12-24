@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,23 +23,23 @@ class CreateManualInvoiceLineItemInput:
         description (str):
         qty (float): Greater than 0, at most 1,000,000
         unit_price (float): 0 or more, at most 1,000,000,000. A reduction is a discount, never a negative price.
-        discount (Union[Unset, float]): Total discount on this line, with no more decimal places than the buyer's
-            currency allows (at most 2). It can't be more than qty × unitPrice + charge. The line amount is qty × unitPrice
-            + charge − discount.
-        charge (Union[Unset, float]): Total charges on this line (freight, handling…), with no more decimal places than
-            the buyer's currency allows (at most 2).
-        ai (Union[Unset, InvoiceAiLineInput]):
+        discount (float | Unset): Total discount on this line, with no more decimal places than the buyer's currency
+            allows (at most 2). It can't be more than qty × unitPrice + charge. The line amount is qty × unitPrice + charge
+            − discount.
+        charge (float | Unset): Total charges on this line (freight, handling…), with no more decimal places than the
+            buyer's currency allows (at most 2).
+        ai (InvoiceAiLineInput | Unset):
     """
 
     description: str
     qty: float
     unit_price: float
-    discount: Union[Unset, float] = UNSET
-    charge: Union[Unset, float] = UNSET
-    ai: Union[Unset, "InvoiceAiLineInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    discount: float | Unset = UNSET
+    charge: float | Unset = UNSET
+    ai: InvoiceAiLineInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         description = self.description
 
         qty = self.qty
@@ -46,11 +50,11 @@ class CreateManualInvoiceLineItemInput:
 
         charge = self.charge
 
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -69,10 +73,10 @@ class CreateManualInvoiceLineItemInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_ai_line_input import InvoiceAiLineInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         description = d.pop("description")
 
         qty = d.pop("qty")
@@ -84,7 +88,7 @@ class CreateManualInvoiceLineItemInput:
         charge = d.pop("charge", UNSET)
 
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, InvoiceAiLineInput]
+        ai: InvoiceAiLineInput | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
@@ -103,7 +107,7 @@ class CreateManualInvoiceLineItemInput:
         return create_manual_invoice_line_item_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

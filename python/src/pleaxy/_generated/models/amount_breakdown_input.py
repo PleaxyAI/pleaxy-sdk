@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,34 +20,34 @@ T = TypeVar("T", bound="AmountBreakdownInput")
 class AmountBreakdownInput:
     """
     Attributes:
-        sub_total_amount (Union[Unset, float]):
-        discounts (Union[Unset, BreakdownGroupInput]):
-        fees (Union[Unset, BreakdownGroupInput]):
-        taxes (Union[Unset, BreakdownGroupInput]):
+        sub_total_amount (float | Unset):
+        discounts (BreakdownGroupInput | Unset):
+        fees (BreakdownGroupInput | Unset):
+        taxes (BreakdownGroupInput | Unset):
     """
 
-    sub_total_amount: Union[Unset, float] = UNSET
-    discounts: Union[Unset, "BreakdownGroupInput"] = UNSET
-    fees: Union[Unset, "BreakdownGroupInput"] = UNSET
-    taxes: Union[Unset, "BreakdownGroupInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    sub_total_amount: float | Unset = UNSET
+    discounts: BreakdownGroupInput | Unset = UNSET
+    fees: BreakdownGroupInput | Unset = UNSET
+    taxes: BreakdownGroupInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         sub_total_amount = self.sub_total_amount
 
-        discounts: Union[Unset, Dict[str, Any]] = UNSET
+        discounts: dict[str, Any] | Unset = UNSET
         if not isinstance(self.discounts, Unset):
             discounts = self.discounts.to_dict()
 
-        fees: Union[Unset, Dict[str, Any]] = UNSET
+        fees: dict[str, Any] | Unset = UNSET
         if not isinstance(self.fees, Unset):
             fees = self.fees.to_dict()
 
-        taxes: Union[Unset, Dict[str, Any]] = UNSET
+        taxes: dict[str, Any] | Unset = UNSET
         if not isinstance(self.taxes, Unset):
             taxes = self.taxes.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if sub_total_amount is not UNSET:
@@ -58,28 +62,28 @@ class AmountBreakdownInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.breakdown_group_input import BreakdownGroupInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         sub_total_amount = d.pop("subTotalAmount", UNSET)
 
         _discounts = d.pop("discounts", UNSET)
-        discounts: Union[Unset, BreakdownGroupInput]
+        discounts: BreakdownGroupInput | Unset
         if isinstance(_discounts, Unset):
             discounts = UNSET
         else:
             discounts = BreakdownGroupInput.from_dict(_discounts)
 
         _fees = d.pop("fees", UNSET)
-        fees: Union[Unset, BreakdownGroupInput]
+        fees: BreakdownGroupInput | Unset
         if isinstance(_fees, Unset):
             fees = UNSET
         else:
             fees = BreakdownGroupInput.from_dict(_fees)
 
         _taxes = d.pop("taxes", UNSET)
-        taxes: Union[Unset, BreakdownGroupInput]
+        taxes: BreakdownGroupInput | Unset
         if isinstance(_taxes, Unset):
             taxes = UNSET
         else:
@@ -96,7 +100,7 @@ class AmountBreakdownInput:
         return amount_breakdown_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

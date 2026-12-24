@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PayCreditRequestUnderProtestResultSource = Literal["audit", "invoice"]
 
-PAY_CREDIT_REQUEST_UNDER_PROTEST_RESULT_SOURCE_VALUES: Set[
+PAY_CREDIT_REQUEST_UNDER_PROTEST_RESULT_SOURCE_VALUES: set[
     PayCreditRequestUnderProtestResultSource
 ] = {
     "audit",

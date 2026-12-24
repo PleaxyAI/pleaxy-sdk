@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-FEED_VALIDATION_RESULT_INVOICE_CLOUD_PROVIDER_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_CLOUD_PROVIDER_VALUES: set[
     FeedValidationResultInvoiceCloudProvider
 ] = {
     "aws",

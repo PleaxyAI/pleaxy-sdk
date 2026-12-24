@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.line_item_input_line_type import (
     LineItemInputLineType,
@@ -38,27 +42,26 @@ class LineItemInput:
         nte_amount (float):
         valid_from (str):
         valid_until (str):
-        scope_id (Union[None, Unset, str]):
-        line_type (Union[Unset, LineItemInputLineType]): goods (delivered: shipped and confirmed on a goods receipt) or
+        scope_id (None | str | Unset):
+        line_type (LineItemInputLineType | Unset): goods (delivered: shipped and confirmed on a goods receipt) or
             service (performed: confirmed on a service entry sheet, never shipped). Defaults to the catalog item's type,
             else to service for a service scope or a time unit and goods otherwise.
-        currency (Union[Unset, str]): ISO 4217. Optional - the server writes the order's currency on every line. If
-            sent, it must be the order's currency (any case); another currency is a 400, since Pleaxy doesn't convert
-            currencies.
-        payment_terms (Union[Unset, str]): The line's payment terms, e.g. "Net 30". Optional: left out (or blank), the
-            line takes the default payment terms of the contract it was priced from or the order names (contractId), else
-            the catalog item's, else "Net 30".
-        due_date (Union[Unset, str]): When the goods or the work on this line are due (YYYY-MM-DD), e.g. a statement-of-
-            work milestone. On a 3-way order, its receiver is reminded when it passes with nothing received.
-        customer_line_no (Union[Unset, str]): The buyer's own number for this line (e.g. from their ERP), up to 40
-            characters. Optional, like poNumber; stored and shown alongside the server's lineNo, never replacing it.
-        quote_line_no (Union[Unset, float]): The line of the order's quote (quoteImportId) this line was filled from,
-            when Pleaxy read the quote. Kept on the line; the app shows the line as priced from the supplier's quote unless
-            a contract rate priced it.
-        sow_line_no (Union[Unset, float]): The milestone or deliverable of the order's statement of work (sowImportId)
-            this line was filled from, when Pleaxy read the SOW. Kept on the line, provenance only, like quoteLineNo.
-        punchout_ref (Union[Unset, PunchoutRefInput]):
-        ai (Union[Unset, AiLineScopeInput]):
+        currency (str | Unset): ISO 4217. Optional - the server writes the order's currency on every line. If sent, it
+            must be the order's currency (any case); another currency is a 400, since Pleaxy doesn't convert currencies.
+        payment_terms (str | Unset): The line's payment terms, e.g. "Net 30". Optional: left out (or blank), the line
+            takes the default payment terms of the contract it was priced from or the order names (contractId), else the
+            catalog item's, else "Net 30".
+        due_date (str | Unset): When the goods or the work on this line are due (YYYY-MM-DD), e.g. a statement-of-work
+            milestone. On a 3-way order, its receiver is reminded when it passes with nothing received.
+        customer_line_no (str | Unset): The buyer's own number for this line (e.g. from their ERP), up to 40 characters.
+            Optional, like poNumber; stored and shown alongside the server's lineNo, never replacing it.
+        quote_line_no (float | Unset): The line of the order's quote (quoteImportId) this line was filled from, when
+            Pleaxy read the quote. Kept on the line; the app shows the line as priced from the supplier's quote unless a
+            contract rate priced it.
+        sow_line_no (float | Unset): The milestone or deliverable of the order's statement of work (sowImportId) this
+            line was filled from, when Pleaxy read the SOW. Kept on the line, provenance only, like quoteLineNo.
+        punchout_ref (PunchoutRefInput | Unset):
+        ai (AiLineScopeInput | Unset):
     """
 
     scope_type: LineItemInputScopeType
@@ -70,19 +73,19 @@ class LineItemInput:
     nte_amount: float
     valid_from: str
     valid_until: str
-    scope_id: Union[None, Unset, str] = UNSET
-    line_type: Union[Unset, LineItemInputLineType] = UNSET
-    currency: Union[Unset, str] = UNSET
-    payment_terms: Union[Unset, str] = UNSET
-    due_date: Union[Unset, str] = UNSET
-    customer_line_no: Union[Unset, str] = UNSET
-    quote_line_no: Union[Unset, float] = UNSET
-    sow_line_no: Union[Unset, float] = UNSET
-    punchout_ref: Union[Unset, "PunchoutRefInput"] = UNSET
-    ai: Union[Unset, "AiLineScopeInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    scope_id: None | str | Unset = UNSET
+    line_type: LineItemInputLineType | Unset = UNSET
+    currency: str | Unset = UNSET
+    payment_terms: str | Unset = UNSET
+    due_date: str | Unset = UNSET
+    customer_line_no: str | Unset = UNSET
+    quote_line_no: float | Unset = UNSET
+    sow_line_no: float | Unset = UNSET
+    punchout_ref: PunchoutRefInput | Unset = UNSET
+    ai: AiLineScopeInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         scope_type: str = self.scope_type
 
         name = self.name
@@ -101,13 +104,13 @@ class LineItemInput:
 
         valid_until = self.valid_until
 
-        scope_id: Union[None, Unset, str]
+        scope_id: None | str | Unset
         if isinstance(self.scope_id, Unset):
             scope_id = UNSET
         else:
             scope_id = self.scope_id
 
-        line_type: Union[Unset, str] = UNSET
+        line_type: str | Unset = UNSET
         if not isinstance(self.line_type, Unset):
             line_type = self.line_type
 
@@ -123,15 +126,15 @@ class LineItemInput:
 
         sow_line_no = self.sow_line_no
 
-        punchout_ref: Union[Unset, Dict[str, Any]] = UNSET
+        punchout_ref: dict[str, Any] | Unset = UNSET
         if not isinstance(self.punchout_ref, Unset):
             punchout_ref = self.punchout_ref.to_dict()
 
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -170,11 +173,11 @@ class LineItemInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_line_scope_input import AiLineScopeInput
         from ..models.punchout_ref_input import PunchoutRefInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         scope_type = check_line_item_input_scope_type(d.pop("scopeType"))
 
         name = d.pop("name")
@@ -193,17 +196,17 @@ class LineItemInput:
 
         valid_until = d.pop("validUntil")
 
-        def _parse_scope_id(data: object) -> Union[None, Unset, str]:
+        def _parse_scope_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         scope_id = _parse_scope_id(d.pop("scopeId", UNSET))
 
         _line_type = d.pop("lineType", UNSET)
-        line_type: Union[Unset, LineItemInputLineType]
+        line_type: LineItemInputLineType | Unset
         if isinstance(_line_type, Unset):
             line_type = UNSET
         else:
@@ -222,14 +225,14 @@ class LineItemInput:
         sow_line_no = d.pop("sowLineNo", UNSET)
 
         _punchout_ref = d.pop("punchoutRef", UNSET)
-        punchout_ref: Union[Unset, PunchoutRefInput]
+        punchout_ref: PunchoutRefInput | Unset
         if isinstance(_punchout_ref, Unset):
             punchout_ref = UNSET
         else:
             punchout_ref = PunchoutRefInput.from_dict(_punchout_ref)
 
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, AiLineScopeInput]
+        ai: AiLineScopeInput | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
@@ -261,7 +264,7 @@ class LineItemInput:
         return line_item_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

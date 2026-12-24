@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierRiskScreeningState = Literal["attention", "blocked", "none", "ok"]
 
-SUPPLIER_RISK_SCREENING_STATE_VALUES: Set[SupplierRiskScreeningState] = {
+SUPPLIER_RISK_SCREENING_STATE_VALUES: set[SupplierRiskScreeningState] = {
     "attention",
     "blocked",
     "none",

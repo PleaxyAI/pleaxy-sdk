@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrderConfirmationSource = Literal["api", "cxml", "email", "portal"]
 
-ORDER_CONFIRMATION_SOURCE_VALUES: Set[OrderConfirmationSource] = {
+ORDER_CONFIRMATION_SOURCE_VALUES: set[OrderConfirmationSource] = {
     "api",
     "cxml",
     "email",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusSourceViewProvider = Literal["aws", "azure", "gcp", "oci"]
 
-FOCUS_SOURCE_VIEW_PROVIDER_VALUES: Set[FocusSourceViewProvider] = {
+FOCUS_SOURCE_VIEW_PROVIDER_VALUES: set[FocusSourceViewProvider] = {
     "aws",
     "azure",
     "gcp",

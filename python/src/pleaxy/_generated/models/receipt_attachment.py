@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.receipt_attachment_content_type import (
     ReceiptAttachmentContentType,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="ReceiptAttachment")
 class ReceiptAttachment:
     """
     Attributes:
-        file_id (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        content_type (Union[Unset, ReceiptAttachmentContentType]):
-        size_bytes (Union[Unset, float]):
+        file_id (str | Unset):
+        file_name (str | Unset):
+        content_type (ReceiptAttachmentContentType | Unset):
+        size_bytes (float | Unset):
     """
 
-    file_id: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    content_type: Union[Unset, ReceiptAttachmentContentType] = UNSET
-    size_bytes: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    file_id: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    content_type: ReceiptAttachmentContentType | Unset = UNSET
+    size_bytes: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         file_id = self.file_id
 
         file_name = self.file_name
 
-        content_type: Union[Unset, str] = UNSET
+        content_type: str | Unset = UNSET
         if not isinstance(self.content_type, Unset):
             content_type = self.content_type
 
         size_bytes = self.size_bytes
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if file_id is not UNSET:
@@ -54,14 +58,14 @@ class ReceiptAttachment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         file_id = d.pop("fileId", UNSET)
 
         file_name = d.pop("fileName", UNSET)
 
         _content_type = d.pop("contentType", UNSET)
-        content_type: Union[Unset, ReceiptAttachmentContentType]
+        content_type: ReceiptAttachmentContentType | Unset
         if isinstance(_content_type, Unset):
             content_type = UNSET
         else:
@@ -80,7 +84,7 @@ class ReceiptAttachment:
         return receipt_attachment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

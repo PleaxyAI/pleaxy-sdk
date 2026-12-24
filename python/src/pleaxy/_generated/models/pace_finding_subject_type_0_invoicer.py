@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaceFindingSubjectType0Invoicer = Literal[
     "anthropic",
@@ -24,7 +24,7 @@ PaceFindingSubjectType0Invoicer = Literal[
     "zoom",
 ]
 
-PACE_FINDING_SUBJECT_TYPE_0_INVOICER_VALUES: Set[PaceFindingSubjectType0Invoicer] = {
+PACE_FINDING_SUBJECT_TYPE_0_INVOICER_VALUES: set[PaceFindingSubjectType0Invoicer] = {
     "anthropic",
     "aws",
     "azure",

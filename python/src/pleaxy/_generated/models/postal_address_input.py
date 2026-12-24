@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -14,21 +18,21 @@ class PostalAddressInput:
     Attributes:
         line1 (str):
         country (str):
-        line2 (Union[Unset, str]):
-        city (Union[Unset, str]):
-        region (Union[Unset, str]):
-        postal_code (Union[Unset, str]):
+        line2 (str | Unset):
+        city (str | Unset):
+        region (str | Unset):
+        postal_code (str | Unset):
     """
 
     line1: str
     country: str
-    line2: Union[Unset, str] = UNSET
-    city: Union[Unset, str] = UNSET
-    region: Union[Unset, str] = UNSET
-    postal_code: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line2: str | Unset = UNSET
+    city: str | Unset = UNSET
+    region: str | Unset = UNSET
+    postal_code: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         line1 = self.line1
 
         country = self.country
@@ -41,7 +45,7 @@ class PostalAddressInput:
 
         postal_code = self.postal_code
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -61,8 +65,8 @@ class PostalAddressInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         line1 = d.pop("line1")
 
         country = d.pop("country")
@@ -88,7 +92,7 @@ class PostalAddressInput:
         return postal_address_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

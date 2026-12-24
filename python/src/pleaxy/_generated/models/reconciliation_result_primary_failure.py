@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReconciliationResultPrimaryFailure = Literal[
     "agreement_active",
@@ -21,7 +21,7 @@ ReconciliationResultPrimaryFailure = Literal[
     "usage_match",
 ]
 
-RECONCILIATION_RESULT_PRIMARY_FAILURE_VALUES: Set[
+RECONCILIATION_RESULT_PRIMARY_FAILURE_VALUES: set[
     ReconciliationResultPrimaryFailure
 ] = {
     "agreement_active",

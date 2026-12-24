@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_supplier_statements_result import ListSupplierStatementsResult
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/supplier-statements",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ListSupplierStatementsResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ListSupplierStatementsResult:
     if response.status_code == 200:
         response_200 = ListSupplierStatementsResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ListSupplierStatementsResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ListSupplierStatementsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListSupplierStatementsResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListSupplierStatementsResult]:
     """[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it
     states, Pleaxy's balance, and how many lines differed when it was last read.
 
@@ -54,7 +55,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListSupplierStatementsResult]
+        Response[ApiError | ListSupplierStatementsResult]
     """
 
     kwargs = _get_kwargs()
@@ -68,8 +69,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListSupplierStatementsResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListSupplierStatementsResult | None:
     """[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it
     states, Pleaxy's balance, and how many lines differed when it was last read.
 
@@ -78,7 +79,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListSupplierStatementsResult
+        ApiError | ListSupplierStatementsResult
     """
 
     return sync_detailed(
@@ -88,8 +89,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListSupplierStatementsResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListSupplierStatementsResult]:
     """[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it
     states, Pleaxy's balance, and how many lines differed when it was last read.
 
@@ -98,7 +99,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListSupplierStatementsResult]
+        Response[ApiError | ListSupplierStatementsResult]
     """
 
     kwargs = _get_kwargs()
@@ -110,8 +111,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListSupplierStatementsResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListSupplierStatementsResult | None:
     """[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it
     states, Pleaxy's balance, and how many lines differed when it was last read.
 
@@ -120,7 +121,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListSupplierStatementsResult
+        ApiError | ListSupplierStatementsResult
     """
 
     return (

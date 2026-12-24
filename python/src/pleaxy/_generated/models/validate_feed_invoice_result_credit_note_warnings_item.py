@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="ValidateFeedInvoiceResultCreditNoteWarningsItem")
 class ValidateFeedInvoiceResultCreditNoteWarningsItem:
     """
     Attributes:
-        code (Union[Unset, str]):
-        message (Union[Unset, str]):
+        code (str | Unset):
+        message (str | Unset):
     """
 
-    code: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    code: str | Unset = UNSET
+    message: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         code = self.code
 
         message = self.message
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if code is not UNSET:
@@ -36,8 +40,8 @@ class ValidateFeedInvoiceResultCreditNoteWarningsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         code = d.pop("code", UNSET)
 
         message = d.pop("message", UNSET)
@@ -51,7 +55,7 @@ class ValidateFeedInvoiceResultCreditNoteWarningsItem:
         return validate_feed_invoice_result_credit_note_warnings_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

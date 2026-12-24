@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CommentMeetingViewProposedBy = Literal["buyer", "supplier"]
 
-COMMENT_MEETING_VIEW_PROPOSED_BY_VALUES: Set[CommentMeetingViewProposedBy] = {
+COMMENT_MEETING_VIEW_PROPOSED_BY_VALUES: set[CommentMeetingViewProposedBy] = {
     "buyer",
     "supplier",
 }

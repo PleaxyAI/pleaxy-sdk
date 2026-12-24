@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.purchase_order_supplier_view import PurchaseOrderSupplierView
 from ...types import UNSET, Response, Unset
 
@@ -12,18 +13,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     po_id: str,
     *,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/flip-to-invoice".format(
-            po_id=po_id,
+            po_id=quote(str(po_id), safe=""),
         ),
         "params": params,
     }
@@ -32,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PurchaseOrderSupplierView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | PurchaseOrderSupplierView:
     if response.status_code == 201:
         response_201 = PurchaseOrderSupplierView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PurchaseOrderSupplierView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | PurchaseOrderSupplierView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,22 +60,22 @@ def _build_response(
 def sync_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[PurchaseOrderSupplierView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | PurchaseOrderSupplierView]:
     """[Supplier] Convert an approved purchase order into an invoice. When two buyers issued the same PO
     id, add ?buyer=<buyer Workspace ID> (409 PO_ID_AMBIGUOUS otherwise).
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PurchaseOrderSupplierView]
+        Response[ApiError | PurchaseOrderSupplierView]
     """
 
     kwargs = _get_kwargs(
@@ -91,22 +93,22 @@ def sync_detailed(
 def sync(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[PurchaseOrderSupplierView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | PurchaseOrderSupplierView | None:
     """[Supplier] Convert an approved purchase order into an invoice. When two buyers issued the same PO
     id, add ?buyer=<buyer Workspace ID> (409 PO_ID_AMBIGUOUS otherwise).
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PurchaseOrderSupplierView
+        ApiError | PurchaseOrderSupplierView
     """
 
     return sync_detailed(
@@ -119,22 +121,22 @@ def sync(
 async def asyncio_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[PurchaseOrderSupplierView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | PurchaseOrderSupplierView]:
     """[Supplier] Convert an approved purchase order into an invoice. When two buyers issued the same PO
     id, add ?buyer=<buyer Workspace ID> (409 PO_ID_AMBIGUOUS otherwise).
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PurchaseOrderSupplierView]
+        Response[ApiError | PurchaseOrderSupplierView]
     """
 
     kwargs = _get_kwargs(
@@ -150,22 +152,22 @@ async def asyncio_detailed(
 async def asyncio(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[PurchaseOrderSupplierView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | PurchaseOrderSupplierView | None:
     """[Supplier] Convert an approved purchase order into an invoice. When two buyers issued the same PO
     id, add ?buyer=<buyer Workspace ID> (409 PO_ID_AMBIGUOUS otherwise).
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PurchaseOrderSupplierView
+        ApiError | PurchaseOrderSupplierView
     """
 
     return (

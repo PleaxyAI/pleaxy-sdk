@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ScreenSubjectRole = Literal["former_name", "name", "payee"]
 
-SCREEN_SUBJECT_ROLE_VALUES: Set[ScreenSubjectRole] = {
+SCREEN_SUBJECT_ROLE_VALUES: set[ScreenSubjectRole] = {
     "former_name",
     "name",
     "payee",

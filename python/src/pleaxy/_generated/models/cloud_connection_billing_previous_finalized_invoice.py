@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.cloud_connection_billing_previous_finalized_invoice_source import (
     CloudConnectionBillingPreviousFinalizedInvoiceSource,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="CloudConnectionBillingPreviousFinalizedInvoice")
 class CloudConnectionBillingPreviousFinalizedInvoice:
     """
     Attributes:
-        period_label (Union[Unset, str]):
-        total_amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        source (Union[Unset, CloudConnectionBillingPreviousFinalizedInvoiceSource]):
+        period_label (str | Unset):
+        total_amount (float | Unset):
+        currency (str | Unset):
+        source (CloudConnectionBillingPreviousFinalizedInvoiceSource | Unset):
     """
 
-    period_label: Union[Unset, str] = UNSET
-    total_amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    source: Union[Unset, CloudConnectionBillingPreviousFinalizedInvoiceSource] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    period_label: str | Unset = UNSET
+    total_amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    source: CloudConnectionBillingPreviousFinalizedInvoiceSource | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         period_label = self.period_label
 
         total_amount = self.total_amount
 
         currency = self.currency
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if period_label is not UNSET:
@@ -54,8 +58,8 @@ class CloudConnectionBillingPreviousFinalizedInvoice:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         period_label = d.pop("periodLabel", UNSET)
 
         total_amount = d.pop("totalAmount", UNSET)
@@ -63,7 +67,7 @@ class CloudConnectionBillingPreviousFinalizedInvoice:
         currency = d.pop("currency", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, CloudConnectionBillingPreviousFinalizedInvoiceSource]
+        source: CloudConnectionBillingPreviousFinalizedInvoiceSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -82,7 +86,7 @@ class CloudConnectionBillingPreviousFinalizedInvoice:
         return cloud_connection_billing_previous_finalized_invoice
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

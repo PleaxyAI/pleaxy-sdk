@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddInvoiceReplacementLinksResultDocumentType = Literal["debit_note", "invoice"]
 
-ADD_INVOICE_REPLACEMENT_LINKS_RESULT_DOCUMENT_TYPE_VALUES: Set[
+ADD_INVOICE_REPLACEMENT_LINKS_RESULT_DOCUMENT_TYPE_VALUES: set[
     AddInvoiceReplacementLinksResultDocumentType
 ] = {
     "debit_note",

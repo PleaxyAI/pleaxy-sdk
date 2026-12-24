@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,18 +20,18 @@ T = TypeVar("T", bound="RecheckContractInvoicesResult")
 class RecheckContractInvoicesResult:
     """
     Attributes:
-        checks (Union[Unset, List['ContractComplianceCheck']]):
-        rechecked (Union[Unset, float]):
-        failed (Union[Unset, float]):
+        checks (list[ContractComplianceCheck] | Unset):
+        rechecked (float | Unset):
+        failed (float | Unset):
     """
 
-    checks: Union[Unset, List["ContractComplianceCheck"]] = UNSET
-    rechecked: Union[Unset, float] = UNSET
-    failed: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    checks: list[ContractComplianceCheck] | Unset = UNSET
+    rechecked: float | Unset = UNSET
+    failed: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        checks: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        checks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.checks, Unset):
             checks = []
             for checks_item_data in self.checks:
@@ -38,7 +42,7 @@ class RecheckContractInvoicesResult:
 
         failed = self.failed
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if checks is not UNSET:
@@ -51,16 +55,18 @@ class RecheckContractInvoicesResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_compliance_check import ContractComplianceCheck
 
-        d = src_dict.copy()
-        checks = []
+        d = dict(src_dict)
         _checks = d.pop("checks", UNSET)
-        for checks_item_data in _checks or []:
-            checks_item = ContractComplianceCheck.from_dict(checks_item_data)
+        checks: list[ContractComplianceCheck] | Unset = UNSET
+        if _checks is not UNSET:
+            checks = []
+            for checks_item_data in _checks:
+                checks_item = ContractComplianceCheck.from_dict(checks_item_data)
 
-            checks.append(checks_item)
+                checks.append(checks_item)
 
         rechecked = d.pop("rechecked", UNSET)
 
@@ -76,7 +82,7 @@ class RecheckContractInvoicesResult:
         return recheck_contract_invoices_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

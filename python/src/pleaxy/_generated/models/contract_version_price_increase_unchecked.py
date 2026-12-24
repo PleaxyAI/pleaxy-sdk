@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_version_price_increase_unchecked_index import (
     ContractVersionPriceIncreaseUncheckedIndex,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="ContractVersionPriceIncreaseUnchecked")
 class ContractVersionPriceIncreaseUnchecked:
     """
     Attributes:
-        index (Union[Unset, ContractVersionPriceIncreaseUncheckedIndex]):
-        month (Union[Unset, str]):
+        index (ContractVersionPriceIncreaseUncheckedIndex | Unset):
+        month (str | Unset):
     """
 
-    index: Union[Unset, ContractVersionPriceIncreaseUncheckedIndex] = UNSET
-    month: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    index: ContractVersionPriceIncreaseUncheckedIndex | Unset = UNSET
+    month: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        index: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        index: str | Unset = UNSET
         if not isinstance(self.index, Unset):
             index = self.index
 
         month = self.month
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if index is not UNSET:
@@ -42,10 +46,10 @@ class ContractVersionPriceIncreaseUnchecked:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _index = d.pop("index", UNSET)
-        index: Union[Unset, ContractVersionPriceIncreaseUncheckedIndex]
+        index: ContractVersionPriceIncreaseUncheckedIndex | Unset
         if isinstance(_index, Unset):
             index = UNSET
         else:
@@ -62,7 +66,7 @@ class ContractVersionPriceIncreaseUnchecked:
         return contract_version_price_increase_unchecked
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

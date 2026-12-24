@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.set_credit_settlement_result_credit_settlement import (
     SetCreditSettlementResultCreditSettlement,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SetCreditSettlementResult")
 class SetCreditSettlementResult:
     """
     Attributes:
-        credit_settlement (Union[Unset, SetCreditSettlementResultCreditSettlement]):
-        chosen (Union[Unset, bool]):
+        credit_settlement (SetCreditSettlementResultCreditSettlement | Unset):
+        chosen (bool | Unset):
     """
 
-    credit_settlement: Union[Unset, SetCreditSettlementResultCreditSettlement] = UNSET
-    chosen: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    credit_settlement: SetCreditSettlementResultCreditSettlement | Unset = UNSET
+    chosen: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        credit_settlement: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        credit_settlement: str | Unset = UNSET
         if not isinstance(self.credit_settlement, Unset):
             credit_settlement = self.credit_settlement
 
         chosen = self.chosen
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if credit_settlement is not UNSET:
@@ -42,10 +46,10 @@ class SetCreditSettlementResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _credit_settlement = d.pop("creditSettlement", UNSET)
-        credit_settlement: Union[Unset, SetCreditSettlementResultCreditSettlement]
+        credit_settlement: SetCreditSettlementResultCreditSettlement | Unset
         if isinstance(_credit_settlement, Unset):
             credit_settlement = UNSET
         else:
@@ -64,7 +68,7 @@ class SetCreditSettlementResult:
         return set_credit_settlement_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

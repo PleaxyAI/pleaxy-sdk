@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.credit_request_history_entry_action import (
     CreditRequestHistoryEntryAction,
@@ -36,34 +40,34 @@ T = TypeVar("T", bound="CreditRequestHistoryEntry")
 class CreditRequestHistoryEntry:
     """
     Attributes:
-        action (Union[Unset, CreditRequestHistoryEntryAction]):
-        at (Union[Unset, str]):
-        by_key (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        credit_note_id (Union[Unset, str]):
-        credit_note_status (Union[Unset, CreditRequestHistoryEntryCreditNoteStatus]):
-        outcome (Union[Unset, CreditRequestHistoryEntryOutcome]):
-        count (Union[Unset, float]):
-        via (Union[Unset, CreditRequestHistoryEntryVia]):
-        answer (Union[Unset, CreditRequestHistoryEntryAnswer]):
-        reason (Union[Unset, CreditRequestHistoryEntryReason]):
+        action (CreditRequestHistoryEntryAction | Unset):
+        at (str | Unset):
+        by_key (str | Unset):
+        by_name (str | Unset):
+        credit_note_id (str | Unset):
+        credit_note_status (CreditRequestHistoryEntryCreditNoteStatus | Unset):
+        outcome (CreditRequestHistoryEntryOutcome | Unset):
+        count (float | Unset):
+        via (CreditRequestHistoryEntryVia | Unset):
+        answer (CreditRequestHistoryEntryAnswer | Unset):
+        reason (CreditRequestHistoryEntryReason | Unset):
     """
 
-    action: Union[Unset, CreditRequestHistoryEntryAction] = UNSET
-    at: Union[Unset, str] = UNSET
-    by_key: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    credit_note_id: Union[Unset, str] = UNSET
-    credit_note_status: Union[Unset, CreditRequestHistoryEntryCreditNoteStatus] = UNSET
-    outcome: Union[Unset, CreditRequestHistoryEntryOutcome] = UNSET
-    count: Union[Unset, float] = UNSET
-    via: Union[Unset, CreditRequestHistoryEntryVia] = UNSET
-    answer: Union[Unset, CreditRequestHistoryEntryAnswer] = UNSET
-    reason: Union[Unset, CreditRequestHistoryEntryReason] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    action: CreditRequestHistoryEntryAction | Unset = UNSET
+    at: str | Unset = UNSET
+    by_key: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    credit_note_id: str | Unset = UNSET
+    credit_note_status: CreditRequestHistoryEntryCreditNoteStatus | Unset = UNSET
+    outcome: CreditRequestHistoryEntryOutcome | Unset = UNSET
+    count: float | Unset = UNSET
+    via: CreditRequestHistoryEntryVia | Unset = UNSET
+    answer: CreditRequestHistoryEntryAnswer | Unset = UNSET
+    reason: CreditRequestHistoryEntryReason | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        action: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
@@ -75,29 +79,29 @@ class CreditRequestHistoryEntry:
 
         credit_note_id = self.credit_note_id
 
-        credit_note_status: Union[Unset, str] = UNSET
+        credit_note_status: str | Unset = UNSET
         if not isinstance(self.credit_note_status, Unset):
             credit_note_status = self.credit_note_status
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
         count = self.count
 
-        via: Union[Unset, str] = UNSET
+        via: str | Unset = UNSET
         if not isinstance(self.via, Unset):
             via = self.via
 
-        answer: Union[Unset, str] = UNSET
+        answer: str | Unset = UNSET
         if not isinstance(self.answer, Unset):
             answer = self.answer
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if action is not UNSET:
@@ -126,10 +130,10 @@ class CreditRequestHistoryEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _action = d.pop("action", UNSET)
-        action: Union[Unset, CreditRequestHistoryEntryAction]
+        action: CreditRequestHistoryEntryAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
@@ -144,7 +148,7 @@ class CreditRequestHistoryEntry:
         credit_note_id = d.pop("creditNoteId", UNSET)
 
         _credit_note_status = d.pop("creditNoteStatus", UNSET)
-        credit_note_status: Union[Unset, CreditRequestHistoryEntryCreditNoteStatus]
+        credit_note_status: CreditRequestHistoryEntryCreditNoteStatus | Unset
         if isinstance(_credit_note_status, Unset):
             credit_note_status = UNSET
         else:
@@ -153,7 +157,7 @@ class CreditRequestHistoryEntry:
             )
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, CreditRequestHistoryEntryOutcome]
+        outcome: CreditRequestHistoryEntryOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -162,21 +166,21 @@ class CreditRequestHistoryEntry:
         count = d.pop("count", UNSET)
 
         _via = d.pop("via", UNSET)
-        via: Union[Unset, CreditRequestHistoryEntryVia]
+        via: CreditRequestHistoryEntryVia | Unset
         if isinstance(_via, Unset):
             via = UNSET
         else:
             via = check_credit_request_history_entry_via(_via)
 
         _answer = d.pop("answer", UNSET)
-        answer: Union[Unset, CreditRequestHistoryEntryAnswer]
+        answer: CreditRequestHistoryEntryAnswer | Unset
         if isinstance(_answer, Unset):
             answer = UNSET
         else:
             answer = check_credit_request_history_entry_answer(_answer)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, CreditRequestHistoryEntryReason]
+        reason: CreditRequestHistoryEntryReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -200,7 +204,7 @@ class CreditRequestHistoryEntry:
         return credit_request_history_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

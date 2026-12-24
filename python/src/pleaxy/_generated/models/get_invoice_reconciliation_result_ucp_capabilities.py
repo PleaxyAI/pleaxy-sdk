@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,20 +22,20 @@ T = TypeVar("T", bound="GetInvoiceReconciliationResultUcpCapabilities")
 class GetInvoiceReconciliationResultUcpCapabilities:
     """
     Attributes:
-        ai_pleaxy_procurement_reconciliation (Union[Unset,
-            List['GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem']]):
+        ai_pleaxy_procurement_reconciliation
+            (list[GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem] | Unset):
     """
 
-    ai_pleaxy_procurement_reconciliation: Union[
-        Unset,
-        List[
-            "GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem"
-        ],
-    ] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    ai_pleaxy_procurement_reconciliation: (
+        list[
+            GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem
+        ]
+        | Unset
+    ) = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        ai_pleaxy_procurement_reconciliation: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        ai_pleaxy_procurement_reconciliation: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.ai_pleaxy_procurement_reconciliation, Unset):
             ai_pleaxy_procurement_reconciliation = []
             for (
@@ -44,7 +48,7 @@ class GetInvoiceReconciliationResultUcpCapabilities:
                     ai_pleaxy_procurement_reconciliation_item
                 )
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if ai_pleaxy_procurement_reconciliation is not UNSET:
@@ -55,26 +59,33 @@ class GetInvoiceReconciliationResultUcpCapabilities:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.get_invoice_reconciliation_result_ucp_capabilities_ai_pleaxy_procurement_reconciliation_item import (
             GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem,
         )
 
-        d = src_dict.copy()
-        ai_pleaxy_procurement_reconciliation = []
+        d = dict(src_dict)
         _ai_pleaxy_procurement_reconciliation = d.pop(
             "ai.pleaxy.procurement.reconciliation", UNSET
         )
-        for ai_pleaxy_procurement_reconciliation_item_data in (
-            _ai_pleaxy_procurement_reconciliation or []
-        ):
-            ai_pleaxy_procurement_reconciliation_item = GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem.from_dict(
+        ai_pleaxy_procurement_reconciliation: (
+            list[
+                GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem
+            ]
+            | Unset
+        ) = UNSET
+        if _ai_pleaxy_procurement_reconciliation is not UNSET:
+            ai_pleaxy_procurement_reconciliation = []
+            for (
                 ai_pleaxy_procurement_reconciliation_item_data
-            )
+            ) in _ai_pleaxy_procurement_reconciliation:
+                ai_pleaxy_procurement_reconciliation_item = GetInvoiceReconciliationResultUcpCapabilitiesAiPleaxyProcurementReconciliationItem.from_dict(
+                    ai_pleaxy_procurement_reconciliation_item_data
+                )
 
-            ai_pleaxy_procurement_reconciliation.append(
-                ai_pleaxy_procurement_reconciliation_item
-            )
+                ai_pleaxy_procurement_reconciliation.append(
+                    ai_pleaxy_procurement_reconciliation_item
+                )
 
         get_invoice_reconciliation_result_ucp_capabilities = cls(
             ai_pleaxy_procurement_reconciliation=ai_pleaxy_procurement_reconciliation,
@@ -84,7 +95,7 @@ class GetInvoiceReconciliationResultUcpCapabilities:
         return get_invoice_reconciliation_result_ucp_capabilities
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

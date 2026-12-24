@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_auction_board_show import (
     SourcingAuctionBoardShow,
@@ -29,54 +33,54 @@ T = TypeVar("T", bound="SourcingAuctionBoard")
 class SourcingAuctionBoard:
     """
     Attributes:
-        rfq_id (Union[Unset, str]):
-        title (Union[Unset, str]):
-        status (Union[Unset, SourcingAuctionBoardStatus]):
-        currency (Union[Unset, str]):
-        round_ (Union[Unset, float]):
-        state (Union[Unset, SourcingAuctionBoardState]):
-        starts_at (Union[Unset, str]):
-        ends_at (Union[Unset, str]):
-        scheduled_end_at (Union[Unset, str]):
-        extensions (Union[Unset, float]):
-        min_decrement_pct (Union[Unset, float]):
-        extend_minutes (Union[Unset, float]):
-        show (Union[Unset, SourcingAuctionBoardShow]):
-        bidders (Union[Unset, List['SourcingAuctionBidder']]):
-        opening_lowest (Union[None, Unset, float]):
-        lowest (Union[None, Unset, float]):
-        savings (Union[None, Unset, float]):
-        savings_pct (Union[None, Unset, float]):
-        bids (Union[Unset, List['SourcingAuctionBoardBidsItem']]):
+        rfq_id (str | Unset):
+        title (str | Unset):
+        status (SourcingAuctionBoardStatus | Unset):
+        currency (str | Unset):
+        round_ (float | Unset):
+        state (SourcingAuctionBoardState | Unset):
+        starts_at (str | Unset):
+        ends_at (str | Unset):
+        scheduled_end_at (str | Unset):
+        extensions (float | Unset):
+        min_decrement_pct (float | Unset):
+        extend_minutes (float | Unset):
+        show (SourcingAuctionBoardShow | Unset):
+        bidders (list[SourcingAuctionBidder] | Unset):
+        opening_lowest (float | None | Unset):
+        lowest (float | None | Unset):
+        savings (float | None | Unset):
+        savings_pct (float | None | Unset):
+        bids (list[SourcingAuctionBoardBidsItem] | Unset):
     """
 
-    rfq_id: Union[Unset, str] = UNSET
-    title: Union[Unset, str] = UNSET
-    status: Union[Unset, SourcingAuctionBoardStatus] = UNSET
-    currency: Union[Unset, str] = UNSET
-    round_: Union[Unset, float] = UNSET
-    state: Union[Unset, SourcingAuctionBoardState] = UNSET
-    starts_at: Union[Unset, str] = UNSET
-    ends_at: Union[Unset, str] = UNSET
-    scheduled_end_at: Union[Unset, str] = UNSET
-    extensions: Union[Unset, float] = UNSET
-    min_decrement_pct: Union[Unset, float] = UNSET
-    extend_minutes: Union[Unset, float] = UNSET
-    show: Union[Unset, SourcingAuctionBoardShow] = UNSET
-    bidders: Union[Unset, List["SourcingAuctionBidder"]] = UNSET
-    opening_lowest: Union[None, Unset, float] = UNSET
-    lowest: Union[None, Unset, float] = UNSET
-    savings: Union[None, Unset, float] = UNSET
-    savings_pct: Union[None, Unset, float] = UNSET
-    bids: Union[Unset, List["SourcingAuctionBoardBidsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    rfq_id: str | Unset = UNSET
+    title: str | Unset = UNSET
+    status: SourcingAuctionBoardStatus | Unset = UNSET
+    currency: str | Unset = UNSET
+    round_: float | Unset = UNSET
+    state: SourcingAuctionBoardState | Unset = UNSET
+    starts_at: str | Unset = UNSET
+    ends_at: str | Unset = UNSET
+    scheduled_end_at: str | Unset = UNSET
+    extensions: float | Unset = UNSET
+    min_decrement_pct: float | Unset = UNSET
+    extend_minutes: float | Unset = UNSET
+    show: SourcingAuctionBoardShow | Unset = UNSET
+    bidders: list[SourcingAuctionBidder] | Unset = UNSET
+    opening_lowest: float | None | Unset = UNSET
+    lowest: float | None | Unset = UNSET
+    savings: float | None | Unset = UNSET
+    savings_pct: float | None | Unset = UNSET
+    bids: list[SourcingAuctionBoardBidsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         rfq_id = self.rfq_id
 
         title = self.title
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -84,7 +88,7 @@ class SourcingAuctionBoard:
 
         round_ = self.round_
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
@@ -100,49 +104,49 @@ class SourcingAuctionBoard:
 
         extend_minutes = self.extend_minutes
 
-        show: Union[Unset, str] = UNSET
+        show: str | Unset = UNSET
         if not isinstance(self.show, Unset):
             show = self.show
 
-        bidders: Union[Unset, List[Dict[str, Any]]] = UNSET
+        bidders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.bidders, Unset):
             bidders = []
             for bidders_item_data in self.bidders:
                 bidders_item = bidders_item_data.to_dict()
                 bidders.append(bidders_item)
 
-        opening_lowest: Union[None, Unset, float]
+        opening_lowest: float | None | Unset
         if isinstance(self.opening_lowest, Unset):
             opening_lowest = UNSET
         else:
             opening_lowest = self.opening_lowest
 
-        lowest: Union[None, Unset, float]
+        lowest: float | None | Unset
         if isinstance(self.lowest, Unset):
             lowest = UNSET
         else:
             lowest = self.lowest
 
-        savings: Union[None, Unset, float]
+        savings: float | None | Unset
         if isinstance(self.savings, Unset):
             savings = UNSET
         else:
             savings = self.savings
 
-        savings_pct: Union[None, Unset, float]
+        savings_pct: float | None | Unset
         if isinstance(self.savings_pct, Unset):
             savings_pct = UNSET
         else:
             savings_pct = self.savings_pct
 
-        bids: Union[Unset, List[Dict[str, Any]]] = UNSET
+        bids: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.bids, Unset):
             bids = []
             for bids_item_data in self.bids:
                 bids_item = bids_item_data.to_dict()
                 bids.append(bids_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if rfq_id is not UNSET:
@@ -187,19 +191,19 @@ class SourcingAuctionBoard:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_auction_bidder import SourcingAuctionBidder
         from ..models.sourcing_auction_board_bids_item import (
             SourcingAuctionBoardBidsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         rfq_id = d.pop("rfqId", UNSET)
 
         title = d.pop("title", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SourcingAuctionBoardStatus]
+        status: SourcingAuctionBoardStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -210,7 +214,7 @@ class SourcingAuctionBoard:
         round_ = d.pop("round", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, SourcingAuctionBoardState]
+        state: SourcingAuctionBoardState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -229,61 +233,65 @@ class SourcingAuctionBoard:
         extend_minutes = d.pop("extendMinutes", UNSET)
 
         _show = d.pop("show", UNSET)
-        show: Union[Unset, SourcingAuctionBoardShow]
+        show: SourcingAuctionBoardShow | Unset
         if isinstance(_show, Unset):
             show = UNSET
         else:
             show = check_sourcing_auction_board_show(_show)
 
-        bidders = []
         _bidders = d.pop("bidders", UNSET)
-        for bidders_item_data in _bidders or []:
-            bidders_item = SourcingAuctionBidder.from_dict(bidders_item_data)
+        bidders: list[SourcingAuctionBidder] | Unset = UNSET
+        if _bidders is not UNSET:
+            bidders = []
+            for bidders_item_data in _bidders:
+                bidders_item = SourcingAuctionBidder.from_dict(bidders_item_data)
 
-            bidders.append(bidders_item)
+                bidders.append(bidders_item)
 
-        def _parse_opening_lowest(data: object) -> Union[None, Unset, float]:
+        def _parse_opening_lowest(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         opening_lowest = _parse_opening_lowest(d.pop("openingLowest", UNSET))
 
-        def _parse_lowest(data: object) -> Union[None, Unset, float]:
+        def _parse_lowest(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         lowest = _parse_lowest(d.pop("lowest", UNSET))
 
-        def _parse_savings(data: object) -> Union[None, Unset, float]:
+        def _parse_savings(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         savings = _parse_savings(d.pop("savings", UNSET))
 
-        def _parse_savings_pct(data: object) -> Union[None, Unset, float]:
+        def _parse_savings_pct(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         savings_pct = _parse_savings_pct(d.pop("savingsPct", UNSET))
 
-        bids = []
         _bids = d.pop("bids", UNSET)
-        for bids_item_data in _bids or []:
-            bids_item = SourcingAuctionBoardBidsItem.from_dict(bids_item_data)
+        bids: list[SourcingAuctionBoardBidsItem] | Unset = UNSET
+        if _bids is not UNSET:
+            bids = []
+            for bids_item_data in _bids:
+                bids_item = SourcingAuctionBoardBidsItem.from_dict(bids_item_data)
 
-            bids.append(bids_item)
+                bids.append(bids_item)
 
         sourcing_auction_board = cls(
             rfq_id=rfq_id,
@@ -311,7 +319,7 @@ class SourcingAuctionBoard:
         return sourcing_auction_board
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

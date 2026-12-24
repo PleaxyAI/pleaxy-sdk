@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionProvider = Literal["aws", "azure", "gcp", "oci"]
 
-CLOUD_CONNECTION_PROVIDER_VALUES: Set[CloudConnectionProvider] = {
+CLOUD_CONNECTION_PROVIDER_VALUES: set[CloudConnectionProvider] = {
     "aws",
     "azure",
     "gcp",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RequestReceiptUploadInputContentType = Literal[
     "application/pdf", "image/jpeg", "image/png"
 ]
 
-REQUEST_RECEIPT_UPLOAD_INPUT_CONTENT_TYPE_VALUES: Set[
+REQUEST_RECEIPT_UPLOAD_INPUT_CONTENT_TYPE_VALUES: set[
     RequestReceiptUploadInputContentType
 ] = {
     "application/pdf",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LinkCreditRequestCreditNoteResultStatus = Literal["closed", "draft", "requested"]
 
-LINK_CREDIT_REQUEST_CREDIT_NOTE_RESULT_STATUS_VALUES: Set[
+LINK_CREDIT_REQUEST_CREDIT_NOTE_RESULT_STATUS_VALUES: set[
     LinkCreditRequestCreditNoteResultStatus
 ] = {
     "closed",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingAuditFindingFixedDiscountPer = Literal[
     "invoice", "month", "quarter", "term", "year"
 ]
 
-BILLING_AUDIT_FINDING_FIXED_DISCOUNT_PER_VALUES: Set[
+BILLING_AUDIT_FINDING_FIXED_DISCOUNT_PER_VALUES: set[
     BillingAuditFindingFixedDiscountPer
 ] = {
     "invoice",

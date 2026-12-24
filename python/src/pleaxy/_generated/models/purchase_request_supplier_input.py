@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,23 +17,23 @@ class PurchaseRequestSupplierInput:
     """
     Attributes:
         name (str): The supplier's name, as the requester knows it.
-        supplier_connection_id (Union[Unset, str]): A supplier on the workspace's supplier list.
-        supplier_region_id (Union[Unset, str]): A connected supplier's workspace region.
+        supplier_connection_id (str | Unset): A supplier on the workspace's supplier list.
+        supplier_region_id (str | Unset): A connected supplier's workspace region.
     """
 
     name: str
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_region_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_connection_id: str | Unset = UNSET
+    supplier_region_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         name = self.name
 
         supplier_connection_id = self.supplier_connection_id
 
         supplier_region_id = self.supplier_region_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -44,8 +48,8 @@ class PurchaseRequestSupplierInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         name = d.pop("name")
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
@@ -62,7 +66,7 @@ class PurchaseRequestSupplierInput:
         return purchase_request_supplier_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

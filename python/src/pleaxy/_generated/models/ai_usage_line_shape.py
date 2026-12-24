@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiUsageLineShape = Literal["capacity", "credits", "seats", "tokens"]
 
-AI_USAGE_LINE_SHAPE_VALUES: Set[AiUsageLineShape] = {
+AI_USAGE_LINE_SHAPE_VALUES: set[AiUsageLineShape] = {
     "capacity",
     "credits",
     "seats",

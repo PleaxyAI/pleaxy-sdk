@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GeographyPresetId = Literal[
     "apac",
@@ -18,7 +18,7 @@ GeographyPresetId = Literal[
     "uk",
 ]
 
-GEOGRAPHY_PRESET_ID_VALUES: Set[GeographyPresetId] = {
+GEOGRAPHY_PRESET_ID_VALUES: set[GeographyPresetId] = {
     "apac",
     "continent-africa",
     "continent-antarctica",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="ApprovalRoutingSpendLimit")
 class ApprovalRoutingSpendLimit:
     """
     Attributes:
-        employee_key (Union[Unset, str]):
-        employee_name (Union[Unset, str]):
-        approver_name (Union[Unset, str]):
-        satisfied (Union[Unset, bool]):
+        employee_key (str | Unset):
+        employee_name (str | Unset):
+        approver_name (str | Unset):
+        satisfied (bool | Unset):
     """
 
-    employee_key: Union[Unset, str] = UNSET
-    employee_name: Union[Unset, str] = UNSET
-    approver_name: Union[Unset, str] = UNSET
-    satisfied: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    employee_key: str | Unset = UNSET
+    employee_name: str | Unset = UNSET
+    approver_name: str | Unset = UNSET
+    satisfied: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         employee_key = self.employee_key
 
         employee_name = self.employee_name
@@ -33,7 +37,7 @@ class ApprovalRoutingSpendLimit:
 
         satisfied = self.satisfied
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if employee_key is not UNSET:
@@ -48,8 +52,8 @@ class ApprovalRoutingSpendLimit:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         employee_key = d.pop("employeeKey", UNSET)
 
         employee_name = d.pop("employeeName", UNSET)
@@ -69,7 +73,7 @@ class ApprovalRoutingSpendLimit:
         return approval_routing_spend_limit
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

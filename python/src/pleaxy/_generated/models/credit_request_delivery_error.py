@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestDeliveryError = Literal["email_off", "email_refused", "no_channel"]
 
-CREDIT_REQUEST_DELIVERY_ERROR_VALUES: Set[CreditRequestDeliveryError] = {
+CREDIT_REQUEST_DELIVERY_ERROR_VALUES: set[CreditRequestDeliveryError] = {
     "email_off",
     "email_refused",
     "no_channel",

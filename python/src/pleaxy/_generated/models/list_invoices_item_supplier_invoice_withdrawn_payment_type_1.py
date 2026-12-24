@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.list_invoices_item_supplier_invoice_withdrawn_payment_type_1_payment_method_type import (
     ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType,
@@ -28,46 +32,42 @@ T = TypeVar("T", bound="ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1")
 class ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1:
     """
     Attributes:
-        status (Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status]):
-        state (Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State]):
-        payment_method_type (Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType]):
-        succeeded_at (Union[Unset, str]):
-        early_payment_discount (Union[Unset, EarlyPaymentDiscountTaken]):
+        status (ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status | Unset):
+        state (ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State | Unset):
+        payment_method_type (ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType | Unset):
+        succeeded_at (str | Unset):
+        early_payment_discount (EarlyPaymentDiscountTaken | Unset):
     """
 
-    status: Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status] = (
-        UNSET
-    )
-    state: Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State] = (
-        UNSET
-    )
-    payment_method_type: Union[
-        Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType
-    ] = UNSET
-    succeeded_at: Union[Unset, str] = UNSET
-    early_payment_discount: Union[Unset, "EarlyPaymentDiscountTaken"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status | Unset = UNSET
+    state: ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State | Unset = UNSET
+    payment_method_type: (
+        ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType | Unset
+    ) = UNSET
+    succeeded_at: str | Unset = UNSET
+    early_payment_discount: EarlyPaymentDiscountTaken | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        payment_method_type: Union[Unset, str] = UNSET
+        payment_method_type: str | Unset = UNSET
         if not isinstance(self.payment_method_type, Unset):
             payment_method_type = self.payment_method_type
 
         succeeded_at = self.succeeded_at
 
-        early_payment_discount: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_discount, Unset):
             early_payment_discount = self.early_payment_discount.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -84,12 +84,12 @@ class ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status]
+        status: ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1Status | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -98,7 +98,7 @@ class ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1:
             )
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State]
+        state: ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -107,9 +107,10 @@ class ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1:
             )
 
         _payment_method_type = d.pop("paymentMethodType", UNSET)
-        payment_method_type: Union[
-            Unset, ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType
-        ]
+        payment_method_type: (
+            ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType
+            | Unset
+        )
         if isinstance(_payment_method_type, Unset):
             payment_method_type = UNSET
         else:
@@ -120,7 +121,7 @@ class ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1:
         succeeded_at = d.pop("succeededAt", UNSET)
 
         _early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
-        early_payment_discount: Union[Unset, EarlyPaymentDiscountTaken]
+        early_payment_discount: EarlyPaymentDiscountTaken | Unset
         if isinstance(_early_payment_discount, Unset):
             early_payment_discount = UNSET
         else:
@@ -140,7 +141,7 @@ class ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1:
         return list_invoices_item_supplier_invoice_withdrawn_payment_type_1
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

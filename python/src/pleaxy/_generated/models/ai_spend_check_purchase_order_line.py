@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="AiSpendCheckPurchaseOrderLine")
 class AiSpendCheckPurchaseOrderLine:
     """
     Attributes:
-        po_id (Union[Unset, str]):
-        line_no (Union[Unset, float]):
-        remaining (Union[Unset, float]):
-        over_by (Union[Unset, float]):
+        po_id (str | Unset):
+        line_no (float | Unset):
+        remaining (float | Unset):
+        over_by (float | Unset):
     """
 
-    po_id: Union[Unset, str] = UNSET
-    line_no: Union[Unset, float] = UNSET
-    remaining: Union[Unset, float] = UNSET
-    over_by: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_id: str | Unset = UNSET
+    line_no: float | Unset = UNSET
+    remaining: float | Unset = UNSET
+    over_by: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         po_id = self.po_id
 
         line_no = self.line_no
@@ -33,7 +37,7 @@ class AiSpendCheckPurchaseOrderLine:
 
         over_by = self.over_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if po_id is not UNSET:
@@ -48,8 +52,8 @@ class AiSpendCheckPurchaseOrderLine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         po_id = d.pop("poId", UNSET)
 
         line_no = d.pop("lineNo", UNSET)
@@ -69,7 +73,7 @@ class AiSpendCheckPurchaseOrderLine:
         return ai_spend_check_purchase_order_line
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

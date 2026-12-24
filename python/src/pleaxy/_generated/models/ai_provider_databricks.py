@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="AiProviderDatabricks")
 class AiProviderDatabricks:
     """
     Attributes:
-        host (Union[Unset, str]):
-        client_id (Union[Unset, str]):
-        warehouse_id (Union[Unset, str]):
+        host (str | Unset):
+        client_id (str | Unset):
+        warehouse_id (str | Unset):
     """
 
-    host: Union[Unset, str] = UNSET
-    client_id: Union[Unset, str] = UNSET
-    warehouse_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    host: str | Unset = UNSET
+    client_id: str | Unset = UNSET
+    warehouse_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         host = self.host
 
         client_id = self.client_id
 
         warehouse_id = self.warehouse_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if host is not UNSET:
@@ -42,8 +46,8 @@ class AiProviderDatabricks:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         host = d.pop("host", UNSET)
 
         client_id = d.pop("clientId", UNSET)
@@ -60,7 +64,7 @@ class AiProviderDatabricks:
         return ai_provider_databricks
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

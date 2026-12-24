@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.supplier_statement_view import SupplierStatementView
 from ...types import Response
 
 
 def _get_kwargs(
     statement_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/supplier-statements/{statement_id}".format(
-            statement_id=statement_id,
+            statement_id=quote(str(statement_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SupplierStatementView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SupplierStatementView:
     if response.status_code == 200:
         response_200 = SupplierStatementView.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SupplierStatementView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SupplierStatementView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     statement_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[SupplierStatementView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | SupplierStatementView]:
     """[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line
     and per open document it leaves out, the two balances and how much of their difference the findings
     explain. One uploaded as a document says where its reading stands (`status`), with no lines until it
@@ -64,7 +66,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierStatementView]
+        Response[ApiError | SupplierStatementView]
     """
 
     kwargs = _get_kwargs(
@@ -81,8 +83,8 @@ def sync_detailed(
 def sync(
     statement_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[SupplierStatementView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | SupplierStatementView | None:
     """[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line
     and per open document it leaves out, the two balances and how much of their difference the findings
     explain. One uploaded as a document says where its reading stands (`status`), with no lines until it
@@ -96,7 +98,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierStatementView
+        ApiError | SupplierStatementView
     """
 
     return sync_detailed(
@@ -108,8 +110,8 @@ def sync(
 async def asyncio_detailed(
     statement_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[SupplierStatementView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | SupplierStatementView]:
     """[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line
     and per open document it leaves out, the two balances and how much of their difference the findings
     explain. One uploaded as a document says where its reading stands (`status`), with no lines until it
@@ -123,7 +125,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierStatementView]
+        Response[ApiError | SupplierStatementView]
     """
 
     kwargs = _get_kwargs(
@@ -138,8 +140,8 @@ async def asyncio_detailed(
 async def asyncio(
     statement_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[SupplierStatementView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | SupplierStatementView | None:
     """[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line
     and per open document it leaves out, the two balances and how much of their difference the findings
     explain. One uploaded as a document says where its reading stands (`status`), with no lines until it
@@ -153,7 +155,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierStatementView
+        ApiError | SupplierStatementView
     """
 
     return (

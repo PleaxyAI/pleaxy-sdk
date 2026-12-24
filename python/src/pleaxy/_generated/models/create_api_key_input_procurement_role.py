@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateApiKeyInputProcurementRole = Literal[
     "administrator",
@@ -10,7 +10,7 @@ CreateApiKeyInputProcurementRole = Literal[
     "requisitions",
 ]
 
-CREATE_API_KEY_INPUT_PROCUREMENT_ROLE_VALUES: Set[CreateApiKeyInputProcurementRole] = {
+CREATE_API_KEY_INPUT_PROCUREMENT_ROLE_VALUES: set[CreateApiKeyInputProcurementRole] = {
     "administrator",
     "agent",
     "contracts-and-suppliers",

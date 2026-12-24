@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_commitment_finding_type import (
     AiCommitmentFindingType,
@@ -16,38 +20,38 @@ T = TypeVar("T", bound="AiCommitmentFinding")
 class AiCommitmentFinding:
     """
     Attributes:
-        type (Union[Unset, AiCommitmentFindingType]):
-        term_id (Union[Unset, str]):
-        description (Union[Unset, str]):
-        committed (Union[Unset, float]):
-        projected (Union[Unset, float]):
-        window_start (Union[Unset, str]):
-        window_end (Union[Unset, str]):
-        excess (Union[Unset, float]):
-        contract_id (Union[Unset, str]):
-        contract_title (Union[Unset, str]):
-        supplier (Union[Unset, str]):
-        currency (Union[Unset, str]):
+        type_ (AiCommitmentFindingType | Unset):
+        term_id (str | Unset):
+        description (str | Unset):
+        committed (float | Unset):
+        projected (float | Unset):
+        window_start (str | Unset):
+        window_end (str | Unset):
+        excess (float | Unset):
+        contract_id (str | Unset):
+        contract_title (str | Unset):
+        supplier (str | Unset):
+        currency (str | Unset):
     """
 
-    type: Union[Unset, AiCommitmentFindingType] = UNSET
-    term_id: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    committed: Union[Unset, float] = UNSET
-    projected: Union[Unset, float] = UNSET
-    window_start: Union[Unset, str] = UNSET
-    window_end: Union[Unset, str] = UNSET
-    excess: Union[Unset, float] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_title: Union[Unset, str] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: AiCommitmentFindingType | Unset = UNSET
+    term_id: str | Unset = UNSET
+    description: str | Unset = UNSET
+    committed: float | Unset = UNSET
+    projected: float | Unset = UNSET
+    window_start: str | Unset = UNSET
+    window_end: str | Unset = UNSET
+    excess: float | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_title: str | Unset = UNSET
+    supplier: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         term_id = self.term_id
 
@@ -71,11 +75,11 @@ class AiCommitmentFinding:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if term_id is not UNSET:
             field_dict["termId"] = term_id
         if description is not UNSET:
@@ -102,14 +106,14 @@ class AiCommitmentFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, AiCommitmentFindingType]
-        if isinstance(_type, Unset):
-            type = UNSET
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: AiCommitmentFindingType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_ai_commitment_finding_type(_type)
+            type_ = check_ai_commitment_finding_type(_type_)
 
         term_id = d.pop("termId", UNSET)
 
@@ -134,7 +138,7 @@ class AiCommitmentFinding:
         currency = d.pop("currency", UNSET)
 
         ai_commitment_finding = cls(
-            type=type,
+            type_=type_,
             term_id=term_id,
             description=description,
             committed=committed,
@@ -152,7 +156,7 @@ class AiCommitmentFinding:
         return ai_commitment_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

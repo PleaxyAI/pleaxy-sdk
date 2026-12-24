@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiProviderLastSyncStatus = Literal["error", "ok", "throttled"]
 
-AI_PROVIDER_LAST_SYNC_STATUS_VALUES: Set[AiProviderLastSyncStatus] = {
+AI_PROVIDER_LAST_SYNC_STATUS_VALUES: set[AiProviderLastSyncStatus] = {
     "error",
     "ok",
     "throttled",

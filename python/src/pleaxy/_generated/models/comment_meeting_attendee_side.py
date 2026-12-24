@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CommentMeetingAttendeeSide = Literal["buyer", "supplier"]
 
-COMMENT_MEETING_ATTENDEE_SIDE_VALUES: Set[CommentMeetingAttendeeSide] = {
+COMMENT_MEETING_ATTENDEE_SIDE_VALUES: set[CommentMeetingAttendeeSide] = {
     "buyer",
     "supplier",
 }

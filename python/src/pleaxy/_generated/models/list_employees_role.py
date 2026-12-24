@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListEmployeesRole = Literal["buyer", "supplier"]
 
-LIST_EMPLOYEES_ROLE_VALUES: Set[ListEmployeesRole] = {
+LIST_EMPLOYEES_ROLE_VALUES: set[ListEmployeesRole] = {
     "buyer",
     "supplier",
 }

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_usage_line_credits_unit import (
     AiUsageLineCreditsUnit,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="AiUsageLineCredits")
 class AiUsageLineCredits:
     """
     Attributes:
-        quantity (Union[Unset, float]):
-        unit (Union[Unset, AiUsageLineCreditsUnit]):
-        unit_price (Union[Unset, float]):
+        quantity (float | Unset):
+        unit (AiUsageLineCreditsUnit | Unset):
+        unit_price (float | Unset):
     """
 
-    quantity: Union[Unset, float] = UNSET
-    unit: Union[Unset, AiUsageLineCreditsUnit] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    quantity: float | Unset = UNSET
+    unit: AiUsageLineCreditsUnit | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         quantity = self.quantity
 
-        unit: Union[Unset, str] = UNSET
+        unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit
 
         unit_price = self.unit_price
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if quantity is not UNSET:
@@ -48,12 +52,12 @@ class AiUsageLineCredits:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         quantity = d.pop("quantity", UNSET)
 
         _unit = d.pop("unit", UNSET)
-        unit: Union[Unset, AiUsageLineCreditsUnit]
+        unit: AiUsageLineCreditsUnit | Unset
         if isinstance(_unit, Unset):
             unit = UNSET
         else:
@@ -71,7 +75,7 @@ class AiUsageLineCredits:
         return ai_usage_line_credits
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

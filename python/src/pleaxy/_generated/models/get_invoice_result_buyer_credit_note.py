@@ -1,15 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.get_invoice_result_buyer_credit_note_cloud_provider import (
     GetInvoiceResultBuyerCreditNoteCloudProvider,
@@ -70,103 +66,100 @@ class GetInvoiceResultBuyerCreditNote:
     """
     Attributes:
         id (str):
-        supplier (Union[Unset, str]):
-        buyer_org_id (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        status (Union[Unset, GetInvoiceResultBuyerCreditNoteStatus]):
-        created_at (Union[Unset, str]):
-        cloud_provider (Union[Unset, GetInvoiceResultBuyerCreditNoteCloudProvider]):
-        amount (Union[Unset, float]):
-        supplier_connection_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        buyer_org_name (Union[Unset, str]):
-        line_items (Union[Unset, List['InvoiceLineItem']]):
-        version (Union[Unset, float]):
-        po (Union[Unset, str]):
-        po_line_no (Union[Unset, float]):
-        rejection (Union[Unset, GetInvoiceResultBuyerCreditNoteRejection]):
-        source (Union[Unset, GetInvoiceResultBuyerCreditNoteSource]):
-        entered_by (Union[Unset, GetInvoiceResultBuyerCreditNoteEnteredBy]):
-        submitted_format (Union[Unset, GetInvoiceResultBuyerCreditNoteSubmittedFormat]):
-        issued_in_billing_software (Union[Unset, bool]):
-        submitted_by (Union[Unset, str]):
-        external_invoice_number (Union[Unset, str]):
-        adjustments (Union[Unset, List['InvoiceAdjustment']]):
-        tax_amount (Union[Unset, float]):
-        tax_breakdown (Union[Unset, List['InvoiceBreakdownEntry']]):
-        source_document (Union[Unset, InvoiceSourceDocument]):
-        note (Union[Unset, str]):
-        external_credit_note_number (Union[Unset, str]):
-        issue_date (Union[Unset, str]):
-        reason (Union[Unset, GetInvoiceResultBuyerCreditNoteReason]):
-        corrects_billing (Union[Unset, bool]):
-        refunded (Union[Unset, float]):
-        accepted_at (Union[Unset, str]):
-        accepted_by_name (Union[Unset, str]):
-        auto_accepted (Union[Unset, bool]):
-        po_effect (Union['GetInvoiceResultBuyerCreditNotePoEffectType0', 'GetInvoiceResultBuyerCreditNotePoEffectType1',
-            Unset]):
-        applications (Union[Unset, List['CreditNoteApplication']]):
-        exports (Union[Unset, List['GetInvoiceResultBuyerCreditNoteExportsItem']]):
-        history (Union[Unset, List['CreditNoteHistoryEntry']]):
-        remaining (Union[Unset, float]):
-        has_pdf (Union[Unset, bool]):
-        document_type (Union[Unset, GetInvoiceResultBuyerCreditNoteDocumentType]):
+        supplier (str | Unset):
+        buyer_org_id (str | Unset):
+        supplier_org_id (str | Unset):
+        status (GetInvoiceResultBuyerCreditNoteStatus | Unset):
+        created_at (str | Unset):
+        cloud_provider (GetInvoiceResultBuyerCreditNoteCloudProvider | Unset):
+        amount (float | Unset):
+        supplier_connection_id (str | Unset):
+        currency (str | Unset):
+        invoice_id (str | Unset):
+        buyer_org_name (str | Unset):
+        line_items (list[InvoiceLineItem] | Unset):
+        version (float | Unset):
+        po (str | Unset):
+        po_line_no (float | Unset):
+        rejection (GetInvoiceResultBuyerCreditNoteRejection | Unset):
+        source (GetInvoiceResultBuyerCreditNoteSource | Unset):
+        entered_by (GetInvoiceResultBuyerCreditNoteEnteredBy | Unset):
+        submitted_format (GetInvoiceResultBuyerCreditNoteSubmittedFormat | Unset):
+        issued_in_billing_software (bool | Unset):
+        submitted_by (str | Unset):
+        external_invoice_number (str | Unset):
+        adjustments (list[InvoiceAdjustment] | Unset):
+        tax_amount (float | Unset):
+        tax_breakdown (list[InvoiceBreakdownEntry] | Unset):
+        source_document (InvoiceSourceDocument | Unset):
+        note (str | Unset):
+        external_credit_note_number (str | Unset):
+        issue_date (str | Unset):
+        reason (GetInvoiceResultBuyerCreditNoteReason | Unset):
+        corrects_billing (bool | Unset):
+        refunded (float | Unset):
+        accepted_at (str | Unset):
+        accepted_by_name (str | Unset):
+        auto_accepted (bool | Unset):
+        po_effect (GetInvoiceResultBuyerCreditNotePoEffectType0 | GetInvoiceResultBuyerCreditNotePoEffectType1 | Unset):
+        applications (list[CreditNoteApplication] | Unset):
+        exports (list[GetInvoiceResultBuyerCreditNoteExportsItem] | Unset):
+        history (list[CreditNoteHistoryEntry] | Unset):
+        remaining (float | Unset):
+        has_pdf (bool | Unset):
+        document_type (GetInvoiceResultBuyerCreditNoteDocumentType | Unset):
     """
 
     id: str
-    supplier: Union[Unset, str] = UNSET
-    buyer_org_id: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    status: Union[Unset, GetInvoiceResultBuyerCreditNoteStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    cloud_provider: Union[Unset, GetInvoiceResultBuyerCreditNoteCloudProvider] = UNSET
-    amount: Union[Unset, float] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    buyer_org_name: Union[Unset, str] = UNSET
-    line_items: Union[Unset, List["InvoiceLineItem"]] = UNSET
-    version: Union[Unset, float] = UNSET
-    po: Union[Unset, str] = UNSET
-    po_line_no: Union[Unset, float] = UNSET
-    rejection: Union[Unset, "GetInvoiceResultBuyerCreditNoteRejection"] = UNSET
-    source: Union[Unset, GetInvoiceResultBuyerCreditNoteSource] = UNSET
-    entered_by: Union[Unset, GetInvoiceResultBuyerCreditNoteEnteredBy] = UNSET
-    submitted_format: Union[Unset, GetInvoiceResultBuyerCreditNoteSubmittedFormat] = (
-        UNSET
-    )
-    issued_in_billing_software: Union[Unset, bool] = UNSET
-    submitted_by: Union[Unset, str] = UNSET
-    external_invoice_number: Union[Unset, str] = UNSET
-    adjustments: Union[Unset, List["InvoiceAdjustment"]] = UNSET
-    tax_amount: Union[Unset, float] = UNSET
-    tax_breakdown: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    source_document: Union[Unset, "InvoiceSourceDocument"] = UNSET
-    note: Union[Unset, str] = UNSET
-    external_credit_note_number: Union[Unset, str] = UNSET
-    issue_date: Union[Unset, str] = UNSET
-    reason: Union[Unset, GetInvoiceResultBuyerCreditNoteReason] = UNSET
-    corrects_billing: Union[Unset, bool] = UNSET
-    refunded: Union[Unset, float] = UNSET
-    accepted_at: Union[Unset, str] = UNSET
-    accepted_by_name: Union[Unset, str] = UNSET
-    auto_accepted: Union[Unset, bool] = UNSET
-    po_effect: Union[
-        "GetInvoiceResultBuyerCreditNotePoEffectType0",
-        "GetInvoiceResultBuyerCreditNotePoEffectType1",
-        Unset,
-    ] = UNSET
-    applications: Union[Unset, List["CreditNoteApplication"]] = UNSET
-    exports: Union[Unset, List["GetInvoiceResultBuyerCreditNoteExportsItem"]] = UNSET
-    history: Union[Unset, List["CreditNoteHistoryEntry"]] = UNSET
-    remaining: Union[Unset, float] = UNSET
-    has_pdf: Union[Unset, bool] = UNSET
-    document_type: Union[Unset, GetInvoiceResultBuyerCreditNoteDocumentType] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier: str | Unset = UNSET
+    buyer_org_id: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    status: GetInvoiceResultBuyerCreditNoteStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    cloud_provider: GetInvoiceResultBuyerCreditNoteCloudProvider | Unset = UNSET
+    amount: float | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    buyer_org_name: str | Unset = UNSET
+    line_items: list[InvoiceLineItem] | Unset = UNSET
+    version: float | Unset = UNSET
+    po: str | Unset = UNSET
+    po_line_no: float | Unset = UNSET
+    rejection: GetInvoiceResultBuyerCreditNoteRejection | Unset = UNSET
+    source: GetInvoiceResultBuyerCreditNoteSource | Unset = UNSET
+    entered_by: GetInvoiceResultBuyerCreditNoteEnteredBy | Unset = UNSET
+    submitted_format: GetInvoiceResultBuyerCreditNoteSubmittedFormat | Unset = UNSET
+    issued_in_billing_software: bool | Unset = UNSET
+    submitted_by: str | Unset = UNSET
+    external_invoice_number: str | Unset = UNSET
+    adjustments: list[InvoiceAdjustment] | Unset = UNSET
+    tax_amount: float | Unset = UNSET
+    tax_breakdown: list[InvoiceBreakdownEntry] | Unset = UNSET
+    source_document: InvoiceSourceDocument | Unset = UNSET
+    note: str | Unset = UNSET
+    external_credit_note_number: str | Unset = UNSET
+    issue_date: str | Unset = UNSET
+    reason: GetInvoiceResultBuyerCreditNoteReason | Unset = UNSET
+    corrects_billing: bool | Unset = UNSET
+    refunded: float | Unset = UNSET
+    accepted_at: str | Unset = UNSET
+    accepted_by_name: str | Unset = UNSET
+    auto_accepted: bool | Unset = UNSET
+    po_effect: (
+        GetInvoiceResultBuyerCreditNotePoEffectType0
+        | GetInvoiceResultBuyerCreditNotePoEffectType1
+        | Unset
+    ) = UNSET
+    applications: list[CreditNoteApplication] | Unset = UNSET
+    exports: list[GetInvoiceResultBuyerCreditNoteExportsItem] | Unset = UNSET
+    history: list[CreditNoteHistoryEntry] | Unset = UNSET
+    remaining: float | Unset = UNSET
+    has_pdf: bool | Unset = UNSET
+    document_type: GetInvoiceResultBuyerCreditNoteDocumentType | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.get_invoice_result_buyer_credit_note_po_effect_type_0 import (
             GetInvoiceResultBuyerCreditNotePoEffectType0,
         )
@@ -179,13 +172,13 @@ class GetInvoiceResultBuyerCreditNote:
 
         supplier_org_id = self.supplier_org_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
         created_at = self.created_at
 
-        cloud_provider: Union[Unset, str] = UNSET
+        cloud_provider: str | Unset = UNSET
         if not isinstance(self.cloud_provider, Unset):
             cloud_provider = self.cloud_provider
 
@@ -199,7 +192,7 @@ class GetInvoiceResultBuyerCreditNote:
 
         buyer_org_name = self.buyer_org_name
 
-        line_items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        line_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_items, Unset):
             line_items = []
             for line_items_item_data in self.line_items:
@@ -212,19 +205,19 @@ class GetInvoiceResultBuyerCreditNote:
 
         po_line_no = self.po_line_no
 
-        rejection: Union[Unset, Dict[str, Any]] = UNSET
+        rejection: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rejection, Unset):
             rejection = self.rejection.to_dict()
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
-        entered_by: Union[Unset, str] = UNSET
+        entered_by: str | Unset = UNSET
         if not isinstance(self.entered_by, Unset):
             entered_by = self.entered_by
 
-        submitted_format: Union[Unset, str] = UNSET
+        submitted_format: str | Unset = UNSET
         if not isinstance(self.submitted_format, Unset):
             submitted_format = self.submitted_format
 
@@ -234,7 +227,7 @@ class GetInvoiceResultBuyerCreditNote:
 
         external_invoice_number = self.external_invoice_number
 
-        adjustments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        adjustments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.adjustments, Unset):
             adjustments = []
             for adjustments_item_data in self.adjustments:
@@ -243,14 +236,14 @@ class GetInvoiceResultBuyerCreditNote:
 
         tax_amount = self.tax_amount
 
-        tax_breakdown: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tax_breakdown: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tax_breakdown, Unset):
             tax_breakdown = []
             for tax_breakdown_item_data in self.tax_breakdown:
                 tax_breakdown_item = tax_breakdown_item_data.to_dict()
                 tax_breakdown.append(tax_breakdown_item)
 
-        source_document: Union[Unset, Dict[str, Any]] = UNSET
+        source_document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.source_document, Unset):
             source_document = self.source_document.to_dict()
 
@@ -260,7 +253,7 @@ class GetInvoiceResultBuyerCreditNote:
 
         issue_date = self.issue_date
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
@@ -274,7 +267,7 @@ class GetInvoiceResultBuyerCreditNote:
 
         auto_accepted = self.auto_accepted
 
-        po_effect: Union[Dict[str, Any], Unset]
+        po_effect: dict[str, Any] | Unset
         if isinstance(self.po_effect, Unset):
             po_effect = UNSET
         elif isinstance(self.po_effect, GetInvoiceResultBuyerCreditNotePoEffectType0):
@@ -282,21 +275,21 @@ class GetInvoiceResultBuyerCreditNote:
         else:
             po_effect = self.po_effect.to_dict()
 
-        applications: Union[Unset, List[Dict[str, Any]]] = UNSET
+        applications: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.applications, Unset):
             applications = []
             for applications_item_data in self.applications:
                 applications_item = applications_item_data.to_dict()
                 applications.append(applications_item)
 
-        exports: Union[Unset, List[Dict[str, Any]]] = UNSET
+        exports: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.exports, Unset):
             exports = []
             for exports_item_data in self.exports:
                 exports_item = exports_item_data.to_dict()
                 exports.append(exports_item)
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
@@ -307,11 +300,11 @@ class GetInvoiceResultBuyerCreditNote:
 
         has_pdf = self.has_pdf
 
-        document_type: Union[Unset, str] = UNSET
+        document_type: str | Unset = UNSET
         if not isinstance(self.document_type, Unset):
             document_type = self.document_type
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -406,7 +399,7 @@ class GetInvoiceResultBuyerCreditNote:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.credit_note_application import CreditNoteApplication
         from ..models.credit_note_history_entry import CreditNoteHistoryEntry
         from ..models.get_invoice_result_buyer_credit_note_exports_item import (
@@ -426,7 +419,7 @@ class GetInvoiceResultBuyerCreditNote:
         from ..models.invoice_line_item import InvoiceLineItem
         from ..models.invoice_source_document import InvoiceSourceDocument
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         supplier = d.pop("supplier", UNSET)
@@ -436,7 +429,7 @@ class GetInvoiceResultBuyerCreditNote:
         supplier_org_id = d.pop("supplierOrgId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, GetInvoiceResultBuyerCreditNoteStatus]
+        status: GetInvoiceResultBuyerCreditNoteStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -445,7 +438,7 @@ class GetInvoiceResultBuyerCreditNote:
         created_at = d.pop("createdAt", UNSET)
 
         _cloud_provider = d.pop("cloudProvider", UNSET)
-        cloud_provider: Union[Unset, GetInvoiceResultBuyerCreditNoteCloudProvider]
+        cloud_provider: GetInvoiceResultBuyerCreditNoteCloudProvider | Unset
         if isinstance(_cloud_provider, Unset):
             cloud_provider = UNSET
         else:
@@ -463,12 +456,14 @@ class GetInvoiceResultBuyerCreditNote:
 
         buyer_org_name = d.pop("buyerOrgName", UNSET)
 
-        line_items = []
         _line_items = d.pop("lineItems", UNSET)
-        for line_items_item_data in _line_items or []:
-            line_items_item = InvoiceLineItem.from_dict(line_items_item_data)
+        line_items: list[InvoiceLineItem] | Unset = UNSET
+        if _line_items is not UNSET:
+            line_items = []
+            for line_items_item_data in _line_items:
+                line_items_item = InvoiceLineItem.from_dict(line_items_item_data)
 
-            line_items.append(line_items_item)
+                line_items.append(line_items_item)
 
         version = d.pop("version", UNSET)
 
@@ -477,21 +472,21 @@ class GetInvoiceResultBuyerCreditNote:
         po_line_no = d.pop("poLineNo", UNSET)
 
         _rejection = d.pop("rejection", UNSET)
-        rejection: Union[Unset, GetInvoiceResultBuyerCreditNoteRejection]
+        rejection: GetInvoiceResultBuyerCreditNoteRejection | Unset
         if isinstance(_rejection, Unset):
             rejection = UNSET
         else:
             rejection = GetInvoiceResultBuyerCreditNoteRejection.from_dict(_rejection)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, GetInvoiceResultBuyerCreditNoteSource]
+        source: GetInvoiceResultBuyerCreditNoteSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
             source = check_get_invoice_result_buyer_credit_note_source(_source)
 
         _entered_by = d.pop("enteredBy", UNSET)
-        entered_by: Union[Unset, GetInvoiceResultBuyerCreditNoteEnteredBy]
+        entered_by: GetInvoiceResultBuyerCreditNoteEnteredBy | Unset
         if isinstance(_entered_by, Unset):
             entered_by = UNSET
         else:
@@ -500,7 +495,7 @@ class GetInvoiceResultBuyerCreditNote:
             )
 
         _submitted_format = d.pop("submittedFormat", UNSET)
-        submitted_format: Union[Unset, GetInvoiceResultBuyerCreditNoteSubmittedFormat]
+        submitted_format: GetInvoiceResultBuyerCreditNoteSubmittedFormat | Unset
         if isinstance(_submitted_format, Unset):
             submitted_format = UNSET
         else:
@@ -516,26 +511,30 @@ class GetInvoiceResultBuyerCreditNote:
 
         external_invoice_number = d.pop("externalInvoiceNumber", UNSET)
 
-        adjustments = []
         _adjustments = d.pop("adjustments", UNSET)
-        for adjustments_item_data in _adjustments or []:
-            adjustments_item = InvoiceAdjustment.from_dict(adjustments_item_data)
+        adjustments: list[InvoiceAdjustment] | Unset = UNSET
+        if _adjustments is not UNSET:
+            adjustments = []
+            for adjustments_item_data in _adjustments:
+                adjustments_item = InvoiceAdjustment.from_dict(adjustments_item_data)
 
-            adjustments.append(adjustments_item)
+                adjustments.append(adjustments_item)
 
         tax_amount = d.pop("taxAmount", UNSET)
 
-        tax_breakdown = []
         _tax_breakdown = d.pop("taxBreakdown", UNSET)
-        for tax_breakdown_item_data in _tax_breakdown or []:
-            tax_breakdown_item = InvoiceBreakdownEntry.from_dict(
-                tax_breakdown_item_data
-            )
+        tax_breakdown: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _tax_breakdown is not UNSET:
+            tax_breakdown = []
+            for tax_breakdown_item_data in _tax_breakdown:
+                tax_breakdown_item = InvoiceBreakdownEntry.from_dict(
+                    tax_breakdown_item_data
+                )
 
-            tax_breakdown.append(tax_breakdown_item)
+                tax_breakdown.append(tax_breakdown_item)
 
         _source_document = d.pop("sourceDocument", UNSET)
-        source_document: Union[Unset, InvoiceSourceDocument]
+        source_document: InvoiceSourceDocument | Unset
         if isinstance(_source_document, Unset):
             source_document = UNSET
         else:
@@ -548,7 +547,7 @@ class GetInvoiceResultBuyerCreditNote:
         issue_date = d.pop("issueDate", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, GetInvoiceResultBuyerCreditNoteReason]
+        reason: GetInvoiceResultBuyerCreditNoteReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -566,11 +565,11 @@ class GetInvoiceResultBuyerCreditNote:
 
         def _parse_po_effect(
             data: object,
-        ) -> Union[
-            "GetInvoiceResultBuyerCreditNotePoEffectType0",
-            "GetInvoiceResultBuyerCreditNotePoEffectType1",
-            Unset,
-        ]:
+        ) -> (
+            GetInvoiceResultBuyerCreditNotePoEffectType0
+            | GetInvoiceResultBuyerCreditNotePoEffectType1
+            | Unset
+        ):
             if isinstance(data, Unset):
                 return data
             try:
@@ -581,7 +580,7 @@ class GetInvoiceResultBuyerCreditNote:
                 )
 
                 return po_effect_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -593,35 +592,43 @@ class GetInvoiceResultBuyerCreditNote:
 
         po_effect = _parse_po_effect(d.pop("poEffect", UNSET))
 
-        applications = []
         _applications = d.pop("applications", UNSET)
-        for applications_item_data in _applications or []:
-            applications_item = CreditNoteApplication.from_dict(applications_item_data)
+        applications: list[CreditNoteApplication] | Unset = UNSET
+        if _applications is not UNSET:
+            applications = []
+            for applications_item_data in _applications:
+                applications_item = CreditNoteApplication.from_dict(
+                    applications_item_data
+                )
 
-            applications.append(applications_item)
+                applications.append(applications_item)
 
-        exports = []
         _exports = d.pop("exports", UNSET)
-        for exports_item_data in _exports or []:
-            exports_item = GetInvoiceResultBuyerCreditNoteExportsItem.from_dict(
-                exports_item_data
-            )
+        exports: list[GetInvoiceResultBuyerCreditNoteExportsItem] | Unset = UNSET
+        if _exports is not UNSET:
+            exports = []
+            for exports_item_data in _exports:
+                exports_item = GetInvoiceResultBuyerCreditNoteExportsItem.from_dict(
+                    exports_item_data
+                )
 
-            exports.append(exports_item)
+                exports.append(exports_item)
 
-        history = []
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = CreditNoteHistoryEntry.from_dict(history_item_data)
+        history: list[CreditNoteHistoryEntry] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = CreditNoteHistoryEntry.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
         remaining = d.pop("remaining", UNSET)
 
         has_pdf = d.pop("hasPdf", UNSET)
 
         _document_type = d.pop("documentType", UNSET)
-        document_type: Union[Unset, GetInvoiceResultBuyerCreditNoteDocumentType]
+        document_type: GetInvoiceResultBuyerCreditNoteDocumentType | Unset
         if isinstance(_document_type, Unset):
             document_type = UNSET
         else:
@@ -679,7 +686,7 @@ class GetInvoiceResultBuyerCreditNote:
         return get_invoice_result_buyer_credit_note
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

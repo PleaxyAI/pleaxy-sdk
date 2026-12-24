@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierCreditNoteViewStatus = Literal[
     "accepted", "pending_acceptance", "rejected", "void"
 ]
 
-SUPPLIER_CREDIT_NOTE_VIEW_STATUS_VALUES: Set[SupplierCreditNoteViewStatus] = {
+SUPPLIER_CREDIT_NOTE_VIEW_STATUS_VALUES: set[SupplierCreditNoteViewStatus] = {
     "accepted",
     "pending_acceptance",
     "rejected",

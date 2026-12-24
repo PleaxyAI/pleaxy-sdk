@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_webhook_deliveries_result import ListWebhookDeliveriesResult
 from ...types import Response
 
 
 def _get_kwargs(
     webhook_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/webhooks/{webhook_id}/deliveries".format(
-            webhook_id=webhook_id,
+            webhook_id=quote(str(webhook_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ListWebhookDeliveriesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ListWebhookDeliveriesResult:
     if response.status_code == 200:
         response_200 = ListWebhookDeliveriesResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ListWebhookDeliveriesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ListWebhookDeliveriesResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListWebhookDeliveriesResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListWebhookDeliveriesResult]:
     """[Both, admin] An endpoint's last 50 deliveries, newest first: { deliveries: [{ eventId, type,
     status: pending|delivered|failed, attempts, createdAt, nextAttemptAt, lastAttemptAt, lastStatus,
     lastErrorCode, deliveredAt }] }. Kept 30 days.
@@ -63,7 +65,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListWebhookDeliveriesResult]
+        Response[ApiError | ListWebhookDeliveriesResult]
     """
 
     kwargs = _get_kwargs(
@@ -80,8 +82,8 @@ def sync_detailed(
 def sync(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListWebhookDeliveriesResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListWebhookDeliveriesResult | None:
     """[Both, admin] An endpoint's last 50 deliveries, newest first: { deliveries: [{ eventId, type,
     status: pending|delivered|failed, attempts, createdAt, nextAttemptAt, lastAttemptAt, lastStatus,
     lastErrorCode, deliveredAt }] }. Kept 30 days.
@@ -94,7 +96,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListWebhookDeliveriesResult
+        ApiError | ListWebhookDeliveriesResult
     """
 
     return sync_detailed(
@@ -106,8 +108,8 @@ def sync(
 async def asyncio_detailed(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListWebhookDeliveriesResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListWebhookDeliveriesResult]:
     """[Both, admin] An endpoint's last 50 deliveries, newest first: { deliveries: [{ eventId, type,
     status: pending|delivered|failed, attempts, createdAt, nextAttemptAt, lastAttemptAt, lastStatus,
     lastErrorCode, deliveredAt }] }. Kept 30 days.
@@ -120,7 +122,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListWebhookDeliveriesResult]
+        Response[ApiError | ListWebhookDeliveriesResult]
     """
 
     kwargs = _get_kwargs(
@@ -135,8 +137,8 @@ async def asyncio_detailed(
 async def asyncio(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListWebhookDeliveriesResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListWebhookDeliveriesResult | None:
     """[Both, admin] An endpoint's last 50 deliveries, newest first: { deliveries: [{ eventId, type,
     status: pending|delivered|failed, attempts, createdAt, nextAttemptAt, lastAttemptAt, lastStatus,
     lastErrorCode, deliveredAt }] }. Kept 30 days.
@@ -149,7 +151,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListWebhookDeliveriesResult
+        ApiError | ListWebhookDeliveriesResult
     """
 
     return (

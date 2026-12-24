@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,28 +22,28 @@ T = TypeVar("T", bound="CreditRequestFollowUp")
 class CreditRequestFollowUp:
     """
     Attributes:
-        respond_by (Union[Unset, str]):
-        window_days (Union[Unset, float]):
-        reminders (Union[Unset, List[str]]):
-        due_guard_on (Union[Unset, str]):
-        due_guard_at (Union[Unset, str]):
-        escalated (Union[Unset, CreditRequestFollowUpEscalated]):
+        respond_by (str | Unset):
+        window_days (float | Unset):
+        reminders (list[str] | Unset):
+        due_guard_on (str | Unset):
+        due_guard_at (str | Unset):
+        escalated (CreditRequestFollowUpEscalated | Unset):
     """
 
-    respond_by: Union[Unset, str] = UNSET
-    window_days: Union[Unset, float] = UNSET
-    reminders: Union[Unset, List[str]] = UNSET
-    due_guard_on: Union[Unset, str] = UNSET
-    due_guard_at: Union[Unset, str] = UNSET
-    escalated: Union[Unset, "CreditRequestFollowUpEscalated"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    respond_by: str | Unset = UNSET
+    window_days: float | Unset = UNSET
+    reminders: list[str] | Unset = UNSET
+    due_guard_on: str | Unset = UNSET
+    due_guard_at: str | Unset = UNSET
+    escalated: CreditRequestFollowUpEscalated | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         respond_by = self.respond_by
 
         window_days = self.window_days
 
-        reminders: Union[Unset, List[str]] = UNSET
+        reminders: list[str] | Unset = UNSET
         if not isinstance(self.reminders, Unset):
             reminders = self.reminders
 
@@ -47,11 +51,11 @@ class CreditRequestFollowUp:
 
         due_guard_at = self.due_guard_at
 
-        escalated: Union[Unset, Dict[str, Any]] = UNSET
+        escalated: dict[str, Any] | Unset = UNSET
         if not isinstance(self.escalated, Unset):
             escalated = self.escalated.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if respond_by is not UNSET:
@@ -70,24 +74,24 @@ class CreditRequestFollowUp:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.credit_request_follow_up_escalated import (
             CreditRequestFollowUpEscalated,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         respond_by = d.pop("respondBy", UNSET)
 
         window_days = d.pop("windowDays", UNSET)
 
-        reminders = cast(List[str], d.pop("reminders", UNSET))
+        reminders = cast(list[str], d.pop("reminders", UNSET))
 
         due_guard_on = d.pop("dueGuardOn", UNSET)
 
         due_guard_at = d.pop("dueGuardAt", UNSET)
 
         _escalated = d.pop("escalated", UNSET)
-        escalated: Union[Unset, CreditRequestFollowUpEscalated]
+        escalated: CreditRequestFollowUpEscalated | Unset
         if isinstance(_escalated, Unset):
             escalated = UNSET
         else:
@@ -106,7 +110,7 @@ class CreditRequestFollowUp:
         return credit_request_follow_up
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

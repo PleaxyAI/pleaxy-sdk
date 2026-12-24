@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="CreateFocusUploadResult")
 class CreateFocusUploadResult:
     """
     Attributes:
-        source_id (Union[Unset, str]):
-        upload_id (Union[Unset, str]):
-        upload_url (Union[Unset, str]):
-        content_type (Union[Unset, str]):
-        max_bytes (Union[Unset, float]):
+        source_id (str | Unset):
+        upload_id (str | Unset):
+        upload_url (str | Unset):
+        content_type (str | Unset):
+        max_bytes (float | Unset):
     """
 
-    source_id: Union[Unset, str] = UNSET
-    upload_id: Union[Unset, str] = UNSET
-    upload_url: Union[Unset, str] = UNSET
-    content_type: Union[Unset, str] = UNSET
-    max_bytes: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source_id: str | Unset = UNSET
+    upload_id: str | Unset = UNSET
+    upload_url: str | Unset = UNSET
+    content_type: str | Unset = UNSET
+    max_bytes: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         source_id = self.source_id
 
         upload_id = self.upload_id
@@ -37,7 +41,7 @@ class CreateFocusUploadResult:
 
         max_bytes = self.max_bytes
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if source_id is not UNSET:
@@ -54,8 +58,8 @@ class CreateFocusUploadResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         source_id = d.pop("sourceId", UNSET)
 
         upload_id = d.pop("uploadId", UNSET)
@@ -78,7 +82,7 @@ class CreateFocusUploadResult:
         return create_focus_upload_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

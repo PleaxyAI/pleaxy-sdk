@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ScreeningMatchEntryKind = Literal["entity", "individual", "other"]
 
-SCREENING_MATCH_ENTRY_KIND_VALUES: Set[ScreeningMatchEntryKind] = {
+SCREENING_MATCH_ENTRY_KIND_VALUES: set[ScreeningMatchEntryKind] = {
     "entity",
     "individual",
     "other",

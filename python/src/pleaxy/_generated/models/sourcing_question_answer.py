@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,30 +16,30 @@ T = TypeVar("T", bound="SourcingQuestionAnswer")
 class SourcingQuestionAnswer:
     """
     Attributes:
-        field_id (Union[Unset, str]):
-        text_answer (Union[Unset, str]):
-        selected_option_ids (Union[Unset, List[str]]):
-        file_id (Union[Unset, str]):
+        field_id (str | Unset):
+        text_answer (str | Unset):
+        selected_option_ids (list[str] | Unset):
+        file_id (str | Unset):
     """
 
-    field_id: Union[Unset, str] = UNSET
-    text_answer: Union[Unset, str] = UNSET
-    selected_option_ids: Union[Unset, List[str]] = UNSET
-    file_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    field_id: str | Unset = UNSET
+    text_answer: str | Unset = UNSET
+    selected_option_ids: list[str] | Unset = UNSET
+    file_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         field_id = self.field_id
 
         text_answer = self.text_answer
 
-        selected_option_ids: Union[Unset, List[str]] = UNSET
+        selected_option_ids: list[str] | Unset = UNSET
         if not isinstance(self.selected_option_ids, Unset):
             selected_option_ids = self.selected_option_ids
 
         file_id = self.file_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if field_id is not UNSET:
@@ -50,13 +54,13 @@ class SourcingQuestionAnswer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         field_id = d.pop("fieldId", UNSET)
 
         text_answer = d.pop("textAnswer", UNSET)
 
-        selected_option_ids = cast(List[str], d.pop("selectedOptionIds", UNSET))
+        selected_option_ids = cast(list[str], d.pop("selectedOptionIds", UNSET))
 
         file_id = d.pop("fileId", UNSET)
 
@@ -71,7 +75,7 @@ class SourcingQuestionAnswer:
         return sourcing_question_answer
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

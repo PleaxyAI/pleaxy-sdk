@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,22 +16,22 @@ T = TypeVar("T", bound="PaymentExportInput")
 class PaymentExportInput:
     """
     Attributes:
-        invoice_ids (Union[Unset, List[str]]):
-        confirm_replaced (Union[Unset, bool]):
-        confirm_duplicate (Union[Unset, bool]):
-        payment_date (Union[Unset, str]):
-        take_early_payment_discounts (Union[Unset, bool]):
+        invoice_ids (list[str] | Unset):
+        confirm_replaced (bool | Unset):
+        confirm_duplicate (bool | Unset):
+        payment_date (str | Unset):
+        take_early_payment_discounts (bool | Unset):
     """
 
-    invoice_ids: Union[Unset, List[str]] = UNSET
-    confirm_replaced: Union[Unset, bool] = UNSET
-    confirm_duplicate: Union[Unset, bool] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    take_early_payment_discounts: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_ids: list[str] | Unset = UNSET
+    confirm_replaced: bool | Unset = UNSET
+    confirm_duplicate: bool | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    take_early_payment_discounts: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        invoice_ids: Union[Unset, List[str]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.invoice_ids, Unset):
             invoice_ids = self.invoice_ids
 
@@ -39,7 +43,7 @@ class PaymentExportInput:
 
         take_early_payment_discounts = self.take_early_payment_discounts
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_ids is not UNSET:
@@ -56,9 +60,9 @@ class PaymentExportInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        invoice_ids = cast(List[str], d.pop("invoiceIds", UNSET))
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        invoice_ids = cast(list[str], d.pop("invoiceIds", UNSET))
 
         confirm_replaced = d.pop("confirmReplaced", UNSET)
 
@@ -80,7 +84,7 @@ class PaymentExportInput:
         return payment_export_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

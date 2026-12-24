@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingCriterionKind = Literal["evaluators", "price", "questionnaire"]
 
-SOURCING_CRITERION_KIND_VALUES: Set[SourcingCriterionKind] = {
+SOURCING_CRITERION_KIND_VALUES: set[SourcingCriterionKind] = {
     "evaluators",
     "price",
     "questionnaire",

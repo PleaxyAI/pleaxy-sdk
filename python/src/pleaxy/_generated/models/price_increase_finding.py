@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.price_increase_finding_index import (
     PriceIncreaseFindingIndex,
@@ -16,29 +20,29 @@ T = TypeVar("T", bound="PriceIncreaseFinding")
 class PriceIncreaseFinding:
     """
     Attributes:
-        term_description (Union[Unset, str]):
-        from_ (Union[Unset, float]):
-        to (Union[Unset, float]):
-        rise_percent (Union[Unset, float]):
-        cap_percent (Union[Unset, float]):
-        index (Union[Unset, PriceIncreaseFindingIndex]):
-        index_change_percent (Union[Unset, float]):
-        index_month (Union[Unset, str]):
-        since_version (Union[Unset, float]):
+        term_description (str | Unset):
+        from_ (float | Unset):
+        to (float | Unset):
+        rise_percent (float | Unset):
+        cap_percent (float | Unset):
+        index (PriceIncreaseFindingIndex | Unset):
+        index_change_percent (float | Unset):
+        index_month (str | Unset):
+        since_version (float | Unset):
     """
 
-    term_description: Union[Unset, str] = UNSET
-    from_: Union[Unset, float] = UNSET
-    to: Union[Unset, float] = UNSET
-    rise_percent: Union[Unset, float] = UNSET
-    cap_percent: Union[Unset, float] = UNSET
-    index: Union[Unset, PriceIncreaseFindingIndex] = UNSET
-    index_change_percent: Union[Unset, float] = UNSET
-    index_month: Union[Unset, str] = UNSET
-    since_version: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    term_description: str | Unset = UNSET
+    from_: float | Unset = UNSET
+    to: float | Unset = UNSET
+    rise_percent: float | Unset = UNSET
+    cap_percent: float | Unset = UNSET
+    index: PriceIncreaseFindingIndex | Unset = UNSET
+    index_change_percent: float | Unset = UNSET
+    index_month: str | Unset = UNSET
+    since_version: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         term_description = self.term_description
 
         from_ = self.from_
@@ -49,7 +53,7 @@ class PriceIncreaseFinding:
 
         cap_percent = self.cap_percent
 
-        index: Union[Unset, str] = UNSET
+        index: str | Unset = UNSET
         if not isinstance(self.index, Unset):
             index = self.index
 
@@ -59,7 +63,7 @@ class PriceIncreaseFinding:
 
         since_version = self.since_version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if term_description is not UNSET:
@@ -84,8 +88,8 @@ class PriceIncreaseFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         term_description = d.pop("termDescription", UNSET)
 
         from_ = d.pop("from", UNSET)
@@ -97,7 +101,7 @@ class PriceIncreaseFinding:
         cap_percent = d.pop("capPercent", UNSET)
 
         _index = d.pop("index", UNSET)
-        index: Union[Unset, PriceIncreaseFindingIndex]
+        index: PriceIncreaseFindingIndex | Unset
         if isinstance(_index, Unset):
             index = UNSET
         else:
@@ -125,7 +129,7 @@ class PriceIncreaseFinding:
         return price_increase_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

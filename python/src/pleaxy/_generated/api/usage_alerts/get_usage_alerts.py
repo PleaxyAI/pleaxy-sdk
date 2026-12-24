@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.usage_alerts_response import UsageAlertsResponse
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/usage-alerts",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[UsageAlertsResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | UsageAlertsResponse:
     if response.status_code == 200:
         response_200 = UsageAlertsResponse.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[UsageAlertsResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | UsageAlertsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[UsageAlertsResponse]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | UsageAlertsResponse]:
     """[Buyer] Usage anomaly alerts: the workspace's setting and what the rules find right now - an AI
     model, AI invoicer, cloud account or service above its own trend, or the month's projection breaking
     a contract's cap, tier or commitment - each with its figures, its text (titleMessageId/bodyMessageId
@@ -57,7 +58,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UsageAlertsResponse]
+        Response[ApiError | UsageAlertsResponse]
     """
 
     kwargs = _get_kwargs()
@@ -71,8 +72,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[UsageAlertsResponse]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | UsageAlertsResponse | None:
     """[Buyer] Usage anomaly alerts: the workspace's setting and what the rules find right now - an AI
     model, AI invoicer, cloud account or service above its own trend, or the month's projection breaking
     a contract's cap, tier or commitment - each with its figures, its text (titleMessageId/bodyMessageId
@@ -84,7 +85,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UsageAlertsResponse
+        ApiError | UsageAlertsResponse
     """
 
     return sync_detailed(
@@ -94,8 +95,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[UsageAlertsResponse]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | UsageAlertsResponse]:
     """[Buyer] Usage anomaly alerts: the workspace's setting and what the rules find right now - an AI
     model, AI invoicer, cloud account or service above its own trend, or the month's projection breaking
     a contract's cap, tier or commitment - each with its figures, its text (titleMessageId/bodyMessageId
@@ -107,7 +108,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UsageAlertsResponse]
+        Response[ApiError | UsageAlertsResponse]
     """
 
     kwargs = _get_kwargs()
@@ -119,8 +120,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[UsageAlertsResponse]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | UsageAlertsResponse | None:
     """[Buyer] Usage anomaly alerts: the workspace's setting and what the rules find right now - an AI
     model, AI invoicer, cloud account or service above its own trend, or the month's projection breaking
     a contract's cap, tier or commitment - each with its figures, its text (titleMessageId/bodyMessageId
@@ -132,7 +133,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UsageAlertsResponse
+        ApiError | UsageAlertsResponse
     """
 
     return (

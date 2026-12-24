@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceEnteredBy = Literal["buyer", "supplier"]
 
-FEED_VALIDATION_RESULT_INVOICE_ENTERED_BY_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_ENTERED_BY_VALUES: set[
     FeedValidationResultInvoiceEnteredBy
 ] = {
     "buyer",

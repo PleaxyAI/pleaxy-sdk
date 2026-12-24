@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetInvoiceFeedResultType1Origin = Literal["rfq"]
 
-SET_INVOICE_FEED_RESULT_TYPE_1_ORIGIN_VALUES: Set[SetInvoiceFeedResultType1Origin] = {
+SET_INVOICE_FEED_RESULT_TYPE_1_ORIGIN_VALUES: set[SetInvoiceFeedResultType1Origin] = {
     "rfq",
 }
 

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -21,28 +25,28 @@ T = TypeVar("T", bound="SupplierBankAccountRevealsItem")
 class SupplierBankAccountRevealsItem:
     """
     Attributes:
-        at (Union[Unset, str]):
-        by (Union[Unset, SupplierBankAccountRevealsItemBy]):
-        via (Union[Unset, SupplierBankAccountRevealsItemVia]):
+        at (str | Unset):
+        by (SupplierBankAccountRevealsItemBy | Unset):
+        via (SupplierBankAccountRevealsItemVia | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, "SupplierBankAccountRevealsItemBy"] = UNSET
-    via: Union[Unset, "SupplierBankAccountRevealsItemVia"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    by: SupplierBankAccountRevealsItemBy | Unset = UNSET
+    via: SupplierBankAccountRevealsItemVia | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        by: Union[Unset, Dict[str, Any]] = UNSET
+        by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by, Unset):
             by = self.by.to_dict()
 
-        via: Union[Unset, Dict[str, Any]] = UNSET
+        via: dict[str, Any] | Unset = UNSET
         if not isinstance(self.via, Unset):
             via = self.via.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -55,7 +59,7 @@ class SupplierBankAccountRevealsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_bank_account_reveals_item_by import (
             SupplierBankAccountRevealsItemBy,
         )
@@ -63,18 +67,18 @@ class SupplierBankAccountRevealsItem:
             SupplierBankAccountRevealsItemVia,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _by = d.pop("by", UNSET)
-        by: Union[Unset, SupplierBankAccountRevealsItemBy]
+        by: SupplierBankAccountRevealsItemBy | Unset
         if isinstance(_by, Unset):
             by = UNSET
         else:
             by = SupplierBankAccountRevealsItemBy.from_dict(_by)
 
         _via = d.pop("via", UNSET)
-        via: Union[Unset, SupplierBankAccountRevealsItemVia]
+        via: SupplierBankAccountRevealsItemVia | Unset
         if isinstance(_via, Unset):
             via = UNSET
         else:
@@ -90,7 +94,7 @@ class SupplierBankAccountRevealsItem:
         return supplier_bank_account_reveals_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

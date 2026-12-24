@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoicePaymentRoute = Literal["erp", "pleaxy"]
 
-FEED_VALIDATION_RESULT_INVOICE_PAYMENT_ROUTE_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_PAYMENT_ROUTE_VALUES: set[
     FeedValidationResultInvoicePaymentRoute
 ] = {
     "erp",

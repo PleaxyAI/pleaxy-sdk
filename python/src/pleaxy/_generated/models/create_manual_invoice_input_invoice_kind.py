@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateManualInvoiceInputInvoiceKind = Literal["prepayment"]
 
-CREATE_MANUAL_INVOICE_INPUT_INVOICE_KIND_VALUES: Set[
+CREATE_MANUAL_INVOICE_INPUT_INVOICE_KIND_VALUES: set[
     CreateManualInvoiceInputInvoiceKind
 ] = {
     "prepayment",

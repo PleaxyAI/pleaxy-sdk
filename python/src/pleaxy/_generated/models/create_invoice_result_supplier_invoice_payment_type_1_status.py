@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultSupplierInvoicePaymentType1Status = Literal["stripe"]
 
-CREATE_INVOICE_RESULT_SUPPLIER_INVOICE_PAYMENT_TYPE_1_STATUS_VALUES: Set[
+CREATE_INVOICE_RESULT_SUPPLIER_INVOICE_PAYMENT_TYPE_1_STATUS_VALUES: set[
     CreateInvoiceResultSupplierInvoicePaymentType1Status
 ] = {
     "stripe",

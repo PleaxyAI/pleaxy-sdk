@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiRateCardEntryVendor = Literal[
     "amazon",
@@ -17,7 +17,7 @@ AiRateCardEntryVendor = Literal[
     "xai",
 ]
 
-AI_RATE_CARD_ENTRY_VENDOR_VALUES: Set[AiRateCardEntryVendor] = {
+AI_RATE_CARD_ENTRY_VENDOR_VALUES: set[AiRateCardEntryVendor] = {
     "amazon",
     "anthropic",
     "cohere",

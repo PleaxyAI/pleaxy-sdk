@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_bank_account_status import (
     SupplierBankAccountStatus,
@@ -34,40 +38,40 @@ class SupplierBankAccount:
     """
     Attributes:
         id (str):
-        supplier_key (Union[Unset, str]):
-        lane_key (Union[Unset, str]):
-        payee_name (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        details (Union[Unset, RemittanceInstructions]):
-        status (Union[Unset, SupplierBankAccountStatus]):
-        learned_from (Union[Unset, SupplierBankAccountLearnedFrom]):
-        approval (Union[Unset, SupplierBankAccountApproval]):
-        pending_change (Union[Unset, SupplierBankAccountPendingChange]):
-        history (Union[Unset, List['SupplierBankAccountHistoryEntry']]):
-        reveals (Union[Unset, List['SupplierBankAccountRevealsItem']]):
-        version (Union[Unset, float]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
+        supplier_key (str | Unset):
+        lane_key (str | Unset):
+        payee_name (str | Unset):
+        currency (str | Unset):
+        details (RemittanceInstructions | Unset):
+        status (SupplierBankAccountStatus | Unset):
+        learned_from (SupplierBankAccountLearnedFrom | Unset):
+        approval (SupplierBankAccountApproval | Unset):
+        pending_change (SupplierBankAccountPendingChange | Unset):
+        history (list[SupplierBankAccountHistoryEntry] | Unset):
+        reveals (list[SupplierBankAccountRevealsItem] | Unset):
+        version (float | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
     """
 
     id: str
-    supplier_key: Union[Unset, str] = UNSET
-    lane_key: Union[Unset, str] = UNSET
-    payee_name: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    details: Union[Unset, "RemittanceInstructions"] = UNSET
-    status: Union[Unset, SupplierBankAccountStatus] = UNSET
-    learned_from: Union[Unset, "SupplierBankAccountLearnedFrom"] = UNSET
-    approval: Union[Unset, "SupplierBankAccountApproval"] = UNSET
-    pending_change: Union[Unset, "SupplierBankAccountPendingChange"] = UNSET
-    history: Union[Unset, List["SupplierBankAccountHistoryEntry"]] = UNSET
-    reveals: Union[Unset, List["SupplierBankAccountRevealsItem"]] = UNSET
-    version: Union[Unset, float] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    lane_key: str | Unset = UNSET
+    payee_name: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    details: RemittanceInstructions | Unset = UNSET
+    status: SupplierBankAccountStatus | Unset = UNSET
+    learned_from: SupplierBankAccountLearnedFrom | Unset = UNSET
+    approval: SupplierBankAccountApproval | Unset = UNSET
+    pending_change: SupplierBankAccountPendingChange | Unset = UNSET
+    history: list[SupplierBankAccountHistoryEntry] | Unset = UNSET
+    reveals: list[SupplierBankAccountRevealsItem] | Unset = UNSET
+    version: float | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         supplier_key = self.supplier_key
@@ -78,34 +82,34 @@ class SupplierBankAccount:
 
         currency = self.currency
 
-        details: Union[Unset, Dict[str, Any]] = UNSET
+        details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.details, Unset):
             details = self.details.to_dict()
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        learned_from: Union[Unset, Dict[str, Any]] = UNSET
+        learned_from: dict[str, Any] | Unset = UNSET
         if not isinstance(self.learned_from, Unset):
             learned_from = self.learned_from.to_dict()
 
-        approval: Union[Unset, Dict[str, Any]] = UNSET
+        approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
 
-        pending_change: Union[Unset, Dict[str, Any]] = UNSET
+        pending_change: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pending_change, Unset):
             pending_change = self.pending_change.to_dict()
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
-        reveals: Union[Unset, List[Dict[str, Any]]] = UNSET
+        reveals: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.reveals, Unset):
             reveals = []
             for reveals_item_data in self.reveals:
@@ -118,7 +122,7 @@ class SupplierBankAccount:
 
         updated_at = self.updated_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -157,7 +161,7 @@ class SupplierBankAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.remittance_instructions import RemittanceInstructions
         from ..models.supplier_bank_account_approval import SupplierBankAccountApproval
         from ..models.supplier_bank_account_history_entry import (
@@ -173,7 +177,7 @@ class SupplierBankAccount:
             SupplierBankAccountRevealsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         supplier_key = d.pop("supplierKey", UNSET)
@@ -185,53 +189,61 @@ class SupplierBankAccount:
         currency = d.pop("currency", UNSET)
 
         _details = d.pop("details", UNSET)
-        details: Union[Unset, RemittanceInstructions]
+        details: RemittanceInstructions | Unset
         if isinstance(_details, Unset):
             details = UNSET
         else:
             details = RemittanceInstructions.from_dict(_details)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SupplierBankAccountStatus]
+        status: SupplierBankAccountStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_supplier_bank_account_status(_status)
 
         _learned_from = d.pop("learnedFrom", UNSET)
-        learned_from: Union[Unset, SupplierBankAccountLearnedFrom]
+        learned_from: SupplierBankAccountLearnedFrom | Unset
         if isinstance(_learned_from, Unset):
             learned_from = UNSET
         else:
             learned_from = SupplierBankAccountLearnedFrom.from_dict(_learned_from)
 
         _approval = d.pop("approval", UNSET)
-        approval: Union[Unset, SupplierBankAccountApproval]
+        approval: SupplierBankAccountApproval | Unset
         if isinstance(_approval, Unset):
             approval = UNSET
         else:
             approval = SupplierBankAccountApproval.from_dict(_approval)
 
         _pending_change = d.pop("pendingChange", UNSET)
-        pending_change: Union[Unset, SupplierBankAccountPendingChange]
+        pending_change: SupplierBankAccountPendingChange | Unset
         if isinstance(_pending_change, Unset):
             pending_change = UNSET
         else:
             pending_change = SupplierBankAccountPendingChange.from_dict(_pending_change)
 
-        history = []
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = SupplierBankAccountHistoryEntry.from_dict(history_item_data)
+        history: list[SupplierBankAccountHistoryEntry] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = SupplierBankAccountHistoryEntry.from_dict(
+                    history_item_data
+                )
 
-            history.append(history_item)
+                history.append(history_item)
 
-        reveals = []
         _reveals = d.pop("reveals", UNSET)
-        for reveals_item_data in _reveals or []:
-            reveals_item = SupplierBankAccountRevealsItem.from_dict(reveals_item_data)
+        reveals: list[SupplierBankAccountRevealsItem] | Unset = UNSET
+        if _reveals is not UNSET:
+            reveals = []
+            for reveals_item_data in _reveals:
+                reveals_item = SupplierBankAccountRevealsItem.from_dict(
+                    reveals_item_data
+                )
 
-            reveals.append(reveals_item)
+                reveals.append(reveals_item)
 
         version = d.pop("version", UNSET)
 
@@ -261,7 +273,7 @@ class SupplierBankAccount:
         return supplier_bank_account
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

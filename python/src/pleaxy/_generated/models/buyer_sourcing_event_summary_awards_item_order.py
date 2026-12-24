@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BuyerSourcingEventSummaryAwardsItemOrder = Literal["draft", "none", "submit"]
 
-BUYER_SOURCING_EVENT_SUMMARY_AWARDS_ITEM_ORDER_VALUES: Set[
+BUYER_SOURCING_EVENT_SUMMARY_AWARDS_ITEM_ORDER_VALUES: set[
     BuyerSourcingEventSummaryAwardsItemOrder
 ] = {
     "draft",

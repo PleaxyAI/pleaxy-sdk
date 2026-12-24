@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiLineScopeVendor = Literal[
     "amazon",
@@ -17,7 +17,7 @@ AiLineScopeVendor = Literal[
     "xai",
 ]
 
-AI_LINE_SCOPE_VENDOR_VALUES: Set[AiLineScopeVendor] = {
+AI_LINE_SCOPE_VENDOR_VALUES: set[AiLineScopeVendor] = {
     "amazon",
     "anthropic",
     "cohere",

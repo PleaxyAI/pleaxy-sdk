@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalStepConditionOperator = Literal["gt", "gte", "is", "is_not", "lt", "lte"]
 
-APPROVAL_STEP_CONDITION_OPERATOR_VALUES: Set[ApprovalStepConditionOperator] = {
+APPROVAL_STEP_CONDITION_OPERATOR_VALUES: set[ApprovalStepConditionOperator] = {
     "gt",
     "gte",
     "is",

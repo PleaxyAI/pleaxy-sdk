@@ -1,21 +1,22 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_reference_rate_result import GetReferenceRateResult
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    date: Union[Unset, str] = UNSET,
-    from_: Union[Unset, str] = UNSET,
-    to: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    date: str | Unset = UNSET,
+    from_: str | Unset = UNSET,
+    to: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["date"] = date
 
@@ -25,7 +26,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/reference-rate",
         "params": params,
@@ -35,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetReferenceRateResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetReferenceRateResult:
     if response.status_code == 200:
         response_200 = GetReferenceRateResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetReferenceRateResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetReferenceRateResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,27 +61,27 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    date: Union[Unset, str] = UNSET,
-    from_: Union[Unset, str] = UNSET,
-    to: Union[Unset, str] = UNSET,
-) -> Response[GetReferenceRateResult]:
+    client: AuthenticatedClient | Client,
+    date: str | Unset = UNSET,
+    from_: str | Unset = UNSET,
+    to: str | Unset = UNSET,
+) -> Response[ApiError | GetReferenceRateResult]:
     """[Buyer, Supplier] The reference rate for 1 `from` in `to` on `date` (YYYY-MM-DD, default today), or
     the latest of the 3 days before it. Returns `{ reference }`, absent when there's no rate. A
     suggestion for the New invoice form only; the invoice records whatever rate is submitted. Signed-in
     session only. Rates By Exchange Rate API.
 
     Args:
-        date (Union[Unset, str]):
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
+        date (str | Unset):
+        from_ (str | Unset):
+        to (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetReferenceRateResult]
+        Response[ApiError | GetReferenceRateResult]
     """
 
     kwargs = _get_kwargs(
@@ -98,27 +99,27 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    date: Union[Unset, str] = UNSET,
-    from_: Union[Unset, str] = UNSET,
-    to: Union[Unset, str] = UNSET,
-) -> Optional[GetReferenceRateResult]:
+    client: AuthenticatedClient | Client,
+    date: str | Unset = UNSET,
+    from_: str | Unset = UNSET,
+    to: str | Unset = UNSET,
+) -> ApiError | GetReferenceRateResult | None:
     """[Buyer, Supplier] The reference rate for 1 `from` in `to` on `date` (YYYY-MM-DD, default today), or
     the latest of the 3 days before it. Returns `{ reference }`, absent when there's no rate. A
     suggestion for the New invoice form only; the invoice records whatever rate is submitted. Signed-in
     session only. Rates By Exchange Rate API.
 
     Args:
-        date (Union[Unset, str]):
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
+        date (str | Unset):
+        from_ (str | Unset):
+        to (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetReferenceRateResult
+        ApiError | GetReferenceRateResult
     """
 
     return sync_detailed(
@@ -131,27 +132,27 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    date: Union[Unset, str] = UNSET,
-    from_: Union[Unset, str] = UNSET,
-    to: Union[Unset, str] = UNSET,
-) -> Response[GetReferenceRateResult]:
+    client: AuthenticatedClient | Client,
+    date: str | Unset = UNSET,
+    from_: str | Unset = UNSET,
+    to: str | Unset = UNSET,
+) -> Response[ApiError | GetReferenceRateResult]:
     """[Buyer, Supplier] The reference rate for 1 `from` in `to` on `date` (YYYY-MM-DD, default today), or
     the latest of the 3 days before it. Returns `{ reference }`, absent when there's no rate. A
     suggestion for the New invoice form only; the invoice records whatever rate is submitted. Signed-in
     session only. Rates By Exchange Rate API.
 
     Args:
-        date (Union[Unset, str]):
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
+        date (str | Unset):
+        from_ (str | Unset):
+        to (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetReferenceRateResult]
+        Response[ApiError | GetReferenceRateResult]
     """
 
     kwargs = _get_kwargs(
@@ -167,27 +168,27 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    date: Union[Unset, str] = UNSET,
-    from_: Union[Unset, str] = UNSET,
-    to: Union[Unset, str] = UNSET,
-) -> Optional[GetReferenceRateResult]:
+    client: AuthenticatedClient | Client,
+    date: str | Unset = UNSET,
+    from_: str | Unset = UNSET,
+    to: str | Unset = UNSET,
+) -> ApiError | GetReferenceRateResult | None:
     """[Buyer, Supplier] The reference rate for 1 `from` in `to` on `date` (YYYY-MM-DD, default today), or
     the latest of the 3 days before it. Returns `{ reference }`, absent when there's no rate. A
     suggestion for the New invoice form only; the invoice records whatever rate is submitted. Signed-in
     session only. Rates By Exchange Rate API.
 
     Args:
-        date (Union[Unset, str]):
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
+        date (str | Unset):
+        from_ (str | Unset):
+        to (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetReferenceRateResult
+        ApiError | GetReferenceRateResult
     """
 
     return (

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractStatus = Literal["active", "draft", "expired", "terminated"]
 
-CONTRACT_STATUS_VALUES: Set[ContractStatus] = {
+CONTRACT_STATUS_VALUES: set[ContractStatus] = {
     "active",
     "draft",
     "expired",

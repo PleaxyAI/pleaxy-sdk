@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_activity_action import (
     SourcingActivityAction,
@@ -24,34 +28,34 @@ T = TypeVar("T", bound="SourcingActivity")
 class SourcingActivity:
     """
     Attributes:
-        at (Union[Unset, str]):
-        actor (Union[Unset, SourcingActivityActor]):
-        actor_name (Union[Unset, str]):
-        action (Union[Unset, SourcingActivityAction]):
-        supplier_key (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        detail (Union[Unset, SourcingActivityDetail]):
+        at (str | Unset):
+        actor (SourcingActivityActor | Unset):
+        actor_name (str | Unset):
+        action (SourcingActivityAction | Unset):
+        supplier_key (str | Unset):
+        supplier_name (str | Unset):
+        detail (SourcingActivityDetail | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    actor: Union[Unset, SourcingActivityActor] = UNSET
-    actor_name: Union[Unset, str] = UNSET
-    action: Union[Unset, SourcingActivityAction] = UNSET
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    detail: Union[Unset, "SourcingActivityDetail"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    actor: SourcingActivityActor | Unset = UNSET
+    actor_name: str | Unset = UNSET
+    action: SourcingActivityAction | Unset = UNSET
+    supplier_key: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    detail: SourcingActivityDetail | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        actor: Union[Unset, str] = UNSET
+        actor: str | Unset = UNSET
         if not isinstance(self.actor, Unset):
             actor = self.actor
 
         actor_name = self.actor_name
 
-        action: Union[Unset, str] = UNSET
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
@@ -59,11 +63,11 @@ class SourcingActivity:
 
         supplier_name = self.supplier_name
 
-        detail: Union[Unset, Dict[str, Any]] = UNSET
+        detail: dict[str, Any] | Unset = UNSET
         if not isinstance(self.detail, Unset):
             detail = self.detail.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -84,14 +88,14 @@ class SourcingActivity:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_activity_detail import SourcingActivityDetail
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _actor = d.pop("actor", UNSET)
-        actor: Union[Unset, SourcingActivityActor]
+        actor: SourcingActivityActor | Unset
         if isinstance(_actor, Unset):
             actor = UNSET
         else:
@@ -100,7 +104,7 @@ class SourcingActivity:
         actor_name = d.pop("actorName", UNSET)
 
         _action = d.pop("action", UNSET)
-        action: Union[Unset, SourcingActivityAction]
+        action: SourcingActivityAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
@@ -111,7 +115,7 @@ class SourcingActivity:
         supplier_name = d.pop("supplierName", UNSET)
 
         _detail = d.pop("detail", UNSET)
-        detail: Union[Unset, SourcingActivityDetail]
+        detail: SourcingActivityDetail | Unset
         if isinstance(_detail, Unset):
             detail = UNSET
         else:
@@ -131,7 +135,7 @@ class SourcingActivity:
         return sourcing_activity
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

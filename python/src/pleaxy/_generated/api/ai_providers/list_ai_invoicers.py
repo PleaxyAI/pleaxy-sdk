@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_ai_invoicers_item import ListAiInvoicersItem
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-invoicers",
     }
@@ -19,8 +20,8 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["ListAiInvoicersItem"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[ListAiInvoicersItem]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -30,15 +31,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["ListAiInvoicersItem"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[ListAiInvoicersItem]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +50,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["ListAiInvoicersItem"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[ListAiInvoicersItem]]:
     """[Buyer] The AI invoicers Pleaxy pre-creates as suppliers: names, the legal entities they invoice
     from by region, billing currencies, billing kinds, invoice sender domains, and whether each can be
     connected. 'view' on suppliers or on invoices.
@@ -60,7 +61,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['ListAiInvoicersItem']]
+        Response[ApiError | list[ListAiInvoicersItem]]
     """
 
     kwargs = _get_kwargs()
@@ -74,8 +75,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["ListAiInvoicersItem"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[ListAiInvoicersItem] | None:
     """[Buyer] The AI invoicers Pleaxy pre-creates as suppliers: names, the legal entities they invoice
     from by region, billing currencies, billing kinds, invoice sender domains, and whether each can be
     connected. 'view' on suppliers or on invoices.
@@ -85,7 +86,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['ListAiInvoicersItem']
+        ApiError | list[ListAiInvoicersItem]
     """
 
     return sync_detailed(
@@ -95,8 +96,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["ListAiInvoicersItem"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[ListAiInvoicersItem]]:
     """[Buyer] The AI invoicers Pleaxy pre-creates as suppliers: names, the legal entities they invoice
     from by region, billing currencies, billing kinds, invoice sender domains, and whether each can be
     connected. 'view' on suppliers or on invoices.
@@ -106,7 +107,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['ListAiInvoicersItem']]
+        Response[ApiError | list[ListAiInvoicersItem]]
     """
 
     kwargs = _get_kwargs()
@@ -118,8 +119,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["ListAiInvoicersItem"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[ListAiInvoicersItem] | None:
     """[Buyer] The AI invoicers Pleaxy pre-creates as suppliers: names, the legal entities they invoice
     from by region, billing currencies, billing kinds, invoice sender domains, and whether each can be
     connected. 'view' on suppliers or on invoices.
@@ -129,7 +130,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['ListAiInvoicersItem']
+        ApiError | list[ListAiInvoicersItem]
     """
 
     return (

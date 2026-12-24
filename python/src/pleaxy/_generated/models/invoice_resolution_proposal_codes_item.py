@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceResolutionProposalCodesItem = Literal[
     "ai_batch_discount_missing",
@@ -47,7 +47,7 @@ InvoiceResolutionProposalCodesItem = Literal[
     "usage_rate_above_contract",
 ]
 
-INVOICE_RESOLUTION_PROPOSAL_CODES_ITEM_VALUES: Set[
+INVOICE_RESOLUTION_PROPOSAL_CODES_ITEM_VALUES: set[
     InvoiceResolutionProposalCodesItem
 ] = {
     "ai_batch_discount_missing",

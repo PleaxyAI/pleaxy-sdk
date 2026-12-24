@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.order_confirmation_substitute_line_type import (
     OrderConfirmationSubstituteLineType,
@@ -16,21 +20,21 @@ T = TypeVar("T", bound="OrderConfirmationSubstitute")
 class OrderConfirmationSubstitute:
     """
     Attributes:
-        supplier_part_id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        catalog_item_id (Union[Unset, str]):
-        unit (Union[Unset, str]):
-        line_type (Union[Unset, OrderConfirmationSubstituteLineType]):
+        supplier_part_id (str | Unset):
+        name (str | Unset):
+        catalog_item_id (str | Unset):
+        unit (str | Unset):
+        line_type (OrderConfirmationSubstituteLineType | Unset):
     """
 
-    supplier_part_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    catalog_item_id: Union[Unset, str] = UNSET
-    unit: Union[Unset, str] = UNSET
-    line_type: Union[Unset, OrderConfirmationSubstituteLineType] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_part_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    catalog_item_id: str | Unset = UNSET
+    unit: str | Unset = UNSET
+    line_type: OrderConfirmationSubstituteLineType | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_part_id = self.supplier_part_id
 
         name = self.name
@@ -39,11 +43,11 @@ class OrderConfirmationSubstitute:
 
         unit = self.unit
 
-        line_type: Union[Unset, str] = UNSET
+        line_type: str | Unset = UNSET
         if not isinstance(self.line_type, Unset):
             line_type = self.line_type
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_part_id is not UNSET:
@@ -60,8 +64,8 @@ class OrderConfirmationSubstitute:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_part_id = d.pop("supplierPartId", UNSET)
 
         name = d.pop("name", UNSET)
@@ -71,7 +75,7 @@ class OrderConfirmationSubstitute:
         unit = d.pop("unit", UNSET)
 
         _line_type = d.pop("lineType", UNSET)
-        line_type: Union[Unset, OrderConfirmationSubstituteLineType]
+        line_type: OrderConfirmationSubstituteLineType | Unset
         if isinstance(_line_type, Unset):
             line_type = UNSET
         else:
@@ -89,7 +93,7 @@ class OrderConfirmationSubstitute:
         return order_confirmation_substitute
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

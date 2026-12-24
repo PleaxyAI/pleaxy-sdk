@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_request_line_input_line_type import (
     PurchaseRequestLineInputLineType,
@@ -19,33 +23,33 @@ class PurchaseRequestLineInput:
         name (str): What is needed, e.g. 27-inch monitor.
         qty (float): How many.
         unit_price (float): Roughly what one costs, in the request's currency.
-        line_type (Union[Unset, PurchaseRequestLineInputLineType]): goods (shipped, confirmed on a goods receipt) or
-            service (work done, confirmed on a service entry sheet). Carried onto the order's line; absent, it is read from
-            the line (a time unit is a service, anything else goods).
-        unit (Union[Unset, str]): e.g. each, hour, month.
+        line_type (PurchaseRequestLineInputLineType | Unset): goods (shipped, confirmed on a goods receipt) or service
+            (work done, confirmed on a service entry sheet). Carried onto the order's line; absent, it is read from the line
+            (a time unit is a service, anything else goods).
+        unit (str | Unset): e.g. each, hour, month.
     """
 
     name: str
     qty: float
     unit_price: float
-    line_type: Union[Unset, PurchaseRequestLineInputLineType] = UNSET
-    unit: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_type: PurchaseRequestLineInputLineType | Unset = UNSET
+    unit: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         name = self.name
 
         qty = self.qty
 
         unit_price = self.unit_price
 
-        line_type: Union[Unset, str] = UNSET
+        line_type: str | Unset = UNSET
         if not isinstance(self.line_type, Unset):
             line_type = self.line_type
 
         unit = self.unit
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -62,8 +66,8 @@ class PurchaseRequestLineInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         name = d.pop("name")
 
         qty = d.pop("qty")
@@ -71,7 +75,7 @@ class PurchaseRequestLineInput:
         unit_price = d.pop("unitPrice")
 
         _line_type = d.pop("lineType", UNSET)
-        line_type: Union[Unset, PurchaseRequestLineInputLineType]
+        line_type: PurchaseRequestLineInputLineType | Unset
         if isinstance(_line_type, Unset):
             line_type = UNSET
         else:
@@ -91,7 +95,7 @@ class PurchaseRequestLineInput:
         return purchase_request_line_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

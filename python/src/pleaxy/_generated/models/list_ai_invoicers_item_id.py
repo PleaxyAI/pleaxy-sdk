@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAiInvoicersItemId = Literal[
     "anthropic",
@@ -25,7 +25,7 @@ ListAiInvoicersItemId = Literal[
     "zoom",
 ]
 
-LIST_AI_INVOICERS_ITEM_ID_VALUES: Set[ListAiInvoicersItemId] = {
+LIST_AI_INVOICERS_ITEM_ID_VALUES: set[ListAiInvoicersItemId] = {
     "anthropic",
     "cohere",
     "confluent",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LinkCreditRequestCreditNoteResultOutcome = Literal[
     "credited", "declined", "partly_credited", "withdrawn"
 ]
 
-LINK_CREDIT_REQUEST_CREDIT_NOTE_RESULT_OUTCOME_VALUES: Set[
+LINK_CREDIT_REQUEST_CREDIT_NOTE_RESULT_OUTCOME_VALUES: set[
     LinkCreditRequestCreditNoteResultOutcome
 ] = {
     "credited",

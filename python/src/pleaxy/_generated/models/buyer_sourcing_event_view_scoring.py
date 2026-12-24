@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 if TYPE_CHECKING:
     from ..models.sourcing_field_scoring import SourcingFieldScoring
@@ -14,22 +18,23 @@ T = TypeVar("T", bound="BuyerSourcingEventViewScoring")
 class BuyerSourcingEventViewScoring:
     """ """
 
-    additional_properties: Dict[str, "SourcingFieldScoring"] = _attrs_field(
+    additional_properties: dict[str, SourcingFieldScoring] = _attrs_field(
         init=False, factory=dict
     )
 
-    def to_dict(self) -> Dict[str, Any]:
-        field_dict: Dict[str, Any] = {}
+    def to_dict(self) -> dict[str, Any]:
+
+        field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
             field_dict[prop_name] = prop.to_dict()
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_field_scoring import SourcingFieldScoring
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         buyer_sourcing_event_view_scoring = cls()
 
         additional_properties = {}
@@ -42,13 +47,13 @@ class BuyerSourcingEventViewScoring:
         return buyer_sourcing_event_view_scoring
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> "SourcingFieldScoring":
+    def __getitem__(self, key: str) -> SourcingFieldScoring:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: "SourcingFieldScoring") -> None:
+    def __setitem__(self, key: str, value: SourcingFieldScoring) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

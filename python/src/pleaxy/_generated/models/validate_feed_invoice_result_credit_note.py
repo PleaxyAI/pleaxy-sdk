@@ -1,16 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-    cast,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.validate_feed_invoice_result_credit_note_document_type import (
     ValidateFeedInvoiceResultCreditNoteDocumentType,
@@ -41,50 +36,46 @@ T = TypeVar("T", bound="ValidateFeedInvoiceResultCreditNote")
 class ValidateFeedInvoiceResultCreditNote:
     """
     Attributes:
-        valid (Union[Unset, bool]):
-        document_type (Union[Unset, ValidateFeedInvoiceResultCreditNoteDocumentType]):
-        feed_enabled (Union[Unset, bool]):
-        submitted_format (Union[Unset, ValidateFeedInvoiceResultCreditNoteSubmittedFormat]):
-        credit_note (Union[Unset, ValidateFeedInvoiceResultCreditNoteCreditNote]):
-        replay (Union['ValidateFeedInvoiceResultCreditNoteReplayType0', None, Unset]):
-        warnings (Union[Unset, List['ValidateFeedInvoiceResultCreditNoteWarningsItem']]):
+        valid (bool | Unset):
+        document_type (ValidateFeedInvoiceResultCreditNoteDocumentType | Unset):
+        feed_enabled (bool | Unset):
+        submitted_format (ValidateFeedInvoiceResultCreditNoteSubmittedFormat | Unset):
+        credit_note (ValidateFeedInvoiceResultCreditNoteCreditNote | Unset):
+        replay (None | Unset | ValidateFeedInvoiceResultCreditNoteReplayType0):
+        warnings (list[ValidateFeedInvoiceResultCreditNoteWarningsItem] | Unset):
     """
 
-    valid: Union[Unset, bool] = UNSET
-    document_type: Union[Unset, ValidateFeedInvoiceResultCreditNoteDocumentType] = UNSET
-    feed_enabled: Union[Unset, bool] = UNSET
-    submitted_format: Union[
-        Unset, ValidateFeedInvoiceResultCreditNoteSubmittedFormat
-    ] = UNSET
-    credit_note: Union[Unset, "ValidateFeedInvoiceResultCreditNoteCreditNote"] = UNSET
-    replay: Union["ValidateFeedInvoiceResultCreditNoteReplayType0", None, Unset] = UNSET
-    warnings: Union[Unset, List["ValidateFeedInvoiceResultCreditNoteWarningsItem"]] = (
-        UNSET
-    )
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    valid: bool | Unset = UNSET
+    document_type: ValidateFeedInvoiceResultCreditNoteDocumentType | Unset = UNSET
+    feed_enabled: bool | Unset = UNSET
+    submitted_format: ValidateFeedInvoiceResultCreditNoteSubmittedFormat | Unset = UNSET
+    credit_note: ValidateFeedInvoiceResultCreditNoteCreditNote | Unset = UNSET
+    replay: None | Unset | ValidateFeedInvoiceResultCreditNoteReplayType0 = UNSET
+    warnings: list[ValidateFeedInvoiceResultCreditNoteWarningsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.validate_feed_invoice_result_credit_note_replay_type_0 import (
             ValidateFeedInvoiceResultCreditNoteReplayType0,
         )
 
         valid = self.valid
 
-        document_type: Union[Unset, str] = UNSET
+        document_type: str | Unset = UNSET
         if not isinstance(self.document_type, Unset):
             document_type = self.document_type
 
         feed_enabled = self.feed_enabled
 
-        submitted_format: Union[Unset, str] = UNSET
+        submitted_format: str | Unset = UNSET
         if not isinstance(self.submitted_format, Unset):
             submitted_format = self.submitted_format
 
-        credit_note: Union[Unset, Dict[str, Any]] = UNSET
+        credit_note: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_note, Unset):
             credit_note = self.credit_note.to_dict()
 
-        replay: Union[Dict[str, Any], None, Unset]
+        replay: dict[str, Any] | None | Unset
         if isinstance(self.replay, Unset):
             replay = UNSET
         elif isinstance(self.replay, ValidateFeedInvoiceResultCreditNoteReplayType0):
@@ -92,14 +83,14 @@ class ValidateFeedInvoiceResultCreditNote:
         else:
             replay = self.replay
 
-        warnings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        warnings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.warnings, Unset):
             warnings = []
             for warnings_item_data in self.warnings:
                 warnings_item = warnings_item_data.to_dict()
                 warnings.append(warnings_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if valid is not UNSET:
@@ -120,7 +111,7 @@ class ValidateFeedInvoiceResultCreditNote:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.validate_feed_invoice_result_credit_note_credit_note import (
             ValidateFeedInvoiceResultCreditNoteCreditNote,
         )
@@ -131,11 +122,11 @@ class ValidateFeedInvoiceResultCreditNote:
             ValidateFeedInvoiceResultCreditNoteWarningsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         valid = d.pop("valid", UNSET)
 
         _document_type = d.pop("documentType", UNSET)
-        document_type: Union[Unset, ValidateFeedInvoiceResultCreditNoteDocumentType]
+        document_type: ValidateFeedInvoiceResultCreditNoteDocumentType | Unset
         if isinstance(_document_type, Unset):
             document_type = UNSET
         else:
@@ -148,9 +139,7 @@ class ValidateFeedInvoiceResultCreditNote:
         feed_enabled = d.pop("feedEnabled", UNSET)
 
         _submitted_format = d.pop("submittedFormat", UNSET)
-        submitted_format: Union[
-            Unset, ValidateFeedInvoiceResultCreditNoteSubmittedFormat
-        ]
+        submitted_format: ValidateFeedInvoiceResultCreditNoteSubmittedFormat | Unset
         if isinstance(_submitted_format, Unset):
             submitted_format = UNSET
         else:
@@ -161,7 +150,7 @@ class ValidateFeedInvoiceResultCreditNote:
             )
 
         _credit_note = d.pop("creditNote", UNSET)
-        credit_note: Union[Unset, ValidateFeedInvoiceResultCreditNoteCreditNote]
+        credit_note: ValidateFeedInvoiceResultCreditNoteCreditNote | Unset
         if isinstance(_credit_note, Unset):
             credit_note = UNSET
         else:
@@ -171,7 +160,7 @@ class ValidateFeedInvoiceResultCreditNote:
 
         def _parse_replay(
             data: object,
-        ) -> Union["ValidateFeedInvoiceResultCreditNoteReplayType0", None, Unset]:
+        ) -> None | Unset | ValidateFeedInvoiceResultCreditNoteReplayType0:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -184,23 +173,26 @@ class ValidateFeedInvoiceResultCreditNote:
                 )
 
                 return replay_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(
-                Union["ValidateFeedInvoiceResultCreditNoteReplayType0", None, Unset],
-                data,
+                None | Unset | ValidateFeedInvoiceResultCreditNoteReplayType0, data
             )
 
         replay = _parse_replay(d.pop("replay", UNSET))
 
-        warnings = []
         _warnings = d.pop("warnings", UNSET)
-        for warnings_item_data in _warnings or []:
-            warnings_item = ValidateFeedInvoiceResultCreditNoteWarningsItem.from_dict(
-                warnings_item_data
-            )
+        warnings: list[ValidateFeedInvoiceResultCreditNoteWarningsItem] | Unset = UNSET
+        if _warnings is not UNSET:
+            warnings = []
+            for warnings_item_data in _warnings:
+                warnings_item = (
+                    ValidateFeedInvoiceResultCreditNoteWarningsItem.from_dict(
+                        warnings_item_data
+                    )
+                )
 
-            warnings.append(warnings_item)
+                warnings.append(warnings_item)
 
         validate_feed_invoice_result_credit_note = cls(
             valid=valid,
@@ -216,7 +208,7 @@ class ValidateFeedInvoiceResultCreditNote:
         return validate_feed_invoice_result_credit_note
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

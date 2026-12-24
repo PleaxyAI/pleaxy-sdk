@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,26 +22,26 @@ T = TypeVar("T", bound="SourcingWeightedScore")
 class SourcingWeightedScore:
     """
     Attributes:
-        total (Union[None, Unset, float]):
-        by_criterion (Union[Unset, SourcingWeightedScoreByCriterion]):
+        total (float | None | Unset):
+        by_criterion (SourcingWeightedScoreByCriterion | Unset):
     """
 
-    total: Union[None, Unset, float] = UNSET
-    by_criterion: Union[Unset, "SourcingWeightedScoreByCriterion"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    total: float | None | Unset = UNSET
+    by_criterion: SourcingWeightedScoreByCriterion | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        total: Union[None, Unset, float]
+    def to_dict(self) -> dict[str, Any]:
+        total: float | None | Unset
         if isinstance(self.total, Unset):
             total = UNSET
         else:
             total = self.total
 
-        by_criterion: Union[Unset, Dict[str, Any]] = UNSET
+        by_criterion: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by_criterion, Unset):
             by_criterion = self.by_criterion.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if total is not UNSET:
@@ -48,24 +52,24 @@ class SourcingWeightedScore:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_weighted_score_by_criterion import (
             SourcingWeightedScoreByCriterion,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
 
-        def _parse_total(data: object) -> Union[None, Unset, float]:
+        def _parse_total(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         total = _parse_total(d.pop("total", UNSET))
 
         _by_criterion = d.pop("byCriterion", UNSET)
-        by_criterion: Union[Unset, SourcingWeightedScoreByCriterion]
+        by_criterion: SourcingWeightedScoreByCriterion | Unset
         if isinstance(_by_criterion, Unset):
             by_criterion = UNSET
         else:
@@ -80,7 +84,7 @@ class SourcingWeightedScore:
         return sourcing_weighted_score
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_document_content_type import (
     ContractDocumentContentType,
@@ -16,28 +20,28 @@ T = TypeVar("T", bound="ContractDocument")
 class ContractDocument:
     """
     Attributes:
-        import_id (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        content_type (Union[Unset, ContractDocumentContentType]):
-        version (Union[Unset, float]):
-        added_at (Union[Unset, str]):
-        sha256 (Union[Unset, str]):
+        import_id (str | Unset):
+        file_name (str | Unset):
+        content_type (ContractDocumentContentType | Unset):
+        version (float | Unset):
+        added_at (str | Unset):
+        sha256 (str | Unset):
     """
 
-    import_id: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    content_type: Union[Unset, ContractDocumentContentType] = UNSET
-    version: Union[Unset, float] = UNSET
-    added_at: Union[Unset, str] = UNSET
-    sha256: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    import_id: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    content_type: ContractDocumentContentType | Unset = UNSET
+    version: float | Unset = UNSET
+    added_at: str | Unset = UNSET
+    sha256: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         import_id = self.import_id
 
         file_name = self.file_name
 
-        content_type: Union[Unset, str] = UNSET
+        content_type: str | Unset = UNSET
         if not isinstance(self.content_type, Unset):
             content_type = self.content_type
 
@@ -47,7 +51,7 @@ class ContractDocument:
 
         sha256 = self.sha256
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if import_id is not UNSET:
@@ -66,14 +70,14 @@ class ContractDocument:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         import_id = d.pop("importId", UNSET)
 
         file_name = d.pop("fileName", UNSET)
 
         _content_type = d.pop("contentType", UNSET)
-        content_type: Union[Unset, ContractDocumentContentType]
+        content_type: ContractDocumentContentType | Unset
         if isinstance(_content_type, Unset):
             content_type = UNSET
         else:
@@ -98,7 +102,7 @@ class ContractDocument:
         return contract_document
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

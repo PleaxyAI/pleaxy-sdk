@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalStageGroupInstanceStatus = Literal["approved", "pending", "rejected"]
 
-APPROVAL_STAGE_GROUP_INSTANCE_STATUS_VALUES: Set[ApprovalStageGroupInstanceStatus] = {
+APPROVAL_STAGE_GROUP_INSTANCE_STATUS_VALUES: set[ApprovalStageGroupInstanceStatus] = {
     "approved",
     "pending",
     "rejected",

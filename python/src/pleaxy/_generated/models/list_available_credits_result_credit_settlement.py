@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAvailableCreditsResultCreditSettlement = Literal["accounting_system", "pleaxy"]
 
-LIST_AVAILABLE_CREDITS_RESULT_CREDIT_SETTLEMENT_VALUES: Set[
+LIST_AVAILABLE_CREDITS_RESULT_CREDIT_SETTLEMENT_VALUES: set[
     ListAvailableCreditsResultCreditSettlement
 ] = {
     "accounting_system",

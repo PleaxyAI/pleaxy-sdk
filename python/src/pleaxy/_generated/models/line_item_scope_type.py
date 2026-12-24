@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LineItemScopeType = Literal["account", "custom", "service", "sku"]
 
-LINE_ITEM_SCOPE_TYPE_VALUES: Set[LineItemScopeType] = {
+LINE_ITEM_SCOPE_TYPE_VALUES: set[LineItemScopeType] = {
     "account",
     "custom",
     "service",

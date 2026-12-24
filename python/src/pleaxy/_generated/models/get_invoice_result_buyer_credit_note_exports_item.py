@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="GetInvoiceResultBuyerCreditNoteExportsItem")
 class GetInvoiceResultBuyerCreditNoteExportsItem:
     """
     Attributes:
-        export_id (Union[Unset, str]):
-        exported_at (Union[Unset, str]):
+        export_id (str | Unset):
+        exported_at (str | Unset):
     """
 
-    export_id: Union[Unset, str] = UNSET
-    exported_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    export_id: str | Unset = UNSET
+    exported_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         export_id = self.export_id
 
         exported_at = self.exported_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if export_id is not UNSET:
@@ -36,8 +40,8 @@ class GetInvoiceResultBuyerCreditNoteExportsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         export_id = d.pop("exportId", UNSET)
 
         exported_at = d.pop("exportedAt", UNSET)
@@ -51,7 +55,7 @@ class GetInvoiceResultBuyerCreditNoteExportsItem:
         return get_invoice_result_buyer_credit_note_exports_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="AiCostCentersResponseUnattributedItem")
 class AiCostCentersResponseUnattributedItem:
     """
     Attributes:
-        currency (Union[Unset, str]):
-        month_to_date (Union[Unset, float]):
-        forecast (Union[Unset, float]):
+        currency (str | Unset):
+        month_to_date (float | Unset):
+        forecast (float | Unset):
     """
 
-    currency: Union[Unset, str] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    currency: str | Unset = UNSET
+    month_to_date: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         currency = self.currency
 
         month_to_date = self.month_to_date
 
         forecast = self.forecast
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if currency is not UNSET:
@@ -42,8 +46,8 @@ class AiCostCentersResponseUnattributedItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         currency = d.pop("currency", UNSET)
 
         month_to_date = d.pop("monthToDate", UNSET)
@@ -60,7 +64,7 @@ class AiCostCentersResponseUnattributedItem:
         return ai_cost_centers_response_unattributed_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

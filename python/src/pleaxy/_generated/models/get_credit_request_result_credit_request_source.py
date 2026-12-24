@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetCreditRequestResultCreditRequestSource = Literal["audit", "invoice"]
 
-GET_CREDIT_REQUEST_RESULT_CREDIT_REQUEST_SOURCE_VALUES: Set[
+GET_CREDIT_REQUEST_RESULT_CREDIT_REQUEST_SOURCE_VALUES: set[
     GetCreditRequestResultCreditRequestSource
 ] = {
     "audit",

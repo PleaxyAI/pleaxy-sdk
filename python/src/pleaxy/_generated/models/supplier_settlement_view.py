@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_settlement_view_source import (
     SupplierSettlementViewSource,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SupplierSettlementView")
 class SupplierSettlementView:
     """
     Attributes:
-        at (Union[Unset, str]):
-        source (Union[Unset, SupplierSettlementViewSource]):
-        undo_until (Union[Unset, str]):
-        by_name (Union[Unset, str]):
+        at (str | Unset):
+        source (SupplierSettlementViewSource | Unset):
+        undo_until (str | Unset):
+        by_name (str | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    source: Union[Unset, SupplierSettlementViewSource] = UNSET
-    undo_until: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    source: SupplierSettlementViewSource | Unset = UNSET
+    undo_until: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -39,7 +43,7 @@ class SupplierSettlementView:
 
         by_name = self.by_name
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -54,12 +58,12 @@ class SupplierSettlementView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, SupplierSettlementViewSource]
+        source: SupplierSettlementViewSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -80,7 +84,7 @@ class SupplierSettlementView:
         return supplier_settlement_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

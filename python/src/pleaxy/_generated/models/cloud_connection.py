@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.cloud_connection_data_sources_item import (
     CloudConnectionDataSourcesItem,
@@ -43,59 +47,59 @@ class CloudConnection:
     """
     Attributes:
         id (str):
-        provider (Union[Unset, CloudConnectionProvider]):
-        account_label (Union[Unset, str]):
-        detail (Union[Unset, str]):
-        spend (Union[Unset, float]):
-        status (Union[Unset, CloudConnectionStatus]):
-        connected_at (Union[Unset, str]):
-        setup (Union[Unset, CloudSetupView]):
-        bulk (Union[Unset, CloudBulkAccountView]):
-        role_arn (Union[Unset, str]):
-        external_id (Union[Unset, str]):
-        aws_account_id (Union[Unset, str]):
-        last_synced_at (Union[Unset, str]):
-        last_sync_status (Union[Unset, CloudConnectionLastSyncStatus]):
-        last_sync_error (Union[Unset, str]):
-        last_sync_error_code (Union[Unset, CloudConnectionLastSyncErrorCode]):
-        ai_sync (Union[Unset, CloudAiSyncState]):
-        focus_source_id (Union[Unset, str]):
-        data_sources (Union[Unset, List[CloudConnectionDataSourcesItem]]):
-        billing (Union[Unset, CloudConnectionBilling]):
-        gcp (Union[Unset, CloudConnectionGcp]):
-        oci (Union[Unset, CloudConnectionOci]):
-        azure (Union[Unset, CloudConnectionAzure]):
+        provider (CloudConnectionProvider | Unset):
+        account_label (str | Unset):
+        detail (str | Unset):
+        spend (float | Unset):
+        status (CloudConnectionStatus | Unset):
+        connected_at (str | Unset):
+        setup (CloudSetupView | Unset):
+        bulk (CloudBulkAccountView | Unset):
+        role_arn (str | Unset):
+        external_id (str | Unset):
+        aws_account_id (str | Unset):
+        last_synced_at (str | Unset):
+        last_sync_status (CloudConnectionLastSyncStatus | Unset):
+        last_sync_error (str | Unset):
+        last_sync_error_code (CloudConnectionLastSyncErrorCode | Unset):
+        ai_sync (CloudAiSyncState | Unset):
+        focus_source_id (str | Unset):
+        data_sources (list[CloudConnectionDataSourcesItem] | Unset):
+        billing (CloudConnectionBilling | Unset):
+        gcp (CloudConnectionGcp | Unset):
+        oci (CloudConnectionOci | Unset):
+        azure (CloudConnectionAzure | Unset):
     """
 
     id: str
-    provider: Union[Unset, CloudConnectionProvider] = UNSET
-    account_label: Union[Unset, str] = UNSET
-    detail: Union[Unset, str] = UNSET
-    spend: Union[Unset, float] = UNSET
-    status: Union[Unset, CloudConnectionStatus] = UNSET
-    connected_at: Union[Unset, str] = UNSET
-    setup: Union[Unset, "CloudSetupView"] = UNSET
-    bulk: Union[Unset, "CloudBulkAccountView"] = UNSET
-    role_arn: Union[Unset, str] = UNSET
-    external_id: Union[Unset, str] = UNSET
-    aws_account_id: Union[Unset, str] = UNSET
-    last_synced_at: Union[Unset, str] = UNSET
-    last_sync_status: Union[Unset, CloudConnectionLastSyncStatus] = UNSET
-    last_sync_error: Union[Unset, str] = UNSET
-    last_sync_error_code: Union[Unset, CloudConnectionLastSyncErrorCode] = UNSET
-    ai_sync: Union[Unset, "CloudAiSyncState"] = UNSET
-    focus_source_id: Union[Unset, str] = UNSET
-    data_sources: Union[Unset, List[CloudConnectionDataSourcesItem]] = UNSET
-    billing: Union[Unset, "CloudConnectionBilling"] = UNSET
-    gcp: Union[Unset, "CloudConnectionGcp"] = UNSET
-    oci: Union[Unset, "CloudConnectionOci"] = UNSET
-    azure: Union[Unset, "CloudConnectionAzure"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    provider: CloudConnectionProvider | Unset = UNSET
+    account_label: str | Unset = UNSET
+    detail: str | Unset = UNSET
+    spend: float | Unset = UNSET
+    status: CloudConnectionStatus | Unset = UNSET
+    connected_at: str | Unset = UNSET
+    setup: CloudSetupView | Unset = UNSET
+    bulk: CloudBulkAccountView | Unset = UNSET
+    role_arn: str | Unset = UNSET
+    external_id: str | Unset = UNSET
+    aws_account_id: str | Unset = UNSET
+    last_synced_at: str | Unset = UNSET
+    last_sync_status: CloudConnectionLastSyncStatus | Unset = UNSET
+    last_sync_error: str | Unset = UNSET
+    last_sync_error_code: CloudConnectionLastSyncErrorCode | Unset = UNSET
+    ai_sync: CloudAiSyncState | Unset = UNSET
+    focus_source_id: str | Unset = UNSET
+    data_sources: list[CloudConnectionDataSourcesItem] | Unset = UNSET
+    billing: CloudConnectionBilling | Unset = UNSET
+    gcp: CloudConnectionGcp | Unset = UNSET
+    oci: CloudConnectionOci | Unset = UNSET
+    azure: CloudConnectionAzure | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        provider: Union[Unset, str] = UNSET
+        provider: str | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider
 
@@ -105,17 +109,17 @@ class CloudConnection:
 
         spend = self.spend
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
         connected_at = self.connected_at
 
-        setup: Union[Unset, Dict[str, Any]] = UNSET
+        setup: dict[str, Any] | Unset = UNSET
         if not isinstance(self.setup, Unset):
             setup = self.setup.to_dict()
 
-        bulk: Union[Unset, Dict[str, Any]] = UNSET
+        bulk: dict[str, Any] | Unset = UNSET
         if not isinstance(self.bulk, Unset):
             bulk = self.bulk.to_dict()
 
@@ -127,46 +131,46 @@ class CloudConnection:
 
         last_synced_at = self.last_synced_at
 
-        last_sync_status: Union[Unset, str] = UNSET
+        last_sync_status: str | Unset = UNSET
         if not isinstance(self.last_sync_status, Unset):
             last_sync_status = self.last_sync_status
 
         last_sync_error = self.last_sync_error
 
-        last_sync_error_code: Union[Unset, str] = UNSET
+        last_sync_error_code: str | Unset = UNSET
         if not isinstance(self.last_sync_error_code, Unset):
             last_sync_error_code = self.last_sync_error_code
 
-        ai_sync: Union[Unset, Dict[str, Any]] = UNSET
+        ai_sync: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai_sync, Unset):
             ai_sync = self.ai_sync.to_dict()
 
         focus_source_id = self.focus_source_id
 
-        data_sources: Union[Unset, List[str]] = UNSET
+        data_sources: list[str] | Unset = UNSET
         if not isinstance(self.data_sources, Unset):
             data_sources = []
             for data_sources_item_data in self.data_sources:
                 data_sources_item: str = data_sources_item_data
                 data_sources.append(data_sources_item)
 
-        billing: Union[Unset, Dict[str, Any]] = UNSET
+        billing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.billing, Unset):
             billing = self.billing.to_dict()
 
-        gcp: Union[Unset, Dict[str, Any]] = UNSET
+        gcp: dict[str, Any] | Unset = UNSET
         if not isinstance(self.gcp, Unset):
             gcp = self.gcp.to_dict()
 
-        oci: Union[Unset, Dict[str, Any]] = UNSET
+        oci: dict[str, Any] | Unset = UNSET
         if not isinstance(self.oci, Unset):
             oci = self.oci.to_dict()
 
-        azure: Union[Unset, Dict[str, Any]] = UNSET
+        azure: dict[str, Any] | Unset = UNSET
         if not isinstance(self.azure, Unset):
             azure = self.azure.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -221,7 +225,7 @@ class CloudConnection:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_ai_sync_state import CloudAiSyncState
         from ..models.cloud_bulk_account_view import CloudBulkAccountView
         from ..models.cloud_connection_azure import CloudConnectionAzure
@@ -230,11 +234,11 @@ class CloudConnection:
         from ..models.cloud_connection_oci import CloudConnectionOci
         from ..models.cloud_setup_view import CloudSetupView
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, CloudConnectionProvider]
+        provider: CloudConnectionProvider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -247,7 +251,7 @@ class CloudConnection:
         spend = d.pop("spend", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CloudConnectionStatus]
+        status: CloudConnectionStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -256,14 +260,14 @@ class CloudConnection:
         connected_at = d.pop("connectedAt", UNSET)
 
         _setup = d.pop("setup", UNSET)
-        setup: Union[Unset, CloudSetupView]
+        setup: CloudSetupView | Unset
         if isinstance(_setup, Unset):
             setup = UNSET
         else:
             setup = CloudSetupView.from_dict(_setup)
 
         _bulk = d.pop("bulk", UNSET)
-        bulk: Union[Unset, CloudBulkAccountView]
+        bulk: CloudBulkAccountView | Unset
         if isinstance(_bulk, Unset):
             bulk = UNSET
         else:
@@ -278,7 +282,7 @@ class CloudConnection:
         last_synced_at = d.pop("lastSyncedAt", UNSET)
 
         _last_sync_status = d.pop("lastSyncStatus", UNSET)
-        last_sync_status: Union[Unset, CloudConnectionLastSyncStatus]
+        last_sync_status: CloudConnectionLastSyncStatus | Unset
         if isinstance(_last_sync_status, Unset):
             last_sync_status = UNSET
         else:
@@ -289,7 +293,7 @@ class CloudConnection:
         last_sync_error = d.pop("lastSyncError", UNSET)
 
         _last_sync_error_code = d.pop("lastSyncErrorCode", UNSET)
-        last_sync_error_code: Union[Unset, CloudConnectionLastSyncErrorCode]
+        last_sync_error_code: CloudConnectionLastSyncErrorCode | Unset
         if isinstance(_last_sync_error_code, Unset):
             last_sync_error_code = UNSET
         else:
@@ -298,7 +302,7 @@ class CloudConnection:
             )
 
         _ai_sync = d.pop("aiSync", UNSET)
-        ai_sync: Union[Unset, CloudAiSyncState]
+        ai_sync: CloudAiSyncState | Unset
         if isinstance(_ai_sync, Unset):
             ai_sync = UNSET
         else:
@@ -306,38 +310,40 @@ class CloudConnection:
 
         focus_source_id = d.pop("focusSourceId", UNSET)
 
-        data_sources = []
         _data_sources = d.pop("dataSources", UNSET)
-        for data_sources_item_data in _data_sources or []:
-            data_sources_item = check_cloud_connection_data_sources_item(
-                data_sources_item_data
-            )
+        data_sources: list[CloudConnectionDataSourcesItem] | Unset = UNSET
+        if _data_sources is not UNSET:
+            data_sources = []
+            for data_sources_item_data in _data_sources:
+                data_sources_item = check_cloud_connection_data_sources_item(
+                    data_sources_item_data
+                )
 
-            data_sources.append(data_sources_item)
+                data_sources.append(data_sources_item)
 
         _billing = d.pop("billing", UNSET)
-        billing: Union[Unset, CloudConnectionBilling]
+        billing: CloudConnectionBilling | Unset
         if isinstance(_billing, Unset):
             billing = UNSET
         else:
             billing = CloudConnectionBilling.from_dict(_billing)
 
         _gcp = d.pop("gcp", UNSET)
-        gcp: Union[Unset, CloudConnectionGcp]
+        gcp: CloudConnectionGcp | Unset
         if isinstance(_gcp, Unset):
             gcp = UNSET
         else:
             gcp = CloudConnectionGcp.from_dict(_gcp)
 
         _oci = d.pop("oci", UNSET)
-        oci: Union[Unset, CloudConnectionOci]
+        oci: CloudConnectionOci | Unset
         if isinstance(_oci, Unset):
             oci = UNSET
         else:
             oci = CloudConnectionOci.from_dict(_oci)
 
         _azure = d.pop("azure", UNSET)
-        azure: Union[Unset, CloudConnectionAzure]
+        azure: CloudConnectionAzure | Unset
         if isinstance(_azure, Unset):
             azure = UNSET
         else:
@@ -373,7 +379,7 @@ class CloudConnection:
         return cloud_connection
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

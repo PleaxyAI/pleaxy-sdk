@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestDeliveryStatus = Literal["failed", "queued", "sent"]
 
-CREDIT_REQUEST_DELIVERY_STATUS_VALUES: Set[CreditRequestDeliveryStatus] = {
+CREDIT_REQUEST_DELIVERY_STATUS_VALUES: set[CreditRequestDeliveryStatus] = {
     "failed",
     "queued",
     "sent",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloseCreditRequestInputOutcome = Literal["credited", "declined", "withdrawn"]
 
-CLOSE_CREDIT_REQUEST_INPUT_OUTCOME_VALUES: Set[CloseCreditRequestInputOutcome] = {
+CLOSE_CREDIT_REQUEST_INPUT_OUTCOME_VALUES: set[CloseCreditRequestInputOutcome] = {
     "credited",
     "declined",
     "withdrawn",

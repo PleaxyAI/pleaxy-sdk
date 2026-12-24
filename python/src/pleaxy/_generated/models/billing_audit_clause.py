@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.billing_audit_clause_kind import (
     BillingAuditClauseKind,
@@ -16,38 +20,38 @@ T = TypeVar("T", bound="BillingAuditClause")
 class BillingAuditClause:
     """
     Attributes:
-        contract_id (Union[Unset, str]):
-        contract_title (Union[Unset, str]):
-        supplier (Union[Unset, str]):
-        kind (Union[Unset, BillingAuditClauseKind]):
-        summary (Union[Unset, str]):
-        page (Union[Unset, float]):
-        quote (Union[Unset, str]):
-        checked_percent (Union[Unset, float]):
-        tracked (Union[Unset, bool]):
-        checked (Union[Unset, bool]):
+        contract_id (str | Unset):
+        contract_title (str | Unset):
+        supplier (str | Unset):
+        kind (BillingAuditClauseKind | Unset):
+        summary (str | Unset):
+        page (float | Unset):
+        quote (str | Unset):
+        checked_percent (float | Unset):
+        tracked (bool | Unset):
+        checked (bool | Unset):
     """
 
-    contract_id: Union[Unset, str] = UNSET
-    contract_title: Union[Unset, str] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    kind: Union[Unset, BillingAuditClauseKind] = UNSET
-    summary: Union[Unset, str] = UNSET
-    page: Union[Unset, float] = UNSET
-    quote: Union[Unset, str] = UNSET
-    checked_percent: Union[Unset, float] = UNSET
-    tracked: Union[Unset, bool] = UNSET
-    checked: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contract_id: str | Unset = UNSET
+    contract_title: str | Unset = UNSET
+    supplier: str | Unset = UNSET
+    kind: BillingAuditClauseKind | Unset = UNSET
+    summary: str | Unset = UNSET
+    page: float | Unset = UNSET
+    quote: str | Unset = UNSET
+    checked_percent: float | Unset = UNSET
+    tracked: bool | Unset = UNSET
+    checked: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         contract_id = self.contract_id
 
         contract_title = self.contract_title
 
         supplier = self.supplier
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -63,7 +67,7 @@ class BillingAuditClause:
 
         checked = self.checked
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if contract_id is not UNSET:
@@ -90,8 +94,8 @@ class BillingAuditClause:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         contract_id = d.pop("contractId", UNSET)
 
         contract_title = d.pop("contractTitle", UNSET)
@@ -99,7 +103,7 @@ class BillingAuditClause:
         supplier = d.pop("supplier", UNSET)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, BillingAuditClauseKind]
+        kind: BillingAuditClauseKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -134,7 +138,7 @@ class BillingAuditClause:
         return billing_audit_clause
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

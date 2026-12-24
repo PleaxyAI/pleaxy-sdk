@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_quote_document_content_type import (
     PurchaseOrderQuoteDocumentContentType,
@@ -20,32 +24,32 @@ T = TypeVar("T", bound="PurchaseOrderQuoteDocument")
 class PurchaseOrderQuoteDocument:
     """
     Attributes:
-        import_id (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        content_type (Union[Unset, PurchaseOrderQuoteDocumentContentType]):
-        added_at (Union[Unset, str]):
-        added_by (Union[Unset, str]):
-        quote_number (Union[Unset, str]):
-        valid_until (Union[Unset, str]):
-        document_type (Union[Unset, PurchaseOrderQuoteDocumentDocumentType]):
+        import_id (str | Unset):
+        file_name (str | Unset):
+        content_type (PurchaseOrderQuoteDocumentContentType | Unset):
+        added_at (str | Unset):
+        added_by (str | Unset):
+        quote_number (str | Unset):
+        valid_until (str | Unset):
+        document_type (PurchaseOrderQuoteDocumentDocumentType | Unset):
     """
 
-    import_id: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    content_type: Union[Unset, PurchaseOrderQuoteDocumentContentType] = UNSET
-    added_at: Union[Unset, str] = UNSET
-    added_by: Union[Unset, str] = UNSET
-    quote_number: Union[Unset, str] = UNSET
-    valid_until: Union[Unset, str] = UNSET
-    document_type: Union[Unset, PurchaseOrderQuoteDocumentDocumentType] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    import_id: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    content_type: PurchaseOrderQuoteDocumentContentType | Unset = UNSET
+    added_at: str | Unset = UNSET
+    added_by: str | Unset = UNSET
+    quote_number: str | Unset = UNSET
+    valid_until: str | Unset = UNSET
+    document_type: PurchaseOrderQuoteDocumentDocumentType | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         import_id = self.import_id
 
         file_name = self.file_name
 
-        content_type: Union[Unset, str] = UNSET
+        content_type: str | Unset = UNSET
         if not isinstance(self.content_type, Unset):
             content_type = self.content_type
 
@@ -57,11 +61,11 @@ class PurchaseOrderQuoteDocument:
 
         valid_until = self.valid_until
 
-        document_type: Union[Unset, str] = UNSET
+        document_type: str | Unset = UNSET
         if not isinstance(self.document_type, Unset):
             document_type = self.document_type
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if import_id is not UNSET:
@@ -84,14 +88,14 @@ class PurchaseOrderQuoteDocument:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         import_id = d.pop("importId", UNSET)
 
         file_name = d.pop("fileName", UNSET)
 
         _content_type = d.pop("contentType", UNSET)
-        content_type: Union[Unset, PurchaseOrderQuoteDocumentContentType]
+        content_type: PurchaseOrderQuoteDocumentContentType | Unset
         if isinstance(_content_type, Unset):
             content_type = UNSET
         else:
@@ -108,7 +112,7 @@ class PurchaseOrderQuoteDocument:
         valid_until = d.pop("validUntil", UNSET)
 
         _document_type = d.pop("documentType", UNSET)
-        document_type: Union[Unset, PurchaseOrderQuoteDocumentDocumentType]
+        document_type: PurchaseOrderQuoteDocumentDocumentType | Unset
         if isinstance(_document_type, Unset):
             document_type = UNSET
         else:
@@ -131,7 +135,7 @@ class PurchaseOrderQuoteDocument:
         return purchase_order_quote_document
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

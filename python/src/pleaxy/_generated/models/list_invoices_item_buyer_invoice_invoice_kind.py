@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerInvoiceInvoiceKind = Literal["prepayment"]
 
-LIST_INVOICES_ITEM_BUYER_INVOICE_INVOICE_KIND_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_INVOICE_INVOICE_KIND_VALUES: set[
     ListInvoicesItemBuyerInvoiceInvoiceKind
 ] = {
     "prepayment",

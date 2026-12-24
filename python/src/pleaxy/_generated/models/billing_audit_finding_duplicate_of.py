@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="BillingAuditFindingDuplicateOf")
 class BillingAuditFindingDuplicateOf:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        invoice_number (Union[Unset, str]):
+        invoice_id (str | Unset):
+        invoice_number (str | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    invoice_number: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    invoice_number: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         invoice_number = self.invoice_number
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -36,8 +40,8 @@ class BillingAuditFindingDuplicateOf:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         invoice_number = d.pop("invoiceNumber", UNSET)
@@ -51,7 +55,7 @@ class BillingAuditFindingDuplicateOf:
         return billing_audit_finding_duplicate_of
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

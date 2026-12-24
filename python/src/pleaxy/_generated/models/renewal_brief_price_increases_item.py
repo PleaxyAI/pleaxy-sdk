@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,25 +16,25 @@ T = TypeVar("T", bound="RenewalBriefPriceIncreasesItem")
 class RenewalBriefPriceIncreasesItem:
     """
     Attributes:
-        version (Union[Unset, float]):
-        effective_from (Union[Unset, str]):
-        term_description (Union[Unset, str]):
-        from_ (Union[Unset, float]):
-        to (Union[Unset, float]):
-        rise_percent (Union[Unset, float]):
-        cap_percent (Union[Unset, float]):
+        version (float | Unset):
+        effective_from (str | Unset):
+        term_description (str | Unset):
+        from_ (float | Unset):
+        to (float | Unset):
+        rise_percent (float | Unset):
+        cap_percent (float | Unset):
     """
 
-    version: Union[Unset, float] = UNSET
-    effective_from: Union[Unset, str] = UNSET
-    term_description: Union[Unset, str] = UNSET
-    from_: Union[Unset, float] = UNSET
-    to: Union[Unset, float] = UNSET
-    rise_percent: Union[Unset, float] = UNSET
-    cap_percent: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    version: float | Unset = UNSET
+    effective_from: str | Unset = UNSET
+    term_description: str | Unset = UNSET
+    from_: float | Unset = UNSET
+    to: float | Unset = UNSET
+    rise_percent: float | Unset = UNSET
+    cap_percent: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         version = self.version
 
         effective_from = self.effective_from
@@ -45,7 +49,7 @@ class RenewalBriefPriceIncreasesItem:
 
         cap_percent = self.cap_percent
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if version is not UNSET:
@@ -66,8 +70,8 @@ class RenewalBriefPriceIncreasesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         version = d.pop("version", UNSET)
 
         effective_from = d.pop("effectiveFrom", UNSET)
@@ -96,7 +100,7 @@ class RenewalBriefPriceIncreasesItem:
         return renewal_brief_price_increases_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

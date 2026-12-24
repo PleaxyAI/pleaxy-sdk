@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="RecordPaymentResultReceiptToleranceAppliedLinesItem")
 class RecordPaymentResultReceiptToleranceAppliedLinesItem:
     """
     Attributes:
-        po_line_no (Union[Unset, float]):
-        over (Union[Unset, float]):
+        po_line_no (float | Unset):
+        over (float | Unset):
     """
 
-    po_line_no: Union[Unset, float] = UNSET
-    over: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_line_no: float | Unset = UNSET
+    over: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         po_line_no = self.po_line_no
 
         over = self.over
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if po_line_no is not UNSET:
@@ -36,8 +40,8 @@ class RecordPaymentResultReceiptToleranceAppliedLinesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         po_line_no = d.pop("poLineNo", UNSET)
 
         over = d.pop("over", UNSET)
@@ -51,7 +55,7 @@ class RecordPaymentResultReceiptToleranceAppliedLinesItem:
         return record_payment_result_receipt_tolerance_applied_lines_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

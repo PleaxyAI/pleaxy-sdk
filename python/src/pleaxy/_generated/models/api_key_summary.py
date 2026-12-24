@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.api_key_summary_procurement_role import (
     ApiKeySummaryProcurementRole,
@@ -25,48 +29,48 @@ T = TypeVar("T", bound="ApiKeySummary")
 class ApiKeySummary:
     """
     Attributes:
-        key_id (Union[Unset, str]):
-        region_id (Union[Unset, str]):
-        role (Union[Unset, ApiKeySummaryRole]):
-        procurement_role (Union[Unset, ApiKeySummaryProcurementRole]):
-        supplier_role (Union[Unset, ApiKeySummarySupplierRole]):
-        scopes (Union[Unset, List[ApiKeySummaryScopesItem]]):
-        label (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        created_by (Union[Unset, str]):
-        revoked (Union[Unset, bool]):
+        key_id (str | Unset):
+        region_id (str | Unset):
+        role (ApiKeySummaryRole | Unset):
+        procurement_role (ApiKeySummaryProcurementRole | Unset):
+        supplier_role (ApiKeySummarySupplierRole | Unset):
+        scopes (list[ApiKeySummaryScopesItem] | Unset):
+        label (str | Unset):
+        created_at (str | Unset):
+        created_by (str | Unset):
+        revoked (bool | Unset):
     """
 
-    key_id: Union[Unset, str] = UNSET
-    region_id: Union[Unset, str] = UNSET
-    role: Union[Unset, ApiKeySummaryRole] = UNSET
-    procurement_role: Union[Unset, ApiKeySummaryProcurementRole] = UNSET
-    supplier_role: Union[Unset, ApiKeySummarySupplierRole] = UNSET
-    scopes: Union[Unset, List[ApiKeySummaryScopesItem]] = UNSET
-    label: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    revoked: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key_id: str | Unset = UNSET
+    region_id: str | Unset = UNSET
+    role: ApiKeySummaryRole | Unset = UNSET
+    procurement_role: ApiKeySummaryProcurementRole | Unset = UNSET
+    supplier_role: ApiKeySummarySupplierRole | Unset = UNSET
+    scopes: list[ApiKeySummaryScopesItem] | Unset = UNSET
+    label: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    revoked: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         key_id = self.key_id
 
         region_id = self.region_id
 
-        role: Union[Unset, str] = UNSET
+        role: str | Unset = UNSET
         if not isinstance(self.role, Unset):
             role = self.role
 
-        procurement_role: Union[Unset, str] = UNSET
+        procurement_role: str | Unset = UNSET
         if not isinstance(self.procurement_role, Unset):
             procurement_role = self.procurement_role
 
-        supplier_role: Union[Unset, str] = UNSET
+        supplier_role: str | Unset = UNSET
         if not isinstance(self.supplier_role, Unset):
             supplier_role = self.supplier_role
 
-        scopes: Union[Unset, List[str]] = UNSET
+        scopes: list[str] | Unset = UNSET
         if not isinstance(self.scopes, Unset):
             scopes = []
             for scopes_item_data in self.scopes:
@@ -81,7 +85,7 @@ class ApiKeySummary:
 
         revoked = self.revoked
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if key_id is not UNSET:
@@ -108,39 +112,41 @@ class ApiKeySummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         key_id = d.pop("keyId", UNSET)
 
         region_id = d.pop("regionId", UNSET)
 
         _role = d.pop("role", UNSET)
-        role: Union[Unset, ApiKeySummaryRole]
+        role: ApiKeySummaryRole | Unset
         if isinstance(_role, Unset):
             role = UNSET
         else:
             role = check_api_key_summary_role(_role)
 
         _procurement_role = d.pop("procurementRole", UNSET)
-        procurement_role: Union[Unset, ApiKeySummaryProcurementRole]
+        procurement_role: ApiKeySummaryProcurementRole | Unset
         if isinstance(_procurement_role, Unset):
             procurement_role = UNSET
         else:
             procurement_role = check_api_key_summary_procurement_role(_procurement_role)
 
         _supplier_role = d.pop("supplierRole", UNSET)
-        supplier_role: Union[Unset, ApiKeySummarySupplierRole]
+        supplier_role: ApiKeySummarySupplierRole | Unset
         if isinstance(_supplier_role, Unset):
             supplier_role = UNSET
         else:
             supplier_role = check_api_key_summary_supplier_role(_supplier_role)
 
-        scopes = []
         _scopes = d.pop("scopes", UNSET)
-        for scopes_item_data in _scopes or []:
-            scopes_item = check_api_key_summary_scopes_item(scopes_item_data)
+        scopes: list[ApiKeySummaryScopesItem] | Unset = UNSET
+        if _scopes is not UNSET:
+            scopes = []
+            for scopes_item_data in _scopes:
+                scopes_item = check_api_key_summary_scopes_item(scopes_item_data)
 
-            scopes.append(scopes_item)
+                scopes.append(scopes_item)
 
         label = d.pop("label", UNSET)
 
@@ -167,7 +173,7 @@ class ApiKeySummary:
         return api_key_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,25 +16,25 @@ T = TypeVar("T", bound="CreditRequestCreditNote")
 class CreditRequestCreditNote:
     """
     Attributes:
-        credit_note_id (Union[Unset, str]):
-        number (Union[Unset, str]):
-        issue_date (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        answered (Union[Unset, float]):
-        linked_at (Union[Unset, str]):
-        linked_by_name (Union[Unset, str]):
+        credit_note_id (str | Unset):
+        number (str | Unset):
+        issue_date (str | Unset):
+        amount (float | Unset):
+        answered (float | Unset):
+        linked_at (str | Unset):
+        linked_by_name (str | Unset):
     """
 
-    credit_note_id: Union[Unset, str] = UNSET
-    number: Union[Unset, str] = UNSET
-    issue_date: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    answered: Union[Unset, float] = UNSET
-    linked_at: Union[Unset, str] = UNSET
-    linked_by_name: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    credit_note_id: str | Unset = UNSET
+    number: str | Unset = UNSET
+    issue_date: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    answered: float | Unset = UNSET
+    linked_at: str | Unset = UNSET
+    linked_by_name: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         credit_note_id = self.credit_note_id
 
         number = self.number
@@ -45,7 +49,7 @@ class CreditRequestCreditNote:
 
         linked_by_name = self.linked_by_name
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if credit_note_id is not UNSET:
@@ -66,8 +70,8 @@ class CreditRequestCreditNote:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         credit_note_id = d.pop("creditNoteId", UNSET)
 
         number = d.pop("number", UNSET)
@@ -96,7 +100,7 @@ class CreditRequestCreditNote:
         return credit_request_credit_note
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

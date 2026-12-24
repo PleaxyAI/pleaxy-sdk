@@ -1,20 +1,22 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...types import Response
 
 
 def _get_kwargs(
     provider: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/cloud-connections/{provider}/init".format(
-            provider=provider,
+            provider=quote(str(provider), safe=""),
         ),
     }
 
@@ -22,19 +24,20 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Any]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Any | ApiError:
     if response.status_code == 201:
-        return None
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+        response_201 = response.json()
+        return response_201
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Any]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Any | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -46,8 +49,8 @@ def _build_response(
 def sync_detailed(
     provider: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+) -> Response[Any | ApiError]:
     """[Buyer] Start connecting a provider whose real connector is switched on (gcp, azure, oci) - returns
     the per-connection values its setup script pins, reusing the caller's own unfinished draft if one
     exists. 404 while the provider is demo-only. 'create' on suppliers.
@@ -60,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[Any | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -74,11 +77,11 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     provider: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+) -> Any | ApiError | None:
     """[Buyer] Start connecting a provider whose real connector is switched on (gcp, azure, oci) - returns
     the per-connection values its setup script pins, reusing the caller's own unfinished draft if one
     exists. 404 while the provider is demo-only. 'create' on suppliers.
@@ -91,7 +94,33 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Any | ApiError
+    """
+
+    return sync_detailed(
+        provider=provider,
+        client=client,
+    ).parsed
+
+
+async def asyncio_detailed(
+    provider: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Response[Any | ApiError]:
+    """[Buyer] Start connecting a provider whose real connector is switched on (gcp, azure, oci) - returns
+    the per-connection values its setup script pins, reusing the caller's own unfinished draft if one
+    exists. 404 while the provider is demo-only. 'create' on suppliers.
+
+    Args:
+        provider (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -101,3 +130,31 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    provider: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Any | ApiError | None:
+    """[Buyer] Start connecting a provider whose real connector is switched on (gcp, azure, oci) - returns
+    the per-connection values its setup script pins, reusing the caller's own unfinished draft if one
+    exists. 404 while the provider is demo-only. 'create' on suppliers.
+
+    Args:
+        provider (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | ApiError
+    """
+
+    return (
+        await asyncio_detailed(
+            provider=provider,
+            client=client,
+        )
+    ).parsed

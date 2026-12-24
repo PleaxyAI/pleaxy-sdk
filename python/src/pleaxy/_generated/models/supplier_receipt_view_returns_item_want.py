@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierReceiptViewReturnsItemWant = Literal["credit_note", "none", "replacement"]
 
-SUPPLIER_RECEIPT_VIEW_RETURNS_ITEM_WANT_VALUES: Set[
+SUPPLIER_RECEIPT_VIEW_RETURNS_ITEM_WANT_VALUES: set[
     SupplierReceiptViewReturnsItemWant
 ] = {
     "credit_note",

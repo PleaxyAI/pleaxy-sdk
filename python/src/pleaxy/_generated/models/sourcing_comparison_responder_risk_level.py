@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingComparisonResponderRiskLevel = Literal["attention", "blocked", "ok"]
 
-SOURCING_COMPARISON_RESPONDER_RISK_LEVEL_VALUES: Set[
+SOURCING_COMPARISON_RESPONDER_RISK_LEVEL_VALUES: set[
     SourcingComparisonResponderRiskLevel
 ] = {
     "attention",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="AiLimitCredentialAws")
 class AiLimitCredentialAws:
     """
     Attributes:
-        role_arn (Union[Unset, str]):
-        external_id (Union[Unset, str]):
-        execution_role_arn (Union[Unset, str]):
-        deny_policy_arn (Union[Unset, str]):
-        role_names (Union[Unset, List[str]]):
+        role_arn (str | Unset):
+        external_id (str | Unset):
+        execution_role_arn (str | Unset):
+        deny_policy_arn (str | Unset):
+        role_names (list[str] | Unset):
     """
 
-    role_arn: Union[Unset, str] = UNSET
-    external_id: Union[Unset, str] = UNSET
-    execution_role_arn: Union[Unset, str] = UNSET
-    deny_policy_arn: Union[Unset, str] = UNSET
-    role_names: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    role_arn: str | Unset = UNSET
+    external_id: str | Unset = UNSET
+    execution_role_arn: str | Unset = UNSET
+    deny_policy_arn: str | Unset = UNSET
+    role_names: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         role_arn = self.role_arn
 
         external_id = self.external_id
@@ -35,11 +39,11 @@ class AiLimitCredentialAws:
 
         deny_policy_arn = self.deny_policy_arn
 
-        role_names: Union[Unset, List[str]] = UNSET
+        role_names: list[str] | Unset = UNSET
         if not isinstance(self.role_names, Unset):
             role_names = self.role_names
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if role_arn is not UNSET:
@@ -56,8 +60,8 @@ class AiLimitCredentialAws:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         role_arn = d.pop("roleArn", UNSET)
 
         external_id = d.pop("externalId", UNSET)
@@ -66,7 +70,7 @@ class AiLimitCredentialAws:
 
         deny_policy_arn = d.pop("denyPolicyArn", UNSET)
 
-        role_names = cast(List[str], d.pop("roleNames", UNSET))
+        role_names = cast(list[str], d.pop("roleNames", UNSET))
 
         ai_limit_credential_aws = cls(
             role_arn=role_arn,
@@ -80,7 +84,7 @@ class AiLimitCredentialAws:
         return ai_limit_credential_aws
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,23 +16,23 @@ T = TypeVar("T", bound="AiSpendCheckBudget")
 class AiSpendCheckBudget:
     """
     Attributes:
-        cost_center (Union[Unset, str]):
-        budget (Union[Unset, float]):
-        committed (Union[Unset, float]):
-        actual (Union[Unset, float]):
-        accruing (Union[Unset, float]):
-        remaining (Union[Unset, float]):
+        cost_center (str | Unset):
+        budget (float | Unset):
+        committed (float | Unset):
+        actual (float | Unset):
+        accruing (float | Unset):
+        remaining (float | Unset):
     """
 
-    cost_center: Union[Unset, str] = UNSET
-    budget: Union[Unset, float] = UNSET
-    committed: Union[Unset, float] = UNSET
-    actual: Union[Unset, float] = UNSET
-    accruing: Union[Unset, float] = UNSET
-    remaining: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    cost_center: str | Unset = UNSET
+    budget: float | Unset = UNSET
+    committed: float | Unset = UNSET
+    actual: float | Unset = UNSET
+    accruing: float | Unset = UNSET
+    remaining: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         cost_center = self.cost_center
 
         budget = self.budget
@@ -41,7 +45,7 @@ class AiSpendCheckBudget:
 
         remaining = self.remaining
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if cost_center is not UNSET:
@@ -60,8 +64,8 @@ class AiSpendCheckBudget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         cost_center = d.pop("costCenter", UNSET)
 
         budget = d.pop("budget", UNSET)
@@ -87,7 +91,7 @@ class AiSpendCheckBudget:
         return ai_spend_check_budget
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

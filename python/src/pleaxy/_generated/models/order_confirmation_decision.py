@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.order_confirmation_decision_decision import (
     OrderConfirmationDecisionDecision,
@@ -16,20 +20,20 @@ T = TypeVar("T", bound="OrderConfirmationDecision")
 class OrderConfirmationDecision:
     """
     Attributes:
-        decision (Union[Unset, OrderConfirmationDecisionDecision]):
-        at (Union[Unset, str]):
-        version (Union[Unset, float]):
-        reason (Union[Unset, str]):
+        decision (OrderConfirmationDecisionDecision | Unset):
+        at (str | Unset):
+        version (float | Unset):
+        reason (str | Unset):
     """
 
-    decision: Union[Unset, OrderConfirmationDecisionDecision] = UNSET
-    at: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    reason: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    decision: OrderConfirmationDecisionDecision | Unset = UNSET
+    at: str | Unset = UNSET
+    version: float | Unset = UNSET
+    reason: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        decision: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        decision: str | Unset = UNSET
         if not isinstance(self.decision, Unset):
             decision = self.decision
 
@@ -39,7 +43,7 @@ class OrderConfirmationDecision:
 
         reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if decision is not UNSET:
@@ -54,10 +58,10 @@ class OrderConfirmationDecision:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _decision = d.pop("decision", UNSET)
-        decision: Union[Unset, OrderConfirmationDecisionDecision]
+        decision: OrderConfirmationDecisionDecision | Unset
         if isinstance(_decision, Unset):
             decision = UNSET
         else:
@@ -80,7 +84,7 @@ class OrderConfirmationDecision:
         return order_confirmation_decision
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

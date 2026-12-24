@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalChainSettingsProcess = Literal[
     "invoice_payment", "purchase_order", "purchase_request", "service_entry_sheet"
 ]
 
-APPROVAL_CHAIN_SETTINGS_PROCESS_VALUES: Set[ApprovalChainSettingsProcess] = {
+APPROVAL_CHAIN_SETTINGS_PROCESS_VALUES: set[ApprovalChainSettingsProcess] = {
     "invoice_payment",
     "purchase_order",
     "purchase_request",

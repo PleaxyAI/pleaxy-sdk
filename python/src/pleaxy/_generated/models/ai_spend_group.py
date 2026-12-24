@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_spend_group_invoicer import (
     AiSpendGroupInvoicer,
@@ -22,40 +26,40 @@ T = TypeVar("T", bound="AiSpendGroup")
 class AiSpendGroup:
     """
     Attributes:
-        key (Union[Unset, str]):
-        label (Union[Unset, str]):
-        invoicer (Union[Unset, AiSpendGroupInvoicer]):
-        invoicer_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        month_to_date (Union[Unset, float]):
-        forecast (Union[Unset, float]):
-        last_month (Union[Unset, float]):
-        change_pct (Union[Unset, float]):
-        quantities (Union[Unset, List['AiMeterQuantity']]):
-        purchase_orders (Union[Unset, List['AiPurchaseOrderLineRemaining']]):
-        services (Union[Unset, List['AiServiceFigure']]):
+        key (str | Unset):
+        label (str | Unset):
+        invoicer (AiSpendGroupInvoicer | Unset):
+        invoicer_id (str | Unset):
+        currency (str | Unset):
+        month_to_date (float | Unset):
+        forecast (float | Unset):
+        last_month (float | Unset):
+        change_pct (float | Unset):
+        quantities (list[AiMeterQuantity] | Unset):
+        purchase_orders (list[AiPurchaseOrderLineRemaining] | Unset):
+        services (list[AiServiceFigure] | Unset):
     """
 
-    key: Union[Unset, str] = UNSET
-    label: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiSpendGroupInvoicer] = UNSET
-    invoicer_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    last_month: Union[Unset, float] = UNSET
-    change_pct: Union[Unset, float] = UNSET
-    quantities: Union[Unset, List["AiMeterQuantity"]] = UNSET
-    purchase_orders: Union[Unset, List["AiPurchaseOrderLineRemaining"]] = UNSET
-    services: Union[Unset, List["AiServiceFigure"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key: str | Unset = UNSET
+    label: str | Unset = UNSET
+    invoicer: AiSpendGroupInvoicer | Unset = UNSET
+    invoicer_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    month_to_date: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    last_month: float | Unset = UNSET
+    change_pct: float | Unset = UNSET
+    quantities: list[AiMeterQuantity] | Unset = UNSET
+    purchase_orders: list[AiPurchaseOrderLineRemaining] | Unset = UNSET
+    services: list[AiServiceFigure] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         key = self.key
 
         label = self.label
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
@@ -71,28 +75,28 @@ class AiSpendGroup:
 
         change_pct = self.change_pct
 
-        quantities: Union[Unset, List[Dict[str, Any]]] = UNSET
+        quantities: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.quantities, Unset):
             quantities = []
             for quantities_item_data in self.quantities:
                 quantities_item = quantities_item_data.to_dict()
                 quantities.append(quantities_item)
 
-        purchase_orders: Union[Unset, List[Dict[str, Any]]] = UNSET
+        purchase_orders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.purchase_orders, Unset):
             purchase_orders = []
             for purchase_orders_item_data in self.purchase_orders:
                 purchase_orders_item = purchase_orders_item_data.to_dict()
                 purchase_orders.append(purchase_orders_item)
 
-        services: Union[Unset, List[Dict[str, Any]]] = UNSET
+        services: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.services, Unset):
             services = []
             for services_item_data in self.services:
                 services_item = services_item_data.to_dict()
                 services.append(services_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if key is not UNSET:
@@ -123,20 +127,20 @@ class AiSpendGroup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_meter_quantity import AiMeterQuantity
         from ..models.ai_purchase_order_line_remaining import (
             AiPurchaseOrderLineRemaining,
         )
         from ..models.ai_service_figure import AiServiceFigure
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         key = d.pop("key", UNSET)
 
         label = d.pop("label", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiSpendGroupInvoicer]
+        invoicer: AiSpendGroupInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -154,28 +158,34 @@ class AiSpendGroup:
 
         change_pct = d.pop("changePct", UNSET)
 
-        quantities = []
         _quantities = d.pop("quantities", UNSET)
-        for quantities_item_data in _quantities or []:
-            quantities_item = AiMeterQuantity.from_dict(quantities_item_data)
+        quantities: list[AiMeterQuantity] | Unset = UNSET
+        if _quantities is not UNSET:
+            quantities = []
+            for quantities_item_data in _quantities:
+                quantities_item = AiMeterQuantity.from_dict(quantities_item_data)
 
-            quantities.append(quantities_item)
+                quantities.append(quantities_item)
 
-        purchase_orders = []
         _purchase_orders = d.pop("purchaseOrders", UNSET)
-        for purchase_orders_item_data in _purchase_orders or []:
-            purchase_orders_item = AiPurchaseOrderLineRemaining.from_dict(
-                purchase_orders_item_data
-            )
+        purchase_orders: list[AiPurchaseOrderLineRemaining] | Unset = UNSET
+        if _purchase_orders is not UNSET:
+            purchase_orders = []
+            for purchase_orders_item_data in _purchase_orders:
+                purchase_orders_item = AiPurchaseOrderLineRemaining.from_dict(
+                    purchase_orders_item_data
+                )
 
-            purchase_orders.append(purchase_orders_item)
+                purchase_orders.append(purchase_orders_item)
 
-        services = []
         _services = d.pop("services", UNSET)
-        for services_item_data in _services or []:
-            services_item = AiServiceFigure.from_dict(services_item_data)
+        services: list[AiServiceFigure] | Unset = UNSET
+        if _services is not UNSET:
+            services = []
+            for services_item_data in _services:
+                services_item = AiServiceFigure.from_dict(services_item_data)
 
-            services.append(services_item)
+                services.append(services_item)
 
         ai_spend_group = cls(
             key=key,
@@ -196,7 +206,7 @@ class AiSpendGroup:
         return ai_spend_group
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,20 +1,21 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_spend_response import AiSpendResponse
+from ...models.api_error import ApiError
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    period: Union[Unset, str] = UNSET,
-    group_by: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    period: str | Unset = UNSET,
+    group_by: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["period"] = period
 
@@ -22,7 +23,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend",
         "params": params,
@@ -32,21 +33,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiSpendResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiSpendResponse | ApiError:
     if response.status_code == 200:
         response_200 = AiSpendResponse.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiSpendResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiSpendResponse | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -57,25 +58,25 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    group_by: Union[Unset, str] = UNSET,
-) -> Response[AiSpendResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    group_by: str | Unset = UNSET,
+) -> Response[AiSpendResponse | ApiError]:
     """[Buyer] AI spend for a period (YYYY-MM, default this month), grouped by invoicer (default), vendor,
     model or costCenter: month to date, forecast, last month and the change, usage by meter, and beside
     each invoicer the open purchase order lines raised to it with what is left. Amounts stay in each
     invoicer's billing currency; totals are one entry per currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
-        group_by (Union[Unset, str]):
+        period (str | Unset):
+        group_by (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiSpendResponse]
+        Response[AiSpendResponse | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -92,25 +93,25 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    group_by: Union[Unset, str] = UNSET,
-) -> Optional[AiSpendResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    group_by: str | Unset = UNSET,
+) -> AiSpendResponse | ApiError | None:
     """[Buyer] AI spend for a period (YYYY-MM, default this month), grouped by invoicer (default), vendor,
     model or costCenter: month to date, forecast, last month and the change, usage by meter, and beside
     each invoicer the open purchase order lines raised to it with what is left. Amounts stay in each
     invoicer's billing currency; totals are one entry per currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
-        group_by (Union[Unset, str]):
+        period (str | Unset):
+        group_by (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiSpendResponse
+        AiSpendResponse | ApiError
     """
 
     return sync_detailed(
@@ -122,25 +123,25 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    group_by: Union[Unset, str] = UNSET,
-) -> Response[AiSpendResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    group_by: str | Unset = UNSET,
+) -> Response[AiSpendResponse | ApiError]:
     """[Buyer] AI spend for a period (YYYY-MM, default this month), grouped by invoicer (default), vendor,
     model or costCenter: month to date, forecast, last month and the change, usage by meter, and beside
     each invoicer the open purchase order lines raised to it with what is left. Amounts stay in each
     invoicer's billing currency; totals are one entry per currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
-        group_by (Union[Unset, str]):
+        period (str | Unset):
+        group_by (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiSpendResponse]
+        Response[AiSpendResponse | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -155,25 +156,25 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    group_by: Union[Unset, str] = UNSET,
-) -> Optional[AiSpendResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    group_by: str | Unset = UNSET,
+) -> AiSpendResponse | ApiError | None:
     """[Buyer] AI spend for a period (YYYY-MM, default this month), grouped by invoicer (default), vendor,
     model or costCenter: month to date, forecast, last month and the change, usage by meter, and beside
     each invoicer the open purchase order lines raised to it with what is left. Amounts stay in each
     invoicer's billing currency; totals are one entry per currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
-        group_by (Union[Unset, str]):
+        period (str | Unset):
+        group_by (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiSpendResponse
+        AiSpendResponse | ApiError
     """
 
     return (

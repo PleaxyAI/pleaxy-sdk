@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHistoryEntryOutcome = Literal[
     "credited", "declined", "partly_credited", "withdrawn"
 ]
 
-CREDIT_REQUEST_HISTORY_ENTRY_OUTCOME_VALUES: Set[CreditRequestHistoryEntryOutcome] = {
+CREDIT_REQUEST_HISTORY_ENTRY_OUTCOME_VALUES: set[CreditRequestHistoryEntryOutcome] = {
     "credited",
     "declined",
     "partly_credited",

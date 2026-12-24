@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 QuestionnaireFieldDefType = Literal[
     "date",
@@ -11,7 +11,7 @@ QuestionnaireFieldDefType = Literal[
     "yes_no",
 ]
 
-QUESTIONNAIRE_FIELD_DEF_TYPE_VALUES: Set[QuestionnaireFieldDefType] = {
+QUESTIONNAIRE_FIELD_DEF_TYPE_VALUES: set[QuestionnaireFieldDefType] = {
     "date",
     "file",
     "long_text",

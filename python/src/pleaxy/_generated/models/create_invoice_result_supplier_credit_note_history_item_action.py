@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultSupplierCreditNoteHistoryItemAction = Literal[
     "accepted",
@@ -11,7 +11,7 @@ CreateInvoiceResultSupplierCreditNoteHistoryItemAction = Literal[
     "voided",
 ]
 
-CREATE_INVOICE_RESULT_SUPPLIER_CREDIT_NOTE_HISTORY_ITEM_ACTION_VALUES: Set[
+CREATE_INVOICE_RESULT_SUPPLIER_CREDIT_NOTE_HISTORY_ITEM_ACTION_VALUES: set[
     CreateInvoiceResultSupplierCreditNoteHistoryItemAction
 ] = {
     "accepted",

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceSettlementSource = Literal[
     "buyer_marked",
@@ -8,7 +8,7 @@ InvoiceSettlementSource = Literal[
     "supplier_confirmed",
 ]
 
-INVOICE_SETTLEMENT_SOURCE_VALUES: Set[InvoiceSettlementSource] = {
+INVOICE_SETTLEMENT_SOURCE_VALUES: set[InvoiceSettlementSource] = {
     "buyer_marked",
     "no_money_moved",
     "no_problem_reported",

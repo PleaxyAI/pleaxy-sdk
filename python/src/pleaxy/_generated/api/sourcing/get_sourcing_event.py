@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.buyer_sourcing_event_view import BuyerSourcingEventView
 from ...types import Response
 
 
 def _get_kwargs(
     rfq_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/sourcing-events/{rfq_id}".format(
-            rfq_id=rfq_id,
+            rfq_id=quote(str(rfq_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[BuyerSourcingEventView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | BuyerSourcingEventView:
     if response.status_code == 200:
         response_200 = BuyerSourcingEventView.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[BuyerSourcingEventView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | BuyerSourcingEventView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[BuyerSourcingEventView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | BuyerSourcingEventView]:
     """[Buyer] One RFQ. While open and sealed: each invitee's state and when it answered, never prices or
     files
 
@@ -62,7 +64,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BuyerSourcingEventView]
+        Response[ApiError | BuyerSourcingEventView]
     """
 
     kwargs = _get_kwargs(
@@ -79,8 +81,8 @@ def sync_detailed(
 def sync(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[BuyerSourcingEventView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | BuyerSourcingEventView | None:
     """[Buyer] One RFQ. While open and sealed: each invitee's state and when it answered, never prices or
     files
 
@@ -92,7 +94,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BuyerSourcingEventView
+        ApiError | BuyerSourcingEventView
     """
 
     return sync_detailed(
@@ -104,8 +106,8 @@ def sync(
 async def asyncio_detailed(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[BuyerSourcingEventView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | BuyerSourcingEventView]:
     """[Buyer] One RFQ. While open and sealed: each invitee's state and when it answered, never prices or
     files
 
@@ -117,7 +119,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BuyerSourcingEventView]
+        Response[ApiError | BuyerSourcingEventView]
     """
 
     kwargs = _get_kwargs(
@@ -132,8 +134,8 @@ async def asyncio_detailed(
 async def asyncio(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[BuyerSourcingEventView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | BuyerSourcingEventView | None:
     """[Buyer] One RFQ. While open and sealed: each invitee's state and when it answered, never prices or
     files
 
@@ -145,7 +147,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BuyerSourcingEventView
+        ApiError | BuyerSourcingEventView
     """
 
     return (

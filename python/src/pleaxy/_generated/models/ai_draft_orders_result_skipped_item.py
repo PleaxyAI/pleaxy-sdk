@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_draft_orders_result_skipped_item_reason import (
     AiDraftOrdersResultSkippedItemReason,
@@ -22,26 +26,26 @@ T = TypeVar("T", bound="AiDraftOrdersResultSkippedItem")
 class AiDraftOrdersResultSkippedItem:
     """
     Attributes:
-        invoicer_id (Union[Unset, str]):
-        reason (Union[Unset, AiDraftOrdersResultSkippedItemReason]):
-        po_id (Union[Unset, str]):
-        message (Union[Unset, str]):
-        message_id (Union[Unset, str]):
-        params (Union[Unset, AiDraftOrdersResultSkippedItemParams]):
+        invoicer_id (str | Unset):
+        reason (AiDraftOrdersResultSkippedItemReason | Unset):
+        po_id (str | Unset):
+        message (str | Unset):
+        message_id (str | Unset):
+        params (AiDraftOrdersResultSkippedItemParams | Unset):
     """
 
-    invoicer_id: Union[Unset, str] = UNSET
-    reason: Union[Unset, AiDraftOrdersResultSkippedItemReason] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
-    message_id: Union[Unset, str] = UNSET
-    params: Union[Unset, "AiDraftOrdersResultSkippedItemParams"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    reason: AiDraftOrdersResultSkippedItemReason | Unset = UNSET
+    po_id: str | Unset = UNSET
+    message: str | Unset = UNSET
+    message_id: str | Unset = UNSET
+    params: AiDraftOrdersResultSkippedItemParams | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_id = self.invoicer_id
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
@@ -51,11 +55,11 @@ class AiDraftOrdersResultSkippedItem:
 
         message_id = self.message_id
 
-        params: Union[Unset, Dict[str, Any]] = UNSET
+        params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.params, Unset):
             params = self.params.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer_id is not UNSET:
@@ -74,16 +78,16 @@ class AiDraftOrdersResultSkippedItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_draft_orders_result_skipped_item_params import (
             AiDraftOrdersResultSkippedItemParams,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, AiDraftOrdersResultSkippedItemReason]
+        reason: AiDraftOrdersResultSkippedItemReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -96,7 +100,7 @@ class AiDraftOrdersResultSkippedItem:
         message_id = d.pop("messageId", UNSET)
 
         _params = d.pop("params", UNSET)
-        params: Union[Unset, AiDraftOrdersResultSkippedItemParams]
+        params: AiDraftOrdersResultSkippedItemParams | Unset
         if isinstance(_params, Unset):
             params = UNSET
         else:
@@ -115,7 +119,7 @@ class AiDraftOrdersResultSkippedItem:
         return ai_draft_orders_result_skipped_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_history_entry_action import (
     ApprovalHistoryEntryAction,
@@ -23,29 +27,29 @@ T = TypeVar("T", bound="ApprovalHistoryEntry")
 class ApprovalHistoryEntry:
     """
     Attributes:
-        stage (Union[Unset, str]):
-        by (Union[Unset, str]):
-        actor_sub (Union[Unset, str]):
-        at (Union[Unset, str]):
-        action (Union[Unset, ApprovalHistoryEntryAction]):
-        detail (Union[Unset, SpendLimitHistoryDetail]):
-        reassignment (Union[Unset, ApprovalReassignmentDetail]):
-        skip (Union[Unset, ApprovalHistoryEntrySkip]):
-        self_approval (Union[Unset, SelfApprovalRecord]):
+        stage (str | Unset):
+        by (str | Unset):
+        actor_sub (str | Unset):
+        at (str | Unset):
+        action (ApprovalHistoryEntryAction | Unset):
+        detail (SpendLimitHistoryDetail | Unset):
+        reassignment (ApprovalReassignmentDetail | Unset):
+        skip (ApprovalHistoryEntrySkip | Unset):
+        self_approval (SelfApprovalRecord | Unset):
     """
 
-    stage: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    actor_sub: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    action: Union[Unset, ApprovalHistoryEntryAction] = UNSET
-    detail: Union[Unset, "SpendLimitHistoryDetail"] = UNSET
-    reassignment: Union[Unset, "ApprovalReassignmentDetail"] = UNSET
-    skip: Union[Unset, "ApprovalHistoryEntrySkip"] = UNSET
-    self_approval: Union[Unset, "SelfApprovalRecord"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    stage: str | Unset = UNSET
+    by: str | Unset = UNSET
+    actor_sub: str | Unset = UNSET
+    at: str | Unset = UNSET
+    action: ApprovalHistoryEntryAction | Unset = UNSET
+    detail: SpendLimitHistoryDetail | Unset = UNSET
+    reassignment: ApprovalReassignmentDetail | Unset = UNSET
+    skip: ApprovalHistoryEntrySkip | Unset = UNSET
+    self_approval: SelfApprovalRecord | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         stage = self.stage
 
         by = self.by
@@ -54,27 +58,27 @@ class ApprovalHistoryEntry:
 
         at = self.at
 
-        action: Union[Unset, str] = UNSET
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
-        detail: Union[Unset, Dict[str, Any]] = UNSET
+        detail: dict[str, Any] | Unset = UNSET
         if not isinstance(self.detail, Unset):
             detail = self.detail.to_dict()
 
-        reassignment: Union[Unset, Dict[str, Any]] = UNSET
+        reassignment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reassignment, Unset):
             reassignment = self.reassignment.to_dict()
 
-        skip: Union[Unset, Dict[str, Any]] = UNSET
+        skip: dict[str, Any] | Unset = UNSET
         if not isinstance(self.skip, Unset):
             skip = self.skip.to_dict()
 
-        self_approval: Union[Unset, Dict[str, Any]] = UNSET
+        self_approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.self_approval, Unset):
             self_approval = self.self_approval.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if stage is not UNSET:
@@ -99,13 +103,13 @@ class ApprovalHistoryEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_history_entry_skip import ApprovalHistoryEntrySkip
         from ..models.approval_reassignment_detail import ApprovalReassignmentDetail
         from ..models.self_approval_record import SelfApprovalRecord
         from ..models.spend_limit_history_detail import SpendLimitHistoryDetail
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         stage = d.pop("stage", UNSET)
 
         by = d.pop("by", UNSET)
@@ -115,35 +119,35 @@ class ApprovalHistoryEntry:
         at = d.pop("at", UNSET)
 
         _action = d.pop("action", UNSET)
-        action: Union[Unset, ApprovalHistoryEntryAction]
+        action: ApprovalHistoryEntryAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
             action = check_approval_history_entry_action(_action)
 
         _detail = d.pop("detail", UNSET)
-        detail: Union[Unset, SpendLimitHistoryDetail]
+        detail: SpendLimitHistoryDetail | Unset
         if isinstance(_detail, Unset):
             detail = UNSET
         else:
             detail = SpendLimitHistoryDetail.from_dict(_detail)
 
         _reassignment = d.pop("reassignment", UNSET)
-        reassignment: Union[Unset, ApprovalReassignmentDetail]
+        reassignment: ApprovalReassignmentDetail | Unset
         if isinstance(_reassignment, Unset):
             reassignment = UNSET
         else:
             reassignment = ApprovalReassignmentDetail.from_dict(_reassignment)
 
         _skip = d.pop("skip", UNSET)
-        skip: Union[Unset, ApprovalHistoryEntrySkip]
+        skip: ApprovalHistoryEntrySkip | Unset
         if isinstance(_skip, Unset):
             skip = UNSET
         else:
             skip = ApprovalHistoryEntrySkip.from_dict(_skip)
 
         _self_approval = d.pop("selfApproval", UNSET)
-        self_approval: Union[Unset, SelfApprovalRecord]
+        self_approval: SelfApprovalRecord | Unset
         if isinstance(_self_approval, Unset):
             self_approval = UNSET
         else:
@@ -165,7 +169,7 @@ class ApprovalHistoryEntry:
         return approval_history_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

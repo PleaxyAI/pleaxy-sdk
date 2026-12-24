@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ModuleOfferModulesItem = Literal[
     "aiSpend",
@@ -12,7 +12,7 @@ ModuleOfferModulesItem = Literal[
     "suppliers",
 ]
 
-MODULE_OFFER_MODULES_ITEM_VALUES: Set[ModuleOfferModulesItem] = {
+MODULE_OFFER_MODULES_ITEM_VALUES: set[ModuleOfferModulesItem] = {
     "aiSpend",
     "contracts",
     "invoice",

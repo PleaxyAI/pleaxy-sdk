@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractActivityPurchaseOrdersItemStatus = Literal[
     "awaiting_fulfillment",
@@ -12,7 +12,7 @@ ContractActivityPurchaseOrdersItemStatus = Literal[
     "rejected",
 ]
 
-CONTRACT_ACTIVITY_PURCHASE_ORDERS_ITEM_STATUS_VALUES: Set[
+CONTRACT_ACTIVITY_PURCHASE_ORDERS_ITEM_STATUS_VALUES: set[
     ContractActivityPurchaseOrdersItemStatus
 ] = {
     "awaiting_fulfillment",

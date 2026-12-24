@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_rate_warning_object import (
     InvoiceRateWarningObject,
@@ -20,26 +24,26 @@ T = TypeVar("T", bound="InvoiceRateWarning")
 class InvoiceRateWarning:
     """
     Attributes:
-        object_ (Union[Unset, InvoiceRateWarningObject]):
-        currency (Union[Unset, str]):
-        stated_rate (Union[Unset, float]):
-        reference_rate (Union[Unset, float]):
-        source (Union[Unset, InvoiceRateWarningSource]):
-        as_of (Union[Unset, str]):
-        deviation_pct (Union[Unset, float]):
+        object_ (InvoiceRateWarningObject | Unset):
+        currency (str | Unset):
+        stated_rate (float | Unset):
+        reference_rate (float | Unset):
+        source (InvoiceRateWarningSource | Unset):
+        as_of (str | Unset):
+        deviation_pct (float | Unset):
     """
 
-    object_: Union[Unset, InvoiceRateWarningObject] = UNSET
-    currency: Union[Unset, str] = UNSET
-    stated_rate: Union[Unset, float] = UNSET
-    reference_rate: Union[Unset, float] = UNSET
-    source: Union[Unset, InvoiceRateWarningSource] = UNSET
-    as_of: Union[Unset, str] = UNSET
-    deviation_pct: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    object_: InvoiceRateWarningObject | Unset = UNSET
+    currency: str | Unset = UNSET
+    stated_rate: float | Unset = UNSET
+    reference_rate: float | Unset = UNSET
+    source: InvoiceRateWarningSource | Unset = UNSET
+    as_of: str | Unset = UNSET
+    deviation_pct: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        object_: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        object_: str | Unset = UNSET
         if not isinstance(self.object_, Unset):
             object_ = self.object_
 
@@ -49,7 +53,7 @@ class InvoiceRateWarning:
 
         reference_rate = self.reference_rate
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -57,7 +61,7 @@ class InvoiceRateWarning:
 
         deviation_pct = self.deviation_pct
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if object_ is not UNSET:
@@ -78,10 +82,10 @@ class InvoiceRateWarning:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _object_ = d.pop("object", UNSET)
-        object_: Union[Unset, InvoiceRateWarningObject]
+        object_: InvoiceRateWarningObject | Unset
         if isinstance(_object_, Unset):
             object_ = UNSET
         else:
@@ -94,7 +98,7 @@ class InvoiceRateWarning:
         reference_rate = d.pop("referenceRate", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, InvoiceRateWarningSource]
+        source: InvoiceRateWarningSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -118,7 +122,7 @@ class InvoiceRateWarning:
         return invoice_rate_warning
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

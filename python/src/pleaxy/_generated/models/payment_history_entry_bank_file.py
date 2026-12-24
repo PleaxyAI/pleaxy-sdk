@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaymentHistoryEntryBankFile = Literal["nacha", "pain001"]
 
-PAYMENT_HISTORY_ENTRY_BANK_FILE_VALUES: Set[PaymentHistoryEntryBankFile] = {
+PAYMENT_HISTORY_ENTRY_BANK_FILE_VALUES: set[PaymentHistoryEntryBankFile] = {
     "nacha",
     "pain001",
 }

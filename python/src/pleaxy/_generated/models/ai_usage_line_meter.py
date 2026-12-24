@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiUsageLineMeter = Literal[
     "audio_seconds",
@@ -19,7 +19,7 @@ AiUsageLineMeter = Literal[
     "seats",
 ]
 
-AI_USAGE_LINE_METER_VALUES: Set[AiUsageLineMeter] = {
+AI_USAGE_LINE_METER_VALUES: set[AiUsageLineMeter] = {
     "audio_seconds",
     "batch_input_tokens",
     "batch_output_tokens",

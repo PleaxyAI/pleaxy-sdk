@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.get_invoice_bank_account_result_hold import (
     GetInvoiceBankAccountResultHold,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="GetInvoiceBankAccountResult")
 class GetInvoiceBankAccountResult:
     """
     Attributes:
-        hold (Union[Unset, GetInvoiceBankAccountResultHold]):
-        account (Union[Unset, SupplierBankAccount]):
-        supplier_key (Union[Unset, str]):
+        hold (GetInvoiceBankAccountResultHold | Unset):
+        account (SupplierBankAccount | Unset):
+        supplier_key (str | Unset):
     """
 
-    hold: Union[Unset, GetInvoiceBankAccountResultHold] = UNSET
-    account: Union[Unset, "SupplierBankAccount"] = UNSET
-    supplier_key: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    hold: GetInvoiceBankAccountResultHold | Unset = UNSET
+    account: SupplierBankAccount | Unset = UNSET
+    supplier_key: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        hold: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        hold: str | Unset = UNSET
         if not isinstance(self.hold, Unset):
             hold = self.hold
 
-        account: Union[Unset, Dict[str, Any]] = UNSET
+        account: dict[str, Any] | Unset = UNSET
         if not isinstance(self.account, Unset):
             account = self.account.to_dict()
 
         supplier_key = self.supplier_key
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if hold is not UNSET:
@@ -54,19 +58,19 @@ class GetInvoiceBankAccountResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_bank_account import SupplierBankAccount
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _hold = d.pop("hold", UNSET)
-        hold: Union[Unset, GetInvoiceBankAccountResultHold]
+        hold: GetInvoiceBankAccountResultHold | Unset
         if isinstance(_hold, Unset):
             hold = UNSET
         else:
             hold = check_get_invoice_bank_account_result_hold(_hold)
 
         _account = d.pop("account", UNSET)
-        account: Union[Unset, SupplierBankAccount]
+        account: SupplierBankAccount | Unset
         if isinstance(_account, Unset):
             account = UNSET
         else:
@@ -84,7 +88,7 @@ class GetInvoiceBankAccountResult:
         return get_invoice_bank_account_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

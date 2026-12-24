@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,24 +23,24 @@ T = TypeVar("T", bound="GetInvoiceReconciliationResult")
 class GetInvoiceReconciliationResult:
     """
     Attributes:
-        ucp (Union[Unset, GetInvoiceReconciliationResultUcp]):
-        reconciliation (Union[Unset, ReconciliationResult]):
+        ucp (GetInvoiceReconciliationResultUcp | Unset):
+        reconciliation (ReconciliationResult | Unset):
     """
 
-    ucp: Union[Unset, "GetInvoiceReconciliationResultUcp"] = UNSET
-    reconciliation: Union[Unset, "ReconciliationResult"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    ucp: GetInvoiceReconciliationResultUcp | Unset = UNSET
+    reconciliation: ReconciliationResult | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        ucp: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        ucp: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ucp, Unset):
             ucp = self.ucp.to_dict()
 
-        reconciliation: Union[Unset, Dict[str, Any]] = UNSET
+        reconciliation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reconciliation, Unset):
             reconciliation = self.reconciliation.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if ucp is not UNSET:
@@ -47,22 +51,22 @@ class GetInvoiceReconciliationResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.get_invoice_reconciliation_result_ucp import (
             GetInvoiceReconciliationResultUcp,
         )
         from ..models.reconciliation_result import ReconciliationResult
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _ucp = d.pop("ucp", UNSET)
-        ucp: Union[Unset, GetInvoiceReconciliationResultUcp]
+        ucp: GetInvoiceReconciliationResultUcp | Unset
         if isinstance(_ucp, Unset):
             ucp = UNSET
         else:
             ucp = GetInvoiceReconciliationResultUcp.from_dict(_ucp)
 
         _reconciliation = d.pop("reconciliation", UNSET)
-        reconciliation: Union[Unset, ReconciliationResult]
+        reconciliation: ReconciliationResult | Unset
         if isinstance(_reconciliation, Unset):
             reconciliation = UNSET
         else:
@@ -77,7 +81,7 @@ class GetInvoiceReconciliationResult:
         return get_invoice_reconciliation_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

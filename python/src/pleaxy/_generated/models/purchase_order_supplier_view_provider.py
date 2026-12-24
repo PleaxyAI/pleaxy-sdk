@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderSupplierViewProvider = Literal["aws", "azure", "gcp", "oci"]
 
-PURCHASE_ORDER_SUPPLIER_VIEW_PROVIDER_VALUES: Set[PurchaseOrderSupplierViewProvider] = {
+PURCHASE_ORDER_SUPPLIER_VIEW_PROVIDER_VALUES: set[PurchaseOrderSupplierViewProvider] = {
     "aws",
     "azure",
     "gcp",

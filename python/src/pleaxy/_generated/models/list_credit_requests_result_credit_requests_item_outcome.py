@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListCreditRequestsResultCreditRequestsItemOutcome = Literal[
     "credited", "declined", "partly_credited", "withdrawn"
 ]
 
-LIST_CREDIT_REQUESTS_RESULT_CREDIT_REQUESTS_ITEM_OUTCOME_VALUES: Set[
+LIST_CREDIT_REQUESTS_RESULT_CREDIT_REQUESTS_ITEM_OUTCOME_VALUES: set[
     ListCreditRequestsResultCreditRequestsItemOutcome
 ] = {
     "credited",

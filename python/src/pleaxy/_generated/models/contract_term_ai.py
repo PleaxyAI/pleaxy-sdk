@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_term_ai_invoicer import (
     ContractTermAiInvoicer,
@@ -24,38 +28,38 @@ T = TypeVar("T", bound="ContractTermAi")
 class ContractTermAi:
     """
     Attributes:
-        vendor (Union[Unset, ContractTermAiVendor]):
-        model (Union[Unset, str]):
-        meter (Union[Unset, ContractTermAiMeter]):
-        region (Union[Unset, str]):
-        invoicer (Union[Unset, ContractTermAiInvoicer]):
+        vendor (ContractTermAiVendor | Unset):
+        model (str | Unset):
+        meter (ContractTermAiMeter | Unset):
+        region (str | Unset):
+        invoicer (ContractTermAiInvoicer | Unset):
     """
 
-    vendor: Union[Unset, ContractTermAiVendor] = UNSET
-    model: Union[Unset, str] = UNSET
-    meter: Union[Unset, ContractTermAiMeter] = UNSET
-    region: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, ContractTermAiInvoicer] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    vendor: ContractTermAiVendor | Unset = UNSET
+    model: str | Unset = UNSET
+    meter: ContractTermAiMeter | Unset = UNSET
+    region: str | Unset = UNSET
+    invoicer: ContractTermAiInvoicer | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        vendor: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        vendor: str | Unset = UNSET
         if not isinstance(self.vendor, Unset):
             vendor = self.vendor
 
         model = self.model
 
-        meter: Union[Unset, str] = UNSET
+        meter: str | Unset = UNSET
         if not isinstance(self.meter, Unset):
             meter = self.meter
 
         region = self.region
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if vendor is not UNSET:
@@ -72,10 +76,10 @@ class ContractTermAi:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _vendor = d.pop("vendor", UNSET)
-        vendor: Union[Unset, ContractTermAiVendor]
+        vendor: ContractTermAiVendor | Unset
         if isinstance(_vendor, Unset):
             vendor = UNSET
         else:
@@ -84,7 +88,7 @@ class ContractTermAi:
         model = d.pop("model", UNSET)
 
         _meter = d.pop("meter", UNSET)
-        meter: Union[Unset, ContractTermAiMeter]
+        meter: ContractTermAiMeter | Unset
         if isinstance(_meter, Unset):
             meter = UNSET
         else:
@@ -93,7 +97,7 @@ class ContractTermAi:
         region = d.pop("region", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, ContractTermAiInvoicer]
+        invoicer: ContractTermAiInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -111,7 +115,7 @@ class ContractTermAi:
         return contract_term_ai
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

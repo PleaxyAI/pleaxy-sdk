@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,24 +21,24 @@ T = TypeVar("T", bound="CreateReceiptResultType0")
 class CreateReceiptResultType0:
     """
     Attributes:
-        receipt (Union[Unset, SupplierReceiptView]):
-        purchase_order (Union[Unset, PurchaseOrderSupplierView]):
+        receipt (SupplierReceiptView | Unset):
+        purchase_order (PurchaseOrderSupplierView | Unset):
     """
 
-    receipt: Union[Unset, "SupplierReceiptView"] = UNSET
-    purchase_order: Union[Unset, "PurchaseOrderSupplierView"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    receipt: SupplierReceiptView | Unset = UNSET
+    purchase_order: PurchaseOrderSupplierView | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        receipt: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        receipt: dict[str, Any] | Unset = UNSET
         if not isinstance(self.receipt, Unset):
             receipt = self.receipt.to_dict()
 
-        purchase_order: Union[Unset, Dict[str, Any]] = UNSET
+        purchase_order: dict[str, Any] | Unset = UNSET
         if not isinstance(self.purchase_order, Unset):
             purchase_order = self.purchase_order.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if receipt is not UNSET:
@@ -45,20 +49,20 @@ class CreateReceiptResultType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.purchase_order_supplier_view import PurchaseOrderSupplierView
         from ..models.supplier_receipt_view import SupplierReceiptView
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _receipt = d.pop("receipt", UNSET)
-        receipt: Union[Unset, SupplierReceiptView]
+        receipt: SupplierReceiptView | Unset
         if isinstance(_receipt, Unset):
             receipt = UNSET
         else:
             receipt = SupplierReceiptView.from_dict(_receipt)
 
         _purchase_order = d.pop("purchaseOrder", UNSET)
-        purchase_order: Union[Unset, PurchaseOrderSupplierView]
+        purchase_order: PurchaseOrderSupplierView | Unset
         if isinstance(_purchase_order, Unset):
             purchase_order = UNSET
         else:
@@ -73,7 +77,7 @@ class CreateReceiptResultType0:
         return create_receipt_result_type_0
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,14 +1,15 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.add_invoice_replacement_links_result import (
     AddInvoiceReplacementLinksResult,
 )
 from ...models.add_replacement_links_input import AddReplacementLinksInput
+from ...models.api_error import ApiError
 from ...types import Response
 
 
@@ -16,19 +17,18 @@ def _get_kwargs(
     invoice_id: str,
     *,
     body: AddReplacementLinksInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/{invoice_id}/replaces".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AddInvoiceReplacementLinksResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AddInvoiceReplacementLinksResult | ApiError:
     if response.status_code == 200:
         response_200 = AddInvoiceReplacementLinksResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AddInvoiceReplacementLinksResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AddInvoiceReplacementLinksResult | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,9 +62,9 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AddReplacementLinksInput,
-) -> Response[AddInvoiceReplacementLinksResult]:
+) -> Response[AddInvoiceReplacementLinksResult | ApiError]:
     """[Buyer] Name the invoices this invoice replaces (credit and rebill, credit notes spec §20), when
     that wasn't known as it was entered: { invoiceIds }, 1–20 invoices or debit notes from the same
     supplier. Each original then lists it in replacedByInvoiceIds; links already there are kept. 404
@@ -79,7 +79,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AddInvoiceReplacementLinksResult]
+        Response[AddInvoiceReplacementLinksResult | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -97,9 +97,9 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AddReplacementLinksInput,
-) -> Optional[AddInvoiceReplacementLinksResult]:
+) -> AddInvoiceReplacementLinksResult | ApiError | None:
     """[Buyer] Name the invoices this invoice replaces (credit and rebill, credit notes spec §20), when
     that wasn't known as it was entered: { invoiceIds }, 1–20 invoices or debit notes from the same
     supplier. Each original then lists it in replacedByInvoiceIds; links already there are kept. 404
@@ -114,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AddInvoiceReplacementLinksResult
+        AddInvoiceReplacementLinksResult | ApiError
     """
 
     return sync_detailed(
@@ -127,9 +127,9 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AddReplacementLinksInput,
-) -> Response[AddInvoiceReplacementLinksResult]:
+) -> Response[AddInvoiceReplacementLinksResult | ApiError]:
     """[Buyer] Name the invoices this invoice replaces (credit and rebill, credit notes spec §20), when
     that wasn't known as it was entered: { invoiceIds }, 1–20 invoices or debit notes from the same
     supplier. Each original then lists it in replacedByInvoiceIds; links already there are kept. 404
@@ -144,7 +144,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AddInvoiceReplacementLinksResult]
+        Response[AddInvoiceReplacementLinksResult | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -160,9 +160,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AddReplacementLinksInput,
-) -> Optional[AddInvoiceReplacementLinksResult]:
+) -> AddInvoiceReplacementLinksResult | ApiError | None:
     """[Buyer] Name the invoices this invoice replaces (credit and rebill, credit notes spec §20), when
     that wasn't known as it was entered: { invoiceIds }, 1–20 invoices or debit notes from the same
     supplier. Each original then lists it in replacedByInvoiceIds; links already there are kept. 404
@@ -177,7 +177,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AddInvoiceReplacementLinksResult
+        AddInvoiceReplacementLinksResult | ApiError
     """
 
     return (

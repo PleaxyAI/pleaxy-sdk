@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BuyerCreditNoteViewEnteredBy = Literal["buyer", "supplier"]
 
-BUYER_CREDIT_NOTE_VIEW_ENTERED_BY_VALUES: Set[BuyerCreditNoteViewEnteredBy] = {
+BUYER_CREDIT_NOTE_VIEW_ENTERED_BY_VALUES: set[BuyerCreditNoteViewEnteredBy] = {
     "buyer",
     "supplier",
 }

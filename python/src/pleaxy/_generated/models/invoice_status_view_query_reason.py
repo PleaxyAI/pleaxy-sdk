@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStatusViewQueryReason = Literal[
     "bank_details_disputed", "bank_details_unconfirmed", "discrepancy"
 ]
 
-INVOICE_STATUS_VIEW_QUERY_REASON_VALUES: Set[InvoiceStatusViewQueryReason] = {
+INVOICE_STATUS_VIEW_QUERY_REASON_VALUES: set[InvoiceStatusViewQueryReason] = {
     "bank_details_disputed",
     "bank_details_unconfirmed",
     "discrepancy",

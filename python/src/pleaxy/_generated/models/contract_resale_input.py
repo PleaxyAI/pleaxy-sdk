@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_resale_input_formula import (
     ContractResaleInputFormula,
@@ -18,20 +22,20 @@ class ContractResaleInput:
     Attributes:
         formula (ContractResaleInputFormula): How the reseller prices the usage: the public price less percent, its own
             cost plus percent (checked as a ceiling only), or the contract's usage terms.
-        percent (Union[Unset, float]): The percentage off the public price (public_less) or on top of the reseller's
-            cost (cost_plus), 0-100.
-        fee (Union[Unset, float]): A fixed management fee per month, in the contract's currency.
-        pass_credits (Union[Unset, bool]): Whether credits the provider gives on the buyer's usage must reach the
-            buyer's invoice.
+        percent (float | Unset): The percentage off the public price (public_less) or on top of the reseller's cost
+            (cost_plus), 0-100.
+        fee (float | Unset): A fixed management fee per month, in the contract's currency.
+        pass_credits (bool | Unset): Whether credits the provider gives on the buyer's usage must reach the buyer's
+            invoice.
     """
 
     formula: ContractResaleInputFormula
-    percent: Union[Unset, float] = UNSET
-    fee: Union[Unset, float] = UNSET
-    pass_credits: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    percent: float | Unset = UNSET
+    fee: float | Unset = UNSET
+    pass_credits: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         formula: str = self.formula
 
         percent = self.percent
@@ -40,7 +44,7 @@ class ContractResaleInput:
 
         pass_credits = self.pass_credits
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -57,8 +61,8 @@ class ContractResaleInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         formula = check_contract_resale_input_formula(d.pop("formula"))
 
         percent = d.pop("percent", UNSET)
@@ -78,7 +82,7 @@ class ContractResaleInput:
         return contract_resale_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

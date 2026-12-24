@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.credit_request_answer_kind import (
     CreditRequestAnswerKind,
@@ -20,24 +24,24 @@ T = TypeVar("T", bound="CreditRequestAnswer")
 class CreditRequestAnswer:
     """
     Attributes:
-        kind (Union[Unset, CreditRequestAnswerKind]):
-        at (Union[Unset, str]):
-        reason (Union[Unset, str]):
-        via (Union[Unset, CreditRequestAnswerVia]):
-        by_name (Union[Unset, str]):
-        by_email (Union[Unset, str]):
+        kind (CreditRequestAnswerKind | Unset):
+        at (str | Unset):
+        reason (str | Unset):
+        via (CreditRequestAnswerVia | Unset):
+        by_name (str | Unset):
+        by_email (str | Unset):
     """
 
-    kind: Union[Unset, CreditRequestAnswerKind] = UNSET
-    at: Union[Unset, str] = UNSET
-    reason: Union[Unset, str] = UNSET
-    via: Union[Unset, CreditRequestAnswerVia] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    by_email: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: CreditRequestAnswerKind | Unset = UNSET
+    at: str | Unset = UNSET
+    reason: str | Unset = UNSET
+    via: CreditRequestAnswerVia | Unset = UNSET
+    by_name: str | Unset = UNSET
+    by_email: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -45,7 +49,7 @@ class CreditRequestAnswer:
 
         reason = self.reason
 
-        via: Union[Unset, str] = UNSET
+        via: str | Unset = UNSET
         if not isinstance(self.via, Unset):
             via = self.via
 
@@ -53,7 +57,7 @@ class CreditRequestAnswer:
 
         by_email = self.by_email
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -72,10 +76,10 @@ class CreditRequestAnswer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, CreditRequestAnswerKind]
+        kind: CreditRequestAnswerKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -86,7 +90,7 @@ class CreditRequestAnswer:
         reason = d.pop("reason", UNSET)
 
         _via = d.pop("via", UNSET)
-        via: Union[Unset, CreditRequestAnswerVia]
+        via: CreditRequestAnswerVia | Unset
         if isinstance(_via, Unset):
             via = UNSET
         else:
@@ -109,7 +113,7 @@ class CreditRequestAnswer:
         return credit_request_answer
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

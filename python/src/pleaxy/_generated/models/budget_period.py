@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.budget_period_kind import BudgetPeriodKind, check_budget_period_kind
 from ..types import UNSET, Unset
@@ -13,20 +17,20 @@ T = TypeVar("T", bound="BudgetPeriod")
 class BudgetPeriod:
     """
     Attributes:
-        kind (Union[Unset, BudgetPeriodKind]):
-        start (Union[Unset, str]):
-        end (Union[Unset, str]):
-        fiscal_year (Union[Unset, float]):
+        kind (BudgetPeriodKind | Unset):
+        start (str | Unset):
+        end (str | Unset):
+        fiscal_year (float | Unset):
     """
 
-    kind: Union[Unset, BudgetPeriodKind] = UNSET
-    start: Union[Unset, str] = UNSET
-    end: Union[Unset, str] = UNSET
-    fiscal_year: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: BudgetPeriodKind | Unset = UNSET
+    start: str | Unset = UNSET
+    end: str | Unset = UNSET
+    fiscal_year: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -36,7 +40,7 @@ class BudgetPeriod:
 
         fiscal_year = self.fiscal_year
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -51,10 +55,10 @@ class BudgetPeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, BudgetPeriodKind]
+        kind: BudgetPeriodKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -77,7 +81,7 @@ class BudgetPeriod:
         return budget_period
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

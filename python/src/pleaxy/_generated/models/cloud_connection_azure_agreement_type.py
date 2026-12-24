@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionAzureAgreementType = Literal[
     "EnterpriseAgreement", "MicrosoftCustomerAgreement"
 ]
 
-CLOUD_CONNECTION_AZURE_AGREEMENT_TYPE_VALUES: Set[CloudConnectionAzureAgreementType] = {
+CLOUD_CONNECTION_AZURE_AGREEMENT_TYPE_VALUES: set[CloudConnectionAzureAgreementType] = {
     "EnterpriseAgreement",
     "MicrosoftCustomerAgreement",
 }

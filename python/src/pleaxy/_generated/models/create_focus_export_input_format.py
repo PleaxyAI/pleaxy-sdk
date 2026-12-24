@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateFocusExportInputFormat = Literal["csv", "parquet"]
 
-CREATE_FOCUS_EXPORT_INPUT_FORMAT_VALUES: Set[CreateFocusExportInputFormat] = {
+CREATE_FOCUS_EXPORT_INPUT_FORMAT_VALUES: set[CreateFocusExportInputFormat] = {
     "csv",
     "parquet",
 }

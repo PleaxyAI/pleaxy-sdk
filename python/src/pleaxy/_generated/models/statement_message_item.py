@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.statement_message_item_kind import (
     StatementMessageItemKind,
@@ -16,24 +20,24 @@ T = TypeVar("T", bound="StatementMessageItem")
 class StatementMessageItem:
     """
     Attributes:
-        number (Union[Unset, str]):
-        kind (Union[Unset, StatementMessageItemKind]):
-        date (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        reference (Union[Unset, str]):
+        number (str | Unset):
+        kind (StatementMessageItemKind | Unset):
+        date (str | Unset):
+        amount (float | Unset):
+        reference (str | Unset):
     """
 
-    number: Union[Unset, str] = UNSET
-    kind: Union[Unset, StatementMessageItemKind] = UNSET
-    date: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    reference: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    number: str | Unset = UNSET
+    kind: StatementMessageItemKind | Unset = UNSET
+    date: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    reference: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         number = self.number
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -43,7 +47,7 @@ class StatementMessageItem:
 
         reference = self.reference
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if number is not UNSET:
@@ -60,12 +64,12 @@ class StatementMessageItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         number = d.pop("number", UNSET)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, StatementMessageItemKind]
+        kind: StatementMessageItemKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -89,7 +93,7 @@ class StatementMessageItem:
         return statement_message_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.focus_export_format import FocusExportFormat, check_focus_export_format
 from ..models.focus_export_include import FocusExportInclude, check_focus_export_include
@@ -17,53 +21,53 @@ class FocusExport:
     """
     Attributes:
         id (str):
-        status (Union[Unset, FocusExportStatus]):
-        created_at (Union[Unset, str]):
-        version (Union[Unset, FocusExportVersion]):
-        include (Union[Unset, FocusExportInclude]):
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
-        format_ (Union[Unset, FocusExportFormat]):
-        row_count (Union[Unset, float]):
-        document_count (Union[Unset, float]):
-        expires_at (Union[Unset, str]):
-        commitment_count (Union[Unset, float]):
-        download_url (Union[Unset, str]):
-        metadata_url (Union[Unset, str]):
-        commitments_url (Union[Unset, str]):
+        status (FocusExportStatus | Unset):
+        created_at (str | Unset):
+        version (FocusExportVersion | Unset):
+        include (FocusExportInclude | Unset):
+        from_ (str | Unset):
+        to (str | Unset):
+        format_ (FocusExportFormat | Unset):
+        row_count (float | Unset):
+        document_count (float | Unset):
+        expires_at (str | Unset):
+        commitment_count (float | Unset):
+        download_url (str | Unset):
+        metadata_url (str | Unset):
+        commitments_url (str | Unset):
     """
 
     id: str
-    status: Union[Unset, FocusExportStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    version: Union[Unset, FocusExportVersion] = UNSET
-    include: Union[Unset, FocusExportInclude] = UNSET
-    from_: Union[Unset, str] = UNSET
-    to: Union[Unset, str] = UNSET
-    format_: Union[Unset, FocusExportFormat] = UNSET
-    row_count: Union[Unset, float] = UNSET
-    document_count: Union[Unset, float] = UNSET
-    expires_at: Union[Unset, str] = UNSET
-    commitment_count: Union[Unset, float] = UNSET
-    download_url: Union[Unset, str] = UNSET
-    metadata_url: Union[Unset, str] = UNSET
-    commitments_url: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: FocusExportStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    version: FocusExportVersion | Unset = UNSET
+    include: FocusExportInclude | Unset = UNSET
+    from_: str | Unset = UNSET
+    to: str | Unset = UNSET
+    format_: FocusExportFormat | Unset = UNSET
+    row_count: float | Unset = UNSET
+    document_count: float | Unset = UNSET
+    expires_at: str | Unset = UNSET
+    commitment_count: float | Unset = UNSET
+    download_url: str | Unset = UNSET
+    metadata_url: str | Unset = UNSET
+    commitments_url: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
         created_at = self.created_at
 
-        version: Union[Unset, str] = UNSET
+        version: str | Unset = UNSET
         if not isinstance(self.version, Unset):
             version = self.version
 
-        include: Union[Unset, str] = UNSET
+        include: str | Unset = UNSET
         if not isinstance(self.include, Unset):
             include = self.include
 
@@ -71,7 +75,7 @@ class FocusExport:
 
         to = self.to
 
-        format_: Union[Unset, str] = UNSET
+        format_: str | Unset = UNSET
         if not isinstance(self.format_, Unset):
             format_ = self.format_
 
@@ -89,7 +93,7 @@ class FocusExport:
 
         commitments_url = self.commitments_url
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -128,12 +132,12 @@ class FocusExport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, FocusExportStatus]
+        status: FocusExportStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -142,14 +146,14 @@ class FocusExport:
         created_at = d.pop("createdAt", UNSET)
 
         _version = d.pop("version", UNSET)
-        version: Union[Unset, FocusExportVersion]
+        version: FocusExportVersion | Unset
         if isinstance(_version, Unset):
             version = UNSET
         else:
             version = check_focus_export_version(_version)
 
         _include = d.pop("include", UNSET)
-        include: Union[Unset, FocusExportInclude]
+        include: FocusExportInclude | Unset
         if isinstance(_include, Unset):
             include = UNSET
         else:
@@ -160,7 +164,7 @@ class FocusExport:
         to = d.pop("to", UNSET)
 
         _format_ = d.pop("format", UNSET)
-        format_: Union[Unset, FocusExportFormat]
+        format_: FocusExportFormat | Unset
         if isinstance(_format_, Unset):
             format_ = UNSET
         else:
@@ -202,7 +206,7 @@ class FocusExport:
         return focus_export
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

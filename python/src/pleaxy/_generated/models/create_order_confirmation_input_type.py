@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateOrderConfirmationInputType = Literal["accept", "backordered", "detail", "reject"]
 
-CREATE_ORDER_CONFIRMATION_INPUT_TYPE_VALUES: Set[CreateOrderConfirmationInputType] = {
+CREATE_ORDER_CONFIRMATION_INPUT_TYPE_VALUES: set[CreateOrderConfirmationInputType] = {
     "accept",
     "backordered",
     "detail",

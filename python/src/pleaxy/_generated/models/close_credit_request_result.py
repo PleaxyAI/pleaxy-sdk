@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.close_credit_request_result_outcome import (
     CloseCreditRequestResultOutcome,
@@ -40,77 +44,77 @@ class CloseCreditRequestResult:
     """
     Attributes:
         id (str):
-        finding_keys (Union[Unset, List[str]]):
-        supplier (Union[Unset, str]):
-        status (Union[Unset, CloseCreditRequestResultStatus]):
-        created_at (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        answer (Union[Unset, CreditRequestAnswer]):
-        updated_at (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        version (Union[Unset, float]):
-        source (Union[Unset, CloseCreditRequestResultSource]):
-        outcome (Union[Unset, CloseCreditRequestResultOutcome]):
-        tax (Union[Unset, float]):
-        history (Union[Unset, List['CreditRequestHistoryEntry']]):
-        findings (Union[Unset, List['BillingAuditFinding']]):
-        clauses (Union[Unset, List['BillingAuditClause']]):
-        created_by (Union[Unset, str]):
-        created_by_name (Union[Unset, str]):
-        report_id (Union[Unset, str]):
-        audit_period (Union[Unset, CloseCreditRequestResultAuditPeriod]):
-        decline_reason (Union[Unset, str]):
-        requested_on (Union[Unset, str]):
-        credit_notes (Union[Unset, List['CreditRequestCreditNote']]):
-        credited (Union[Unset, float]):
-        delivery (Union[Unset, CreditRequestDelivery]):
-        follow_up (Union[Unset, CreditRequestFollowUp]):
-        protest (Union[Unset, CreditRequestProtest]):
-        replies (Union[Unset, List['CreditRequestReply']]):
+        finding_keys (list[str] | Unset):
+        supplier (str | Unset):
+        status (CloseCreditRequestResultStatus | Unset):
+        created_at (str | Unset):
+        amount (float | Unset):
+        answer (CreditRequestAnswer | Unset):
+        updated_at (str | Unset):
+        currency (str | Unset):
+        invoice_id (str | Unset):
+        version (float | Unset):
+        source (CloseCreditRequestResultSource | Unset):
+        outcome (CloseCreditRequestResultOutcome | Unset):
+        tax (float | Unset):
+        history (list[CreditRequestHistoryEntry] | Unset):
+        findings (list[BillingAuditFinding] | Unset):
+        clauses (list[BillingAuditClause] | Unset):
+        created_by (str | Unset):
+        created_by_name (str | Unset):
+        report_id (str | Unset):
+        audit_period (CloseCreditRequestResultAuditPeriod | Unset):
+        decline_reason (str | Unset):
+        requested_on (str | Unset):
+        credit_notes (list[CreditRequestCreditNote] | Unset):
+        credited (float | Unset):
+        delivery (CreditRequestDelivery | Unset):
+        follow_up (CreditRequestFollowUp | Unset):
+        protest (CreditRequestProtest | Unset):
+        replies (list[CreditRequestReply] | Unset):
     """
 
     id: str
-    finding_keys: Union[Unset, List[str]] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    status: Union[Unset, CloseCreditRequestResultStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    answer: Union[Unset, "CreditRequestAnswer"] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    source: Union[Unset, CloseCreditRequestResultSource] = UNSET
-    outcome: Union[Unset, CloseCreditRequestResultOutcome] = UNSET
-    tax: Union[Unset, float] = UNSET
-    history: Union[Unset, List["CreditRequestHistoryEntry"]] = UNSET
-    findings: Union[Unset, List["BillingAuditFinding"]] = UNSET
-    clauses: Union[Unset, List["BillingAuditClause"]] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    created_by_name: Union[Unset, str] = UNSET
-    report_id: Union[Unset, str] = UNSET
-    audit_period: Union[Unset, "CloseCreditRequestResultAuditPeriod"] = UNSET
-    decline_reason: Union[Unset, str] = UNSET
-    requested_on: Union[Unset, str] = UNSET
-    credit_notes: Union[Unset, List["CreditRequestCreditNote"]] = UNSET
-    credited: Union[Unset, float] = UNSET
-    delivery: Union[Unset, "CreditRequestDelivery"] = UNSET
-    follow_up: Union[Unset, "CreditRequestFollowUp"] = UNSET
-    protest: Union[Unset, "CreditRequestProtest"] = UNSET
-    replies: Union[Unset, List["CreditRequestReply"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    finding_keys: list[str] | Unset = UNSET
+    supplier: str | Unset = UNSET
+    status: CloseCreditRequestResultStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    answer: CreditRequestAnswer | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    version: float | Unset = UNSET
+    source: CloseCreditRequestResultSource | Unset = UNSET
+    outcome: CloseCreditRequestResultOutcome | Unset = UNSET
+    tax: float | Unset = UNSET
+    history: list[CreditRequestHistoryEntry] | Unset = UNSET
+    findings: list[BillingAuditFinding] | Unset = UNSET
+    clauses: list[BillingAuditClause] | Unset = UNSET
+    created_by: str | Unset = UNSET
+    created_by_name: str | Unset = UNSET
+    report_id: str | Unset = UNSET
+    audit_period: CloseCreditRequestResultAuditPeriod | Unset = UNSET
+    decline_reason: str | Unset = UNSET
+    requested_on: str | Unset = UNSET
+    credit_notes: list[CreditRequestCreditNote] | Unset = UNSET
+    credited: float | Unset = UNSET
+    delivery: CreditRequestDelivery | Unset = UNSET
+    follow_up: CreditRequestFollowUp | Unset = UNSET
+    protest: CreditRequestProtest | Unset = UNSET
+    replies: list[CreditRequestReply] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        finding_keys: Union[Unset, List[str]] = UNSET
+        finding_keys: list[str] | Unset = UNSET
         if not isinstance(self.finding_keys, Unset):
             finding_keys = self.finding_keys
 
         supplier = self.supplier
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -118,7 +122,7 @@ class CloseCreditRequestResult:
 
         amount = self.amount
 
-        answer: Union[Unset, Dict[str, Any]] = UNSET
+        answer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.answer, Unset):
             answer = self.answer.to_dict()
 
@@ -130,31 +134,31 @@ class CloseCreditRequestResult:
 
         version = self.version
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
         tax = self.tax
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
-        findings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        findings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.findings, Unset):
             findings = []
             for findings_item_data in self.findings:
                 findings_item = findings_item_data.to_dict()
                 findings.append(findings_item)
 
-        clauses: Union[Unset, List[Dict[str, Any]]] = UNSET
+        clauses: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.clauses, Unset):
             clauses = []
             for clauses_item_data in self.clauses:
@@ -167,7 +171,7 @@ class CloseCreditRequestResult:
 
         report_id = self.report_id
 
-        audit_period: Union[Unset, Dict[str, Any]] = UNSET
+        audit_period: dict[str, Any] | Unset = UNSET
         if not isinstance(self.audit_period, Unset):
             audit_period = self.audit_period.to_dict()
 
@@ -175,7 +179,7 @@ class CloseCreditRequestResult:
 
         requested_on = self.requested_on
 
-        credit_notes: Union[Unset, List[Dict[str, Any]]] = UNSET
+        credit_notes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credit_notes, Unset):
             credit_notes = []
             for credit_notes_item_data in self.credit_notes:
@@ -184,26 +188,26 @@ class CloseCreditRequestResult:
 
         credited = self.credited
 
-        delivery: Union[Unset, Dict[str, Any]] = UNSET
+        delivery: dict[str, Any] | Unset = UNSET
         if not isinstance(self.delivery, Unset):
             delivery = self.delivery.to_dict()
 
-        follow_up: Union[Unset, Dict[str, Any]] = UNSET
+        follow_up: dict[str, Any] | Unset = UNSET
         if not isinstance(self.follow_up, Unset):
             follow_up = self.follow_up.to_dict()
 
-        protest: Union[Unset, Dict[str, Any]] = UNSET
+        protest: dict[str, Any] | Unset = UNSET
         if not isinstance(self.protest, Unset):
             protest = self.protest.to_dict()
 
-        replies: Union[Unset, List[Dict[str, Any]]] = UNSET
+        replies: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.replies, Unset):
             replies = []
             for replies_item_data in self.replies:
                 replies_item = replies_item_data.to_dict()
                 replies.append(replies_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -270,7 +274,7 @@ class CloseCreditRequestResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.billing_audit_clause import BillingAuditClause
         from ..models.billing_audit_finding import BillingAuditFinding
         from ..models.close_credit_request_result_audit_period import (
@@ -284,15 +288,15 @@ class CloseCreditRequestResult:
         from ..models.credit_request_protest import CreditRequestProtest
         from ..models.credit_request_reply import CreditRequestReply
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
-        finding_keys = cast(List[str], d.pop("findingKeys", UNSET))
+        finding_keys = cast(list[str], d.pop("findingKeys", UNSET))
 
         supplier = d.pop("supplier", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CloseCreditRequestResultStatus]
+        status: CloseCreditRequestResultStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -303,7 +307,7 @@ class CloseCreditRequestResult:
         amount = d.pop("amount", UNSET)
 
         _answer = d.pop("answer", UNSET)
-        answer: Union[Unset, CreditRequestAnswer]
+        answer: CreditRequestAnswer | Unset
         if isinstance(_answer, Unset):
             answer = UNSET
         else:
@@ -318,14 +322,14 @@ class CloseCreditRequestResult:
         version = d.pop("version", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, CloseCreditRequestResultSource]
+        source: CloseCreditRequestResultSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
             source = check_close_credit_request_result_source(_source)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, CloseCreditRequestResultOutcome]
+        outcome: CloseCreditRequestResultOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -333,26 +337,32 @@ class CloseCreditRequestResult:
 
         tax = d.pop("tax", UNSET)
 
-        history = []
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = CreditRequestHistoryEntry.from_dict(history_item_data)
+        history: list[CreditRequestHistoryEntry] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = CreditRequestHistoryEntry.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
-        findings = []
         _findings = d.pop("findings", UNSET)
-        for findings_item_data in _findings or []:
-            findings_item = BillingAuditFinding.from_dict(findings_item_data)
+        findings: list[BillingAuditFinding] | Unset = UNSET
+        if _findings is not UNSET:
+            findings = []
+            for findings_item_data in _findings:
+                findings_item = BillingAuditFinding.from_dict(findings_item_data)
 
-            findings.append(findings_item)
+                findings.append(findings_item)
 
-        clauses = []
         _clauses = d.pop("clauses", UNSET)
-        for clauses_item_data in _clauses or []:
-            clauses_item = BillingAuditClause.from_dict(clauses_item_data)
+        clauses: list[BillingAuditClause] | Unset = UNSET
+        if _clauses is not UNSET:
+            clauses = []
+            for clauses_item_data in _clauses:
+                clauses_item = BillingAuditClause.from_dict(clauses_item_data)
 
-            clauses.append(clauses_item)
+                clauses.append(clauses_item)
 
         created_by = d.pop("createdBy", UNSET)
 
@@ -361,7 +371,7 @@ class CloseCreditRequestResult:
         report_id = d.pop("reportId", UNSET)
 
         _audit_period = d.pop("auditPeriod", UNSET)
-        audit_period: Union[Unset, CloseCreditRequestResultAuditPeriod]
+        audit_period: CloseCreditRequestResultAuditPeriod | Unset
         if isinstance(_audit_period, Unset):
             audit_period = UNSET
         else:
@@ -371,44 +381,48 @@ class CloseCreditRequestResult:
 
         requested_on = d.pop("requestedOn", UNSET)
 
-        credit_notes = []
         _credit_notes = d.pop("creditNotes", UNSET)
-        for credit_notes_item_data in _credit_notes or []:
-            credit_notes_item = CreditRequestCreditNote.from_dict(
-                credit_notes_item_data
-            )
+        credit_notes: list[CreditRequestCreditNote] | Unset = UNSET
+        if _credit_notes is not UNSET:
+            credit_notes = []
+            for credit_notes_item_data in _credit_notes:
+                credit_notes_item = CreditRequestCreditNote.from_dict(
+                    credit_notes_item_data
+                )
 
-            credit_notes.append(credit_notes_item)
+                credit_notes.append(credit_notes_item)
 
         credited = d.pop("credited", UNSET)
 
         _delivery = d.pop("delivery", UNSET)
-        delivery: Union[Unset, CreditRequestDelivery]
+        delivery: CreditRequestDelivery | Unset
         if isinstance(_delivery, Unset):
             delivery = UNSET
         else:
             delivery = CreditRequestDelivery.from_dict(_delivery)
 
         _follow_up = d.pop("followUp", UNSET)
-        follow_up: Union[Unset, CreditRequestFollowUp]
+        follow_up: CreditRequestFollowUp | Unset
         if isinstance(_follow_up, Unset):
             follow_up = UNSET
         else:
             follow_up = CreditRequestFollowUp.from_dict(_follow_up)
 
         _protest = d.pop("protest", UNSET)
-        protest: Union[Unset, CreditRequestProtest]
+        protest: CreditRequestProtest | Unset
         if isinstance(_protest, Unset):
             protest = UNSET
         else:
             protest = CreditRequestProtest.from_dict(_protest)
 
-        replies = []
         _replies = d.pop("replies", UNSET)
-        for replies_item_data in _replies or []:
-            replies_item = CreditRequestReply.from_dict(replies_item_data)
+        replies: list[CreditRequestReply] | Unset = UNSET
+        if _replies is not UNSET:
+            replies = []
+            for replies_item_data in _replies:
+                replies_item = CreditRequestReply.from_dict(replies_item_data)
 
-            replies.append(replies_item)
+                replies.append(replies_item)
 
         close_credit_request_result = cls(
             id=id,
@@ -446,7 +460,7 @@ class CloseCreditRequestResult:
         return close_credit_request_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

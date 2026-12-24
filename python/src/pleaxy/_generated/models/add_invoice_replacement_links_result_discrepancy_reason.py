@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddInvoiceReplacementLinksResultDiscrepancyReason = Literal[
     "amount", "controls", "currency", "no_po_variance"
 ]
 
-ADD_INVOICE_REPLACEMENT_LINKS_RESULT_DISCREPANCY_REASON_VALUES: Set[
+ADD_INVOICE_REPLACEMENT_LINKS_RESULT_DISCREPANCY_REASON_VALUES: set[
     AddInvoiceReplacementLinksResultDiscrepancyReason
 ] = {
     "amount",

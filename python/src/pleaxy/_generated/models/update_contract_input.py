@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.update_contract_input_status import (
     UpdateContractInputStatus,
@@ -22,64 +26,64 @@ T = TypeVar("T", bound="UpdateContractInput")
 class UpdateContractInput:
     """
     Attributes:
-        supplier_region_id (Union[Unset, str]): regionId of the onboarded supplier org to link a not-yet-linked contract
-            to. Compliance matches invoices to contracts by supplier account, so an unlinked contract only ever covers a
+        supplier_region_id (str | Unset): regionId of the onboarded supplier org to link a not-yet-linked contract to.
+            Compliance matches invoices to contracts by supplier account, so an unlinked contract only ever covers a
             supplier that isn't on Pleaxy. A linked contract can't be moved to another supplier, and a supplier you have no
             live connection to is refused (400).
-        title (Union[Unset, str]):
-        status (Union[Unset, UpdateContractInputStatus]):
-        start_date (Union[Unset, str]):
-        end_date (Union[Unset, str]):
-        currency (Union[Unset, str]): ISO 4217, case-insensitive (stored uppercase). Every term must match it - send
-            `terms` too when changing it.
-        total_cap_amount (Union[Unset, float]):
-        tolerance_pct (Union[Unset, float]):
-        terms (Union[Unset, List['ContractTermInput']]):
-        resale (Union[Unset, ContractResaleInput]):
-        default_payment_terms_days (Union[None, Unset, float]): Default payment terms, Net N days (0–365); null clears
-            them. Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs
-            and invoices already recorded keep their terms.
-        payment_terms_rule (Union[Unset, DueRuleInput]):
-        notes (Union[Unset, str]):
-        require_supplier_acceptance (Union[Unset, bool]): Whether the supplier must accept each version of the terms
-            before it applies. Edited in place (no new version). Switching it on keeps in force what the supplier already
+        title (str | Unset):
+        status (UpdateContractInputStatus | Unset):
+        start_date (str | Unset):
+        end_date (str | Unset):
+        currency (str | Unset): ISO 4217, case-insensitive (stored uppercase). Every term must match it - send `terms`
+            too when changing it.
+        total_cap_amount (float | Unset):
+        tolerance_pct (float | Unset):
+        terms (list[ContractTermInput] | Unset):
+        resale (ContractResaleInput | Unset):
+        default_payment_terms_days (float | None | Unset): Default payment terms, Net N days (0–365); null clears them.
+            Edited in place like the title: it only prefills new PO lines and invoices, so it adds no version, and POs and
+            invoices already recorded keep their terms.
+        payment_terms_rule (DueRuleInput | Unset):
+        notes (str | Unset):
+        require_supplier_acceptance (bool | Unset): Whether the supplier must accept each version of the terms before it
+            applies. Edited in place (no new version). Switching it on keeps in force what the supplier already
             acknowledged, and sends terms it was never asked about. Only for a contract linked to a supplier account (400
             otherwise).
-        require_supplier_acceptance_on_join (Union[Unset, bool]): For a contract not linked to a supplier account yet:
-            whether linking it - when the invited supplier joins, or by hand - requires the supplier's acceptance from then
-            on. 400 on a linked contract, or with supplierRegionId in the same request.
-        effective_from (Union[Unset, str]): YYYY-MM-DD: the first day a change to the terms, cap, tolerance, dates,
-            status or currency applies - it's recorded as a new contract version, and invoices dated before it are still
-            checked against the version before. Default today. Not for a change to the title or notes only.
-        source_import_id (Union[Unset, str]): The contract import (an amendment PDF, scan or photo, read and reviewed)
-            this change was saved from: kept with the contract and the version it creates.
+        require_supplier_acceptance_on_join (bool | Unset): For a contract not linked to a supplier account yet: whether
+            linking it - when the invited supplier joins, or by hand - requires the supplier's acceptance from then on. 400
+            on a linked contract, or with supplierRegionId in the same request.
+        effective_from (str | Unset): YYYY-MM-DD: the first day a change to the terms, cap, tolerance, dates, status or
+            currency applies - it's recorded as a new contract version, and invoices dated before it are still checked
+            against the version before. Default today. Not for a change to the title or notes only.
+        source_import_id (str | Unset): The contract import (an amendment PDF, scan or photo, read and reviewed) this
+            change was saved from: kept with the contract and the version it creates.
     """
 
-    supplier_region_id: Union[Unset, str] = UNSET
-    title: Union[Unset, str] = UNSET
-    status: Union[Unset, UpdateContractInputStatus] = UNSET
-    start_date: Union[Unset, str] = UNSET
-    end_date: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    total_cap_amount: Union[Unset, float] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    terms: Union[Unset, List["ContractTermInput"]] = UNSET
-    resale: Union[Unset, "ContractResaleInput"] = UNSET
-    default_payment_terms_days: Union[None, Unset, float] = UNSET
-    payment_terms_rule: Union[Unset, "DueRuleInput"] = UNSET
-    notes: Union[Unset, str] = UNSET
-    require_supplier_acceptance: Union[Unset, bool] = UNSET
-    require_supplier_acceptance_on_join: Union[Unset, bool] = UNSET
-    effective_from: Union[Unset, str] = UNSET
-    source_import_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_region_id: str | Unset = UNSET
+    title: str | Unset = UNSET
+    status: UpdateContractInputStatus | Unset = UNSET
+    start_date: str | Unset = UNSET
+    end_date: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    total_cap_amount: float | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    terms: list[ContractTermInput] | Unset = UNSET
+    resale: ContractResaleInput | Unset = UNSET
+    default_payment_terms_days: float | None | Unset = UNSET
+    payment_terms_rule: DueRuleInput | Unset = UNSET
+    notes: str | Unset = UNSET
+    require_supplier_acceptance: bool | Unset = UNSET
+    require_supplier_acceptance_on_join: bool | Unset = UNSET
+    effective_from: str | Unset = UNSET
+    source_import_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_region_id = self.supplier_region_id
 
         title = self.title
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -93,24 +97,24 @@ class UpdateContractInput:
 
         tolerance_pct = self.tolerance_pct
 
-        terms: Union[Unset, List[Dict[str, Any]]] = UNSET
+        terms: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.terms, Unset):
             terms = []
             for terms_item_data in self.terms:
                 terms_item = terms_item_data.to_dict()
                 terms.append(terms_item)
 
-        resale: Union[Unset, Dict[str, Any]] = UNSET
+        resale: dict[str, Any] | Unset = UNSET
         if not isinstance(self.resale, Unset):
             resale = self.resale.to_dict()
 
-        default_payment_terms_days: Union[None, Unset, float]
+        default_payment_terms_days: float | None | Unset
         if isinstance(self.default_payment_terms_days, Unset):
             default_payment_terms_days = UNSET
         else:
             default_payment_terms_days = self.default_payment_terms_days
 
-        payment_terms_rule: Union[Unset, Dict[str, Any]] = UNSET
+        payment_terms_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_terms_rule, Unset):
             payment_terms_rule = self.payment_terms_rule.to_dict()
 
@@ -124,7 +128,7 @@ class UpdateContractInput:
 
         source_import_id = self.source_import_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_region_id is not UNSET:
@@ -167,18 +171,18 @@ class UpdateContractInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_resale_input import ContractResaleInput
         from ..models.contract_term_input import ContractTermInput
         from ..models.due_rule_input import DueRuleInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         supplier_region_id = d.pop("supplierRegionId", UNSET)
 
         title = d.pop("title", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, UpdateContractInputStatus]
+        status: UpdateContractInputStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -194,35 +198,35 @@ class UpdateContractInput:
 
         tolerance_pct = d.pop("tolerancePct", UNSET)
 
-        terms = []
         _terms = d.pop("terms", UNSET)
-        for terms_item_data in _terms or []:
-            terms_item = ContractTermInput.from_dict(terms_item_data)
+        terms: list[ContractTermInput] | Unset = UNSET
+        if _terms is not UNSET:
+            terms = []
+            for terms_item_data in _terms:
+                terms_item = ContractTermInput.from_dict(terms_item_data)
 
-            terms.append(terms_item)
+                terms.append(terms_item)
 
         _resale = d.pop("resale", UNSET)
-        resale: Union[Unset, ContractResaleInput]
+        resale: ContractResaleInput | Unset
         if isinstance(_resale, Unset):
             resale = UNSET
         else:
             resale = ContractResaleInput.from_dict(_resale)
 
-        def _parse_default_payment_terms_days(
-            data: object,
-        ) -> Union[None, Unset, float]:
+        def _parse_default_payment_terms_days(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         default_payment_terms_days = _parse_default_payment_terms_days(
             d.pop("defaultPaymentTermsDays", UNSET)
         )
 
         _payment_terms_rule = d.pop("paymentTermsRule", UNSET)
-        payment_terms_rule: Union[Unset, DueRuleInput]
+        payment_terms_rule: DueRuleInput | Unset
         if isinstance(_payment_terms_rule, Unset):
             payment_terms_rule = UNSET
         else:
@@ -264,7 +268,7 @@ class UpdateContractInput:
         return update_contract_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

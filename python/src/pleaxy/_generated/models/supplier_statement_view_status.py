@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierStatementViewStatus = Literal["awaiting_upload", "failed", "reading", "ready"]
 
-SUPPLIER_STATEMENT_VIEW_STATUS_VALUES: Set[SupplierStatementViewStatus] = {
+SUPPLIER_STATEMENT_VIEW_STATUS_VALUES: set[SupplierStatementViewStatus] = {
     "awaiting_upload",
     "failed",
     "reading",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,21 +20,21 @@ T = TypeVar("T", bound="ListInvoiceCounterpartiesResult")
 class ListInvoiceCounterpartiesResult:
     """
     Attributes:
-        counterparties (Union[Unset, List['InvoiceCounterparty']]):
+        counterparties (list[InvoiceCounterparty] | Unset):
     """
 
-    counterparties: Union[Unset, List["InvoiceCounterparty"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    counterparties: list[InvoiceCounterparty] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        counterparties: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        counterparties: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.counterparties, Unset):
             counterparties = []
             for counterparties_item_data in self.counterparties:
                 counterparties_item = counterparties_item_data.to_dict()
                 counterparties.append(counterparties_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if counterparties is not UNSET:
@@ -39,18 +43,20 @@ class ListInvoiceCounterpartiesResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_counterparty import InvoiceCounterparty
 
-        d = src_dict.copy()
-        counterparties = []
+        d = dict(src_dict)
         _counterparties = d.pop("counterparties", UNSET)
-        for counterparties_item_data in _counterparties or []:
-            counterparties_item = InvoiceCounterparty.from_dict(
-                counterparties_item_data
-            )
+        counterparties: list[InvoiceCounterparty] | Unset = UNSET
+        if _counterparties is not UNSET:
+            counterparties = []
+            for counterparties_item_data in _counterparties:
+                counterparties_item = InvoiceCounterparty.from_dict(
+                    counterparties_item_data
+                )
 
-            counterparties.append(counterparties_item)
+                counterparties.append(counterparties_item)
 
         list_invoice_counterparties_result = cls(
             counterparties=counterparties,
@@ -60,7 +66,7 @@ class ListInvoiceCounterpartiesResult:
         return list_invoice_counterparties_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

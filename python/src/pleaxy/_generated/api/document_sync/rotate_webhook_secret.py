@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.rotate_webhook_secret_result import RotateWebhookSecretResult
 from ...types import Response
 
 
 def _get_kwargs(
     webhook_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/webhooks/{webhook_id}/secret".format(
-            webhook_id=webhook_id,
+            webhook_id=quote(str(webhook_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RotateWebhookSecretResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RotateWebhookSecretResult:
     if response.status_code == 200:
         response_200 = RotateWebhookSecretResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RotateWebhookSecretResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RotateWebhookSecretResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RotateWebhookSecretResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RotateWebhookSecretResult]:
     """[Both, admin] A new signing secret for an endpoint, returned this once; the old one stops signing at
     once.
 
@@ -62,7 +64,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RotateWebhookSecretResult]
+        Response[ApiError | RotateWebhookSecretResult]
     """
 
     kwargs = _get_kwargs(
@@ -79,8 +81,8 @@ def sync_detailed(
 def sync(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RotateWebhookSecretResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RotateWebhookSecretResult | None:
     """[Both, admin] A new signing secret for an endpoint, returned this once; the old one stops signing at
     once.
 
@@ -92,7 +94,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RotateWebhookSecretResult
+        ApiError | RotateWebhookSecretResult
     """
 
     return sync_detailed(
@@ -104,8 +106,8 @@ def sync(
 async def asyncio_detailed(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RotateWebhookSecretResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RotateWebhookSecretResult]:
     """[Both, admin] A new signing secret for an endpoint, returned this once; the old one stops signing at
     once.
 
@@ -117,7 +119,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RotateWebhookSecretResult]
+        Response[ApiError | RotateWebhookSecretResult]
     """
 
     kwargs = _get_kwargs(
@@ -132,8 +134,8 @@ async def asyncio_detailed(
 async def asyncio(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RotateWebhookSecretResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RotateWebhookSecretResult | None:
     """[Both, admin] A new signing secret for an endpoint, returned this once; the old one stops signing at
     once.
 
@@ -145,7 +147,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RotateWebhookSecretResult
+        ApiError | RotateWebhookSecretResult
     """
 
     return (

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,24 +21,24 @@ T = TypeVar("T", bound="ConvertPurchaseRequestResult")
 class ConvertPurchaseRequestResult:
     """
     Attributes:
-        request (Union[Unset, PurchaseRequest]):
-        purchase_order (Union[Unset, PurchaseOrder]):
+        request (PurchaseRequest | Unset):
+        purchase_order (PurchaseOrder | Unset):
     """
 
-    request: Union[Unset, "PurchaseRequest"] = UNSET
-    purchase_order: Union[Unset, "PurchaseOrder"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    request: PurchaseRequest | Unset = UNSET
+    purchase_order: PurchaseOrder | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        request: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        request: dict[str, Any] | Unset = UNSET
         if not isinstance(self.request, Unset):
             request = self.request.to_dict()
 
-        purchase_order: Union[Unset, Dict[str, Any]] = UNSET
+        purchase_order: dict[str, Any] | Unset = UNSET
         if not isinstance(self.purchase_order, Unset):
             purchase_order = self.purchase_order.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if request is not UNSET:
@@ -45,20 +49,20 @@ class ConvertPurchaseRequestResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.purchase_order import PurchaseOrder
         from ..models.purchase_request import PurchaseRequest
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _request = d.pop("request", UNSET)
-        request: Union[Unset, PurchaseRequest]
+        request: PurchaseRequest | Unset
         if isinstance(_request, Unset):
             request = UNSET
         else:
             request = PurchaseRequest.from_dict(_request)
 
         _purchase_order = d.pop("purchaseOrder", UNSET)
-        purchase_order: Union[Unset, PurchaseOrder]
+        purchase_order: PurchaseOrder | Unset
         if isinstance(_purchase_order, Unset):
             purchase_order = UNSET
         else:
@@ -73,7 +77,7 @@ class ConvertPurchaseRequestResult:
         return convert_purchase_request_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

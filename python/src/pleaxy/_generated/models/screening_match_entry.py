@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.screening_match_entry_kind import (
     ScreeningMatchEntryKind,
@@ -22,40 +26,40 @@ T = TypeVar("T", bound="ScreeningMatchEntry")
 class ScreeningMatchEntry:
     """
     Attributes:
-        kind (Union[Unset, ScreeningMatchEntryKind]):
-        names (Union[Unset, List[str]]):
-        countries (Union[Unset, List[str]]):
-        programmes (Union[Unset, List[str]]):
-        identifiers (Union[Unset, List['ScreeningMatchEntryIdentifiersItem']]):
-        listed_on (Union[Unset, str]):
+        kind (ScreeningMatchEntryKind | Unset):
+        names (list[str] | Unset):
+        countries (list[str] | Unset):
+        programmes (list[str] | Unset):
+        identifiers (list[ScreeningMatchEntryIdentifiersItem] | Unset):
+        listed_on (str | Unset):
     """
 
-    kind: Union[Unset, ScreeningMatchEntryKind] = UNSET
-    names: Union[Unset, List[str]] = UNSET
-    countries: Union[Unset, List[str]] = UNSET
-    programmes: Union[Unset, List[str]] = UNSET
-    identifiers: Union[Unset, List["ScreeningMatchEntryIdentifiersItem"]] = UNSET
-    listed_on: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: ScreeningMatchEntryKind | Unset = UNSET
+    names: list[str] | Unset = UNSET
+    countries: list[str] | Unset = UNSET
+    programmes: list[str] | Unset = UNSET
+    identifiers: list[ScreeningMatchEntryIdentifiersItem] | Unset = UNSET
+    listed_on: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
-        names: Union[Unset, List[str]] = UNSET
+        names: list[str] | Unset = UNSET
         if not isinstance(self.names, Unset):
             names = self.names
 
-        countries: Union[Unset, List[str]] = UNSET
+        countries: list[str] | Unset = UNSET
         if not isinstance(self.countries, Unset):
             countries = self.countries
 
-        programmes: Union[Unset, List[str]] = UNSET
+        programmes: list[str] | Unset = UNSET
         if not isinstance(self.programmes, Unset):
             programmes = self.programmes
 
-        identifiers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        identifiers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.identifiers, Unset):
             identifiers = []
             for identifiers_item_data in self.identifiers:
@@ -64,7 +68,7 @@ class ScreeningMatchEntry:
 
         listed_on = self.listed_on
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -83,33 +87,35 @@ class ScreeningMatchEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.screening_match_entry_identifiers_item import (
             ScreeningMatchEntryIdentifiersItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, ScreeningMatchEntryKind]
+        kind: ScreeningMatchEntryKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
             kind = check_screening_match_entry_kind(_kind)
 
-        names = cast(List[str], d.pop("names", UNSET))
+        names = cast(list[str], d.pop("names", UNSET))
 
-        countries = cast(List[str], d.pop("countries", UNSET))
+        countries = cast(list[str], d.pop("countries", UNSET))
 
-        programmes = cast(List[str], d.pop("programmes", UNSET))
+        programmes = cast(list[str], d.pop("programmes", UNSET))
 
-        identifiers = []
         _identifiers = d.pop("identifiers", UNSET)
-        for identifiers_item_data in _identifiers or []:
-            identifiers_item = ScreeningMatchEntryIdentifiersItem.from_dict(
-                identifiers_item_data
-            )
+        identifiers: list[ScreeningMatchEntryIdentifiersItem] | Unset = UNSET
+        if _identifiers is not UNSET:
+            identifiers = []
+            for identifiers_item_data in _identifiers:
+                identifiers_item = ScreeningMatchEntryIdentifiersItem.from_dict(
+                    identifiers_item_data
+                )
 
-            identifiers.append(identifiers_item)
+                identifiers.append(identifiers_item)
 
         listed_on = d.pop("listedOn", UNSET)
 
@@ -126,7 +132,7 @@ class ScreeningMatchEntry:
         return screening_match_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

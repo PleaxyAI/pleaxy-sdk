@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStatusViewStatus = Literal[
     "approved",
@@ -11,7 +11,7 @@ InvoiceStatusViewStatus = Literal[
     "under_query",
 ]
 
-INVOICE_STATUS_VIEW_STATUS_VALUES: Set[InvoiceStatusViewStatus] = {
+INVOICE_STATUS_VIEW_STATUS_VALUES: set[InvoiceStatusViewStatus] = {
     "approved",
     "duplicate",
     "in_process",

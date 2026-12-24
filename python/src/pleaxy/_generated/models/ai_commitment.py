@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_commitment_kind import AiCommitmentKind, check_ai_commitment_kind
 from ..types import UNSET, Unset
@@ -13,28 +17,28 @@ T = TypeVar("T", bound="AiCommitment")
 class AiCommitment:
     """
     Attributes:
-        kind (Union[Unset, AiCommitmentKind]):
-        amount (Union[Unset, float]):
-        units (Union[Unset, float]):
-        unit (Union[Unset, str]):
-        term_start (Union[Unset, str]):
-        term_end (Union[Unset, str]):
-        price (Union[Unset, float]):
-        overage_price (Union[Unset, float]):
+        kind (AiCommitmentKind | Unset):
+        amount (float | Unset):
+        units (float | Unset):
+        unit (str | Unset):
+        term_start (str | Unset):
+        term_end (str | Unset):
+        price (float | Unset):
+        overage_price (float | Unset):
     """
 
-    kind: Union[Unset, AiCommitmentKind] = UNSET
-    amount: Union[Unset, float] = UNSET
-    units: Union[Unset, float] = UNSET
-    unit: Union[Unset, str] = UNSET
-    term_start: Union[Unset, str] = UNSET
-    term_end: Union[Unset, str] = UNSET
-    price: Union[Unset, float] = UNSET
-    overage_price: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: AiCommitmentKind | Unset = UNSET
+    amount: float | Unset = UNSET
+    units: float | Unset = UNSET
+    unit: str | Unset = UNSET
+    term_start: str | Unset = UNSET
+    term_end: str | Unset = UNSET
+    price: float | Unset = UNSET
+    overage_price: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -52,7 +56,7 @@ class AiCommitment:
 
         overage_price = self.overage_price
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -75,10 +79,10 @@ class AiCommitment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, AiCommitmentKind]
+        kind: AiCommitmentKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -113,7 +117,7 @@ class AiCommitment:
         return ai_commitment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

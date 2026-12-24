@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="ContractActivitySpend")
 class ContractActivitySpend:
     """
     Attributes:
-        invoiced (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        cap (Union[Unset, float]):
-        tolerance_pct (Union[Unset, float]):
-        other_currency_count (Union[Unset, float]):
+        invoiced (float | Unset):
+        currency (str | Unset):
+        cap (float | Unset):
+        tolerance_pct (float | Unset):
+        other_currency_count (float | Unset):
     """
 
-    invoiced: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    cap: Union[Unset, float] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    other_currency_count: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoiced: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    cap: float | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    other_currency_count: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoiced = self.invoiced
 
         currency = self.currency
@@ -37,7 +41,7 @@ class ContractActivitySpend:
 
         other_currency_count = self.other_currency_count
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoiced is not UNSET:
@@ -54,8 +58,8 @@ class ContractActivitySpend:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoiced = d.pop("invoiced", UNSET)
 
         currency = d.pop("currency", UNSET)
@@ -78,7 +82,7 @@ class ContractActivitySpend:
         return contract_activity_spend
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

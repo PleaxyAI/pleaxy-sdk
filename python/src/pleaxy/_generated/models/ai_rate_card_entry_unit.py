@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiRateCardEntryUnit = Literal[
     "1M_tokens",
@@ -13,7 +13,7 @@ AiRateCardEntryUnit = Literal[
     "units",
 ]
 
-AI_RATE_CARD_ENTRY_UNIT_VALUES: Set[AiRateCardEntryUnit] = {
+AI_RATE_CARD_ENTRY_UNIT_VALUES: set[AiRateCardEntryUnit] = {
     "1M_tokens",
     "gpu_hours",
     "images",

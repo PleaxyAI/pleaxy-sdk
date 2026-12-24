@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ClaimFilingBlockedBy = Literal["email_off", "no_channel"]
 
-CLAIM_FILING_BLOCKED_BY_VALUES: Set[ClaimFilingBlockedBy] = {
+CLAIM_FILING_BLOCKED_BY_VALUES: set[ClaimFilingBlockedBy] = {
     "email_off",
     "no_channel",
 }

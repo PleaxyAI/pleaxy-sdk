@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultMatchStatus = Literal[
     "discrepancy", "matched", "pending", "unverified"
 ]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_MATCH_STATUS_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_MATCH_STATUS_VALUES: set[
     RemoveInvoiceReplacementLinkResultMatchStatus
 ] = {
     "discrepancy",

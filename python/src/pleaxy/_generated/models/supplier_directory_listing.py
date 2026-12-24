@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,47 +22,47 @@ T = TypeVar("T", bound="SupplierDirectoryListing")
 class SupplierDirectoryListing:
     """
     Attributes:
-        company_name (Union[Unset, str]):
-        verified (Union[Unset, bool]):
-        regions (Union[Unset, List['SupplierDirectoryListingRegionsItem']]):
-        categories (Union[Unset, List[str]]):
-        segments (Union[Unset, List[str]]):
-        countries (Union[Unset, List[str]]):
-        sponsored (Union[Unset, bool]):
-        connection_id (Union[Unset, str]):
+        company_name (str | Unset):
+        verified (bool | Unset):
+        regions (list[SupplierDirectoryListingRegionsItem] | Unset):
+        categories (list[str] | Unset):
+        segments (list[str] | Unset):
+        countries (list[str] | Unset):
+        sponsored (bool | Unset):
+        connection_id (str | Unset):
     """
 
-    company_name: Union[Unset, str] = UNSET
-    verified: Union[Unset, bool] = UNSET
-    regions: Union[Unset, List["SupplierDirectoryListingRegionsItem"]] = UNSET
-    categories: Union[Unset, List[str]] = UNSET
-    segments: Union[Unset, List[str]] = UNSET
-    countries: Union[Unset, List[str]] = UNSET
-    sponsored: Union[Unset, bool] = UNSET
-    connection_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    company_name: str | Unset = UNSET
+    verified: bool | Unset = UNSET
+    regions: list[SupplierDirectoryListingRegionsItem] | Unset = UNSET
+    categories: list[str] | Unset = UNSET
+    segments: list[str] | Unset = UNSET
+    countries: list[str] | Unset = UNSET
+    sponsored: bool | Unset = UNSET
+    connection_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         company_name = self.company_name
 
         verified = self.verified
 
-        regions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        regions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.regions, Unset):
             regions = []
             for regions_item_data in self.regions:
                 regions_item = regions_item_data.to_dict()
                 regions.append(regions_item)
 
-        categories: Union[Unset, List[str]] = UNSET
+        categories: list[str] | Unset = UNSET
         if not isinstance(self.categories, Unset):
             categories = self.categories
 
-        segments: Union[Unset, List[str]] = UNSET
+        segments: list[str] | Unset = UNSET
         if not isinstance(self.segments, Unset):
             segments = self.segments
 
-        countries: Union[Unset, List[str]] = UNSET
+        countries: list[str] | Unset = UNSET
         if not isinstance(self.countries, Unset):
             countries = self.countries
 
@@ -66,7 +70,7 @@ class SupplierDirectoryListing:
 
         connection_id = self.connection_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if company_name is not UNSET:
@@ -89,30 +93,32 @@ class SupplierDirectoryListing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_directory_listing_regions_item import (
             SupplierDirectoryListingRegionsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         company_name = d.pop("companyName", UNSET)
 
         verified = d.pop("verified", UNSET)
 
-        regions = []
         _regions = d.pop("regions", UNSET)
-        for regions_item_data in _regions or []:
-            regions_item = SupplierDirectoryListingRegionsItem.from_dict(
-                regions_item_data
-            )
+        regions: list[SupplierDirectoryListingRegionsItem] | Unset = UNSET
+        if _regions is not UNSET:
+            regions = []
+            for regions_item_data in _regions:
+                regions_item = SupplierDirectoryListingRegionsItem.from_dict(
+                    regions_item_data
+                )
 
-            regions.append(regions_item)
+                regions.append(regions_item)
 
-        categories = cast(List[str], d.pop("categories", UNSET))
+        categories = cast(list[str], d.pop("categories", UNSET))
 
-        segments = cast(List[str], d.pop("segments", UNSET))
+        segments = cast(list[str], d.pop("segments", UNSET))
 
-        countries = cast(List[str], d.pop("countries", UNSET))
+        countries = cast(list[str], d.pop("countries", UNSET))
 
         sponsored = d.pop("sponsored", UNSET)
 
@@ -133,7 +139,7 @@ class SupplierDirectoryListing:
         return supplier_directory_listing
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

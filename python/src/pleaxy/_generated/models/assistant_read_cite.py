@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.assistant_read_cite_field import (
     AssistantReadCiteField,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="AssistantReadCite")
 class AssistantReadCite:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        line_id (Union[Unset, str]):
-        field (Union[Unset, AssistantReadCiteField]):
+        supplier_key (str | Unset):
+        line_id (str | Unset):
+        field (AssistantReadCiteField | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    line_id: Union[Unset, str] = UNSET
-    field: Union[Unset, AssistantReadCiteField] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    line_id: str | Unset = UNSET
+    field: AssistantReadCiteField | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         line_id = self.line_id
 
-        field: Union[Unset, str] = UNSET
+        field: str | Unset = UNSET
         if not isinstance(self.field, Unset):
             field = self.field
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -48,14 +52,14 @@ class AssistantReadCite:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         line_id = d.pop("lineId", UNSET)
 
         _field = d.pop("field", UNSET)
-        field: Union[Unset, AssistantReadCiteField]
+        field: AssistantReadCiteField | Unset
         if isinstance(_field, Unset):
             field = UNSET
         else:
@@ -71,7 +75,7 @@ class AssistantReadCite:
         return assistant_read_cite
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

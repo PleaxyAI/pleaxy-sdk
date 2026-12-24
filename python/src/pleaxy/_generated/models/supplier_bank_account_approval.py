@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_bank_account_approval_verification import (
     SupplierBankAccountApprovalVerification,
@@ -21,38 +25,38 @@ T = TypeVar("T", bound="SupplierBankAccountApproval")
 class SupplierBankAccountApproval:
     """
     Attributes:
-        verification (Union[Unset, SupplierBankAccountApprovalVerification]):
-        at (Union[Unset, str]):
-        by (Union[Unset, SupplierBankAccountApprovalBy]):
-        check (Union[Unset, BankCheck]):
-        invoice_id (Union[Unset, str]):
+        verification (SupplierBankAccountApprovalVerification | Unset):
+        at (str | Unset):
+        by (SupplierBankAccountApprovalBy | Unset):
+        check (BankCheck | Unset):
+        invoice_id (str | Unset):
     """
 
-    verification: Union[Unset, SupplierBankAccountApprovalVerification] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, "SupplierBankAccountApprovalBy"] = UNSET
-    check: Union[Unset, "BankCheck"] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    verification: SupplierBankAccountApprovalVerification | Unset = UNSET
+    at: str | Unset = UNSET
+    by: SupplierBankAccountApprovalBy | Unset = UNSET
+    check: BankCheck | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        verification: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        verification: str | Unset = UNSET
         if not isinstance(self.verification, Unset):
             verification = self.verification
 
         at = self.at
 
-        by: Union[Unset, Dict[str, Any]] = UNSET
+        by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by, Unset):
             by = self.by.to_dict()
 
-        check: Union[Unset, Dict[str, Any]] = UNSET
+        check: dict[str, Any] | Unset = UNSET
         if not isinstance(self.check, Unset):
             check = self.check.to_dict()
 
         invoice_id = self.invoice_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if verification is not UNSET:
@@ -69,15 +73,15 @@ class SupplierBankAccountApproval:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.bank_check import BankCheck
         from ..models.supplier_bank_account_approval_by import (
             SupplierBankAccountApprovalBy,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _verification = d.pop("verification", UNSET)
-        verification: Union[Unset, SupplierBankAccountApprovalVerification]
+        verification: SupplierBankAccountApprovalVerification | Unset
         if isinstance(_verification, Unset):
             verification = UNSET
         else:
@@ -88,14 +92,14 @@ class SupplierBankAccountApproval:
         at = d.pop("at", UNSET)
 
         _by = d.pop("by", UNSET)
-        by: Union[Unset, SupplierBankAccountApprovalBy]
+        by: SupplierBankAccountApprovalBy | Unset
         if isinstance(_by, Unset):
             by = UNSET
         else:
             by = SupplierBankAccountApprovalBy.from_dict(_by)
 
         _check = d.pop("check", UNSET)
-        check: Union[Unset, BankCheck]
+        check: BankCheck | Unset
         if isinstance(_check, Unset):
             check = UNSET
         else:
@@ -115,7 +119,7 @@ class SupplierBankAccountApproval:
         return supplier_bank_account_approval
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

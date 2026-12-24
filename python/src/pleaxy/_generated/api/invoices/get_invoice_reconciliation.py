@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_invoice_reconciliation_result import GetInvoiceReconciliationResult
 from ...types import UNSET, Response, Unset
 
@@ -12,18 +13,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     invoice_id: str,
     *,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/invoices/{invoice_id}/reconciliation".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
         "params": params,
     }
@@ -32,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetInvoiceReconciliationResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetInvoiceReconciliationResult:
     if response.status_code == 200:
         response_200 = GetInvoiceReconciliationResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetInvoiceReconciliationResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetInvoiceReconciliationResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,9 +60,9 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[GetInvoiceReconciliationResult]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | GetInvoiceReconciliationResult]:
     """[Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation
     returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked
     against, each check group's result, every failure by check name with Pleaxy's code and figures, and
@@ -74,14 +76,14 @@ def sync_detailed(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetInvoiceReconciliationResult]
+        Response[ApiError | GetInvoiceReconciliationResult]
     """
 
     kwargs = _get_kwargs(
@@ -99,9 +101,9 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[GetInvoiceReconciliationResult]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | GetInvoiceReconciliationResult | None:
     """[Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation
     returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked
     against, each check group's result, every failure by check name with Pleaxy's code and figures, and
@@ -115,14 +117,14 @@ def sync(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetInvoiceReconciliationResult
+        ApiError | GetInvoiceReconciliationResult
     """
 
     return sync_detailed(
@@ -135,9 +137,9 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[GetInvoiceReconciliationResult]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | GetInvoiceReconciliationResult]:
     """[Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation
     returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked
     against, each check group's result, every failure by check name with Pleaxy's code and figures, and
@@ -151,14 +153,14 @@ async def asyncio_detailed(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetInvoiceReconciliationResult]
+        Response[ApiError | GetInvoiceReconciliationResult]
     """
 
     kwargs = _get_kwargs(
@@ -174,9 +176,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[GetInvoiceReconciliationResult]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | GetInvoiceReconciliationResult | None:
     """[Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation
     returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked
     against, each check group's result, every failure by check name with Pleaxy's code and figures, and
@@ -190,14 +192,14 @@ async def asyncio(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetInvoiceReconciliationResult
+        ApiError | GetInvoiceReconciliationResult
     """
 
     return (

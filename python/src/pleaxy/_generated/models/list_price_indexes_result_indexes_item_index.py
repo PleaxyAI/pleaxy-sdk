@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListPriceIndexesResultIndexesItemIndex = Literal["eu_hicp", "uk_cpi", "us_cpi_u"]
 
-LIST_PRICE_INDEXES_RESULT_INDEXES_ITEM_INDEX_VALUES: Set[
+LIST_PRICE_INDEXES_RESULT_INDEXES_ITEM_INDEX_VALUES: set[
     ListPriceIndexesResultIndexesItemIndex
 ] = {
     "eu_hicp",

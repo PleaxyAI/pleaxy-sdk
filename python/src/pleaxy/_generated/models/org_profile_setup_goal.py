@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrgProfileSetupGoal = Literal["audit", "network"]
 
-ORG_PROFILE_SETUP_GOAL_VALUES: Set[OrgProfileSetupGoal] = {
+ORG_PROFILE_SETUP_GOAL_VALUES: set[OrgProfileSetupGoal] = {
     "audit",
     "network",
 }

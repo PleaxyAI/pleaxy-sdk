@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceSourceDocumentContentType = Literal["application/pdf", "image/jpeg", "image/png"]
 
-INVOICE_SOURCE_DOCUMENT_CONTENT_TYPE_VALUES: Set[InvoiceSourceDocumentContentType] = {
+INVOICE_SOURCE_DOCUMENT_CONTENT_TYPE_VALUES: set[InvoiceSourceDocumentContentType] = {
     "application/pdf",
     "image/jpeg",
     "image/png",

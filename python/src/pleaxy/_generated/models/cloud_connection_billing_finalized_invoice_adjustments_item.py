@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.cloud_connection_billing_finalized_invoice_adjustments_item_document_type import (
     CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType,
@@ -16,20 +20,20 @@ T = TypeVar("T", bound="CloudConnectionBillingFinalizedInvoiceAdjustmentsItem")
 class CloudConnectionBillingFinalizedInvoiceAdjustmentsItem:
     """
     Attributes:
-        document_type (Union[Unset, CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
+        document_type (CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
     """
 
-    document_type: Union[
-        Unset, CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType
-    ] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    document_type: (
+        CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType | Unset
+    ) = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        document_type: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        document_type: str | Unset = UNSET
         if not isinstance(self.document_type, Unset):
             document_type = self.document_type
 
@@ -37,7 +41,7 @@ class CloudConnectionBillingFinalizedInvoiceAdjustmentsItem:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if document_type is not UNSET:
@@ -50,12 +54,12 @@ class CloudConnectionBillingFinalizedInvoiceAdjustmentsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _document_type = d.pop("documentType", UNSET)
-        document_type: Union[
-            Unset, CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType
-        ]
+        document_type: (
+            CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType | Unset
+        )
         if isinstance(_document_type, Unset):
             document_type = UNSET
         else:
@@ -77,7 +81,7 @@ class CloudConnectionBillingFinalizedInvoiceAdjustmentsItem:
         return cloud_connection_billing_finalized_invoice_adjustments_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

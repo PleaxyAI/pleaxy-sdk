@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingSummaryManagedBy = Literal["aws-marketplace", "platform", "self-serve"]
 
-BILLING_SUMMARY_MANAGED_BY_VALUES: Set[BillingSummaryManagedBy] = {
+BILLING_SUMMARY_MANAGED_BY_VALUES: set[BillingSummaryManagedBy] = {
     "aws-marketplace",
     "platform",
     "self-serve",

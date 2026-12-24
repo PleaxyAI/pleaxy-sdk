@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.receipt_reading_view import ReceiptReadingView
 from ...types import Response
 
@@ -12,12 +13,13 @@ from ...types import Response
 def _get_kwargs(
     po_id: str,
     file_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/purchase-orders/{po_id}/receipts/uploads/{file_id}/reading".format(
-            po_id=po_id,
-            file_id=file_id,
+            po_id=quote(str(po_id), safe=""),
+            file_id=quote(str(file_id), safe=""),
         ),
     }
 
@@ -25,21 +27,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ReceiptReadingView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ReceiptReadingView:
     if response.status_code == 200:
         response_200 = ReceiptReadingView.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ReceiptReadingView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ReceiptReadingView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,8 +54,8 @@ def sync_detailed(
     po_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ReceiptReadingView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ReceiptReadingView]:
     """[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered
     (every value with the page and words it came from), the order line each delivered line fills, the
     suggested receipt lines (never more than is left to receive) and warnings for the person to check.
@@ -67,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ReceiptReadingView]
+        Response[ApiError | ReceiptReadingView]
     """
 
     kwargs = _get_kwargs(
@@ -86,8 +88,8 @@ def sync(
     po_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ReceiptReadingView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ReceiptReadingView | None:
     """[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered
     (every value with the page and words it came from), the order line each delivered line fills, the
     suggested receipt lines (never more than is left to receive) and warnings for the person to check.
@@ -101,7 +103,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ReceiptReadingView
+        ApiError | ReceiptReadingView
     """
 
     return sync_detailed(
@@ -115,8 +117,8 @@ async def asyncio_detailed(
     po_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ReceiptReadingView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ReceiptReadingView]:
     """[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered
     (every value with the page and words it came from), the order line each delivered line fills, the
     suggested receipt lines (never more than is left to receive) and warnings for the person to check.
@@ -130,7 +132,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ReceiptReadingView]
+        Response[ApiError | ReceiptReadingView]
     """
 
     kwargs = _get_kwargs(
@@ -147,8 +149,8 @@ async def asyncio(
     po_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ReceiptReadingView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ReceiptReadingView | None:
     """[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered
     (every value with the page and words it came from), the order line each delivered line fills, the
     suggested receipt lines (never more than is left to receive) and warnings for the person to check.
@@ -162,7 +164,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ReceiptReadingView
+        ApiError | ReceiptReadingView
     """
 
     return (

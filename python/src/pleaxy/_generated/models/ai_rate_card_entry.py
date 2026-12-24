@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_rate_card_entry_invoicer import (
     AiRateCardEntryInvoicer,
@@ -28,50 +32,50 @@ T = TypeVar("T", bound="AiRateCardEntry")
 class AiRateCardEntry:
     """
     Attributes:
-        invoicer (Union[Unset, AiRateCardEntryInvoicer]):
-        vendor (Union[Unset, AiRateCardEntryVendor]):
-        model (Union[Unset, str]):
-        meter (Union[Unset, AiRateCardEntryMeter]):
-        region (Union[Unset, str]):
-        unit (Union[Unset, AiRateCardEntryUnit]):
-        unit_price (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        effective_from (Union[Unset, str]):
-        effective_to (Union[Unset, str]):
-        source_url (Union[Unset, str]):
+        invoicer (AiRateCardEntryInvoicer | Unset):
+        vendor (AiRateCardEntryVendor | Unset):
+        model (str | Unset):
+        meter (AiRateCardEntryMeter | Unset):
+        region (str | Unset):
+        unit (AiRateCardEntryUnit | Unset):
+        unit_price (float | Unset):
+        currency (str | Unset):
+        effective_from (str | Unset):
+        effective_to (str | Unset):
+        source_url (str | Unset):
     """
 
-    invoicer: Union[Unset, AiRateCardEntryInvoicer] = UNSET
-    vendor: Union[Unset, AiRateCardEntryVendor] = UNSET
-    model: Union[Unset, str] = UNSET
-    meter: Union[Unset, AiRateCardEntryMeter] = UNSET
-    region: Union[Unset, str] = UNSET
-    unit: Union[Unset, AiRateCardEntryUnit] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    effective_from: Union[Unset, str] = UNSET
-    effective_to: Union[Unset, str] = UNSET
-    source_url: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer: AiRateCardEntryInvoicer | Unset = UNSET
+    vendor: AiRateCardEntryVendor | Unset = UNSET
+    model: str | Unset = UNSET
+    meter: AiRateCardEntryMeter | Unset = UNSET
+    region: str | Unset = UNSET
+    unit: AiRateCardEntryUnit | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    effective_from: str | Unset = UNSET
+    effective_to: str | Unset = UNSET
+    source_url: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        invoicer: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
-        vendor: Union[Unset, str] = UNSET
+        vendor: str | Unset = UNSET
         if not isinstance(self.vendor, Unset):
             vendor = self.vendor
 
         model = self.model
 
-        meter: Union[Unset, str] = UNSET
+        meter: str | Unset = UNSET
         if not isinstance(self.meter, Unset):
             meter = self.meter
 
         region = self.region
 
-        unit: Union[Unset, str] = UNSET
+        unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit
 
@@ -85,7 +89,7 @@ class AiRateCardEntry:
 
         source_url = self.source_url
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer is not UNSET:
@@ -114,17 +118,17 @@ class AiRateCardEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiRateCardEntryInvoicer]
+        invoicer: AiRateCardEntryInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
             invoicer = check_ai_rate_card_entry_invoicer(_invoicer)
 
         _vendor = d.pop("vendor", UNSET)
-        vendor: Union[Unset, AiRateCardEntryVendor]
+        vendor: AiRateCardEntryVendor | Unset
         if isinstance(_vendor, Unset):
             vendor = UNSET
         else:
@@ -133,7 +137,7 @@ class AiRateCardEntry:
         model = d.pop("model", UNSET)
 
         _meter = d.pop("meter", UNSET)
-        meter: Union[Unset, AiRateCardEntryMeter]
+        meter: AiRateCardEntryMeter | Unset
         if isinstance(_meter, Unset):
             meter = UNSET
         else:
@@ -142,7 +146,7 @@ class AiRateCardEntry:
         region = d.pop("region", UNSET)
 
         _unit = d.pop("unit", UNSET)
-        unit: Union[Unset, AiRateCardEntryUnit]
+        unit: AiRateCardEntryUnit | Unset
         if isinstance(_unit, Unset):
             unit = UNSET
         else:
@@ -176,7 +180,7 @@ class AiRateCardEntry:
         return ai_rate_card_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

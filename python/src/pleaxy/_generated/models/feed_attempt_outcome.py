@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedAttemptOutcome = Literal["accepted", "refused", "replayed", "valid"]
 
-FEED_ATTEMPT_OUTCOME_VALUES: Set[FeedAttemptOutcome] = {
+FEED_ATTEMPT_OUTCOME_VALUES: set[FeedAttemptOutcome] = {
     "accepted",
     "refused",
     "replayed",

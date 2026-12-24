@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.e_invoice_summary_findings_item_severity import (
     EInvoiceSummaryFindingsItemSeverity,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="EInvoiceSummaryFindingsItem")
 class EInvoiceSummaryFindingsItem:
     """
     Attributes:
-        rule (Union[Unset, str]):
-        severity (Union[Unset, EInvoiceSummaryFindingsItemSeverity]):
-        position (Union[Unset, float]):
+        rule (str | Unset):
+        severity (EInvoiceSummaryFindingsItemSeverity | Unset):
+        position (float | Unset):
     """
 
-    rule: Union[Unset, str] = UNSET
-    severity: Union[Unset, EInvoiceSummaryFindingsItemSeverity] = UNSET
-    position: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    rule: str | Unset = UNSET
+    severity: EInvoiceSummaryFindingsItemSeverity | Unset = UNSET
+    position: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         rule = self.rule
 
-        severity: Union[Unset, str] = UNSET
+        severity: str | Unset = UNSET
         if not isinstance(self.severity, Unset):
             severity = self.severity
 
         position = self.position
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if rule is not UNSET:
@@ -48,12 +52,12 @@ class EInvoiceSummaryFindingsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         rule = d.pop("rule", UNSET)
 
         _severity = d.pop("severity", UNSET)
-        severity: Union[Unset, EInvoiceSummaryFindingsItemSeverity]
+        severity: EInvoiceSummaryFindingsItemSeverity | Unset
         if isinstance(_severity, Unset):
             severity = UNSET
         else:
@@ -71,7 +75,7 @@ class EInvoiceSummaryFindingsItem:
         return e_invoice_summary_findings_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

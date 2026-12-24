@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.focus_source_view_kind import (
     FocusSourceViewKind,
@@ -31,65 +35,65 @@ class FocusSourceView:
     """
     Attributes:
         id (str):
-        s3 (Union[Unset, FocusSourceViewS3]):
-        aws (Union[Unset, FocusSourceViewAws]):
-        gcp (Union[Unset, FocusSourceViewGcp]):
-        azure (Union[Unset, FocusSourceViewAzure]):
-        oci (Union[Unset, FocusSourceViewOci]):
-        provider (Union[Unset, FocusSourceViewProvider]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        kind (Union[Unset, FocusSourceViewKind]):
-        label (Union[Unset, str]):
-        connection_id (Union[Unset, str]):
-        periods (Union[Unset, List[str]]):
-        last_run (Union[Unset, FocusRun]):
-        tag_keys (Union[Unset, List[str]]):
-        commitments (Union[Unset, List['ProviderCommitment']]):
+        s3 (FocusSourceViewS3 | Unset):
+        aws (FocusSourceViewAws | Unset):
+        gcp (FocusSourceViewGcp | Unset):
+        azure (FocusSourceViewAzure | Unset):
+        oci (FocusSourceViewOci | Unset):
+        provider (FocusSourceViewProvider | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
+        kind (FocusSourceViewKind | Unset):
+        label (str | Unset):
+        connection_id (str | Unset):
+        periods (list[str] | Unset):
+        last_run (FocusRun | Unset):
+        tag_keys (list[str] | Unset):
+        commitments (list[ProviderCommitment] | Unset):
     """
 
     id: str
-    s3: Union[Unset, "FocusSourceViewS3"] = UNSET
-    aws: Union[Unset, "FocusSourceViewAws"] = UNSET
-    gcp: Union[Unset, "FocusSourceViewGcp"] = UNSET
-    azure: Union[Unset, "FocusSourceViewAzure"] = UNSET
-    oci: Union[Unset, "FocusSourceViewOci"] = UNSET
-    provider: Union[Unset, FocusSourceViewProvider] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    kind: Union[Unset, FocusSourceViewKind] = UNSET
-    label: Union[Unset, str] = UNSET
-    connection_id: Union[Unset, str] = UNSET
-    periods: Union[Unset, List[str]] = UNSET
-    last_run: Union[Unset, "FocusRun"] = UNSET
-    tag_keys: Union[Unset, List[str]] = UNSET
-    commitments: Union[Unset, List["ProviderCommitment"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    s3: FocusSourceViewS3 | Unset = UNSET
+    aws: FocusSourceViewAws | Unset = UNSET
+    gcp: FocusSourceViewGcp | Unset = UNSET
+    azure: FocusSourceViewAzure | Unset = UNSET
+    oci: FocusSourceViewOci | Unset = UNSET
+    provider: FocusSourceViewProvider | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    kind: FocusSourceViewKind | Unset = UNSET
+    label: str | Unset = UNSET
+    connection_id: str | Unset = UNSET
+    periods: list[str] | Unset = UNSET
+    last_run: FocusRun | Unset = UNSET
+    tag_keys: list[str] | Unset = UNSET
+    commitments: list[ProviderCommitment] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        s3: Union[Unset, Dict[str, Any]] = UNSET
+        s3: dict[str, Any] | Unset = UNSET
         if not isinstance(self.s3, Unset):
             s3 = self.s3.to_dict()
 
-        aws: Union[Unset, Dict[str, Any]] = UNSET
+        aws: dict[str, Any] | Unset = UNSET
         if not isinstance(self.aws, Unset):
             aws = self.aws.to_dict()
 
-        gcp: Union[Unset, Dict[str, Any]] = UNSET
+        gcp: dict[str, Any] | Unset = UNSET
         if not isinstance(self.gcp, Unset):
             gcp = self.gcp.to_dict()
 
-        azure: Union[Unset, Dict[str, Any]] = UNSET
+        azure: dict[str, Any] | Unset = UNSET
         if not isinstance(self.azure, Unset):
             azure = self.azure.to_dict()
 
-        oci: Union[Unset, Dict[str, Any]] = UNSET
+        oci: dict[str, Any] | Unset = UNSET
         if not isinstance(self.oci, Unset):
             oci = self.oci.to_dict()
 
-        provider: Union[Unset, str] = UNSET
+        provider: str | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider
 
@@ -97,7 +101,7 @@ class FocusSourceView:
 
         updated_at = self.updated_at
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -105,26 +109,26 @@ class FocusSourceView:
 
         connection_id = self.connection_id
 
-        periods: Union[Unset, List[str]] = UNSET
+        periods: list[str] | Unset = UNSET
         if not isinstance(self.periods, Unset):
             periods = self.periods
 
-        last_run: Union[Unset, Dict[str, Any]] = UNSET
+        last_run: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_run, Unset):
             last_run = self.last_run.to_dict()
 
-        tag_keys: Union[Unset, List[str]] = UNSET
+        tag_keys: list[str] | Unset = UNSET
         if not isinstance(self.tag_keys, Unset):
             tag_keys = self.tag_keys
 
-        commitments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        commitments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.commitments, Unset):
             commitments = []
             for commitments_item_data in self.commitments:
                 commitments_item = commitments_item_data.to_dict()
                 commitments.append(commitments_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -165,7 +169,7 @@ class FocusSourceView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_run import FocusRun
         from ..models.focus_source_view_aws import FocusSourceViewAws
         from ..models.focus_source_view_azure import FocusSourceViewAzure
@@ -174,46 +178,46 @@ class FocusSourceView:
         from ..models.focus_source_view_s3 import FocusSourceViewS3
         from ..models.provider_commitment import ProviderCommitment
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _s3 = d.pop("s3", UNSET)
-        s3: Union[Unset, FocusSourceViewS3]
+        s3: FocusSourceViewS3 | Unset
         if isinstance(_s3, Unset):
             s3 = UNSET
         else:
             s3 = FocusSourceViewS3.from_dict(_s3)
 
         _aws = d.pop("aws", UNSET)
-        aws: Union[Unset, FocusSourceViewAws]
+        aws: FocusSourceViewAws | Unset
         if isinstance(_aws, Unset):
             aws = UNSET
         else:
             aws = FocusSourceViewAws.from_dict(_aws)
 
         _gcp = d.pop("gcp", UNSET)
-        gcp: Union[Unset, FocusSourceViewGcp]
+        gcp: FocusSourceViewGcp | Unset
         if isinstance(_gcp, Unset):
             gcp = UNSET
         else:
             gcp = FocusSourceViewGcp.from_dict(_gcp)
 
         _azure = d.pop("azure", UNSET)
-        azure: Union[Unset, FocusSourceViewAzure]
+        azure: FocusSourceViewAzure | Unset
         if isinstance(_azure, Unset):
             azure = UNSET
         else:
             azure = FocusSourceViewAzure.from_dict(_azure)
 
         _oci = d.pop("oci", UNSET)
-        oci: Union[Unset, FocusSourceViewOci]
+        oci: FocusSourceViewOci | Unset
         if isinstance(_oci, Unset):
             oci = UNSET
         else:
             oci = FocusSourceViewOci.from_dict(_oci)
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, FocusSourceViewProvider]
+        provider: FocusSourceViewProvider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -224,7 +228,7 @@ class FocusSourceView:
         updated_at = d.pop("updatedAt", UNSET)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, FocusSourceViewKind]
+        kind: FocusSourceViewKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -234,23 +238,25 @@ class FocusSourceView:
 
         connection_id = d.pop("connectionId", UNSET)
 
-        periods = cast(List[str], d.pop("periods", UNSET))
+        periods = cast(list[str], d.pop("periods", UNSET))
 
         _last_run = d.pop("lastRun", UNSET)
-        last_run: Union[Unset, FocusRun]
+        last_run: FocusRun | Unset
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
             last_run = FocusRun.from_dict(_last_run)
 
-        tag_keys = cast(List[str], d.pop("tagKeys", UNSET))
+        tag_keys = cast(list[str], d.pop("tagKeys", UNSET))
 
-        commitments = []
         _commitments = d.pop("commitments", UNSET)
-        for commitments_item_data in _commitments or []:
-            commitments_item = ProviderCommitment.from_dict(commitments_item_data)
+        commitments: list[ProviderCommitment] | Unset = UNSET
+        if _commitments is not UNSET:
+            commitments = []
+            for commitments_item_data in _commitments:
+                commitments_item = ProviderCommitment.from_dict(commitments_item_data)
 
-            commitments.append(commitments_item)
+                commitments.append(commitments_item)
 
         focus_source_view = cls(
             id=id,
@@ -275,7 +281,7 @@ class FocusSourceView:
         return focus_source_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StoreOrderStatus = Literal[
     "cancelled",
@@ -14,7 +14,7 @@ StoreOrderStatus = Literal[
     "sent",
 ]
 
-STORE_ORDER_STATUS_VALUES: Set[StoreOrderStatus] = {
+STORE_ORDER_STATUS_VALUES: set[StoreOrderStatus] = {
     "cancelled",
     "confirmed",
     "expired",

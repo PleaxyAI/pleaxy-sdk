@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReceiptStatus = Literal["approved", "pending_approval", "rejected", "reversed"]
 
-RECEIPT_STATUS_VALUES: Set[ReceiptStatus] = {
+RECEIPT_STATUS_VALUES: set[ReceiptStatus] = {
     "approved",
     "pending_approval",
     "rejected",

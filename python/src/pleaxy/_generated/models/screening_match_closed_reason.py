@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ScreeningMatchClosedReason = Literal["entry_removed", "no_longer_matches"]
 
-SCREENING_MATCH_CLOSED_REASON_VALUES: Set[ScreeningMatchClosedReason] = {
+SCREENING_MATCH_CLOSED_REASON_VALUES: set[ScreeningMatchClosedReason] = {
     "entry_removed",
     "no_longer_matches",
 }

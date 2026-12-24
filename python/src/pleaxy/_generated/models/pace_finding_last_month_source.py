@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaceFindingLastMonthSource = Literal["invoice", "snapshot"]
 
-PACE_FINDING_LAST_MONTH_SOURCE_VALUES: Set[PaceFindingLastMonthSource] = {
+PACE_FINDING_LAST_MONTH_SOURCE_VALUES: set[PaceFindingLastMonthSource] = {
     "invoice",
     "snapshot",
 }

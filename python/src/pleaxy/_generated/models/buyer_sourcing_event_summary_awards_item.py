@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.buyer_sourcing_event_summary_awards_item_order import (
     BuyerSourcingEventSummaryAwardsItemOrder,
@@ -16,32 +20,32 @@ T = TypeVar("T", bound="BuyerSourcingEventSummaryAwardsItem")
 class BuyerSourcingEventSummaryAwardsItem:
     """
     Attributes:
-        supplier_name (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
-        order (Union[Unset, BuyerSourcingEventSummaryAwardsItemOrder]):
-        po_id (Union[Unset, str]):
-        total (Union[Unset, float]):
-        supplier_key (Union[Unset, str]):
+        supplier_name (str | Unset):
+        currency (str | Unset):
+        contract_id (str | Unset):
+        order (BuyerSourcingEventSummaryAwardsItemOrder | Unset):
+        po_id (str | Unset):
+        total (float | Unset):
+        supplier_key (str | Unset):
     """
 
-    supplier_name: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    order: Union[Unset, BuyerSourcingEventSummaryAwardsItemOrder] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    total: Union[Unset, float] = UNSET
-    supplier_key: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_name: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    order: BuyerSourcingEventSummaryAwardsItemOrder | Unset = UNSET
+    po_id: str | Unset = UNSET
+    total: float | Unset = UNSET
+    supplier_key: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_name = self.supplier_name
 
         currency = self.currency
 
         contract_id = self.contract_id
 
-        order: Union[Unset, str] = UNSET
+        order: str | Unset = UNSET
         if not isinstance(self.order, Unset):
             order = self.order
 
@@ -51,7 +55,7 @@ class BuyerSourcingEventSummaryAwardsItem:
 
         supplier_key = self.supplier_key
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_name is not UNSET:
@@ -72,8 +76,8 @@ class BuyerSourcingEventSummaryAwardsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_name = d.pop("supplierName", UNSET)
 
         currency = d.pop("currency", UNSET)
@@ -81,7 +85,7 @@ class BuyerSourcingEventSummaryAwardsItem:
         contract_id = d.pop("contractId", UNSET)
 
         _order = d.pop("order", UNSET)
-        order: Union[Unset, BuyerSourcingEventSummaryAwardsItemOrder]
+        order: BuyerSourcingEventSummaryAwardsItemOrder | Unset
         if isinstance(_order, Unset):
             order = UNSET
         else:
@@ -107,7 +111,7 @@ class BuyerSourcingEventSummaryAwardsItem:
         return buyer_sourcing_event_summary_awards_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

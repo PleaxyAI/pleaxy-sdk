@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestReplyTrust = Literal["unverified", "verified"]
 
-CREDIT_REQUEST_REPLY_TRUST_VALUES: Set[CreditRequestReplyTrust] = {
+CREDIT_REQUEST_REPLY_TRUST_VALUES: set[CreditRequestReplyTrust] = {
     "unverified",
     "verified",
 }

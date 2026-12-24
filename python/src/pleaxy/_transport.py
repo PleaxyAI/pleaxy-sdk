@@ -33,13 +33,17 @@ class Transport:
     def __init__(self, client: AuthenticatedClient) -> None:
         self.client = client
 
-    def call(self, module: str, binary: bool = False, **kwargs: Any) -> Any:
+    def call(self, module: str, binary: bool = False, statuses: tuple[int, ...] = (), **kwargs: Any) -> Any:
         operation = importlib.import_module(module)
         response = self.client.get_httpx_client().request(**operation._get_kwargs(**kwargs))
         if not response.is_success:
             raise PleaxyError(response)
         if binary:
             return response.content
+        # The generated code reads a status the API description doesn't list as an error body. This one succeeded, so
+        # there is nothing of a known shape to return.
+        if statuses and response.status_code not in statuses:
+            return None
         return operation._parse_response(client=self.client, response=response)
 
 

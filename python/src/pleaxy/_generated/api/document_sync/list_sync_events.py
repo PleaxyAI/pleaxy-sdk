@@ -1,20 +1,21 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.sync_event_page import SyncEventPage
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    after: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    after: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["after"] = after
 
@@ -22,7 +23,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/sync/events",
         "params": params,
@@ -32,21 +33,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SyncEventPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SyncEventPage:
     if response.status_code == 200:
         response_200 = SyncEventPage.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SyncEventPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SyncEventPage]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -57,10 +58,10 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    after: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-) -> Response[SyncEventPage]:
+    client: AuthenticatedClient | Client,
+    after: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+) -> Response[ApiError | SyncEventPage]:
     """[Both] What changed, oldest first, to keep another system in step: { events: [{ id, at, type,
     documentType, documentId, buyerWorkspaceId? }], nextCursor, hasMore }. A supplier gets
     purchase_order.issued|changed|canceled|rejected,
@@ -80,15 +81,15 @@ def sync_detailed(
     procurement role can view.
 
     Args:
-        after (Union[Unset, str]):
-        limit (Union[Unset, str]):
+        after (str | Unset):
+        limit (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SyncEventPage]
+        Response[ApiError | SyncEventPage]
     """
 
     kwargs = _get_kwargs(
@@ -105,10 +106,10 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    after: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-) -> Optional[SyncEventPage]:
+    client: AuthenticatedClient | Client,
+    after: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+) -> ApiError | SyncEventPage | None:
     """[Both] What changed, oldest first, to keep another system in step: { events: [{ id, at, type,
     documentType, documentId, buyerWorkspaceId? }], nextCursor, hasMore }. A supplier gets
     purchase_order.issued|changed|canceled|rejected,
@@ -128,15 +129,15 @@ def sync(
     procurement role can view.
 
     Args:
-        after (Union[Unset, str]):
-        limit (Union[Unset, str]):
+        after (str | Unset):
+        limit (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SyncEventPage
+        ApiError | SyncEventPage
     """
 
     return sync_detailed(
@@ -148,10 +149,10 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    after: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-) -> Response[SyncEventPage]:
+    client: AuthenticatedClient | Client,
+    after: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+) -> Response[ApiError | SyncEventPage]:
     """[Both] What changed, oldest first, to keep another system in step: { events: [{ id, at, type,
     documentType, documentId, buyerWorkspaceId? }], nextCursor, hasMore }. A supplier gets
     purchase_order.issued|changed|canceled|rejected,
@@ -171,15 +172,15 @@ async def asyncio_detailed(
     procurement role can view.
 
     Args:
-        after (Union[Unset, str]):
-        limit (Union[Unset, str]):
+        after (str | Unset):
+        limit (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SyncEventPage]
+        Response[ApiError | SyncEventPage]
     """
 
     kwargs = _get_kwargs(
@@ -194,10 +195,10 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    after: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-) -> Optional[SyncEventPage]:
+    client: AuthenticatedClient | Client,
+    after: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+) -> ApiError | SyncEventPage | None:
     """[Both] What changed, oldest first, to keep another system in step: { events: [{ id, at, type,
     documentType, documentId, buyerWorkspaceId? }], nextCursor, hasMore }. A supplier gets
     purchase_order.issued|changed|canceled|rejected,
@@ -217,15 +218,15 @@ async def asyncio(
     procurement role can view.
 
     Args:
-        after (Union[Unset, str]):
-        limit (Union[Unset, str]):
+        after (str | Unset):
+        limit (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SyncEventPage
+        ApiError | SyncEventPage
     """
 
     return (

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestFollowUpEscalatedReason = Literal[
     "contested", "invoice_due", "no_answer", "no_credit_note", "replied"
 ]
 
-CREDIT_REQUEST_FOLLOW_UP_ESCALATED_REASON_VALUES: Set[
+CREDIT_REQUEST_FOLLOW_UP_ESCALATED_REASON_VALUES: set[
     CreditRequestFollowUpEscalatedReason
 ] = {
     "contested",

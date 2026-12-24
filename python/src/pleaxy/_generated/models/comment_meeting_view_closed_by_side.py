@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CommentMeetingViewClosedBySide = Literal["buyer", "supplier"]
 
-COMMENT_MEETING_VIEW_CLOSED_BY_SIDE_VALUES: Set[CommentMeetingViewClosedBySide] = {
+COMMENT_MEETING_VIEW_CLOSED_BY_SIDE_VALUES: set[CommentMeetingViewClosedBySide] = {
     "buyer",
     "supplier",
 }

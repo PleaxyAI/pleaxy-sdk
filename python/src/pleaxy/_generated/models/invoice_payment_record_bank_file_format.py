@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoicePaymentRecordBankFileFormat = Literal["nacha", "pain001"]
 
-INVOICE_PAYMENT_RECORD_BANK_FILE_FORMAT_VALUES: Set[
+INVOICE_PAYMENT_RECORD_BANK_FILE_FORMAT_VALUES: set[
     InvoicePaymentRecordBankFileFormat
 ] = {
     "nacha",

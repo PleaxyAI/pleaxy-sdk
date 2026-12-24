@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAiInvoicersItemShape = Literal["capacity", "credits", "seats", "tokens", "usage"]
 
-LIST_AI_INVOICERS_ITEM_SHAPE_VALUES: Set[ListAiInvoicersItemShape] = {
+LIST_AI_INVOICERS_ITEM_SHAPE_VALUES: set[ListAiInvoicersItemShape] = {
     "capacity",
     "credits",
     "seats",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalChainStatus = Literal["approved", "pending", "rejected"]
 
-APPROVAL_CHAIN_STATUS_VALUES: Set[ApprovalChainStatus] = {
+APPROVAL_CHAIN_STATUS_VALUES: set[ApprovalChainStatus] = {
     "approved",
     "pending",
     "rejected",

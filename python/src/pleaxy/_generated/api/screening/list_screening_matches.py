@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.supplier_screening import SupplierScreening
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/screening/review",
     }
@@ -19,8 +20,8 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["SupplierScreening"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[SupplierScreening]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -30,15 +31,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["SupplierScreening"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[SupplierScreening]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +50,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["SupplierScreening"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[SupplierScreening]]:
     """[Buyer] Suppliers whose sanctions screening has a possible match to review (status possible_match)
     or a confirmed one (confirmed_match). Payments to them wait; a supplier with a confirmed match takes
     no new orders or buyer-entered invoices. Empty while screening is off.
@@ -60,7 +61,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['SupplierScreening']]
+        Response[ApiError | list[SupplierScreening]]
     """
 
     kwargs = _get_kwargs()
@@ -74,8 +75,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["SupplierScreening"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[SupplierScreening] | None:
     """[Buyer] Suppliers whose sanctions screening has a possible match to review (status possible_match)
     or a confirmed one (confirmed_match). Payments to them wait; a supplier with a confirmed match takes
     no new orders or buyer-entered invoices. Empty while screening is off.
@@ -85,7 +86,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['SupplierScreening']
+        ApiError | list[SupplierScreening]
     """
 
     return sync_detailed(
@@ -95,8 +96,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["SupplierScreening"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[SupplierScreening]]:
     """[Buyer] Suppliers whose sanctions screening has a possible match to review (status possible_match)
     or a confirmed one (confirmed_match). Payments to them wait; a supplier with a confirmed match takes
     no new orders or buyer-entered invoices. Empty while screening is off.
@@ -106,7 +107,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['SupplierScreening']]
+        Response[ApiError | list[SupplierScreening]]
     """
 
     kwargs = _get_kwargs()
@@ -118,8 +119,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["SupplierScreening"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[SupplierScreening] | None:
     """[Buyer] Suppliers whose sanctions screening has a possible match to review (status possible_match)
     or a confirmed one (confirmed_match). Payments to them wait; a supplier with a confirmed match takes
     no new orders or buyer-entered invoices. Empty while screening is off.
@@ -129,7 +130,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['SupplierScreening']
+        ApiError | list[SupplierScreening]
     """
 
     return (

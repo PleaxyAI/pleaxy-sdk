@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestAnswerVia = Literal["app", "link"]
 
-CREDIT_REQUEST_ANSWER_VIA_VALUES: Set[CreditRequestAnswerVia] = {
+CREDIT_REQUEST_ANSWER_VIA_VALUES: set[CreditRequestAnswerVia] = {
     "app",
     "link",
 }

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierScreeningHistoryItemEvent = Literal[
     "closed", "confirmed", "dismissed", "reopened", "screened"
 ]
 
-SUPPLIER_SCREENING_HISTORY_ITEM_EVENT_VALUES: Set[SupplierScreeningHistoryItemEvent] = {
+SUPPLIER_SCREENING_HISTORY_ITEM_EVENT_VALUES: set[SupplierScreeningHistoryItemEvent] = {
     "closed",
     "confirmed",
     "dismissed",

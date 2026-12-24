@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_commitment_view_kind import (
     AiCommitmentViewKind,
@@ -20,48 +24,48 @@ T = TypeVar("T", bound="AiCommitmentView")
 class AiCommitmentView:
     """
     Attributes:
-        kind (Union[Unset, AiCommitmentViewKind]):
-        contract_id (Union[Unset, str]):
-        contract_title (Union[Unset, str]):
-        term_id (Union[Unset, str]):
-        po_id (Union[Unset, str]):
-        line_no (Union[Unset, float]):
-        supplier (Union[Unset, str]):
-        description (Union[Unset, str]):
-        ai (Union[Unset, AiCommitmentViewAi]):
-        currency (Union[Unset, str]):
-        term_start (Union[Unset, str]):
-        term_end (Union[Unset, str]):
-        committed (Union[Unset, float]):
-        used (Union[Unset, float]):
-        remaining (Union[Unset, float]):
-        used_pct (Union[Unset, float]):
-        projected (Union[Unset, float]):
-        unit (Union[Unset, str]):
+        kind (AiCommitmentViewKind | Unset):
+        contract_id (str | Unset):
+        contract_title (str | Unset):
+        term_id (str | Unset):
+        po_id (str | Unset):
+        line_no (float | Unset):
+        supplier (str | Unset):
+        description (str | Unset):
+        ai (AiCommitmentViewAi | Unset):
+        currency (str | Unset):
+        term_start (str | Unset):
+        term_end (str | Unset):
+        committed (float | Unset):
+        used (float | Unset):
+        remaining (float | Unset):
+        used_pct (float | Unset):
+        projected (float | Unset):
+        unit (str | Unset):
     """
 
-    kind: Union[Unset, AiCommitmentViewKind] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_title: Union[Unset, str] = UNSET
-    term_id: Union[Unset, str] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    line_no: Union[Unset, float] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    ai: Union[Unset, "AiCommitmentViewAi"] = UNSET
-    currency: Union[Unset, str] = UNSET
-    term_start: Union[Unset, str] = UNSET
-    term_end: Union[Unset, str] = UNSET
-    committed: Union[Unset, float] = UNSET
-    used: Union[Unset, float] = UNSET
-    remaining: Union[Unset, float] = UNSET
-    used_pct: Union[Unset, float] = UNSET
-    projected: Union[Unset, float] = UNSET
-    unit: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: AiCommitmentViewKind | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_title: str | Unset = UNSET
+    term_id: str | Unset = UNSET
+    po_id: str | Unset = UNSET
+    line_no: float | Unset = UNSET
+    supplier: str | Unset = UNSET
+    description: str | Unset = UNSET
+    ai: AiCommitmentViewAi | Unset = UNSET
+    currency: str | Unset = UNSET
+    term_start: str | Unset = UNSET
+    term_end: str | Unset = UNSET
+    committed: float | Unset = UNSET
+    used: float | Unset = UNSET
+    remaining: float | Unset = UNSET
+    used_pct: float | Unset = UNSET
+    projected: float | Unset = UNSET
+    unit: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -79,7 +83,7 @@ class AiCommitmentView:
 
         description = self.description
 
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
@@ -101,7 +105,7 @@ class AiCommitmentView:
 
         unit = self.unit
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -144,12 +148,12 @@ class AiCommitmentView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_commitment_view_ai import AiCommitmentViewAi
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, AiCommitmentViewKind]
+        kind: AiCommitmentViewKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -170,7 +174,7 @@ class AiCommitmentView:
         description = d.pop("description", UNSET)
 
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, AiCommitmentViewAi]
+        ai: AiCommitmentViewAi | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
@@ -219,7 +223,7 @@ class AiCommitmentView:
         return ai_commitment_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

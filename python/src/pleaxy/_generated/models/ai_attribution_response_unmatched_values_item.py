@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="AiAttributionResponseUnmatchedValuesItem")
 class AiAttributionResponseUnmatchedValuesItem:
     """
     Attributes:
-        invoicer_id (Union[Unset, str]):
-        key (Union[Unset, str]):
-        value (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        amount (Union[Unset, float]):
+        invoicer_id (str | Unset):
+        key (str | Unset):
+        value (str | Unset):
+        currency (str | Unset):
+        amount (float | Unset):
     """
 
-    invoicer_id: Union[Unset, str] = UNSET
-    key: Union[Unset, str] = UNSET
-    value: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    key: str | Unset = UNSET
+    value: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_id = self.invoicer_id
 
         key = self.key
@@ -37,7 +41,7 @@ class AiAttributionResponseUnmatchedValuesItem:
 
         amount = self.amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer_id is not UNSET:
@@ -54,8 +58,8 @@ class AiAttributionResponseUnmatchedValuesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoicer_id = d.pop("invoicerId", UNSET)
 
         key = d.pop("key", UNSET)
@@ -78,7 +82,7 @@ class AiAttributionResponseUnmatchedValuesItem:
         return ai_attribution_response_unmatched_values_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

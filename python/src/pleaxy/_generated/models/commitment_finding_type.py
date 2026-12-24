@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CommitmentFindingType = Literal["contract_commitment"]
 
-COMMITMENT_FINDING_TYPE_VALUES: Set[CommitmentFindingType] = {
+COMMITMENT_FINDING_TYPE_VALUES: set[CommitmentFindingType] = {
     "contract_commitment",
 }
 

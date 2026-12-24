@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.store_order_confirmation_type import (
     StoreOrderConfirmationType,
@@ -22,39 +26,39 @@ T = TypeVar("T", bound="StoreOrderConfirmation")
 class StoreOrderConfirmation:
     """
     Attributes:
-        type (Union[Unset, StoreOrderConfirmationType]):
-        at (Union[Unset, str]):
-        store_confirmation_id (Union[Unset, str]):
-        lines (Union[Unset, List['StoreOrderConfirmationLinesItem']]):
+        type_ (StoreOrderConfirmationType | Unset):
+        at (str | Unset):
+        store_confirmation_id (str | Unset):
+        lines (list[StoreOrderConfirmationLinesItem] | Unset):
     """
 
-    type: Union[Unset, StoreOrderConfirmationType] = UNSET
-    at: Union[Unset, str] = UNSET
-    store_confirmation_id: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["StoreOrderConfirmationLinesItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: StoreOrderConfirmationType | Unset = UNSET
+    at: str | Unset = UNSET
+    store_confirmation_id: str | Unset = UNSET
+    lines: list[StoreOrderConfirmationLinesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         at = self.at
 
         store_confirmation_id = self.store_confirmation_id
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if at is not UNSET:
             field_dict["at"] = at
         if store_confirmation_id is not UNSET:
@@ -65,32 +69,34 @@ class StoreOrderConfirmation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.store_order_confirmation_lines_item import (
             StoreOrderConfirmationLinesItem,
         )
 
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, StoreOrderConfirmationType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: StoreOrderConfirmationType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_store_order_confirmation_type(_type)
+            type_ = check_store_order_confirmation_type(_type_)
 
         at = d.pop("at", UNSET)
 
         store_confirmation_id = d.pop("storeConfirmationId", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = StoreOrderConfirmationLinesItem.from_dict(lines_item_data)
+        lines: list[StoreOrderConfirmationLinesItem] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = StoreOrderConfirmationLinesItem.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         store_order_confirmation = cls(
-            type=type,
+            type_=type_,
             at=at,
             store_confirmation_id=store_confirmation_id,
             lines=lines,
@@ -100,7 +106,7 @@ class StoreOrderConfirmation:
         return store_order_confirmation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

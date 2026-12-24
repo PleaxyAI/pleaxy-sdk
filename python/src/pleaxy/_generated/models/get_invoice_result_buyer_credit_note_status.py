@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultBuyerCreditNoteStatus = Literal[
     "accepted", "pending_acceptance", "rejected", "void"
 ]
 
-GET_INVOICE_RESULT_BUYER_CREDIT_NOTE_STATUS_VALUES: Set[
+GET_INVOICE_RESULT_BUYER_CREDIT_NOTE_STATUS_VALUES: set[
     GetInvoiceResultBuyerCreditNoteStatus
 ] = {
     "accepted",

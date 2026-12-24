@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultSupplierCreditNoteDocumentType = Literal["credit_note"]
 
-CREATE_INVOICE_RESULT_SUPPLIER_CREDIT_NOTE_DOCUMENT_TYPE_VALUES: Set[
+CREATE_INVOICE_RESULT_SUPPLIER_CREDIT_NOTE_DOCUMENT_TYPE_VALUES: set[
     CreateInvoiceResultSupplierCreditNoteDocumentType
 ] = {
     "credit_note",

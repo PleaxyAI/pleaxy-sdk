@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_punchout_claimed_additional_property_operation_allowed import (
     PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed,
@@ -22,38 +26,38 @@ T = TypeVar("T", bound="PurchaseOrderPunchoutClaimedAdditionalProperty")
 class PurchaseOrderPunchoutClaimedAdditionalProperty:
     """
     Attributes:
-        claim_floor (Union[Unset, float]):
-        claimed_at (Union[Unset, str]):
-        operation_allowed (Union[Unset, PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed]):
-        order_by (Union[Unset, str]):
-        exact (Union[Unset, PurchaseOrderPunchoutClaimedAdditionalPropertyExact]):
+        claim_floor (float | Unset):
+        claimed_at (str | Unset):
+        operation_allowed (PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed | Unset):
+        order_by (str | Unset):
+        exact (PurchaseOrderPunchoutClaimedAdditionalPropertyExact | Unset):
     """
 
-    claim_floor: Union[Unset, float] = UNSET
-    claimed_at: Union[Unset, str] = UNSET
-    operation_allowed: Union[
-        Unset, PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed
-    ] = UNSET
-    order_by: Union[Unset, str] = UNSET
-    exact: Union[Unset, "PurchaseOrderPunchoutClaimedAdditionalPropertyExact"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    claim_floor: float | Unset = UNSET
+    claimed_at: str | Unset = UNSET
+    operation_allowed: (
+        PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed | Unset
+    ) = UNSET
+    order_by: str | Unset = UNSET
+    exact: PurchaseOrderPunchoutClaimedAdditionalPropertyExact | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         claim_floor = self.claim_floor
 
         claimed_at = self.claimed_at
 
-        operation_allowed: Union[Unset, str] = UNSET
+        operation_allowed: str | Unset = UNSET
         if not isinstance(self.operation_allowed, Unset):
             operation_allowed = self.operation_allowed
 
         order_by = self.order_by
 
-        exact: Union[Unset, Dict[str, Any]] = UNSET
+        exact: dict[str, Any] | Unset = UNSET
         if not isinstance(self.exact, Unset):
             exact = self.exact.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if claim_floor is not UNSET:
@@ -70,20 +74,20 @@ class PurchaseOrderPunchoutClaimedAdditionalProperty:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.purchase_order_punchout_claimed_additional_property_exact import (
             PurchaseOrderPunchoutClaimedAdditionalPropertyExact,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         claim_floor = d.pop("claimFloor", UNSET)
 
         claimed_at = d.pop("claimedAt", UNSET)
 
         _operation_allowed = d.pop("operationAllowed", UNSET)
-        operation_allowed: Union[
-            Unset, PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed
-        ]
+        operation_allowed: (
+            PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed | Unset
+        )
         if isinstance(_operation_allowed, Unset):
             operation_allowed = UNSET
         else:
@@ -94,7 +98,7 @@ class PurchaseOrderPunchoutClaimedAdditionalProperty:
         order_by = d.pop("orderBy", UNSET)
 
         _exact = d.pop("exact", UNSET)
-        exact: Union[Unset, PurchaseOrderPunchoutClaimedAdditionalPropertyExact]
+        exact: PurchaseOrderPunchoutClaimedAdditionalPropertyExact | Unset
         if isinstance(_exact, Unset):
             exact = UNSET
         else:
@@ -114,7 +118,7 @@ class PurchaseOrderPunchoutClaimedAdditionalProperty:
         return purchase_order_punchout_claimed_additional_property
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

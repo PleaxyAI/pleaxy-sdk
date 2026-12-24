@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.bank_details_confirmation_dispute_reason import (
     BankDetailsConfirmationDisputeReason,
@@ -22,20 +26,20 @@ T = TypeVar("T", bound="BankDetailsConfirmationDispute")
 class BankDetailsConfirmationDispute:
     """
     Attributes:
-        reason (Union[Unset, BankDetailsConfirmationDisputeReason]):
-        note (Union[Unset, str]):
-        at (Union[Unset, str]):
-        by (Union[Unset, BankDetailsConfirmationDisputeBy]):
+        reason (BankDetailsConfirmationDisputeReason | Unset):
+        note (str | Unset):
+        at (str | Unset):
+        by (BankDetailsConfirmationDisputeBy | Unset):
     """
 
-    reason: Union[Unset, BankDetailsConfirmationDisputeReason] = UNSET
-    note: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, "BankDetailsConfirmationDisputeBy"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    reason: BankDetailsConfirmationDisputeReason | Unset = UNSET
+    note: str | Unset = UNSET
+    at: str | Unset = UNSET
+    by: BankDetailsConfirmationDisputeBy | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        reason: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
@@ -43,11 +47,11 @@ class BankDetailsConfirmationDispute:
 
         at = self.at
 
-        by: Union[Unset, Dict[str, Any]] = UNSET
+        by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by, Unset):
             by = self.by.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if reason is not UNSET:
@@ -62,14 +66,14 @@ class BankDetailsConfirmationDispute:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.bank_details_confirmation_dispute_by import (
             BankDetailsConfirmationDisputeBy,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, BankDetailsConfirmationDisputeReason]
+        reason: BankDetailsConfirmationDisputeReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -80,7 +84,7 @@ class BankDetailsConfirmationDispute:
         at = d.pop("at", UNSET)
 
         _by = d.pop("by", UNSET)
-        by: Union[Unset, BankDetailsConfirmationDisputeBy]
+        by: BankDetailsConfirmationDisputeBy | Unset
         if isinstance(_by, Unset):
             by = UNSET
         else:
@@ -97,7 +101,7 @@ class BankDetailsConfirmationDispute:
         return bank_details_confirmation_dispute
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

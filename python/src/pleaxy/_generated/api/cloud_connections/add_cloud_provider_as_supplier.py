@@ -1,23 +1,25 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.add_cloud_provider_as_supplier_result import (
     AddCloudProviderAsSupplierResult,
 )
+from ...models.api_error import ApiError
 from ...types import Response
 
 
 def _get_kwargs(
     provider: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/cloud-connections/{provider}/supplier".format(
-            provider=provider,
+            provider=quote(str(provider), safe=""),
         ),
     }
 
@@ -25,21 +27,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AddCloudProviderAsSupplierResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AddCloudProviderAsSupplierResult | ApiError:
     if response.status_code == 201:
         response_201 = AddCloudProviderAsSupplierResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AddCloudProviderAsSupplierResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AddCloudProviderAsSupplierResult | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,8 +53,8 @@ def _build_response(
 def sync_detailed(
     provider: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[AddCloudProviderAsSupplierResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[AddCloudProviderAsSupplierResult | ApiError]:
     """[Buyer] Add a cloud provider (aws, gcp, azure, oci) to the suppliers list without connecting an
     account - nothing is read from the provider, so nothing is billed in the buyer's cloud account.
     Idempotent: returns the provider's existing supplier row when there is one. Connecting later links
@@ -67,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AddCloudProviderAsSupplierResult]
+        Response[AddCloudProviderAsSupplierResult | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -84,8 +86,8 @@ def sync_detailed(
 def sync(
     provider: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[AddCloudProviderAsSupplierResult]:
+    client: AuthenticatedClient | Client,
+) -> AddCloudProviderAsSupplierResult | ApiError | None:
     """[Buyer] Add a cloud provider (aws, gcp, azure, oci) to the suppliers list without connecting an
     account - nothing is read from the provider, so nothing is billed in the buyer's cloud account.
     Idempotent: returns the provider's existing supplier row when there is one. Connecting later links
@@ -100,7 +102,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AddCloudProviderAsSupplierResult
+        AddCloudProviderAsSupplierResult | ApiError
     """
 
     return sync_detailed(
@@ -112,8 +114,8 @@ def sync(
 async def asyncio_detailed(
     provider: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[AddCloudProviderAsSupplierResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[AddCloudProviderAsSupplierResult | ApiError]:
     """[Buyer] Add a cloud provider (aws, gcp, azure, oci) to the suppliers list without connecting an
     account - nothing is read from the provider, so nothing is billed in the buyer's cloud account.
     Idempotent: returns the provider's existing supplier row when there is one. Connecting later links
@@ -128,7 +130,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AddCloudProviderAsSupplierResult]
+        Response[AddCloudProviderAsSupplierResult | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -143,8 +145,8 @@ async def asyncio_detailed(
 async def asyncio(
     provider: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[AddCloudProviderAsSupplierResult]:
+    client: AuthenticatedClient | Client,
+) -> AddCloudProviderAsSupplierResult | ApiError | None:
     """[Buyer] Add a cloud provider (aws, gcp, azure, oci) to the suppliers list without connecting an
     account - nothing is read from the provider, so nothing is billed in the buyer's cloud account.
     Idempotent: returns the provider's existing supplier row when there is one. Connecting later links
@@ -159,7 +161,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AddCloudProviderAsSupplierResult
+        AddCloudProviderAsSupplierResult | ApiError
     """
 
     return (

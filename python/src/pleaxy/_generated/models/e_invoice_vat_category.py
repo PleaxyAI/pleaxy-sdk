@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EInvoiceVatCategory = Literal["AE", "E", "G", "K", "L", "M", "O", "S", "Z"]
 
-E_INVOICE_VAT_CATEGORY_VALUES: Set[EInvoiceVatCategory] = {
+E_INVOICE_VAT_CATEGORY_VALUES: set[EInvoiceVatCategory] = {
     "AE",
     "E",
     "G",

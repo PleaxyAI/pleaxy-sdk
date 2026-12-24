@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RenewalBriefNotCheckedItemKind = Literal[
     "credit",
@@ -13,7 +13,7 @@ RenewalBriefNotCheckedItemKind = Literal[
     "tiered_pricing",
 ]
 
-RENEWAL_BRIEF_NOT_CHECKED_ITEM_KIND_VALUES: Set[RenewalBriefNotCheckedItemKind] = {
+RENEWAL_BRIEF_NOT_CHECKED_ITEM_KIND_VALUES: set[RenewalBriefNotCheckedItemKind] = {
     "credit",
     "discount",
     "early_payment_discount",

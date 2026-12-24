@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetPurchaseOrderDocumentFormat = Literal["cxml", "ubl"]
 
-GET_PURCHASE_ORDER_DOCUMENT_FORMAT_VALUES: Set[GetPurchaseOrderDocumentFormat] = {
+GET_PURCHASE_ORDER_DOCUMENT_FORMAT_VALUES: set[GetPurchaseOrderDocumentFormat] = {
     "cxml",
     "ubl",
 }

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreatePurchaseOrderInputProvider = Literal["aws", "azure", "gcp", "oci"]
 
-CREATE_PURCHASE_ORDER_INPUT_PROVIDER_VALUES: Set[CreatePurchaseOrderInputProvider] = {
+CREATE_PURCHASE_ORDER_INPUT_PROVIDER_VALUES: set[CreatePurchaseOrderInputProvider] = {
     "aws",
     "azure",
     "gcp",

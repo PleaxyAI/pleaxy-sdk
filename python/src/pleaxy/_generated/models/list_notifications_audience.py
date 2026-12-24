@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListNotificationsAudience = Literal["buyer", "supplier"]
 
-LIST_NOTIFICATIONS_AUDIENCE_VALUES: Set[ListNotificationsAudience] = {
+LIST_NOTIFICATIONS_AUDIENCE_VALUES: set[ListNotificationsAudience] = {
     "buyer",
     "supplier",
 }

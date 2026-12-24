@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LateFeeTermsBasis = Literal["contractual", "statutory"]
 
-LATE_FEE_TERMS_BASIS_VALUES: Set[LateFeeTermsBasis] = {
+LATE_FEE_TERMS_BASIS_VALUES: set[LateFeeTermsBasis] = {
     "contractual",
     "statutory",
 }

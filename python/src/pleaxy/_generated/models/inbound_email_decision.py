@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.inbound_email_decision_action import (
     InboundEmailDecisionAction,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="InboundEmailDecision")
 class InboundEmailDecision:
     """
     Attributes:
-        action (Union[Unset, InboundEmailDecisionAction]):
-        by (Union[Unset, str]):
-        at (Union[Unset, str]):
-        confirmation_id (Union[Unset, str]):
-        shipment_id (Union[Unset, str]):
+        action (InboundEmailDecisionAction | Unset):
+        by (str | Unset):
+        at (str | Unset):
+        confirmation_id (str | Unset):
+        shipment_id (str | Unset):
     """
 
-    action: Union[Unset, InboundEmailDecisionAction] = UNSET
-    by: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    confirmation_id: Union[Unset, str] = UNSET
-    shipment_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    action: InboundEmailDecisionAction | Unset = UNSET
+    by: str | Unset = UNSET
+    at: str | Unset = UNSET
+    confirmation_id: str | Unset = UNSET
+    shipment_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        action: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
@@ -43,7 +47,7 @@ class InboundEmailDecision:
 
         shipment_id = self.shipment_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if action is not UNSET:
@@ -60,10 +64,10 @@ class InboundEmailDecision:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _action = d.pop("action", UNSET)
-        action: Union[Unset, InboundEmailDecisionAction]
+        action: InboundEmailDecisionAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
@@ -89,7 +93,7 @@ class InboundEmailDecision:
         return inbound_email_decision
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

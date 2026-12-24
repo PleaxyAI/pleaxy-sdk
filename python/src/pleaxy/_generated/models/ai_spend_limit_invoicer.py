@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendLimitInvoicer = Literal["anthropic", "aws", "azure", "gcp", "openai"]
 
-AI_SPEND_LIMIT_INVOICER_VALUES: Set[AiSpendLimitInvoicer] = {
+AI_SPEND_LIMIT_INVOICER_VALUES: set[AiSpendLimitInvoicer] = {
     "anthropic",
     "aws",
     "azure",

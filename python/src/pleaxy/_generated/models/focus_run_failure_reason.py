@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusRunFailureReason = Literal[
     "accessDenied",
@@ -12,7 +12,7 @@ FocusRunFailureReason = Literal[
     "wrongRegion",
 ]
 
-FOCUS_RUN_FAILURE_REASON_VALUES: Set[FocusRunFailureReason] = {
+FOCUS_RUN_FAILURE_REASON_VALUES: set[FocusRunFailureReason] = {
     "accessDenied",
     "connectionMissing",
     "credentialRejected",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,33 +20,33 @@ T = TypeVar("T", bound="InvoiceEInvoiceDetails")
 class InvoiceEInvoiceDetails:
     """
     Attributes:
-        line_vat (Union[Unset, List['EInvoiceVat']]):
-        adjustment_vat (Union[Unset, List['EInvoiceVat']]):
-        exemption_reason (Union[Unset, str]):
-        exemption_reason_code (Union[Unset, str]):
-        buyer_reference (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        updated_by (Union[Unset, str]):
+        line_vat (list[EInvoiceVat] | Unset):
+        adjustment_vat (list[EInvoiceVat] | Unset):
+        exemption_reason (str | Unset):
+        exemption_reason_code (str | Unset):
+        buyer_reference (str | Unset):
+        updated_at (str | Unset):
+        updated_by (str | Unset):
     """
 
-    line_vat: Union[Unset, List["EInvoiceVat"]] = UNSET
-    adjustment_vat: Union[Unset, List["EInvoiceVat"]] = UNSET
-    exemption_reason: Union[Unset, str] = UNSET
-    exemption_reason_code: Union[Unset, str] = UNSET
-    buyer_reference: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    updated_by: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_vat: list[EInvoiceVat] | Unset = UNSET
+    adjustment_vat: list[EInvoiceVat] | Unset = UNSET
+    exemption_reason: str | Unset = UNSET
+    exemption_reason_code: str | Unset = UNSET
+    buyer_reference: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    updated_by: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        line_vat: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        line_vat: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_vat, Unset):
             line_vat = []
             for line_vat_item_data in self.line_vat:
                 line_vat_item = line_vat_item_data.to_dict()
                 line_vat.append(line_vat_item)
 
-        adjustment_vat: Union[Unset, List[Dict[str, Any]]] = UNSET
+        adjustment_vat: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.adjustment_vat, Unset):
             adjustment_vat = []
             for adjustment_vat_item_data in self.adjustment_vat:
@@ -59,7 +63,7 @@ class InvoiceEInvoiceDetails:
 
         updated_by = self.updated_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if line_vat is not UNSET:
@@ -80,23 +84,27 @@ class InvoiceEInvoiceDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.e_invoice_vat import EInvoiceVat
 
-        d = src_dict.copy()
-        line_vat = []
+        d = dict(src_dict)
         _line_vat = d.pop("lineVat", UNSET)
-        for line_vat_item_data in _line_vat or []:
-            line_vat_item = EInvoiceVat.from_dict(line_vat_item_data)
+        line_vat: list[EInvoiceVat] | Unset = UNSET
+        if _line_vat is not UNSET:
+            line_vat = []
+            for line_vat_item_data in _line_vat:
+                line_vat_item = EInvoiceVat.from_dict(line_vat_item_data)
 
-            line_vat.append(line_vat_item)
+                line_vat.append(line_vat_item)
 
-        adjustment_vat = []
         _adjustment_vat = d.pop("adjustmentVat", UNSET)
-        for adjustment_vat_item_data in _adjustment_vat or []:
-            adjustment_vat_item = EInvoiceVat.from_dict(adjustment_vat_item_data)
+        adjustment_vat: list[EInvoiceVat] | Unset = UNSET
+        if _adjustment_vat is not UNSET:
+            adjustment_vat = []
+            for adjustment_vat_item_data in _adjustment_vat:
+                adjustment_vat_item = EInvoiceVat.from_dict(adjustment_vat_item_data)
 
-            adjustment_vat.append(adjustment_vat_item)
+                adjustment_vat.append(adjustment_vat_item)
 
         exemption_reason = d.pop("exemptionReason", UNSET)
 
@@ -122,7 +130,7 @@ class InvoiceEInvoiceDetails:
         return invoice_e_invoice_details
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

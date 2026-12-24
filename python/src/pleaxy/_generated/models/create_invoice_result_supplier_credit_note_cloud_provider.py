@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultSupplierCreditNoteCloudProvider = Literal[
     "aws", "azure", "gcp", "oci"
 ]
 
-CREATE_INVOICE_RESULT_SUPPLIER_CREDIT_NOTE_CLOUD_PROVIDER_VALUES: Set[
+CREATE_INVOICE_RESULT_SUPPLIER_CREDIT_NOTE_CLOUD_PROVIDER_VALUES: set[
     CreateInvoiceResultSupplierCreditNoteCloudProvider
 ] = {
     "aws",

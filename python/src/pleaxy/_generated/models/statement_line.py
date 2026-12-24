@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.statement_line_kind import StatementLineKind, check_statement_line_kind
 from ..types import UNSET, Unset
@@ -13,38 +17,38 @@ T = TypeVar("T", bound="StatementLine")
 class StatementLine:
     """
     Attributes:
-        row (Union[Unset, float]):
-        kind (Union[Unset, StatementLineKind]):
-        number (Union[Unset, str]):
-        date (Union[Unset, str]):
-        due_date (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        open_ (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        description (Union[Unset, str]):
-        po_number (Union[Unset, str]):
-        page (Union[Unset, float]):
-        unsure (Union[Unset, bool]):
+        row (float | Unset):
+        kind (StatementLineKind | Unset):
+        number (str | Unset):
+        date (str | Unset):
+        due_date (str | Unset):
+        amount (float | Unset):
+        open_ (float | Unset):
+        currency (str | Unset):
+        description (str | Unset):
+        po_number (str | Unset):
+        page (float | Unset):
+        unsure (bool | Unset):
     """
 
-    row: Union[Unset, float] = UNSET
-    kind: Union[Unset, StatementLineKind] = UNSET
-    number: Union[Unset, str] = UNSET
-    date: Union[Unset, str] = UNSET
-    due_date: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    open_: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    po_number: Union[Unset, str] = UNSET
-    page: Union[Unset, float] = UNSET
-    unsure: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    row: float | Unset = UNSET
+    kind: StatementLineKind | Unset = UNSET
+    number: str | Unset = UNSET
+    date: str | Unset = UNSET
+    due_date: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    open_: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    description: str | Unset = UNSET
+    po_number: str | Unset = UNSET
+    page: float | Unset = UNSET
+    unsure: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         row = self.row
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -68,7 +72,7 @@ class StatementLine:
 
         unsure = self.unsure
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if row is not UNSET:
@@ -99,12 +103,12 @@ class StatementLine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         row = d.pop("row", UNSET)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, StatementLineKind]
+        kind: StatementLineKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -149,7 +153,7 @@ class StatementLine:
         return statement_line
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

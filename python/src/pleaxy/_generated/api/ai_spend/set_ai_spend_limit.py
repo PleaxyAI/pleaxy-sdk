@@ -1,11 +1,12 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_spend_limit import AiSpendLimit
+from ...models.api_error import ApiError
 from ...models.set_ai_spend_limit_input import SetAiSpendLimitInput
 from ...types import Response
 
@@ -15,20 +16,19 @@ def _get_kwargs(
     line_no: float,
     *,
     body: SetAiSpendLimitInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/ai-spend/limits/{po_id}/{line_no}".format(
-            po_id=po_id,
-            line_no=line_no,
+            po_id=quote(str(po_id), safe=""),
+            line_no=quote(str(line_no), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiSpendLimit]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiSpendLimit | ApiError:
     if response.status_code == 200:
         response_200 = AiSpendLimit.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiSpendLimit]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiSpendLimit | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,9 +63,9 @@ def sync_detailed(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiSpendLimitInput,
-) -> Response[AiSpendLimit]:
+) -> Response[AiSpendLimit | ApiError]:
     """[Buyer] Sets an approved order line's amount as its invoicer's spending ceiling for the month (AWS
     Budgets, an OpenAI project limit, an Anthropic workspace limit, a Google Cloud budget or spend cap,
     an Azure budget), reads it back and records the write. Refused below the month to date, with the
@@ -82,7 +82,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiSpendLimit]
+        Response[AiSpendLimit | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -102,9 +102,9 @@ def sync(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiSpendLimitInput,
-) -> Optional[AiSpendLimit]:
+) -> AiSpendLimit | ApiError | None:
     """[Buyer] Sets an approved order line's amount as its invoicer's spending ceiling for the month (AWS
     Budgets, an OpenAI project limit, an Anthropic workspace limit, a Google Cloud budget or spend cap,
     an Azure budget), reads it back and records the write. Refused below the month to date, with the
@@ -121,7 +121,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiSpendLimit
+        AiSpendLimit | ApiError
     """
 
     return sync_detailed(
@@ -136,9 +136,9 @@ async def asyncio_detailed(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiSpendLimitInput,
-) -> Response[AiSpendLimit]:
+) -> Response[AiSpendLimit | ApiError]:
     """[Buyer] Sets an approved order line's amount as its invoicer's spending ceiling for the month (AWS
     Budgets, an OpenAI project limit, an Anthropic workspace limit, a Google Cloud budget or spend cap,
     an Azure budget), reads it back and records the write. Refused below the month to date, with the
@@ -155,7 +155,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiSpendLimit]
+        Response[AiSpendLimit | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -173,9 +173,9 @@ async def asyncio(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiSpendLimitInput,
-) -> Optional[AiSpendLimit]:
+) -> AiSpendLimit | ApiError | None:
     """[Buyer] Sets an approved order line's amount as its invoicer's spending ceiling for the month (AWS
     Budgets, an OpenAI project limit, an Anthropic workspace limit, a Google Cloud budget or spend cap,
     an Azure budget), reads it back and records the write. Refused below the month to date, with the
@@ -192,7 +192,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiSpendLimit
+        AiSpendLimit | ApiError
     """
 
     return (

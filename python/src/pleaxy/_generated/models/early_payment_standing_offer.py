@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="EarlyPaymentStandingOffer")
 class EarlyPaymentStandingOffer:
     """
     Attributes:
-        percent (Union[Unset, float]):
-        days_before_due (Union[Unset, float]):
-        updated_at (Union[Unset, str]):
+        percent (float | Unset):
+        days_before_due (float | Unset):
+        updated_at (str | Unset):
     """
 
-    percent: Union[Unset, float] = UNSET
-    days_before_due: Union[Unset, float] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    percent: float | Unset = UNSET
+    days_before_due: float | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         percent = self.percent
 
         days_before_due = self.days_before_due
 
         updated_at = self.updated_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if percent is not UNSET:
@@ -42,8 +46,8 @@ class EarlyPaymentStandingOffer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         percent = d.pop("percent", UNSET)
 
         days_before_due = d.pop("daysBeforeDue", UNSET)
@@ -60,7 +64,7 @@ class EarlyPaymentStandingOffer:
         return early_payment_standing_offer
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,23 +20,23 @@ T = TypeVar("T", bound="ReferenceRate")
 class ReferenceRate:
     """
     Attributes:
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
-        rate (Union[Unset, float]):
-        date (Union[Unset, str]):
-        source (Union[Unset, str]):
-        attribution (Union[Unset, ReferenceRateAttribution]):
+        from_ (str | Unset):
+        to (str | Unset):
+        rate (float | Unset):
+        date (str | Unset):
+        source (str | Unset):
+        attribution (ReferenceRateAttribution | Unset):
     """
 
-    from_: Union[Unset, str] = UNSET
-    to: Union[Unset, str] = UNSET
-    rate: Union[Unset, float] = UNSET
-    date: Union[Unset, str] = UNSET
-    source: Union[Unset, str] = UNSET
-    attribution: Union[Unset, "ReferenceRateAttribution"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_: str | Unset = UNSET
+    to: str | Unset = UNSET
+    rate: float | Unset = UNSET
+    date: str | Unset = UNSET
+    source: str | Unset = UNSET
+    attribution: ReferenceRateAttribution | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_ = self.from_
 
         to = self.to
@@ -43,11 +47,11 @@ class ReferenceRate:
 
         source = self.source
 
-        attribution: Union[Unset, Dict[str, Any]] = UNSET
+        attribution: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attribution, Unset):
             attribution = self.attribution.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_ is not UNSET:
@@ -66,10 +70,10 @@ class ReferenceRate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.reference_rate_attribution import ReferenceRateAttribution
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         from_ = d.pop("from", UNSET)
 
         to = d.pop("to", UNSET)
@@ -81,7 +85,7 @@ class ReferenceRate:
         source = d.pop("source", UNSET)
 
         _attribution = d.pop("attribution", UNSET)
-        attribution: Union[Unset, ReferenceRateAttribution]
+        attribution: ReferenceRateAttribution | Unset
         if isinstance(_attribution, Unset):
             attribution = UNSET
         else:
@@ -100,7 +104,7 @@ class ReferenceRate:
         return reference_rate
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

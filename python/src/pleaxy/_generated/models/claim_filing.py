@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.claim_filing_blocked_by import (
     ClaimFilingBlockedBy,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="ClaimFiling")
 class ClaimFiling:
     """
     Attributes:
-        can_send (Union[Unset, bool]):
-        on_pleaxy (Union[Unset, bool]):
-        email (Union[Unset, str]):
-        blocked_by (Union[Unset, ClaimFilingBlockedBy]):
+        can_send (bool | Unset):
+        on_pleaxy (bool | Unset):
+        email (str | Unset):
+        blocked_by (ClaimFilingBlockedBy | Unset):
     """
 
-    can_send: Union[Unset, bool] = UNSET
-    on_pleaxy: Union[Unset, bool] = UNSET
-    email: Union[Unset, str] = UNSET
-    blocked_by: Union[Unset, ClaimFilingBlockedBy] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    can_send: bool | Unset = UNSET
+    on_pleaxy: bool | Unset = UNSET
+    email: str | Unset = UNSET
+    blocked_by: ClaimFilingBlockedBy | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         can_send = self.can_send
 
         on_pleaxy = self.on_pleaxy
 
         email = self.email
 
-        blocked_by: Union[Unset, str] = UNSET
+        blocked_by: str | Unset = UNSET
         if not isinstance(self.blocked_by, Unset):
             blocked_by = self.blocked_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if can_send is not UNSET:
@@ -54,8 +58,8 @@ class ClaimFiling:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         can_send = d.pop("canSend", UNSET)
 
         on_pleaxy = d.pop("onPleaxy", UNSET)
@@ -63,7 +67,7 @@ class ClaimFiling:
         email = d.pop("email", UNSET)
 
         _blocked_by = d.pop("blockedBy", UNSET)
-        blocked_by: Union[Unset, ClaimFilingBlockedBy]
+        blocked_by: ClaimFilingBlockedBy | Unset
         if isinstance(_blocked_by, Unset):
             blocked_by = UNSET
         else:
@@ -80,7 +84,7 @@ class ClaimFiling:
         return claim_filing
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

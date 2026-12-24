@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementResultRowMatchedBy = Literal["amount_date", "digits", "number", "reference"]
 
-STATEMENT_RESULT_ROW_MATCHED_BY_VALUES: Set[StatementResultRowMatchedBy] = {
+STATEMENT_RESULT_ROW_MATCHED_BY_VALUES: set[StatementResultRowMatchedBy] = {
     "amount_date",
     "digits",
     "number",

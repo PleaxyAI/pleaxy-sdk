@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,25 +20,25 @@ T = TypeVar("T", bound="ReadDeliveredLine")
 class ReadDeliveredLine:
     """
     Attributes:
-        description (Union[Unset, str]):
-        sku (Union[Unset, str]):
-        qty (Union[Unset, float]):
-        unit (Union[Unset, str]):
-        issue (Union[Unset, str]):
-        order_line_no (Union[Unset, float]):
-        evidence (Union[Unset, ExtractionEvidence]):
+        description (str | Unset):
+        sku (str | Unset):
+        qty (float | Unset):
+        unit (str | Unset):
+        issue (str | Unset):
+        order_line_no (float | Unset):
+        evidence (ExtractionEvidence | Unset):
     """
 
-    description: Union[Unset, str] = UNSET
-    sku: Union[Unset, str] = UNSET
-    qty: Union[Unset, float] = UNSET
-    unit: Union[Unset, str] = UNSET
-    issue: Union[Unset, str] = UNSET
-    order_line_no: Union[Unset, float] = UNSET
-    evidence: Union[Unset, "ExtractionEvidence"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    description: str | Unset = UNSET
+    sku: str | Unset = UNSET
+    qty: float | Unset = UNSET
+    unit: str | Unset = UNSET
+    issue: str | Unset = UNSET
+    order_line_no: float | Unset = UNSET
+    evidence: ExtractionEvidence | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         description = self.description
 
         sku = self.sku
@@ -47,11 +51,11 @@ class ReadDeliveredLine:
 
         order_line_no = self.order_line_no
 
-        evidence: Union[Unset, Dict[str, Any]] = UNSET
+        evidence: dict[str, Any] | Unset = UNSET
         if not isinstance(self.evidence, Unset):
             evidence = self.evidence.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if description is not UNSET:
@@ -72,10 +76,10 @@ class ReadDeliveredLine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.extraction_evidence import ExtractionEvidence
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         description = d.pop("description", UNSET)
 
         sku = d.pop("sku", UNSET)
@@ -89,7 +93,7 @@ class ReadDeliveredLine:
         order_line_no = d.pop("orderLineNo", UNSET)
 
         _evidence = d.pop("evidence", UNSET)
-        evidence: Union[Unset, ExtractionEvidence]
+        evidence: ExtractionEvidence | Unset
         if isinstance(_evidence, Unset):
             evidence = UNSET
         else:
@@ -109,7 +113,7 @@ class ReadDeliveredLine:
         return read_delivered_line
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

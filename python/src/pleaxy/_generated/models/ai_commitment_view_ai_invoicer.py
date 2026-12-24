@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiCommitmentViewAiInvoicer = Literal[
     "anthropic",
@@ -24,7 +24,7 @@ AiCommitmentViewAiInvoicer = Literal[
     "zoom",
 ]
 
-AI_COMMITMENT_VIEW_AI_INVOICER_VALUES: Set[AiCommitmentViewAiInvoicer] = {
+AI_COMMITMENT_VIEW_AI_INVOICER_VALUES: set[AiCommitmentViewAiInvoicer] = {
     "anthropic",
     "aws",
     "azure",

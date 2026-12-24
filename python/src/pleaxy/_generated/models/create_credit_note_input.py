@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_credit_note_input_reason import (
     CreateCreditNoteInputReason,
@@ -30,43 +34,43 @@ class CreateCreditNoteInput:
             service_credit and rebate don't. early_payment_discount documents the early-payment discount the invoice's
             payment took: invoiceId required, its total exactly that discount, once per invoice; it is settled by that
             payment, so it leaves no credit to use (GET .../invoices/:invoiceId/early-payment-credit-note prepares one).
-        line_items (List['CreateManualInvoiceLineItemInput']): What is credited, before tax. 1–200 lines.
-        invoice_id (Union[Unset, str]): The invoice it corrects. Its buyer, supplier, currency, PO and PO line are the
-            credit note's. Give this or connectionId.
-        connection_id (Union[Unset, str]): The counterparty it's for, when it corrects no one invoice - see GET
+        line_items (list[CreateManualInvoiceLineItemInput]): What is credited, before tax. 1–200 lines.
+        invoice_id (str | Unset): The invoice it corrects. Its buyer, supplier, currency, PO and PO line are the credit
+            note's. Give this or connectionId.
+        connection_id (str | Unset): The counterparty it's for, when it corrects no one invoice - see GET
             .../invoices/counterparties.
-        corrects_billing (Union[Unset, bool]): Reason "other" only: it corrects what was billed, so it gives PO balance
-            back too.
-        note (Union[Unset, str]): 1–1000 characters, e.g. the return's RMA number.
-        currency (Union[Unset, str]): ISO 4217. Required without invoiceId; with one, it must be the invoice's.
-        tax_amount (Union[Unset, float]): The tax credited, included in the credit note's total.
-        tax_breakdown (Union[Unset, List['BreakdownEntryInput']]): Tax by type, summing to taxAmount. At most 20.
-        pdf_base_64 (Union[Unset, str]): Base64-encoded PDF of the credit note as issued, kept with it. Up to 8 MB.
-        issued_in_billing_software (Union[Unset, bool]): The supplier says it issued this document in its own billing
+        corrects_billing (bool | Unset): Reason "other" only: it corrects what was billed, so it gives PO balance back
+            too.
+        note (str | Unset): 1–1000 characters, e.g. the return's RMA number.
+        currency (str | Unset): ISO 4217. Required without invoiceId; with one, it must be the invoice's.
+        tax_amount (float | Unset): The tax credited, included in the credit note's total.
+        tax_breakdown (list[BreakdownEntryInput] | Unset): Tax by type, summing to taxAmount. At most 20.
+        pdf_base_64 (str | Unset): Base64-encoded PDF of the credit note as issued, kept with it. Up to 8 MB.
+        issued_in_billing_software (bool | Unset): The supplier says it issued this document in its own billing
             software, and attaches that software's PDF. Required of a supplier in Spain from 2027-01-01 (Veri*factu): Pleaxy
             records its invoices, it doesn't issue them (400 VERI_FACTU_RECORD_ONLY otherwise).
-        source_import_id (Union[Unset, str]): Buyer only: the invoice import (POST .../invoice-imports) this credit note
-            was recorded from - the supplier's credit note document Pleaxy read. Its document is kept with the credit note
-            when it is a PDF under 8 MB, and the import records the credit note.
+        source_import_id (str | Unset): Buyer only: the invoice import (POST .../invoice-imports) this credit note was
+            recorded from - the supplier's credit note document Pleaxy read. Its document is kept with the credit note when
+            it is a PDF under 8 MB, and the import records the credit note.
     """
 
     external_credit_note_number: str
     issue_date: str
     reason: CreateCreditNoteInputReason
-    line_items: List["CreateManualInvoiceLineItemInput"]
-    invoice_id: Union[Unset, str] = UNSET
-    connection_id: Union[Unset, str] = UNSET
-    corrects_billing: Union[Unset, bool] = UNSET
-    note: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    tax_amount: Union[Unset, float] = UNSET
-    tax_breakdown: Union[Unset, List["BreakdownEntryInput"]] = UNSET
-    pdf_base_64: Union[Unset, str] = UNSET
-    issued_in_billing_software: Union[Unset, bool] = UNSET
-    source_import_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_items: list[CreateManualInvoiceLineItemInput]
+    invoice_id: str | Unset = UNSET
+    connection_id: str | Unset = UNSET
+    corrects_billing: bool | Unset = UNSET
+    note: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    tax_amount: float | Unset = UNSET
+    tax_breakdown: list[BreakdownEntryInput] | Unset = UNSET
+    pdf_base_64: str | Unset = UNSET
+    issued_in_billing_software: bool | Unset = UNSET
+    source_import_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         external_credit_note_number = self.external_credit_note_number
 
         issue_date = self.issue_date
@@ -90,7 +94,7 @@ class CreateCreditNoteInput:
 
         tax_amount = self.tax_amount
 
-        tax_breakdown: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tax_breakdown: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tax_breakdown, Unset):
             tax_breakdown = []
             for tax_breakdown_item_data in self.tax_breakdown:
@@ -103,7 +107,7 @@ class CreateCreditNoteInput:
 
         source_import_id = self.source_import_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -137,13 +141,13 @@ class CreateCreditNoteInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.breakdown_entry_input import BreakdownEntryInput
         from ..models.create_manual_invoice_line_item_input import (
             CreateManualInvoiceLineItemInput,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         external_credit_note_number = d.pop("externalCreditNoteNumber")
 
         issue_date = d.pop("issueDate")
@@ -171,12 +175,16 @@ class CreateCreditNoteInput:
 
         tax_amount = d.pop("taxAmount", UNSET)
 
-        tax_breakdown = []
         _tax_breakdown = d.pop("taxBreakdown", UNSET)
-        for tax_breakdown_item_data in _tax_breakdown or []:
-            tax_breakdown_item = BreakdownEntryInput.from_dict(tax_breakdown_item_data)
+        tax_breakdown: list[BreakdownEntryInput] | Unset = UNSET
+        if _tax_breakdown is not UNSET:
+            tax_breakdown = []
+            for tax_breakdown_item_data in _tax_breakdown:
+                tax_breakdown_item = BreakdownEntryInput.from_dict(
+                    tax_breakdown_item_data
+                )
 
-            tax_breakdown.append(tax_breakdown_item)
+                tax_breakdown.append(tax_breakdown_item)
 
         pdf_base_64 = d.pop("pdfBase64", UNSET)
 
@@ -205,7 +213,7 @@ class CreateCreditNoteInput:
         return create_credit_note_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="SensitivityPreset")
 class SensitivityPreset:
     """
     Attributes:
-        spike_pct (Union[Unset, float]):
-        pace_pct (Union[Unset, float]):
-        min_amount (Union[Unset, float]):
-        minimums (Union[Unset, SensitivityPresetMinimums]):
+        spike_pct (float | Unset):
+        pace_pct (float | Unset):
+        min_amount (float | Unset):
+        minimums (SensitivityPresetMinimums | Unset):
     """
 
-    spike_pct: Union[Unset, float] = UNSET
-    pace_pct: Union[Unset, float] = UNSET
-    min_amount: Union[Unset, float] = UNSET
-    minimums: Union[Unset, "SensitivityPresetMinimums"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    spike_pct: float | Unset = UNSET
+    pace_pct: float | Unset = UNSET
+    min_amount: float | Unset = UNSET
+    minimums: SensitivityPresetMinimums | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         spike_pct = self.spike_pct
 
         pace_pct = self.pace_pct
 
         min_amount = self.min_amount
 
-        minimums: Union[Unset, Dict[str, Any]] = UNSET
+        minimums: dict[str, Any] | Unset = UNSET
         if not isinstance(self.minimums, Unset):
             minimums = self.minimums.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if spike_pct is not UNSET:
@@ -54,10 +58,10 @@ class SensitivityPreset:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sensitivity_preset_minimums import SensitivityPresetMinimums
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         spike_pct = d.pop("spikePct", UNSET)
 
         pace_pct = d.pop("pacePct", UNSET)
@@ -65,7 +69,7 @@ class SensitivityPreset:
         min_amount = d.pop("minAmount", UNSET)
 
         _minimums = d.pop("minimums", UNSET)
-        minimums: Union[Unset, SensitivityPresetMinimums]
+        minimums: SensitivityPresetMinimums | Unset
         if isinstance(_minimums, Unset):
             minimums = UNSET
         else:
@@ -82,7 +86,7 @@ class SensitivityPreset:
         return sensitivity_preset
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

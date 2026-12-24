@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractTermAiVendor = Literal[
     "amazon",
@@ -17,7 +17,7 @@ ContractTermAiVendor = Literal[
     "xai",
 ]
 
-CONTRACT_TERM_AI_VENDOR_VALUES: Set[ContractTermAiVendor] = {
+CONTRACT_TERM_AI_VENDOR_VALUES: set[ContractTermAiVendor] = {
     "amazon",
     "anthropic",
     "cohere",

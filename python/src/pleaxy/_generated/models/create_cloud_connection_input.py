@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_cloud_connection_input_data_sources_item import (
     CreateCloudConnectionInputDataSourcesItem,
@@ -26,42 +30,40 @@ class CreateCloudConnectionInput:
     Attributes:
         provider (CreateCloudConnectionInputProvider):
         account_label (str):
-        detail (Union[Unset, str]): Buyer-typed account identifier for a demo (simulated) connection - required for
-            azure, optional for gcp/oci. Ignored by a real connector: AWS derives the account ID from AssumeRole, GCP the
-            billing account ID from the export, OCI shows the verified tenancy.
-        role_arn (Union[Unset, str]): AWS only, required - the IAM Role ARN the buyer created in their own account (via
-            the CloudFormation/CDK/CLI script from POST .../cloud-connections/aws/init) and pasted back here.
-        aws_connection_id (Union[Unset, str]): AWS only, required - the connectionId returned by POST .../cloud-
+        detail (str | Unset): Buyer-typed account identifier for a demo (simulated) connection - required for azure,
+            optional for gcp/oci. Ignored by a real connector: AWS derives the account ID from AssumeRole, GCP the billing
+            account ID from the export, OCI shows the verified tenancy.
+        role_arn (str | Unset): AWS only, required - the IAM Role ARN the buyer created in their own account (via the
+            CloudFormation/CDK/CLI script from POST .../cloud-connections/aws/init) and pasted back here.
+        aws_connection_id (str | Unset): AWS only, required - the connectionId returned by POST .../cloud-
             connections/aws/init, linking this verify call back to the externalId generated server-side for that pending
             connection. Never the externalId itself - that's looked up server-side, never trusted from the client.
-        gcp_connection_id (Union[Unset, str]): Google Cloud only, when its connector is on - the connectionId returned
-            by POST .../cloud-connections/gcp/init. The binding itself is looked up server-side, never taken from the
-            client.
-        gcp_project_number (Union[Unset, str]): Google Cloud only - the export project's number (digits).
-        gcp_service_account_email (Union[Unset, str]): Google Cloud only - the service account the setup script created,
-            in the export project.
-        gcp_export_table (Union[Unset, str]): Google Cloud only -
-            project.dataset.gcp_billing_export_v1_XXXXXX_XXXXXX_XXXXXX (standard usage cost export).
-        oci_connection_id (Union[Unset, str]): OCI only, when its connector is on - the connectionId returned by POST
+        gcp_connection_id (str | Unset): Google Cloud only, when its connector is on - the connectionId returned by POST
+            .../cloud-connections/gcp/init. The binding itself is looked up server-side, never taken from the client.
+        gcp_project_number (str | Unset): Google Cloud only - the export project's number (digits).
+        gcp_service_account_email (str | Unset): Google Cloud only - the service account the setup script created, in
+            the export project.
+        gcp_export_table (str | Unset): Google Cloud only - project.dataset.gcp_billing_export_v1_XXXXXX_XXXXXX_XXXXXX
+            (standard usage cost export).
+        oci_connection_id (str | Unset): OCI only, when its connector is on - the connectionId returned by POST
             .../cloud-connections/oci/init. The key pair is looked up server-side, never taken from the client.
-        oci_tenancy_ocid (Union[Unset, str]): OCI only - the tenancy OCID (ocid1.tenancy.oc1..…).
-        oci_user_ocid (Union[Unset, str]): OCI only - the OCID of the pleaxy-billing user the setup script created
+        oci_tenancy_ocid (str | Unset): OCI only - the tenancy OCID (ocid1.tenancy.oc1..…).
+        oci_user_ocid (str | Unset): OCI only - the OCID of the pleaxy-billing user the setup script created
             (ocid1.user.oc1..…).
-        oci_home_region (Union[Unset, CreateCloudConnectionInputOciHomeRegion]): OCI only - the tenancy's home region,
-            one of the regions POST .../oci/init lists.
-        azure_connection_id (Union[Unset, str]): Azure only, when its connector is on - the connectionId returned by
-            POST .../cloud-connections/azure/init. The audience is looked up server-side, never taken from the client.
-        azure_billing_account_id (Union[Unset, str]): Azure only - the billing account of the scope picked from POST
+        oci_home_region (CreateCloudConnectionInputOciHomeRegion | Unset): OCI only - the tenancy's home region, one of
+            the regions POST .../oci/init lists.
+        azure_connection_id (str | Unset): Azure only, when its connector is on - the connectionId returned by POST
+            .../cloud-connections/azure/init. The audience is looked up server-side, never taken from the client.
+        azure_billing_account_id (str | Unset): Azure only - the billing account of the scope picked from POST
             .../azure/discover: an MCA account (<guid>:<guid>_YYYY-MM-DD) or an Enterprise Agreement enrollment number.
-        azure_billing_profile_id (Union[Unset, str]): Azure only - the billing profile picked from POST
-            .../azure/discover. Left out for an Enterprise Agreement enrollment.
-        azure_tenant_id (Union[Unset, str]): Not accepted here: verify uses only the tenant ID that POST
-            .../azure/discover proved. Declared so that a request carrying it is refused (400) rather than silently
-            stripped.
-        azure_client_id (Union[Unset, str]): Not accepted here, like azureTenantId: verify uses only the app (client) ID
+        azure_billing_profile_id (str | Unset): Azure only - the billing profile picked from POST .../azure/discover.
+            Left out for an Enterprise Agreement enrollment.
+        azure_tenant_id (str | Unset): Not accepted here: verify uses only the tenant ID that POST .../azure/discover
+            proved. Declared so that a request carrying it is refused (400) rather than silently stripped.
+        azure_client_id (str | Unset): Not accepted here, like azureTenantId: verify uses only the app (client) ID
             discover proved.
-        supplier_contact_email (Union[Unset, str]):
-        data_sources (Union[Unset, List[CreateCloudConnectionInputDataSourcesItem]]): What Pleaxy may read through this
+        supplier_contact_email (str | Unset):
+        data_sources (list[CreateCloudConnectionInputDataSourcesItem] | Unset): What Pleaxy may read through this
             connection: `invoices` (finalized invoices) and/or `current_cost` (month-to-date cost). Omitted: both. Pleaxy
             never calls the provider for a source left out, including on a manual sync - some providers bill the customer
             per request for current-period cost (AWS Cost Explorer).
@@ -69,27 +71,27 @@ class CreateCloudConnectionInput:
 
     provider: CreateCloudConnectionInputProvider
     account_label: str
-    detail: Union[Unset, str] = UNSET
-    role_arn: Union[Unset, str] = UNSET
-    aws_connection_id: Union[Unset, str] = UNSET
-    gcp_connection_id: Union[Unset, str] = UNSET
-    gcp_project_number: Union[Unset, str] = UNSET
-    gcp_service_account_email: Union[Unset, str] = UNSET
-    gcp_export_table: Union[Unset, str] = UNSET
-    oci_connection_id: Union[Unset, str] = UNSET
-    oci_tenancy_ocid: Union[Unset, str] = UNSET
-    oci_user_ocid: Union[Unset, str] = UNSET
-    oci_home_region: Union[Unset, CreateCloudConnectionInputOciHomeRegion] = UNSET
-    azure_connection_id: Union[Unset, str] = UNSET
-    azure_billing_account_id: Union[Unset, str] = UNSET
-    azure_billing_profile_id: Union[Unset, str] = UNSET
-    azure_tenant_id: Union[Unset, str] = UNSET
-    azure_client_id: Union[Unset, str] = UNSET
-    supplier_contact_email: Union[Unset, str] = UNSET
-    data_sources: Union[Unset, List[CreateCloudConnectionInputDataSourcesItem]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    detail: str | Unset = UNSET
+    role_arn: str | Unset = UNSET
+    aws_connection_id: str | Unset = UNSET
+    gcp_connection_id: str | Unset = UNSET
+    gcp_project_number: str | Unset = UNSET
+    gcp_service_account_email: str | Unset = UNSET
+    gcp_export_table: str | Unset = UNSET
+    oci_connection_id: str | Unset = UNSET
+    oci_tenancy_ocid: str | Unset = UNSET
+    oci_user_ocid: str | Unset = UNSET
+    oci_home_region: CreateCloudConnectionInputOciHomeRegion | Unset = UNSET
+    azure_connection_id: str | Unset = UNSET
+    azure_billing_account_id: str | Unset = UNSET
+    azure_billing_profile_id: str | Unset = UNSET
+    azure_tenant_id: str | Unset = UNSET
+    azure_client_id: str | Unset = UNSET
+    supplier_contact_email: str | Unset = UNSET
+    data_sources: list[CreateCloudConnectionInputDataSourcesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         provider: str = self.provider
 
         account_label = self.account_label
@@ -114,7 +116,7 @@ class CreateCloudConnectionInput:
 
         oci_user_ocid = self.oci_user_ocid
 
-        oci_home_region: Union[Unset, str] = UNSET
+        oci_home_region: str | Unset = UNSET
         if not isinstance(self.oci_home_region, Unset):
             oci_home_region = self.oci_home_region
 
@@ -130,14 +132,14 @@ class CreateCloudConnectionInput:
 
         supplier_contact_email = self.supplier_contact_email
 
-        data_sources: Union[Unset, List[str]] = UNSET
+        data_sources: list[str] | Unset = UNSET
         if not isinstance(self.data_sources, Unset):
             data_sources = []
             for data_sources_item_data in self.data_sources:
                 data_sources_item: str = data_sources_item_data
                 data_sources.append(data_sources_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -185,8 +187,8 @@ class CreateCloudConnectionInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         provider = check_create_cloud_connection_input_provider(d.pop("provider"))
 
         account_label = d.pop("accountLabel")
@@ -212,7 +214,7 @@ class CreateCloudConnectionInput:
         oci_user_ocid = d.pop("ociUserOcid", UNSET)
 
         _oci_home_region = d.pop("ociHomeRegion", UNSET)
-        oci_home_region: Union[Unset, CreateCloudConnectionInputOciHomeRegion]
+        oci_home_region: CreateCloudConnectionInputOciHomeRegion | Unset
         if isinstance(_oci_home_region, Unset):
             oci_home_region = UNSET
         else:
@@ -232,14 +234,18 @@ class CreateCloudConnectionInput:
 
         supplier_contact_email = d.pop("supplierContactEmail", UNSET)
 
-        data_sources = []
         _data_sources = d.pop("dataSources", UNSET)
-        for data_sources_item_data in _data_sources or []:
-            data_sources_item = check_create_cloud_connection_input_data_sources_item(
-                data_sources_item_data
-            )
+        data_sources: list[CreateCloudConnectionInputDataSourcesItem] | Unset = UNSET
+        if _data_sources is not UNSET:
+            data_sources = []
+            for data_sources_item_data in _data_sources:
+                data_sources_item = (
+                    check_create_cloud_connection_input_data_sources_item(
+                        data_sources_item_data
+                    )
+                )
 
-            data_sources.append(data_sources_item)
+                data_sources.append(data_sources_item)
 
         create_cloud_connection_input = cls(
             provider=provider,
@@ -268,7 +274,7 @@ class CreateCloudConnectionInput:
         return create_cloud_connection_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

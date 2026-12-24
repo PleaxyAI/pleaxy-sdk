@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultBuyerCreditNotePoEffectType1Why = Literal[
     "no_po", "not_a_correction", "po_closed"
 ]
 
-CREATE_INVOICE_RESULT_BUYER_CREDIT_NOTE_PO_EFFECT_TYPE_1_WHY_VALUES: Set[
+CREATE_INVOICE_RESULT_BUYER_CREDIT_NOTE_PO_EFFECT_TYPE_1_WHY_VALUES: set[
     CreateInvoiceResultBuyerCreditNotePoEffectType1Why
 ] = {
     "no_po",

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementResultRowFinding = Literal[
     "amount_differs",
@@ -20,7 +20,7 @@ StatementResultRowFinding = Literal[
     "payment_unknown",
 ]
 
-STATEMENT_RESULT_ROW_FINDING_VALUES: Set[StatementResultRowFinding] = {
+STATEMENT_RESULT_ROW_FINDING_VALUES: set[StatementResultRowFinding] = {
     "amount_differs",
     "credit_amount_differs",
     "credit_matched",

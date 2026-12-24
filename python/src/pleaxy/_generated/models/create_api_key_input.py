@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_api_key_input_procurement_role import (
     CreateApiKeyInputProcurementRole,
@@ -25,17 +29,16 @@ class CreateApiKeyInput:
     """
     Attributes:
         label (str): Human-readable label, e.g. "Billing agent - prod"
-        procurement_role (Union[Unset, CreateApiKeyInputProcurementRole]): Buyer-side procurement authority the key
-            grants. Defaults to `read-only`. `agent` is for an AI agent or integration that raises purchase orders and
-            enters invoices: it reads contracts, suppliers and questionnaires, and changes no approval rule, auto-approval
-            or billing. Minting requires `edit` on `approvalSettings` (i.e. an administrator). Ignored for supplier-side
-            keys.
-        supplier_role (Union[Unset, CreateApiKeyInputSupplierRole]): Supplier-side keys: the role the key acts with, as
-            people have - administrator, accounts-receivable, sales, fulfillment or read-only. Defaults to `read-only`.
+        procurement_role (CreateApiKeyInputProcurementRole | Unset): Buyer-side procurement authority the key grants.
+            Defaults to `read-only`. `agent` is for an AI agent or integration that raises purchase orders and enters
+            invoices: it reads contracts, suppliers and questionnaires, and changes no approval rule, auto-approval or
+            billing. Minting requires `edit` on `approvalSettings` (i.e. an administrator). Ignored for supplier-side keys.
+        supplier_role (CreateApiKeyInputSupplierRole | Unset): Supplier-side keys: the role the key acts with, as people
+            have - administrator, accounts-receivable, sales, fulfillment or read-only. Defaults to `read-only`.
             invoices:feed needs a role that edits invoices (administrator, accounts-receivable); orders:fulfill one that
             edits orders (administrator, fulfillment). Ignored for buyer-side keys.
-        scopes (Union[Unset, List[CreateApiKeyInputScopesItem]]): Extra abilities, each for one side (the other side's
-            scope is a 400). Supplier: `invoices:feed` lets the key submit invoices to a connected buyer through POST
+        scopes (list[CreateApiKeyInputScopesItem] | Unset): Extra abilities, each for one side (the other side's scope
+            is a 400). Supplier: `invoices:feed` lets the key submit invoices to a connected buyer through POST
             .../invoices/connections/:connectionId; `orders:fulfill` lets it confirm orders and send ship notices, through
             POST .../purchase-orders/:poId/confirmations and .../ship-notices or as cXML to POST /v1/cxml/fulfillment.
             Buyer: `payments:record` lets the key record payments made outside Pleaxy through POST .../invoices/payment-
@@ -44,30 +47,30 @@ class CreateApiKeyInput:
     """
 
     label: str
-    procurement_role: Union[Unset, CreateApiKeyInputProcurementRole] = UNSET
-    supplier_role: Union[Unset, CreateApiKeyInputSupplierRole] = UNSET
-    scopes: Union[Unset, List[CreateApiKeyInputScopesItem]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    procurement_role: CreateApiKeyInputProcurementRole | Unset = UNSET
+    supplier_role: CreateApiKeyInputSupplierRole | Unset = UNSET
+    scopes: list[CreateApiKeyInputScopesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         label = self.label
 
-        procurement_role: Union[Unset, str] = UNSET
+        procurement_role: str | Unset = UNSET
         if not isinstance(self.procurement_role, Unset):
             procurement_role = self.procurement_role
 
-        supplier_role: Union[Unset, str] = UNSET
+        supplier_role: str | Unset = UNSET
         if not isinstance(self.supplier_role, Unset):
             supplier_role = self.supplier_role
 
-        scopes: Union[Unset, List[str]] = UNSET
+        scopes: list[str] | Unset = UNSET
         if not isinstance(self.scopes, Unset):
             scopes = []
             for scopes_item_data in self.scopes:
                 scopes_item: str = scopes_item_data
                 scopes.append(scopes_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -84,12 +87,12 @@ class CreateApiKeyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         label = d.pop("label")
 
         _procurement_role = d.pop("procurementRole", UNSET)
-        procurement_role: Union[Unset, CreateApiKeyInputProcurementRole]
+        procurement_role: CreateApiKeyInputProcurementRole | Unset
         if isinstance(_procurement_role, Unset):
             procurement_role = UNSET
         else:
@@ -98,18 +101,20 @@ class CreateApiKeyInput:
             )
 
         _supplier_role = d.pop("supplierRole", UNSET)
-        supplier_role: Union[Unset, CreateApiKeyInputSupplierRole]
+        supplier_role: CreateApiKeyInputSupplierRole | Unset
         if isinstance(_supplier_role, Unset):
             supplier_role = UNSET
         else:
             supplier_role = check_create_api_key_input_supplier_role(_supplier_role)
 
-        scopes = []
         _scopes = d.pop("scopes", UNSET)
-        for scopes_item_data in _scopes or []:
-            scopes_item = check_create_api_key_input_scopes_item(scopes_item_data)
+        scopes: list[CreateApiKeyInputScopesItem] | Unset = UNSET
+        if _scopes is not UNSET:
+            scopes = []
+            for scopes_item_data in _scopes:
+                scopes_item = check_create_api_key_input_scopes_item(scopes_item_data)
 
-            scopes.append(scopes_item)
+                scopes.append(scopes_item)
 
         create_api_key_input = cls(
             label=label,
@@ -122,7 +127,7 @@ class CreateApiKeyInput:
         return create_api_key_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

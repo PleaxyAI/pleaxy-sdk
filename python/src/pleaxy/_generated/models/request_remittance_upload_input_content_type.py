@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RequestRemittanceUploadInputContentType = Literal[
     "application/pdf", "image/jpeg", "image/png"
 ]
 
-REQUEST_REMITTANCE_UPLOAD_INPUT_CONTENT_TYPE_VALUES: Set[
+REQUEST_REMITTANCE_UPLOAD_INPUT_CONTENT_TYPE_VALUES: set[
     RequestRemittanceUploadInputContentType
 ] = {
     "application/pdf",

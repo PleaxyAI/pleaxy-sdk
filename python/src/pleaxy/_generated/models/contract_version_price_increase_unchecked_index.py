@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractVersionPriceIncreaseUncheckedIndex = Literal["eu_hicp", "uk_cpi", "us_cpi_u"]
 
-CONTRACT_VERSION_PRICE_INCREASE_UNCHECKED_INDEX_VALUES: Set[
+CONTRACT_VERSION_PRICE_INCREASE_UNCHECKED_INDEX_VALUES: set[
     ContractVersionPriceIncreaseUncheckedIndex
 ] = {
     "eu_hicp",

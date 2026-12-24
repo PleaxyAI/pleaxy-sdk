@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceActivityEntryKind = Literal[
     "approval",
@@ -18,7 +18,7 @@ InvoiceActivityEntryKind = Literal[
     "sent_for_approval",
 ]
 
-INVOICE_ACTIVITY_ENTRY_KIND_VALUES: Set[InvoiceActivityEntryKind] = {
+INVOICE_ACTIVITY_ENTRY_KIND_VALUES: set[InvoiceActivityEntryKind] = {
     "approval",
     "approved",
     "comment",

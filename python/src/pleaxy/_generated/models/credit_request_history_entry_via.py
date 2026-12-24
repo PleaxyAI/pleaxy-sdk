@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHistoryEntryVia = Literal["pleaxy"]
 
-CREDIT_REQUEST_HISTORY_ENTRY_VIA_VALUES: Set[CreditRequestHistoryEntryVia] = {
+CREDIT_REQUEST_HISTORY_ENTRY_VIA_VALUES: set[CreditRequestHistoryEntryVia] = {
     "pleaxy",
 }
 

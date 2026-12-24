@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind = Literal["gap"]
 
-SOURCING_ROUND_FEEDBACK_BY_SUPPLIER_ADDITIONAL_PROPERTY_TYPE_1_KIND_VALUES: Set[
+SOURCING_ROUND_FEEDBACK_BY_SUPPLIER_ADDITIONAL_PROPERTY_TYPE_1_KIND_VALUES: set[
     SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind
 ] = {
     "gap",

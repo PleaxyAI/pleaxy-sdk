@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailDraftKind = Literal["confirmation", "shipNotice"]
 
-INBOUND_EMAIL_DRAFT_KIND_VALUES: Set[InboundEmailDraftKind] = {
+INBOUND_EMAIL_DRAFT_KIND_VALUES: set[InboundEmailDraftKind] = {
     "confirmation",
     "shipNotice",
 }

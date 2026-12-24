@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,22 +22,22 @@ T = TypeVar("T", bound="GetInvoiceReconciliationResultUcp")
 class GetInvoiceReconciliationResultUcp:
     """
     Attributes:
-        version (Union[Unset, str]):
-        capabilities (Union[Unset, GetInvoiceReconciliationResultUcpCapabilities]):
+        version (str | Unset):
+        capabilities (GetInvoiceReconciliationResultUcpCapabilities | Unset):
     """
 
-    version: Union[Unset, str] = UNSET
-    capabilities: Union[Unset, "GetInvoiceReconciliationResultUcpCapabilities"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    version: str | Unset = UNSET
+    capabilities: GetInvoiceReconciliationResultUcpCapabilities | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         version = self.version
 
-        capabilities: Union[Unset, Dict[str, Any]] = UNSET
+        capabilities: dict[str, Any] | Unset = UNSET
         if not isinstance(self.capabilities, Unset):
             capabilities = self.capabilities.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if version is not UNSET:
@@ -44,16 +48,16 @@ class GetInvoiceReconciliationResultUcp:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.get_invoice_reconciliation_result_ucp_capabilities import (
             GetInvoiceReconciliationResultUcpCapabilities,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         version = d.pop("version", UNSET)
 
         _capabilities = d.pop("capabilities", UNSET)
-        capabilities: Union[Unset, GetInvoiceReconciliationResultUcpCapabilities]
+        capabilities: GetInvoiceReconciliationResultUcpCapabilities | Unset
         if isinstance(_capabilities, Unset):
             capabilities = UNSET
         else:
@@ -70,7 +74,7 @@ class GetInvoiceReconciliationResultUcp:
         return get_invoice_reconciliation_result_ucp
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

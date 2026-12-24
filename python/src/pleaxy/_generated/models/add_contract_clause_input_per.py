@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddContractClauseInputPer = Literal["invoice", "month", "quarter", "term", "year"]
 
-ADD_CONTRACT_CLAUSE_INPUT_PER_VALUES: Set[AddContractClauseInputPer] = {
+ADD_CONTRACT_CLAUSE_INPUT_PER_VALUES: set[AddContractClauseInputPer] = {
     "invoice",
     "month",
     "quarter",

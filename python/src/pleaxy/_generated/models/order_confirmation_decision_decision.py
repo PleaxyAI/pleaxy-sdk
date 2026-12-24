@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrderConfirmationDecisionDecision = Literal["applied", "declined"]
 
-ORDER_CONFIRMATION_DECISION_DECISION_VALUES: Set[OrderConfirmationDecisionDecision] = {
+ORDER_CONFIRMATION_DECISION_DECISION_VALUES: set[OrderConfirmationDecisionDecision] = {
     "applied",
     "declined",
 }

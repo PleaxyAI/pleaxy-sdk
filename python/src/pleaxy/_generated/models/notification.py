@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.notification_audience import (
     NotificationAudience,
@@ -23,53 +27,53 @@ class Notification:
     """
     Attributes:
         id (str):
-        audience (Union[Unset, NotificationAudience]):
-        recipient_employee_key (Union[Unset, str]):
-        type (Union[Unset, NotificationType]):
-        title (Union[Unset, str]):
-        body (Union[Unset, str]):
-        title_message_id (Union[Unset, str]):
-        title_params (Union[Unset, ServerMessageParams]):
-        body_message_id (Union[Unset, str]):
-        body_params (Union[Unset, ServerMessageParams]):
-        related_id (Union[Unset, str]):
-        stage_id (Union[Unset, str]):
-        buyer_workspace_id (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        read (Union[Unset, bool]):
-        resolution (Union[Unset, NotificationResolution]):
+        audience (NotificationAudience | Unset):
+        recipient_employee_key (str | Unset):
+        type_ (NotificationType | Unset):
+        title (str | Unset):
+        body (str | Unset):
+        title_message_id (str | Unset):
+        title_params (ServerMessageParams | Unset):
+        body_message_id (str | Unset):
+        body_params (ServerMessageParams | Unset):
+        related_id (str | Unset):
+        stage_id (str | Unset):
+        buyer_workspace_id (str | Unset):
+        created_at (str | Unset):
+        read (bool | Unset):
+        resolution (NotificationResolution | Unset):
     """
 
     id: str
-    audience: Union[Unset, NotificationAudience] = UNSET
-    recipient_employee_key: Union[Unset, str] = UNSET
-    type: Union[Unset, NotificationType] = UNSET
-    title: Union[Unset, str] = UNSET
-    body: Union[Unset, str] = UNSET
-    title_message_id: Union[Unset, str] = UNSET
-    title_params: Union[Unset, "ServerMessageParams"] = UNSET
-    body_message_id: Union[Unset, str] = UNSET
-    body_params: Union[Unset, "ServerMessageParams"] = UNSET
-    related_id: Union[Unset, str] = UNSET
-    stage_id: Union[Unset, str] = UNSET
-    buyer_workspace_id: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    read: Union[Unset, bool] = UNSET
-    resolution: Union[Unset, "NotificationResolution"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    audience: NotificationAudience | Unset = UNSET
+    recipient_employee_key: str | Unset = UNSET
+    type_: NotificationType | Unset = UNSET
+    title: str | Unset = UNSET
+    body: str | Unset = UNSET
+    title_message_id: str | Unset = UNSET
+    title_params: ServerMessageParams | Unset = UNSET
+    body_message_id: str | Unset = UNSET
+    body_params: ServerMessageParams | Unset = UNSET
+    related_id: str | Unset = UNSET
+    stage_id: str | Unset = UNSET
+    buyer_workspace_id: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    read: bool | Unset = UNSET
+    resolution: NotificationResolution | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        audience: Union[Unset, str] = UNSET
+        audience: str | Unset = UNSET
         if not isinstance(self.audience, Unset):
             audience = self.audience
 
         recipient_employee_key = self.recipient_employee_key
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         title = self.title
 
@@ -77,13 +81,13 @@ class Notification:
 
         title_message_id = self.title_message_id
 
-        title_params: Union[Unset, Dict[str, Any]] = UNSET
+        title_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.title_params, Unset):
             title_params = self.title_params.to_dict()
 
         body_message_id = self.body_message_id
 
-        body_params: Union[Unset, Dict[str, Any]] = UNSET
+        body_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.body_params, Unset):
             body_params = self.body_params.to_dict()
 
@@ -97,11 +101,11 @@ class Notification:
 
         read = self.read
 
-        resolution: Union[Unset, Dict[str, Any]] = UNSET
+        resolution: dict[str, Any] | Unset = UNSET
         if not isinstance(self.resolution, Unset):
             resolution = self.resolution.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -112,8 +116,8 @@ class Notification:
             field_dict["audience"] = audience
         if recipient_employee_key is not UNSET:
             field_dict["recipientEmployeeKey"] = recipient_employee_key
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if title is not UNSET:
             field_dict["title"] = title
         if body is not UNSET:
@@ -142,15 +146,15 @@ class Notification:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.notification_resolution import NotificationResolution
         from ..models.server_message_params import ServerMessageParams
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _audience = d.pop("audience", UNSET)
-        audience: Union[Unset, NotificationAudience]
+        audience: NotificationAudience | Unset
         if isinstance(_audience, Unset):
             audience = UNSET
         else:
@@ -158,12 +162,12 @@ class Notification:
 
         recipient_employee_key = d.pop("recipientEmployeeKey", UNSET)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, NotificationType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: NotificationType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_notification_type(_type)
+            type_ = check_notification_type(_type_)
 
         title = d.pop("title", UNSET)
 
@@ -172,7 +176,7 @@ class Notification:
         title_message_id = d.pop("titleMessageId", UNSET)
 
         _title_params = d.pop("titleParams", UNSET)
-        title_params: Union[Unset, ServerMessageParams]
+        title_params: ServerMessageParams | Unset
         if isinstance(_title_params, Unset):
             title_params = UNSET
         else:
@@ -181,7 +185,7 @@ class Notification:
         body_message_id = d.pop("bodyMessageId", UNSET)
 
         _body_params = d.pop("bodyParams", UNSET)
-        body_params: Union[Unset, ServerMessageParams]
+        body_params: ServerMessageParams | Unset
         if isinstance(_body_params, Unset):
             body_params = UNSET
         else:
@@ -198,7 +202,7 @@ class Notification:
         read = d.pop("read", UNSET)
 
         _resolution = d.pop("resolution", UNSET)
-        resolution: Union[Unset, NotificationResolution]
+        resolution: NotificationResolution | Unset
         if isinstance(_resolution, Unset):
             resolution = UNSET
         else:
@@ -208,7 +212,7 @@ class Notification:
             id=id,
             audience=audience,
             recipient_employee_key=recipient_employee_key,
-            type=type,
+            type_=type_,
             title=title,
             body=body,
             title_message_id=title_message_id,
@@ -227,7 +231,7 @@ class Notification:
         return notification
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

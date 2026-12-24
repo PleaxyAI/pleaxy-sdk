@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StripePaymentStatusPaymentMethodType = Literal["card", "us_bank_account"]
 
-STRIPE_PAYMENT_STATUS_PAYMENT_METHOD_TYPE_VALUES: Set[
+STRIPE_PAYMENT_STATUS_PAYMENT_METHOD_TYPE_VALUES: set[
     StripePaymentStatusPaymentMethodType
 ] = {
     "card",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_payment_problem_kind import (
     InvoicePaymentProblemKind,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="InvoicePaymentProblem")
 class InvoicePaymentProblem:
     """
     Attributes:
-        kind (Union[Unset, InvoicePaymentProblemKind]):
-        amount_received (Union[Unset, float]):
-        note (Union[Unset, str]):
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        answer (Union[Unset, InvoicePaymentProblemAnswer]):
-        resolved_at (Union[Unset, str]):
+        kind (InvoicePaymentProblemKind | Unset):
+        amount_received (float | Unset):
+        note (str | Unset):
+        at (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        answer (InvoicePaymentProblemAnswer | Unset):
+        resolved_at (str | Unset):
     """
 
-    kind: Union[Unset, InvoicePaymentProblemKind] = UNSET
-    amount_received: Union[Unset, float] = UNSET
-    note: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    answer: Union[Unset, "InvoicePaymentProblemAnswer"] = UNSET
-    resolved_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: InvoicePaymentProblemKind | Unset = UNSET
+    amount_received: float | Unset = UNSET
+    note: str | Unset = UNSET
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    answer: InvoicePaymentProblemAnswer | Unset = UNSET
+    resolved_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -55,13 +59,13 @@ class InvoicePaymentProblem:
 
         by_name = self.by_name
 
-        answer: Union[Unset, Dict[str, Any]] = UNSET
+        answer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.answer, Unset):
             answer = self.answer.to_dict()
 
         resolved_at = self.resolved_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -84,12 +88,12 @@ class InvoicePaymentProblem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_payment_problem_answer import InvoicePaymentProblemAnswer
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, InvoicePaymentProblemKind]
+        kind: InvoicePaymentProblemKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -106,7 +110,7 @@ class InvoicePaymentProblem:
         by_name = d.pop("byName", UNSET)
 
         _answer = d.pop("answer", UNSET)
-        answer: Union[Unset, InvoicePaymentProblemAnswer]
+        answer: InvoicePaymentProblemAnswer | Unset
         if isinstance(_answer, Unset):
             answer = UNSET
         else:
@@ -129,7 +133,7 @@ class InvoicePaymentProblem:
         return invoice_payment_problem
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

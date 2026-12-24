@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,26 +17,26 @@ class CreditNoteApplication:
     """
     Attributes:
         id (str):
-        invoice_id (Union[Unset, str]):
-        external_invoice_number (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        applied_at (Union[Unset, str]):
-        applied_by (Union[Unset, str]):
-        applied_by_name (Union[Unset, str]):
-        auto (Union[Unset, bool]):
+        invoice_id (str | Unset):
+        external_invoice_number (str | Unset):
+        amount (float | Unset):
+        applied_at (str | Unset):
+        applied_by (str | Unset):
+        applied_by_name (str | Unset):
+        auto (bool | Unset):
     """
 
     id: str
-    invoice_id: Union[Unset, str] = UNSET
-    external_invoice_number: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    applied_at: Union[Unset, str] = UNSET
-    applied_by: Union[Unset, str] = UNSET
-    applied_by_name: Union[Unset, str] = UNSET
-    auto: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    external_invoice_number: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    applied_at: str | Unset = UNSET
+    applied_by: str | Unset = UNSET
+    applied_by_name: str | Unset = UNSET
+    auto: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         invoice_id = self.invoice_id
@@ -49,7 +53,7 @@ class CreditNoteApplication:
 
         auto = self.auto
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -74,8 +78,8 @@ class CreditNoteApplication:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         invoice_id = d.pop("invoiceId", UNSET)
@@ -107,7 +111,7 @@ class CreditNoteApplication:
         return credit_note_application
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

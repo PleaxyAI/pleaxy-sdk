@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LineItemPriceSource = Literal["contract", "list", "manual"]
 
-LINE_ITEM_PRICE_SOURCE_VALUES: Set[LineItemPriceSource] = {
+LINE_ITEM_PRICE_SOURCE_VALUES: set[LineItemPriceSource] = {
     "contract",
     "list",
     "manual",

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ValidateFeedInvoiceResultCreditNoteCreditNoteReason = Literal[
     "early_payment_discount",
@@ -9,7 +9,7 @@ ValidateFeedInvoiceResultCreditNoteCreditNoteReason = Literal[
     "service_credit",
 ]
 
-VALIDATE_FEED_INVOICE_RESULT_CREDIT_NOTE_CREDIT_NOTE_REASON_VALUES: Set[
+VALIDATE_FEED_INVOICE_RESULT_CREDIT_NOTE_CREDIT_NOTE_REASON_VALUES: set[
     ValidateFeedInvoiceResultCreditNoteCreditNoteReason
 ] = {
     "early_payment_discount",

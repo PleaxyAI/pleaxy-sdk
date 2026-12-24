@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudAiSyncStateCode = Literal[
     "access_revoked", "data_not_enabled", "platform_config", "throttled", "unknown"
 ]
 
-CLOUD_AI_SYNC_STATE_CODE_VALUES: Set[CloudAiSyncStateCode] = {
+CLOUD_AI_SYNC_STATE_CODE_VALUES: set[CloudAiSyncStateCode] = {
     "access_revoked",
     "data_not_enabled",
     "platform_config",

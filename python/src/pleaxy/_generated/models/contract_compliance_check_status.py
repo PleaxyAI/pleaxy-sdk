@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractComplianceCheckStatus = Literal["compliant", "unchecked", "violation"]
 
-CONTRACT_COMPLIANCE_CHECK_STATUS_VALUES: Set[ContractComplianceCheckStatus] = {
+CONTRACT_COMPLIANCE_CHECK_STATUS_VALUES: set[ContractComplianceCheckStatus] = {
     "compliant",
     "unchecked",
     "violation",

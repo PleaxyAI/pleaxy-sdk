@@ -6,7 +6,7 @@ The official Python client for the [Pleaxy API](https://pleaxy.ai/api-reference)
 pip install pleaxy
 ```
 
-Python 3.9+.
+Python 3.10+.
 
 ## Quickstart
 

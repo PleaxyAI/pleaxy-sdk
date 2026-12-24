@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiPoLineSuggestionUnit = Literal[
     "1M_tokens",
@@ -13,7 +13,7 @@ AiPoLineSuggestionUnit = Literal[
     "units",
 ]
 
-AI_PO_LINE_SUGGESTION_UNIT_VALUES: Set[AiPoLineSuggestionUnit] = {
+AI_PO_LINE_SUGGESTION_UNIT_VALUES: set[AiPoLineSuggestionUnit] = {
     "1M_tokens",
     "gpu_hours",
     "images",

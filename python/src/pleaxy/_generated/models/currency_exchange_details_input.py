@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,22 +17,22 @@ class CurrencyExchangeDetailsInput:
     """
     Attributes:
         rate (float): 1 source = rate target, as printed on the invoice. Greater than 0.
-        source_currency_code (Union[Unset, str]): The invoice's currency. Filled in when omitted.
-        target_currency_code (Union[Unset, str]): This object's currencyCode. Filled in when omitted.
-        rate_date (Union[Unset, str]): YYYY-MM-DD the rate applies to. Not in the future, and at most one day after the
+        source_currency_code (str | Unset): The invoice's currency. Filled in when omitted.
+        target_currency_code (str | Unset): This object's currencyCode. Filled in when omitted.
+        rate_date (str | Unset): YYYY-MM-DD the rate applies to. Not in the future, and at most one day after the
             invoice date.
-        rate_source (Union[Unset, str]): Where the rate comes from, as the invoice says, e.g. "Banco Nación" or "AWS".
-            Up to 80 characters.
+        rate_source (str | Unset): Where the rate comes from, as the invoice says, e.g. "Banco Nación" or "AWS". Up to
+            80 characters.
     """
 
     rate: float
-    source_currency_code: Union[Unset, str] = UNSET
-    target_currency_code: Union[Unset, str] = UNSET
-    rate_date: Union[Unset, str] = UNSET
-    rate_source: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source_currency_code: str | Unset = UNSET
+    target_currency_code: str | Unset = UNSET
+    rate_date: str | Unset = UNSET
+    rate_source: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         rate = self.rate
 
         source_currency_code = self.source_currency_code
@@ -39,7 +43,7 @@ class CurrencyExchangeDetailsInput:
 
         rate_source = self.rate_source
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -58,8 +62,8 @@ class CurrencyExchangeDetailsInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         rate = d.pop("rate")
 
         source_currency_code = d.pop("sourceCurrencyCode", UNSET)
@@ -82,7 +86,7 @@ class CurrencyExchangeDetailsInput:
         return currency_exchange_details_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

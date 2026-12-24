@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStripePaymentState = Literal["checkout_open", "processing", "succeeded"]
 
-INVOICE_STRIPE_PAYMENT_STATE_VALUES: Set[InvoiceStripePaymentState] = {
+INVOICE_STRIPE_PAYMENT_STATE_VALUES: set[InvoiceStripePaymentState] = {
     "checkout_open",
     "processing",
     "succeeded",

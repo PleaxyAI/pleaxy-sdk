@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 QuestionnaireFieldDefKind = Literal["custom", "standard"]
 
-QUESTIONNAIRE_FIELD_DEF_KIND_VALUES: Set[QuestionnaireFieldDefKind] = {
+QUESTIONNAIRE_FIELD_DEF_KIND_VALUES: set[QuestionnaireFieldDefKind] = {
     "custom",
     "standard",
 }

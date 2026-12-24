@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiPoLineSuggestionAiMeter = Literal[
     "audio_seconds",
@@ -19,7 +19,7 @@ AiPoLineSuggestionAiMeter = Literal[
     "seats",
 ]
 
-AI_PO_LINE_SUGGESTION_AI_METER_VALUES: Set[AiPoLineSuggestionAiMeter] = {
+AI_PO_LINE_SUGGESTION_AI_METER_VALUES: set[AiPoLineSuggestionAiMeter] = {
     "audio_seconds",
     "batch_input_tokens",
     "batch_output_tokens",

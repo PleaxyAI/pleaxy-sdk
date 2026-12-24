@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,25 +20,25 @@ T = TypeVar("T", bound="ListFocusSourcesResult")
 class ListFocusSourcesResult:
     """
     Attributes:
-        enabled (Union[Unset, bool]):
-        sources (Union[Unset, List['FocusSourceView']]):
+        enabled (bool | Unset):
+        sources (list[FocusSourceView] | Unset):
     """
 
-    enabled: Union[Unset, bool] = UNSET
-    sources: Union[Unset, List["FocusSourceView"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    enabled: bool | Unset = UNSET
+    sources: list[FocusSourceView] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
-        sources: Union[Unset, List[Dict[str, Any]]] = UNSET
+        sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
             for sources_item_data in self.sources:
                 sources_item = sources_item_data.to_dict()
                 sources.append(sources_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enabled is not UNSET:
@@ -45,18 +49,20 @@ class ListFocusSourcesResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_source_view import FocusSourceView
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
-        sources = []
         _sources = d.pop("sources", UNSET)
-        for sources_item_data in _sources or []:
-            sources_item = FocusSourceView.from_dict(sources_item_data)
+        sources: list[FocusSourceView] | Unset = UNSET
+        if _sources is not UNSET:
+            sources = []
+            for sources_item_data in _sources:
+                sources_item = FocusSourceView.from_dict(sources_item_data)
 
-            sources.append(sources_item)
+                sources.append(sources_item)
 
         list_focus_sources_result = cls(
             enabled=enabled,
@@ -67,7 +73,7 @@ class ListFocusSourcesResult:
         return list_focus_sources_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

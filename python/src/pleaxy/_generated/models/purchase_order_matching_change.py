@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_matching_change_from import (
     PurchaseOrderMatchingChangeFrom,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="PurchaseOrderMatchingChange")
 class PurchaseOrderMatchingChange:
     """
     Attributes:
-        from_ (Union[Unset, PurchaseOrderMatchingChangeFrom]):
-        to (Union[Unset, PurchaseOrderMatchingChangeTo]):
-        reason (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        at (Union[Unset, str]):
+        from_ (PurchaseOrderMatchingChangeFrom | Unset):
+        to (PurchaseOrderMatchingChangeTo | Unset):
+        reason (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        at (str | Unset):
     """
 
-    from_: Union[Unset, PurchaseOrderMatchingChangeFrom] = UNSET
-    to: Union[Unset, PurchaseOrderMatchingChangeTo] = UNSET
-    reason: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_: PurchaseOrderMatchingChangeFrom | Unset = UNSET
+    to: PurchaseOrderMatchingChangeTo | Unset = UNSET
+    reason: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        from_: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        from_: str | Unset = UNSET
         if not isinstance(self.from_, Unset):
             from_ = self.from_
 
-        to: Union[Unset, str] = UNSET
+        to: str | Unset = UNSET
         if not isinstance(self.to, Unset):
             to = self.to
 
@@ -53,7 +57,7 @@ class PurchaseOrderMatchingChange:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_ is not UNSET:
@@ -72,17 +76,17 @@ class PurchaseOrderMatchingChange:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _from_ = d.pop("from", UNSET)
-        from_: Union[Unset, PurchaseOrderMatchingChangeFrom]
+        from_: PurchaseOrderMatchingChangeFrom | Unset
         if isinstance(_from_, Unset):
             from_ = UNSET
         else:
             from_ = check_purchase_order_matching_change_from(_from_)
 
         _to = d.pop("to", UNSET)
-        to: Union[Unset, PurchaseOrderMatchingChangeTo]
+        to: PurchaseOrderMatchingChangeTo | Unset
         if isinstance(_to, Unset):
             to = UNSET
         else:
@@ -109,7 +113,7 @@ class PurchaseOrderMatchingChange:
         return purchase_order_matching_change
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

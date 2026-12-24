@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListCreditRequestsResultCreditRequestsItemSource = Literal["audit", "invoice"]
 
-LIST_CREDIT_REQUESTS_RESULT_CREDIT_REQUESTS_ITEM_SOURCE_VALUES: Set[
+LIST_CREDIT_REQUESTS_RESULT_CREDIT_REQUESTS_ITEM_SOURCE_VALUES: set[
     ListCreditRequestsResultCreditRequestsItemSource
 ] = {
     "audit",

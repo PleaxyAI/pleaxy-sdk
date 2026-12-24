@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceWithdrawnPaymentType0Status = Literal["recorded"]
 
-FEED_VALIDATION_RESULT_INVOICE_WITHDRAWN_PAYMENT_TYPE_0_STATUS_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_WITHDRAWN_PAYMENT_TYPE_0_STATUS_VALUES: set[
     FeedValidationResultInvoiceWithdrawnPaymentType0Status
 ] = {
     "recorded",

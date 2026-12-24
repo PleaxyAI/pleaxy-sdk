@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 MarkCreditRequestSentResultStatus = Literal["closed", "draft", "requested"]
 
-MARK_CREDIT_REQUEST_SENT_RESULT_STATUS_VALUES: Set[
+MARK_CREDIT_REQUEST_SENT_RESULT_STATUS_VALUES: set[
     MarkCreditRequestSentResultStatus
 ] = {
     "closed",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceStatusDocumentFormat = Literal["cxml", "ubl"]
 
-GET_INVOICE_STATUS_DOCUMENT_FORMAT_VALUES: Set[GetInvoiceStatusDocumentFormat] = {
+GET_INVOICE_STATUS_DOCUMENT_FORMAT_VALUES: set[GetInvoiceStatusDocumentFormat] = {
     "cxml",
     "ubl",
 }

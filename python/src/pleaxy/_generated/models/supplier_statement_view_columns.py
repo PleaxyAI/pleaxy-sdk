@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,33 +16,33 @@ T = TypeVar("T", bound="SupplierStatementViewColumns")
 class SupplierStatementViewColumns:
     """
     Attributes:
-        number (Union[Unset, str]):
-        date (Union[Unset, str]):
-        amount (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        due_date (Union[Unset, str]):
-        credit (Union[Unset, str]):
-        open_ (Union[Unset, str]):
-        kind (Union[Unset, str]):
-        debit (Union[Unset, str]):
-        description (Union[Unset, str]):
-        po_number (Union[Unset, str]):
+        number (str | Unset):
+        date (str | Unset):
+        amount (str | Unset):
+        currency (str | Unset):
+        due_date (str | Unset):
+        credit (str | Unset):
+        open_ (str | Unset):
+        kind (str | Unset):
+        debit (str | Unset):
+        description (str | Unset):
+        po_number (str | Unset):
     """
 
-    number: Union[Unset, str] = UNSET
-    date: Union[Unset, str] = UNSET
-    amount: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    due_date: Union[Unset, str] = UNSET
-    credit: Union[Unset, str] = UNSET
-    open_: Union[Unset, str] = UNSET
-    kind: Union[Unset, str] = UNSET
-    debit: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    po_number: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    number: str | Unset = UNSET
+    date: str | Unset = UNSET
+    amount: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    due_date: str | Unset = UNSET
+    credit: str | Unset = UNSET
+    open_: str | Unset = UNSET
+    kind: str | Unset = UNSET
+    debit: str | Unset = UNSET
+    description: str | Unset = UNSET
+    po_number: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         number = self.number
 
         date = self.date
@@ -61,7 +65,7 @@ class SupplierStatementViewColumns:
 
         po_number = self.po_number
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if number is not UNSET:
@@ -90,8 +94,8 @@ class SupplierStatementViewColumns:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         number = d.pop("number", UNSET)
 
         date = d.pop("date", UNSET)
@@ -132,7 +136,7 @@ class SupplierStatementViewColumns:
         return supplier_statement_view_columns
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

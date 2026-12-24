@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceSupplierViewSource = Literal["cloud_sync", "direct", "feed", "manual", "po-flip"]
 
-INVOICE_SUPPLIER_VIEW_SOURCE_VALUES: Set[InvoiceSupplierViewSource] = {
+INVOICE_SUPPLIER_VIEW_SOURCE_VALUES: set[InvoiceSupplierViewSource] = {
     "cloud_sync",
     "direct",
     "feed",

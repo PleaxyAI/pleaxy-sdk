@@ -1,25 +1,26 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_invoice_counterparties_result import ListInvoiceCounterpartiesResult
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    per_connection: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    per_connection: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["perConnection"] = per_connection
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/invoices/counterparties",
         "params": params,
@@ -29,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ListInvoiceCounterpartiesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ListInvoiceCounterpartiesResult:
     if response.status_code == 200:
         response_200 = ListInvoiceCounterpartiesResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ListInvoiceCounterpartiesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ListInvoiceCounterpartiesResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    per_connection: Union[Unset, str] = UNSET,
-) -> Response[ListInvoiceCounterpartiesResult]:
+    client: AuthenticatedClient | Client,
+    per_connection: str | Unset = UNSET,
+) -> Response[ApiError | ListInvoiceCounterpartiesResult]:
     """[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId -
     connection id, display name, the buyer's currency, and the open POs between exactly that pair; a
     Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass
@@ -69,14 +70,14 @@ def sync_detailed(
     invoice takes its own currency. Human session only.
 
     Args:
-        per_connection (Union[Unset, str]):
+        per_connection (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListInvoiceCounterpartiesResult]
+        Response[ApiError | ListInvoiceCounterpartiesResult]
     """
 
     kwargs = _get_kwargs(
@@ -92,9 +93,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    per_connection: Union[Unset, str] = UNSET,
-) -> Optional[ListInvoiceCounterpartiesResult]:
+    client: AuthenticatedClient | Client,
+    per_connection: str | Unset = UNSET,
+) -> ApiError | ListInvoiceCounterpartiesResult | None:
     """[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId -
     connection id, display name, the buyer's currency, and the open POs between exactly that pair; a
     Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass
@@ -107,14 +108,14 @@ def sync(
     invoice takes its own currency. Human session only.
 
     Args:
-        per_connection (Union[Unset, str]):
+        per_connection (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListInvoiceCounterpartiesResult
+        ApiError | ListInvoiceCounterpartiesResult
     """
 
     return sync_detailed(
@@ -125,9 +126,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    per_connection: Union[Unset, str] = UNSET,
-) -> Response[ListInvoiceCounterpartiesResult]:
+    client: AuthenticatedClient | Client,
+    per_connection: str | Unset = UNSET,
+) -> Response[ApiError | ListInvoiceCounterpartiesResult]:
     """[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId -
     connection id, display name, the buyer's currency, and the open POs between exactly that pair; a
     Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass
@@ -140,14 +141,14 @@ async def asyncio_detailed(
     invoice takes its own currency. Human session only.
 
     Args:
-        per_connection (Union[Unset, str]):
+        per_connection (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListInvoiceCounterpartiesResult]
+        Response[ApiError | ListInvoiceCounterpartiesResult]
     """
 
     kwargs = _get_kwargs(
@@ -161,9 +162,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    per_connection: Union[Unset, str] = UNSET,
-) -> Optional[ListInvoiceCounterpartiesResult]:
+    client: AuthenticatedClient | Client,
+    per_connection: str | Unset = UNSET,
+) -> ApiError | ListInvoiceCounterpartiesResult | None:
     """[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId -
     connection id, display name, the buyer's currency, and the open POs between exactly that pair; a
     Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass
@@ -176,14 +177,14 @@ async def asyncio(
     invoice takes its own currency. Human session only.
 
     Args:
-        per_connection (Union[Unset, str]):
+        per_connection (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListInvoiceCounterpartiesResult
+        ApiError | ListInvoiceCounterpartiesResult
     """
 
     return (

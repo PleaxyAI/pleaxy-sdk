@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceBuyerViewUsageSource = Literal[
     "aws_invoice",
@@ -11,7 +11,7 @@ InvoiceBuyerViewUsageSource = Literal[
     "usage_api_closed_month",
 ]
 
-INVOICE_BUYER_VIEW_USAGE_SOURCE_VALUES: Set[InvoiceBuyerViewUsageSource] = {
+INVOICE_BUYER_VIEW_USAGE_SOURCE_VALUES: set[InvoiceBuyerViewUsageSource] = {
     "aws_invoice",
     "billing_export",
     "cost_explorer_month",

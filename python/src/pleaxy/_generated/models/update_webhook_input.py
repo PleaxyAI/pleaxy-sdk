@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,30 +16,30 @@ T = TypeVar("T", bound="UpdateWebhookInput")
 class UpdateWebhookInput:
     """
     Attributes:
-        enabled (Union[Unset, bool]): false pauses deliveries (nothing is queued while paused); true resumes them.
-        url (Union[Unset, str]):
-        description (Union[Unset, str]):
-        events (Union[Unset, List[str]]):
+        enabled (bool | Unset): false pauses deliveries (nothing is queued while paused); true resumes them.
+        url (str | Unset):
+        description (str | Unset):
+        events (list[str] | Unset):
     """
 
-    enabled: Union[Unset, bool] = UNSET
-    url: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    events: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    enabled: bool | Unset = UNSET
+    url: str | Unset = UNSET
+    description: str | Unset = UNSET
+    events: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
         url = self.url
 
         description = self.description
 
-        events: Union[Unset, List[str]] = UNSET
+        events: list[str] | Unset = UNSET
         if not isinstance(self.events, Unset):
             events = self.events
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enabled is not UNSET:
@@ -50,15 +54,15 @@ class UpdateWebhookInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
         url = d.pop("url", UNSET)
 
         description = d.pop("description", UNSET)
 
-        events = cast(List[str], d.pop("events", UNSET))
+        events = cast(list[str], d.pop("events", UNSET))
 
         update_webhook_input = cls(
             enabled=enabled,
@@ -71,7 +75,7 @@ class UpdateWebhookInput:
         return update_webhook_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

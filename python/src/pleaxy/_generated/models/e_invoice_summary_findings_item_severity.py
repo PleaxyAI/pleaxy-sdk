@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EInvoiceSummaryFindingsItemSeverity = Literal["fatal", "warning"]
 
-E_INVOICE_SUMMARY_FINDINGS_ITEM_SEVERITY_VALUES: Set[
+E_INVOICE_SUMMARY_FINDINGS_ITEM_SEVERITY_VALUES: set[
     EInvoiceSummaryFindingsItemSeverity
 ] = {
     "fatal",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierReceiptViewStatus = Literal[
     "approved", "pending_approval", "rejected", "reversed"
 ]
 
-SUPPLIER_RECEIPT_VIEW_STATUS_VALUES: Set[SupplierReceiptViewStatus] = {
+SUPPLIER_RECEIPT_VIEW_STATUS_VALUES: set[SupplierReceiptViewStatus] = {
     "approved",
     "pending_approval",
     "rejected",

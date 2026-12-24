@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementMessageItemKind = Literal["credit", "invoice"]
 
-STATEMENT_MESSAGE_ITEM_KIND_VALUES: Set[StatementMessageItemKind] = {
+STATEMENT_MESSAGE_ITEM_KIND_VALUES: set[StatementMessageItemKind] = {
     "credit",
     "invoice",
 }

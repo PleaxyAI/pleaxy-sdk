@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountLearnedFromSide = Literal["buyer", "supplier"]
 
-SUPPLIER_BANK_ACCOUNT_LEARNED_FROM_SIDE_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_LEARNED_FROM_SIDE_VALUES: set[
     SupplierBankAccountLearnedFromSide
 ] = {
     "buyer",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceSupplierViewEnteredBy = Literal["buyer", "supplier"]
 
-INVOICE_SUPPLIER_VIEW_ENTERED_BY_VALUES: Set[InvoiceSupplierViewEnteredBy] = {
+INVOICE_SUPPLIER_VIEW_ENTERED_BY_VALUES: set[InvoiceSupplierViewEnteredBy] = {
     "buyer",
     "supplier",
 }

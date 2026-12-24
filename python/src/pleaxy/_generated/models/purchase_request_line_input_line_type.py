@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseRequestLineInputLineType = Literal["goods", "service"]
 
-PURCHASE_REQUEST_LINE_INPUT_LINE_TYPE_VALUES: Set[PurchaseRequestLineInputLineType] = {
+PURCHASE_REQUEST_LINE_INPUT_LINE_TYPE_VALUES: set[PurchaseRequestLineInputLineType] = {
     "goods",
     "service",
 }

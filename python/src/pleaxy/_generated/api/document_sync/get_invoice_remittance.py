@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.remittance_view import RemittanceView
 from ...types import UNSET, Response, Unset
 
@@ -12,18 +13,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     invoice_id: str,
     *,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/invoices/{invoice_id}/remittance".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
         "params": params,
     }
@@ -32,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RemittanceView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RemittanceView:
     if response.status_code == 200:
         response_200 = RemittanceView.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RemittanceView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RemittanceView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,9 +60,9 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[RemittanceView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | RemittanceView]:
     """[Both] The payment signal for an invoice, for the supplier's cash application: status
     unpaid|recorded|processing|paid_through_pleaxy|withdrawn, or failed with failedAt (a buyer caller
     only: its latest payment through Pleaxy failed), and once paid the method (ach, wire, check, card,
@@ -72,14 +74,14 @@ def sync_detailed(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RemittanceView]
+        Response[ApiError | RemittanceView]
     """
 
     kwargs = _get_kwargs(
@@ -97,9 +99,9 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[RemittanceView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | RemittanceView | None:
     """[Both] The payment signal for an invoice, for the supplier's cash application: status
     unpaid|recorded|processing|paid_through_pleaxy|withdrawn, or failed with failedAt (a buyer caller
     only: its latest payment through Pleaxy failed), and once paid the method (ach, wire, check, card,
@@ -111,14 +113,14 @@ def sync(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RemittanceView
+        ApiError | RemittanceView
     """
 
     return sync_detailed(
@@ -131,9 +133,9 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[RemittanceView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | RemittanceView]:
     """[Both] The payment signal for an invoice, for the supplier's cash application: status
     unpaid|recorded|processing|paid_through_pleaxy|withdrawn, or failed with failedAt (a buyer caller
     only: its latest payment through Pleaxy failed), and once paid the method (ach, wire, check, card,
@@ -145,14 +147,14 @@ async def asyncio_detailed(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RemittanceView]
+        Response[ApiError | RemittanceView]
     """
 
     kwargs = _get_kwargs(
@@ -168,9 +170,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[RemittanceView]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | RemittanceView | None:
     """[Both] The payment signal for an invoice, for the supplier's cash application: status
     unpaid|recorded|processing|paid_through_pleaxy|withdrawn, or failed with failedAt (a buyer caller
     only: its latest payment through Pleaxy failed), and once paid the method (ach, wire, check, card,
@@ -182,14 +184,14 @@ async def asyncio(
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RemittanceView
+        ApiError | RemittanceView
     """
 
     return (

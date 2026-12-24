@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHistoryEntryAction = Literal[
     "answered",
@@ -18,7 +18,7 @@ CreditRequestHistoryEntryAction = Literal[
     "requested",
 ]
 
-CREDIT_REQUEST_HISTORY_ENTRY_ACTION_VALUES: Set[CreditRequestHistoryEntryAction] = {
+CREDIT_REQUEST_HISTORY_ENTRY_ACTION_VALUES: set[CreditRequestHistoryEntryAction] = {
     "answered",
     "closed",
     "created",

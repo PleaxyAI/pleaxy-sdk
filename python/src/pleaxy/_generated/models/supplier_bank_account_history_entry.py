@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_bank_account_history_entry_check import (
     SupplierBankAccountHistoryEntryCheck,
@@ -24,28 +28,28 @@ T = TypeVar("T", bound="SupplierBankAccountHistoryEntry")
 class SupplierBankAccountHistoryEntry:
     """
     Attributes:
-        at (Union[Unset, str]):
-        event (Union[Unset, SupplierBankAccountHistoryEntryEvent]):
-        masked (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        by (Union[Unset, str]):
-        verification (Union[Unset, SupplierBankAccountHistoryEntryVerification]):
-        check (Union[Unset, SupplierBankAccountHistoryEntryCheck]):
+        at (str | Unset):
+        event (SupplierBankAccountHistoryEntryEvent | Unset):
+        masked (str | Unset):
+        invoice_id (str | Unset):
+        by (str | Unset):
+        verification (SupplierBankAccountHistoryEntryVerification | Unset):
+        check (SupplierBankAccountHistoryEntryCheck | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    event: Union[Unset, SupplierBankAccountHistoryEntryEvent] = UNSET
-    masked: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    verification: Union[Unset, SupplierBankAccountHistoryEntryVerification] = UNSET
-    check: Union[Unset, SupplierBankAccountHistoryEntryCheck] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    event: SupplierBankAccountHistoryEntryEvent | Unset = UNSET
+    masked: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    by: str | Unset = UNSET
+    verification: SupplierBankAccountHistoryEntryVerification | Unset = UNSET
+    check: SupplierBankAccountHistoryEntryCheck | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        event: Union[Unset, str] = UNSET
+        event: str | Unset = UNSET
         if not isinstance(self.event, Unset):
             event = self.event
 
@@ -55,15 +59,15 @@ class SupplierBankAccountHistoryEntry:
 
         by = self.by
 
-        verification: Union[Unset, str] = UNSET
+        verification: str | Unset = UNSET
         if not isinstance(self.verification, Unset):
             verification = self.verification
 
-        check: Union[Unset, str] = UNSET
+        check: str | Unset = UNSET
         if not isinstance(self.check, Unset):
             check = self.check
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -84,12 +88,12 @@ class SupplierBankAccountHistoryEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _event = d.pop("event", UNSET)
-        event: Union[Unset, SupplierBankAccountHistoryEntryEvent]
+        event: SupplierBankAccountHistoryEntryEvent | Unset
         if isinstance(_event, Unset):
             event = UNSET
         else:
@@ -102,7 +106,7 @@ class SupplierBankAccountHistoryEntry:
         by = d.pop("by", UNSET)
 
         _verification = d.pop("verification", UNSET)
-        verification: Union[Unset, SupplierBankAccountHistoryEntryVerification]
+        verification: SupplierBankAccountHistoryEntryVerification | Unset
         if isinstance(_verification, Unset):
             verification = UNSET
         else:
@@ -111,7 +115,7 @@ class SupplierBankAccountHistoryEntry:
             )
 
         _check = d.pop("check", UNSET)
-        check: Union[Unset, SupplierBankAccountHistoryEntryCheck]
+        check: SupplierBankAccountHistoryEntryCheck | Unset
         if isinstance(_check, Unset):
             check = UNSET
         else:
@@ -131,7 +135,7 @@ class SupplierBankAccountHistoryEntry:
         return supplier_bank_account_history_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,22 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_rate_card_entry import AiRateCardEntry
+from ...models.api_error import ApiError
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    invoicer: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    on: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    invoicer: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    on: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["invoicer"] = invoicer
 
@@ -28,7 +29,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-rate-cards",
         "params": params,
@@ -38,8 +39,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["AiRateCardEntry"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[AiRateCardEntry]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -49,15 +50,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["AiRateCardEntry"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[AiRateCardEntry]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,29 +69,29 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    on: Union[Unset, str] = UNSET,
-) -> Response[List["AiRateCardEntry"]]:
+    client: AuthenticatedClient | Client,
+    invoicer: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    on: str | Unset = UNSET,
+) -> Response[ApiError | list[AiRateCardEntry]]:
     """[Buyer] The public list prices Pleaxy keeps for AI models, by invoicer, vendor, model, meter and
     region, with effective dates and the pricing page each was taken from. With on (YYYY-MM-DD), only
     the entry in force that day. A price change is a new entry, never an edit. 'view' on suppliers or on
     invoices.
 
     Args:
-        invoicer (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        on (Union[Unset, str]):
+        invoicer (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        on (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['AiRateCardEntry']]
+        Response[ApiError | list[AiRateCardEntry]]
     """
 
     kwargs = _get_kwargs(
@@ -109,29 +110,29 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    on: Union[Unset, str] = UNSET,
-) -> Optional[List["AiRateCardEntry"]]:
+    client: AuthenticatedClient | Client,
+    invoicer: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    on: str | Unset = UNSET,
+) -> ApiError | list[AiRateCardEntry] | None:
     """[Buyer] The public list prices Pleaxy keeps for AI models, by invoicer, vendor, model, meter and
     region, with effective dates and the pricing page each was taken from. With on (YYYY-MM-DD), only
     the entry in force that day. A price change is a new entry, never an edit. 'view' on suppliers or on
     invoices.
 
     Args:
-        invoicer (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        on (Union[Unset, str]):
+        invoicer (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        on (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['AiRateCardEntry']
+        ApiError | list[AiRateCardEntry]
     """
 
     return sync_detailed(
@@ -145,29 +146,29 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    on: Union[Unset, str] = UNSET,
-) -> Response[List["AiRateCardEntry"]]:
+    client: AuthenticatedClient | Client,
+    invoicer: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    on: str | Unset = UNSET,
+) -> Response[ApiError | list[AiRateCardEntry]]:
     """[Buyer] The public list prices Pleaxy keeps for AI models, by invoicer, vendor, model, meter and
     region, with effective dates and the pricing page each was taken from. With on (YYYY-MM-DD), only
     the entry in force that day. A price change is a new entry, never an edit. 'view' on suppliers or on
     invoices.
 
     Args:
-        invoicer (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        on (Union[Unset, str]):
+        invoicer (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        on (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['AiRateCardEntry']]
+        Response[ApiError | list[AiRateCardEntry]]
     """
 
     kwargs = _get_kwargs(
@@ -184,29 +185,29 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    invoicer: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    on: Union[Unset, str] = UNSET,
-) -> Optional[List["AiRateCardEntry"]]:
+    client: AuthenticatedClient | Client,
+    invoicer: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    on: str | Unset = UNSET,
+) -> ApiError | list[AiRateCardEntry] | None:
     """[Buyer] The public list prices Pleaxy keeps for AI models, by invoicer, vendor, model, meter and
     region, with effective dates and the pricing page each was taken from. With on (YYYY-MM-DD), only
     the entry in force that day. A price change is a new entry, never an edit. 'view' on suppliers or on
     invoices.
 
     Args:
-        invoicer (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        on (Union[Unset, str]):
+        invoicer (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        on (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['AiRateCardEntry']
+        ApiError | list[AiRateCardEntry]
     """
 
     return (

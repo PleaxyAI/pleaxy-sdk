@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SelfApprovalRecordWaivedExclusion = Literal[
     "entered this invoice", "over their own spend limit", "spend-limit review"
 ]
 
-SELF_APPROVAL_RECORD_WAIVED_EXCLUSION_VALUES: Set[SelfApprovalRecordWaivedExclusion] = {
+SELF_APPROVAL_RECORD_WAIVED_EXCLUSION_VALUES: set[SelfApprovalRecordWaivedExclusion] = {
     "entered this invoice",
     "over their own spend limit",
     "spend-limit review",

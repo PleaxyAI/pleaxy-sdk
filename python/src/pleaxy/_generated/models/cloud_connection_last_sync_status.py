@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionLastSyncStatus = Literal["error", "never", "ok", "throttled"]
 
-CLOUD_CONNECTION_LAST_SYNC_STATUS_VALUES: Set[CloudConnectionLastSyncStatus] = {
+CLOUD_CONNECTION_LAST_SYNC_STATUS_VALUES: set[CloudConnectionLastSyncStatus] = {
     "error",
     "never",
     "ok",

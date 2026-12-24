@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,23 +16,23 @@ T = TypeVar("T", bound="CreditRequestProtest")
 class CreditRequestProtest:
     """
     Attributes:
-        at (Union[Unset, str]):
-        by_key (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        payment_date (Union[Unset, str]):
-        reference (Union[Unset, str]):
+        at (str | Unset):
+        by_key (str | Unset):
+        by_name (str | Unset):
+        amount (float | Unset):
+        payment_date (str | Unset):
+        reference (str | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    by_key: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    by_key: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
         by_key = self.by_key
@@ -41,7 +45,7 @@ class CreditRequestProtest:
 
         reference = self.reference
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -60,8 +64,8 @@ class CreditRequestProtest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         by_key = d.pop("byKey", UNSET)
@@ -87,7 +91,7 @@ class CreditRequestProtest:
         return credit_request_protest
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderPriorInvoicedBasis = Literal["invoiced", "remaining"]
 
-PURCHASE_ORDER_PRIOR_INVOICED_BASIS_VALUES: Set[PurchaseOrderPriorInvoicedBasis] = {
+PURCHASE_ORDER_PRIOR_INVOICED_BASIS_VALUES: set[PurchaseOrderPriorInvoicedBasis] = {
     "invoiced",
     "remaining",
 }

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetOrgProfileResultLocale = Literal["de", "en", "es", "fr", "it", "pt-BR"]
 
-GET_ORG_PROFILE_RESULT_LOCALE_VALUES: Set[GetOrgProfileResultLocale] = {
+GET_ORG_PROFILE_RESULT_LOCALE_VALUES: set[GetOrgProfileResultLocale] = {
     "de",
     "en",
     "es",

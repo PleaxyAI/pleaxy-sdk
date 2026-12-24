@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 UpdateOrgProfileInputGeographyPresetId = Literal[
     "apac",
@@ -18,7 +18,7 @@ UpdateOrgProfileInputGeographyPresetId = Literal[
     "uk",
 ]
 
-UPDATE_ORG_PROFILE_INPUT_GEOGRAPHY_PRESET_ID_VALUES: Set[
+UPDATE_ORG_PROFILE_INPUT_GEOGRAPHY_PRESET_ID_VALUES: set[
     UpdateOrgProfileInputGeographyPresetId
 ] = {
     "apac",

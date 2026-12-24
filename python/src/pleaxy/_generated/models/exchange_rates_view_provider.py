@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,26 +22,26 @@ T = TypeVar("T", bound="ExchangeRatesViewProvider")
 class ExchangeRatesViewProvider:
     """
     Attributes:
-        as_of (Union[Unset, str]):
-        fresh (Union[Unset, bool]):
-        attribution (Union[Unset, ExchangeRatesViewProviderAttribution]):
+        as_of (str | Unset):
+        fresh (bool | Unset):
+        attribution (ExchangeRatesViewProviderAttribution | Unset):
     """
 
-    as_of: Union[Unset, str] = UNSET
-    fresh: Union[Unset, bool] = UNSET
-    attribution: Union[Unset, "ExchangeRatesViewProviderAttribution"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    as_of: str | Unset = UNSET
+    fresh: bool | Unset = UNSET
+    attribution: ExchangeRatesViewProviderAttribution | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         as_of = self.as_of
 
         fresh = self.fresh
 
-        attribution: Union[Unset, Dict[str, Any]] = UNSET
+        attribution: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attribution, Unset):
             attribution = self.attribution.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if as_of is not UNSET:
@@ -50,18 +54,18 @@ class ExchangeRatesViewProvider:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.exchange_rates_view_provider_attribution import (
             ExchangeRatesViewProviderAttribution,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         as_of = d.pop("asOf", UNSET)
 
         fresh = d.pop("fresh", UNSET)
 
         _attribution = d.pop("attribution", UNSET)
-        attribution: Union[Unset, ExchangeRatesViewProviderAttribution]
+        attribution: ExchangeRatesViewProviderAttribution | Unset
         if isinstance(_attribution, Unset):
             attribution = UNSET
         else:
@@ -77,7 +81,7 @@ class ExchangeRatesViewProvider:
         return exchange_rates_view_provider
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

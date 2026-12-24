@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.list_ai_invoicers_item_billing_item import (
     ListAiInvoicersItemBillingItem,
@@ -39,71 +43,71 @@ class ListAiInvoicersItem:
     """
     Attributes:
         id (ListAiInvoicersItemId):
-        name (Union[Unset, str]):
-        legal_entities (Union[Unset, List['ListAiInvoicersItemLegalEntitiesItem']]):
-        billing_currencies (Union[Unset, List[str]]):
-        billing (Union[Unset, List[ListAiInvoicersItemBillingItem]]):
-        sender_domains (Union[Unset, List[str]]):
-        credential (Union[Unset, ListAiInvoicersItemCredential]):
-        tier (Union[Unset, ListAiInvoicersItemTier]):
-        shape (Union[Unset, ListAiInvoicersItemShape]):
-        credential_can_change_billing (Union[Unset, bool]):
-        credential_has_admin_rights (Union[Unset, bool]):
-        contact_hint (Union[Unset, str]):
-        connectable (Union[Unset, bool]):
+        name (str | Unset):
+        legal_entities (list[ListAiInvoicersItemLegalEntitiesItem] | Unset):
+        billing_currencies (list[str] | Unset):
+        billing (list[ListAiInvoicersItemBillingItem] | Unset):
+        sender_domains (list[str] | Unset):
+        credential (ListAiInvoicersItemCredential | Unset):
+        tier (ListAiInvoicersItemTier | Unset):
+        shape (ListAiInvoicersItemShape | Unset):
+        credential_can_change_billing (bool | Unset):
+        credential_has_admin_rights (bool | Unset):
+        contact_hint (str | Unset):
+        connectable (bool | Unset):
     """
 
     id: ListAiInvoicersItemId
-    name: Union[Unset, str] = UNSET
-    legal_entities: Union[Unset, List["ListAiInvoicersItemLegalEntitiesItem"]] = UNSET
-    billing_currencies: Union[Unset, List[str]] = UNSET
-    billing: Union[Unset, List[ListAiInvoicersItemBillingItem]] = UNSET
-    sender_domains: Union[Unset, List[str]] = UNSET
-    credential: Union[Unset, ListAiInvoicersItemCredential] = UNSET
-    tier: Union[Unset, ListAiInvoicersItemTier] = UNSET
-    shape: Union[Unset, ListAiInvoicersItemShape] = UNSET
-    credential_can_change_billing: Union[Unset, bool] = UNSET
-    credential_has_admin_rights: Union[Unset, bool] = UNSET
-    contact_hint: Union[Unset, str] = UNSET
-    connectable: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: str | Unset = UNSET
+    legal_entities: list[ListAiInvoicersItemLegalEntitiesItem] | Unset = UNSET
+    billing_currencies: list[str] | Unset = UNSET
+    billing: list[ListAiInvoicersItemBillingItem] | Unset = UNSET
+    sender_domains: list[str] | Unset = UNSET
+    credential: ListAiInvoicersItemCredential | Unset = UNSET
+    tier: ListAiInvoicersItemTier | Unset = UNSET
+    shape: ListAiInvoicersItemShape | Unset = UNSET
+    credential_can_change_billing: bool | Unset = UNSET
+    credential_has_admin_rights: bool | Unset = UNSET
+    contact_hint: str | Unset = UNSET
+    connectable: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id: str = self.id
 
         name = self.name
 
-        legal_entities: Union[Unset, List[Dict[str, Any]]] = UNSET
+        legal_entities: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.legal_entities, Unset):
             legal_entities = []
             for legal_entities_item_data in self.legal_entities:
                 legal_entities_item = legal_entities_item_data.to_dict()
                 legal_entities.append(legal_entities_item)
 
-        billing_currencies: Union[Unset, List[str]] = UNSET
+        billing_currencies: list[str] | Unset = UNSET
         if not isinstance(self.billing_currencies, Unset):
             billing_currencies = self.billing_currencies
 
-        billing: Union[Unset, List[str]] = UNSET
+        billing: list[str] | Unset = UNSET
         if not isinstance(self.billing, Unset):
             billing = []
             for billing_item_data in self.billing:
                 billing_item: str = billing_item_data
                 billing.append(billing_item)
 
-        sender_domains: Union[Unset, List[str]] = UNSET
+        sender_domains: list[str] | Unset = UNSET
         if not isinstance(self.sender_domains, Unset):
             sender_domains = self.sender_domains
 
-        credential: Union[Unset, str] = UNSET
+        credential: str | Unset = UNSET
         if not isinstance(self.credential, Unset):
             credential = self.credential
 
-        tier: Union[Unset, str] = UNSET
+        tier: str | Unset = UNSET
         if not isinstance(self.tier, Unset):
             tier = self.tier
 
-        shape: Union[Unset, str] = UNSET
+        shape: str | Unset = UNSET
         if not isinstance(self.shape, Unset):
             shape = self.shape
 
@@ -115,7 +119,7 @@ class ListAiInvoicersItem:
 
         connectable = self.connectable
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -150,52 +154,58 @@ class ListAiInvoicersItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.list_ai_invoicers_item_legal_entities_item import (
             ListAiInvoicersItemLegalEntitiesItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = check_list_ai_invoicers_item_id(d.pop("id"))
 
         name = d.pop("name", UNSET)
 
-        legal_entities = []
         _legal_entities = d.pop("legalEntities", UNSET)
-        for legal_entities_item_data in _legal_entities or []:
-            legal_entities_item = ListAiInvoicersItemLegalEntitiesItem.from_dict(
-                legal_entities_item_data
-            )
+        legal_entities: list[ListAiInvoicersItemLegalEntitiesItem] | Unset = UNSET
+        if _legal_entities is not UNSET:
+            legal_entities = []
+            for legal_entities_item_data in _legal_entities:
+                legal_entities_item = ListAiInvoicersItemLegalEntitiesItem.from_dict(
+                    legal_entities_item_data
+                )
 
-            legal_entities.append(legal_entities_item)
+                legal_entities.append(legal_entities_item)
 
-        billing_currencies = cast(List[str], d.pop("billingCurrencies", UNSET))
+        billing_currencies = cast(list[str], d.pop("billingCurrencies", UNSET))
 
-        billing = []
         _billing = d.pop("billing", UNSET)
-        for billing_item_data in _billing or []:
-            billing_item = check_list_ai_invoicers_item_billing_item(billing_item_data)
+        billing: list[ListAiInvoicersItemBillingItem] | Unset = UNSET
+        if _billing is not UNSET:
+            billing = []
+            for billing_item_data in _billing:
+                billing_item = check_list_ai_invoicers_item_billing_item(
+                    billing_item_data
+                )
 
-            billing.append(billing_item)
+                billing.append(billing_item)
 
-        sender_domains = cast(List[str], d.pop("senderDomains", UNSET))
+        sender_domains = cast(list[str], d.pop("senderDomains", UNSET))
 
         _credential = d.pop("credential", UNSET)
-        credential: Union[Unset, ListAiInvoicersItemCredential]
+        credential: ListAiInvoicersItemCredential | Unset
         if isinstance(_credential, Unset):
             credential = UNSET
         else:
             credential = check_list_ai_invoicers_item_credential(_credential)
 
         _tier = d.pop("tier", UNSET)
-        tier: Union[Unset, ListAiInvoicersItemTier]
+        tier: ListAiInvoicersItemTier | Unset
         if isinstance(_tier, Unset):
             tier = UNSET
         else:
             tier = check_list_ai_invoicers_item_tier(_tier)
 
         _shape = d.pop("shape", UNSET)
-        shape: Union[Unset, ListAiInvoicersItemShape]
+        shape: ListAiInvoicersItemShape | Unset
         if isinstance(_shape, Unset):
             shape = UNSET
         else:
@@ -229,7 +239,7 @@ class ListAiInvoicersItem:
         return list_ai_invoicers_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

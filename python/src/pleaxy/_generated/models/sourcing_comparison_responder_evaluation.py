@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,20 +22,18 @@ T = TypeVar("T", bound="SourcingComparisonResponderEvaluation")
 class SourcingComparisonResponderEvaluation:
     """
     Attributes:
-        by_criterion (Union[Unset, SourcingComparisonResponderEvaluationByCriterion]):
+        by_criterion (SourcingComparisonResponderEvaluationByCriterion | Unset):
     """
 
-    by_criterion: Union[Unset, "SourcingComparisonResponderEvaluationByCriterion"] = (
-        UNSET
-    )
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    by_criterion: SourcingComparisonResponderEvaluationByCriterion | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        by_criterion: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        by_criterion: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by_criterion, Unset):
             by_criterion = self.by_criterion.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if by_criterion is not UNSET:
@@ -40,14 +42,14 @@ class SourcingComparisonResponderEvaluation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_comparison_responder_evaluation_by_criterion import (
             SourcingComparisonResponderEvaluationByCriterion,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _by_criterion = d.pop("byCriterion", UNSET)
-        by_criterion: Union[Unset, SourcingComparisonResponderEvaluationByCriterion]
+        by_criterion: SourcingComparisonResponderEvaluationByCriterion | Unset
         if isinstance(_by_criterion, Unset):
             by_criterion = UNSET
         else:
@@ -63,7 +65,7 @@ class SourcingComparisonResponderEvaluation:
         return sourcing_comparison_responder_evaluation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

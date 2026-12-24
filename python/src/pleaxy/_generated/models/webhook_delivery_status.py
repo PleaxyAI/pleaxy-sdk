@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 WebhookDeliveryStatus = Literal["delivered", "failed", "pending"]
 
-WEBHOOK_DELIVERY_STATUS_VALUES: Set[WebhookDeliveryStatus] = {
+WEBHOOK_DELIVERY_STATUS_VALUES: set[WebhookDeliveryStatus] = {
     "delivered",
     "failed",
     "pending",

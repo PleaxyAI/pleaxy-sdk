@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,23 +16,23 @@ T = TypeVar("T", bound="EmployeeSummary")
 class EmployeeSummary:
     """
     Attributes:
-        key (Union[Unset, str]):
-        name (Union[Unset, str]):
-        email (Union[Unset, str]):
-        title (Union[Unset, str]):
-        can_approve_purchase_orders (Union[Unset, bool]):
-        can_approve_invoices (Union[Unset, bool]):
+        key (str | Unset):
+        name (str | Unset):
+        email (str | Unset):
+        title (str | Unset):
+        can_approve_purchase_orders (bool | Unset):
+        can_approve_invoices (bool | Unset):
     """
 
-    key: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    title: Union[Unset, str] = UNSET
-    can_approve_purchase_orders: Union[Unset, bool] = UNSET
-    can_approve_invoices: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key: str | Unset = UNSET
+    name: str | Unset = UNSET
+    email: str | Unset = UNSET
+    title: str | Unset = UNSET
+    can_approve_purchase_orders: bool | Unset = UNSET
+    can_approve_invoices: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         key = self.key
 
         name = self.name
@@ -41,7 +45,7 @@ class EmployeeSummary:
 
         can_approve_invoices = self.can_approve_invoices
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if key is not UNSET:
@@ -60,8 +64,8 @@ class EmployeeSummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         key = d.pop("key", UNSET)
 
         name = d.pop("name", UNSET)
@@ -87,7 +91,7 @@ class EmployeeSummary:
         return employee_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

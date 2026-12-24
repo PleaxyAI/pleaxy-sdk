@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,25 +20,25 @@ T = TypeVar("T", bound="InvoiceLineItem")
 class InvoiceLineItem:
     """
     Attributes:
-        description (Union[Unset, str]):
-        qty (Union[Unset, float]):
-        unit_price (Union[Unset, float]):
-        amount (Union[Unset, float]):
-        discount (Union[Unset, float]):
-        charge (Union[Unset, float]):
-        ai (Union[Unset, InvoiceLineItemAi]):
+        description (str | Unset):
+        qty (float | Unset):
+        unit_price (float | Unset):
+        amount (float | Unset):
+        discount (float | Unset):
+        charge (float | Unset):
+        ai (InvoiceLineItemAi | Unset):
     """
 
-    description: Union[Unset, str] = UNSET
-    qty: Union[Unset, float] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    amount: Union[Unset, float] = UNSET
-    discount: Union[Unset, float] = UNSET
-    charge: Union[Unset, float] = UNSET
-    ai: Union[Unset, "InvoiceLineItemAi"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    description: str | Unset = UNSET
+    qty: float | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    amount: float | Unset = UNSET
+    discount: float | Unset = UNSET
+    charge: float | Unset = UNSET
+    ai: InvoiceLineItemAi | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         description = self.description
 
         qty = self.qty
@@ -47,11 +51,11 @@ class InvoiceLineItem:
 
         charge = self.charge
 
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if description is not UNSET:
@@ -72,10 +76,10 @@ class InvoiceLineItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_line_item_ai import InvoiceLineItemAi
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         description = d.pop("description", UNSET)
 
         qty = d.pop("qty", UNSET)
@@ -89,7 +93,7 @@ class InvoiceLineItem:
         charge = d.pop("charge", UNSET)
 
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, InvoiceLineItemAi]
+        ai: InvoiceLineItemAi | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
@@ -109,7 +113,7 @@ class InvoiceLineItem:
         return invoice_line_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

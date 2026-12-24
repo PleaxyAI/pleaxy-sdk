@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierStatementViewClosingBalanceSource = Literal["entered", "file"]
 
-SUPPLIER_STATEMENT_VIEW_CLOSING_BALANCE_SOURCE_VALUES: Set[
+SUPPLIER_STATEMENT_VIEW_CLOSING_BALANCE_SOURCE_VALUES: set[
     SupplierStatementViewClosingBalanceSource
 ] = {
     "entered",

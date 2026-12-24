@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractClausePayByType2From = Literal["next_month_day"]
 
-CONTRACT_CLAUSE_PAY_BY_TYPE_2_FROM_VALUES: Set[ContractClausePayByType2From] = {
+CONTRACT_CLAUSE_PAY_BY_TYPE_2_FROM_VALUES: set[ContractClausePayByType2From] = {
     "next_month_day",
 }
 

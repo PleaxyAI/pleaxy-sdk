@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderBillToSource = Literal["company_profile", "custom"]
 
-PURCHASE_ORDER_BILL_TO_SOURCE_VALUES: Set[PurchaseOrderBillToSource] = {
+PURCHASE_ORDER_BILL_TO_SOURCE_VALUES: set[PurchaseOrderBillToSource] = {
     "company_profile",
     "custom",
 }

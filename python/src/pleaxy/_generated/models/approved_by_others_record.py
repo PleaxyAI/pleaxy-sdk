@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,18 +16,18 @@ T = TypeVar("T", bound="ApprovedByOthersRecord")
 class ApprovedByOthersRecord:
     """
     Attributes:
-        approver_keys (Union[Unset, List[str]]):
+        approver_keys (list[str] | Unset):
     """
 
-    approver_keys: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    approver_keys: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        approver_keys: Union[Unset, List[str]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        approver_keys: list[str] | Unset = UNSET
         if not isinstance(self.approver_keys, Unset):
             approver_keys = self.approver_keys
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if approver_keys is not UNSET:
@@ -32,9 +36,9 @@ class ApprovedByOthersRecord:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        approver_keys = cast(List[str], d.pop("approverKeys", UNSET))
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        approver_keys = cast(list[str], d.pop("approverKeys", UNSET))
 
         approved_by_others_record = cls(
             approver_keys=approver_keys,
@@ -44,7 +48,7 @@ class ApprovedByOthersRecord:
         return approved_by_others_record
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

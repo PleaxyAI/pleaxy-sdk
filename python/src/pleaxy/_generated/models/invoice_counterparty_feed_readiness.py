@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceCounterpartyFeedReadiness = Literal[
     "live", "no_key", "not_connected", "off", "tested", "untested"
 ]
 
-INVOICE_COUNTERPARTY_FEED_READINESS_VALUES: Set[InvoiceCounterpartyFeedReadiness] = {
+INVOICE_COUNTERPARTY_FEED_READINESS_VALUES: set[InvoiceCounterpartyFeedReadiness] = {
     "live",
     "no_key",
     "not_connected",

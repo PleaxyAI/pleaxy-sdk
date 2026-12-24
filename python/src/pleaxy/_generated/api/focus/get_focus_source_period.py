@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_focus_source_period_result import GetFocusSourcePeriodResult
 from ...types import Response
 
@@ -12,12 +13,13 @@ from ...types import Response
 def _get_kwargs(
     source_id: str,
     period: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/focus-sources/{source_id}/periods/{period}".format(
-            source_id=source_id,
-            period=period,
+            source_id=quote(str(source_id), safe=""),
+            period=quote(str(period), safe=""),
         ),
     }
 
@@ -25,21 +27,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetFocusSourcePeriodResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetFocusSourcePeriodResult:
     if response.status_code == 200:
         response_200 = GetFocusSourcePeriodResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetFocusSourcePeriodResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetFocusSourcePeriodResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,8 +54,8 @@ def sync_detailed(
     source_id: str,
     period: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetFocusSourcePeriodResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetFocusSourcePeriodResult]:
     """[Buyer] One stored month of a FOCUS source: totals by currency, each invoice by number (by category
     and service), spend by cost center (from the tag attribution rules) and by issuer. 'view' on
     invoices.
@@ -67,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetFocusSourcePeriodResult]
+        Response[ApiError | GetFocusSourcePeriodResult]
     """
 
     kwargs = _get_kwargs(
@@ -86,8 +88,8 @@ def sync(
     source_id: str,
     period: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetFocusSourcePeriodResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetFocusSourcePeriodResult | None:
     """[Buyer] One stored month of a FOCUS source: totals by currency, each invoice by number (by category
     and service), spend by cost center (from the tag attribution rules) and by issuer. 'view' on
     invoices.
@@ -101,7 +103,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetFocusSourcePeriodResult
+        ApiError | GetFocusSourcePeriodResult
     """
 
     return sync_detailed(
@@ -115,8 +117,8 @@ async def asyncio_detailed(
     source_id: str,
     period: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetFocusSourcePeriodResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetFocusSourcePeriodResult]:
     """[Buyer] One stored month of a FOCUS source: totals by currency, each invoice by number (by category
     and service), spend by cost center (from the tag attribution rules) and by issuer. 'view' on
     invoices.
@@ -130,7 +132,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetFocusSourcePeriodResult]
+        Response[ApiError | GetFocusSourcePeriodResult]
     """
 
     kwargs = _get_kwargs(
@@ -147,8 +149,8 @@ async def asyncio(
     source_id: str,
     period: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetFocusSourcePeriodResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetFocusSourcePeriodResult | None:
     """[Buyer] One stored month of a FOCUS source: totals by currency, each invoice by number (by category
     and service), spend by cost center (from the tag attribution rules) and by issuer. 'view' on
     invoices.
@@ -162,7 +164,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetFocusSourcePeriodResult
+        ApiError | GetFocusSourcePeriodResult
     """
 
     return (

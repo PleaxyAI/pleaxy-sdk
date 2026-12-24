@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_request_status import (
     PurchaseRequestStatus,
@@ -28,72 +32,72 @@ class PurchaseRequest:
     """
     Attributes:
         id (str):
-        title (Union[Unset, str]):
-        description (Union[Unset, str]):
-        requester_employee_key (Union[Unset, str]):
-        requester_name (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        gl_code (Union[Unset, str]):
-        supplier (Union[Unset, PurchaseRequestSupplier]):
-        line_items (Union[Unset, List['PurchaseRequestLine']]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        needed_by (Union[Unset, str]):
-        quote_document (Union[Unset, PurchaseOrderQuoteDocument]):
-        notes (Union[Unset, str]):
-        request_type (Union[Unset, PurchaseRequestRequestType]):
-        form_fields (Union[Unset, List['QuestionnaireFieldDef']]):
-        answers (Union[Unset, List['RequestAnswer']]):
-        status (Union[Unset, PurchaseRequestStatus]):
-        approval (Union[Unset, ApprovalChain]):
-        approval_version (Union[Unset, float]):
-        budget_check (Union[Unset, BudgetCheck]):
-        po_id (Union[Unset, str]):
-        po_ids (Union[Unset, List[str]]):
-        sourcing_event_id (Union[Unset, str]):
-        rejection_reason (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        submitted_at (Union[Unset, str]):
-        decided_at (Union[Unset, str]):
-        canceled_at (Union[Unset, str]):
-        canceled_by (Union[Unset, str]):
+        title (str | Unset):
+        description (str | Unset):
+        requester_employee_key (str | Unset):
+        requester_name (str | Unset):
+        cost_center (str | Unset):
+        gl_code (str | Unset):
+        supplier (PurchaseRequestSupplier | Unset):
+        line_items (list[PurchaseRequestLine] | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        needed_by (str | Unset):
+        quote_document (PurchaseOrderQuoteDocument | Unset):
+        notes (str | Unset):
+        request_type (PurchaseRequestRequestType | Unset):
+        form_fields (list[QuestionnaireFieldDef] | Unset):
+        answers (list[RequestAnswer] | Unset):
+        status (PurchaseRequestStatus | Unset):
+        approval (ApprovalChain | Unset):
+        approval_version (float | Unset):
+        budget_check (BudgetCheck | Unset):
+        po_id (str | Unset):
+        po_ids (list[str] | Unset):
+        sourcing_event_id (str | Unset):
+        rejection_reason (str | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
+        submitted_at (str | Unset):
+        decided_at (str | Unset):
+        canceled_at (str | Unset):
+        canceled_by (str | Unset):
     """
 
     id: str
-    title: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    requester_employee_key: Union[Unset, str] = UNSET
-    requester_name: Union[Unset, str] = UNSET
-    cost_center: Union[Unset, str] = UNSET
-    gl_code: Union[Unset, str] = UNSET
-    supplier: Union[Unset, "PurchaseRequestSupplier"] = UNSET
-    line_items: Union[Unset, List["PurchaseRequestLine"]] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    needed_by: Union[Unset, str] = UNSET
-    quote_document: Union[Unset, "PurchaseOrderQuoteDocument"] = UNSET
-    notes: Union[Unset, str] = UNSET
-    request_type: Union[Unset, "PurchaseRequestRequestType"] = UNSET
-    form_fields: Union[Unset, List["QuestionnaireFieldDef"]] = UNSET
-    answers: Union[Unset, List["RequestAnswer"]] = UNSET
-    status: Union[Unset, PurchaseRequestStatus] = UNSET
-    approval: Union[Unset, "ApprovalChain"] = UNSET
-    approval_version: Union[Unset, float] = UNSET
-    budget_check: Union[Unset, "BudgetCheck"] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    po_ids: Union[Unset, List[str]] = UNSET
-    sourcing_event_id: Union[Unset, str] = UNSET
-    rejection_reason: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    submitted_at: Union[Unset, str] = UNSET
-    decided_at: Union[Unset, str] = UNSET
-    canceled_at: Union[Unset, str] = UNSET
-    canceled_by: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    title: str | Unset = UNSET
+    description: str | Unset = UNSET
+    requester_employee_key: str | Unset = UNSET
+    requester_name: str | Unset = UNSET
+    cost_center: str | Unset = UNSET
+    gl_code: str | Unset = UNSET
+    supplier: PurchaseRequestSupplier | Unset = UNSET
+    line_items: list[PurchaseRequestLine] | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    needed_by: str | Unset = UNSET
+    quote_document: PurchaseOrderQuoteDocument | Unset = UNSET
+    notes: str | Unset = UNSET
+    request_type: PurchaseRequestRequestType | Unset = UNSET
+    form_fields: list[QuestionnaireFieldDef] | Unset = UNSET
+    answers: list[RequestAnswer] | Unset = UNSET
+    status: PurchaseRequestStatus | Unset = UNSET
+    approval: ApprovalChain | Unset = UNSET
+    approval_version: float | Unset = UNSET
+    budget_check: BudgetCheck | Unset = UNSET
+    po_id: str | Unset = UNSET
+    po_ids: list[str] | Unset = UNSET
+    sourcing_event_id: str | Unset = UNSET
+    rejection_reason: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    submitted_at: str | Unset = UNSET
+    decided_at: str | Unset = UNSET
+    canceled_at: str | Unset = UNSET
+    canceled_by: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         title = self.title
@@ -108,11 +112,11 @@ class PurchaseRequest:
 
         gl_code = self.gl_code
 
-        supplier: Union[Unset, Dict[str, Any]] = UNSET
+        supplier: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier, Unset):
             supplier = self.supplier.to_dict()
 
-        line_items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        line_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_items, Unset):
             line_items = []
             for line_items_item_data in self.line_items:
@@ -125,47 +129,47 @@ class PurchaseRequest:
 
         needed_by = self.needed_by
 
-        quote_document: Union[Unset, Dict[str, Any]] = UNSET
+        quote_document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.quote_document, Unset):
             quote_document = self.quote_document.to_dict()
 
         notes = self.notes
 
-        request_type: Union[Unset, Dict[str, Any]] = UNSET
+        request_type: dict[str, Any] | Unset = UNSET
         if not isinstance(self.request_type, Unset):
             request_type = self.request_type.to_dict()
 
-        form_fields: Union[Unset, List[Dict[str, Any]]] = UNSET
+        form_fields: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.form_fields, Unset):
             form_fields = []
             for form_fields_item_data in self.form_fields:
                 form_fields_item = form_fields_item_data.to_dict()
                 form_fields.append(form_fields_item)
 
-        answers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        answers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.answers, Unset):
             answers = []
             for answers_item_data in self.answers:
                 answers_item = answers_item_data.to_dict()
                 answers.append(answers_item)
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        approval: Union[Unset, Dict[str, Any]] = UNSET
+        approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
 
         approval_version = self.approval_version
 
-        budget_check: Union[Unset, Dict[str, Any]] = UNSET
+        budget_check: dict[str, Any] | Unset = UNSET
         if not isinstance(self.budget_check, Unset):
             budget_check = self.budget_check.to_dict()
 
         po_id = self.po_id
 
-        po_ids: Union[Unset, List[str]] = UNSET
+        po_ids: list[str] | Unset = UNSET
         if not isinstance(self.po_ids, Unset):
             po_ids = self.po_ids
 
@@ -185,7 +189,7 @@ class PurchaseRequest:
 
         canceled_by = self.canceled_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -256,7 +260,7 @@ class PurchaseRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_chain import ApprovalChain
         from ..models.budget_check import BudgetCheck
         from ..models.purchase_order_quote_document import PurchaseOrderQuoteDocument
@@ -266,7 +270,7 @@ class PurchaseRequest:
         from ..models.questionnaire_field_def import QuestionnaireFieldDef
         from ..models.request_answer import RequestAnswer
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         title = d.pop("title", UNSET)
@@ -282,18 +286,20 @@ class PurchaseRequest:
         gl_code = d.pop("glCode", UNSET)
 
         _supplier = d.pop("supplier", UNSET)
-        supplier: Union[Unset, PurchaseRequestSupplier]
+        supplier: PurchaseRequestSupplier | Unset
         if isinstance(_supplier, Unset):
             supplier = UNSET
         else:
             supplier = PurchaseRequestSupplier.from_dict(_supplier)
 
-        line_items = []
         _line_items = d.pop("lineItems", UNSET)
-        for line_items_item_data in _line_items or []:
-            line_items_item = PurchaseRequestLine.from_dict(line_items_item_data)
+        line_items: list[PurchaseRequestLine] | Unset = UNSET
+        if _line_items is not UNSET:
+            line_items = []
+            for line_items_item_data in _line_items:
+                line_items_item = PurchaseRequestLine.from_dict(line_items_item_data)
 
-            line_items.append(line_items_item)
+                line_items.append(line_items_item)
 
         amount = d.pop("amount", UNSET)
 
@@ -302,7 +308,7 @@ class PurchaseRequest:
         needed_by = d.pop("neededBy", UNSET)
 
         _quote_document = d.pop("quoteDocument", UNSET)
-        quote_document: Union[Unset, PurchaseOrderQuoteDocument]
+        quote_document: PurchaseOrderQuoteDocument | Unset
         if isinstance(_quote_document, Unset):
             quote_document = UNSET
         else:
@@ -311,35 +317,41 @@ class PurchaseRequest:
         notes = d.pop("notes", UNSET)
 
         _request_type = d.pop("requestType", UNSET)
-        request_type: Union[Unset, PurchaseRequestRequestType]
+        request_type: PurchaseRequestRequestType | Unset
         if isinstance(_request_type, Unset):
             request_type = UNSET
         else:
             request_type = PurchaseRequestRequestType.from_dict(_request_type)
 
-        form_fields = []
         _form_fields = d.pop("formFields", UNSET)
-        for form_fields_item_data in _form_fields or []:
-            form_fields_item = QuestionnaireFieldDef.from_dict(form_fields_item_data)
+        form_fields: list[QuestionnaireFieldDef] | Unset = UNSET
+        if _form_fields is not UNSET:
+            form_fields = []
+            for form_fields_item_data in _form_fields:
+                form_fields_item = QuestionnaireFieldDef.from_dict(
+                    form_fields_item_data
+                )
 
-            form_fields.append(form_fields_item)
+                form_fields.append(form_fields_item)
 
-        answers = []
         _answers = d.pop("answers", UNSET)
-        for answers_item_data in _answers or []:
-            answers_item = RequestAnswer.from_dict(answers_item_data)
+        answers: list[RequestAnswer] | Unset = UNSET
+        if _answers is not UNSET:
+            answers = []
+            for answers_item_data in _answers:
+                answers_item = RequestAnswer.from_dict(answers_item_data)
 
-            answers.append(answers_item)
+                answers.append(answers_item)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PurchaseRequestStatus]
+        status: PurchaseRequestStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_purchase_request_status(_status)
 
         _approval = d.pop("approval", UNSET)
-        approval: Union[Unset, ApprovalChain]
+        approval: ApprovalChain | Unset
         if isinstance(_approval, Unset):
             approval = UNSET
         else:
@@ -348,7 +360,7 @@ class PurchaseRequest:
         approval_version = d.pop("approvalVersion", UNSET)
 
         _budget_check = d.pop("budgetCheck", UNSET)
-        budget_check: Union[Unset, BudgetCheck]
+        budget_check: BudgetCheck | Unset
         if isinstance(_budget_check, Unset):
             budget_check = UNSET
         else:
@@ -356,7 +368,7 @@ class PurchaseRequest:
 
         po_id = d.pop("poId", UNSET)
 
-        po_ids = cast(List[str], d.pop("poIds", UNSET))
+        po_ids = cast(list[str], d.pop("poIds", UNSET))
 
         sourcing_event_id = d.pop("sourcingEventId", UNSET)
 
@@ -412,7 +424,7 @@ class PurchaseRequest:
         return purchase_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

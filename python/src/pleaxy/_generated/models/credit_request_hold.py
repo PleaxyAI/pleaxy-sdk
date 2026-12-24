@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.credit_request_hold_ending import (
     CreditRequestHoldEnding,
@@ -26,27 +30,27 @@ T = TypeVar("T", bound="CreditRequestHold")
 class CreditRequestHold:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        external_invoice_number (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        held (Union[Unset, float]):
-        state (Union[Unset, CreditRequestHoldState]):
-        ending (Union[Unset, CreditRequestHoldEnding]):
-        debit_notes (Union[Unset, List['CreditRequestHoldDebitNotesItem']]):
+        invoice_id (str | Unset):
+        external_invoice_number (str | Unset):
+        currency (str | Unset):
+        amount (float | Unset):
+        held (float | Unset):
+        state (CreditRequestHoldState | Unset):
+        ending (CreditRequestHoldEnding | Unset):
+        debit_notes (list[CreditRequestHoldDebitNotesItem] | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    external_invoice_number: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    held: Union[Unset, float] = UNSET
-    state: Union[Unset, CreditRequestHoldState] = UNSET
-    ending: Union[Unset, CreditRequestHoldEnding] = UNSET
-    debit_notes: Union[Unset, List["CreditRequestHoldDebitNotesItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    external_invoice_number: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    held: float | Unset = UNSET
+    state: CreditRequestHoldState | Unset = UNSET
+    ending: CreditRequestHoldEnding | Unset = UNSET
+    debit_notes: list[CreditRequestHoldDebitNotesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         external_invoice_number = self.external_invoice_number
@@ -57,22 +61,22 @@ class CreditRequestHold:
 
         held = self.held
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        ending: Union[Unset, str] = UNSET
+        ending: str | Unset = UNSET
         if not isinstance(self.ending, Unset):
             ending = self.ending
 
-        debit_notes: Union[Unset, List[Dict[str, Any]]] = UNSET
+        debit_notes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.debit_notes, Unset):
             debit_notes = []
             for debit_notes_item_data in self.debit_notes:
                 debit_notes_item = debit_notes_item_data.to_dict()
                 debit_notes.append(debit_notes_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -95,12 +99,12 @@ class CreditRequestHold:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.credit_request_hold_debit_notes_item import (
             CreditRequestHoldDebitNotesItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         external_invoice_number = d.pop("externalInvoiceNumber", UNSET)
@@ -112,27 +116,29 @@ class CreditRequestHold:
         held = d.pop("held", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, CreditRequestHoldState]
+        state: CreditRequestHoldState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = check_credit_request_hold_state(_state)
 
         _ending = d.pop("ending", UNSET)
-        ending: Union[Unset, CreditRequestHoldEnding]
+        ending: CreditRequestHoldEnding | Unset
         if isinstance(_ending, Unset):
             ending = UNSET
         else:
             ending = check_credit_request_hold_ending(_ending)
 
-        debit_notes = []
         _debit_notes = d.pop("debitNotes", UNSET)
-        for debit_notes_item_data in _debit_notes or []:
-            debit_notes_item = CreditRequestHoldDebitNotesItem.from_dict(
-                debit_notes_item_data
-            )
+        debit_notes: list[CreditRequestHoldDebitNotesItem] | Unset = UNSET
+        if _debit_notes is not UNSET:
+            debit_notes = []
+            for debit_notes_item_data in _debit_notes:
+                debit_notes_item = CreditRequestHoldDebitNotesItem.from_dict(
+                    debit_notes_item_data
+                )
 
-            debit_notes.append(debit_notes_item)
+                debit_notes.append(debit_notes_item)
 
         credit_request_hold = cls(
             invoice_id=invoice_id,
@@ -149,7 +155,7 @@ class CreditRequestHold:
         return credit_request_hold
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_spend_limit_enforcement import (
     AiSpendLimitEnforcement,
@@ -26,50 +30,50 @@ T = TypeVar("T", bound="AiSpendLimit")
 class AiSpendLimit:
     """
     Attributes:
-        po_id (Union[Unset, str]):
-        line_no (Union[Unset, float]):
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, AiSpendLimitInvoicer]):
-        target (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        period (Union[Unset, str]):
-        provider_ref (Union[Unset, str]):
-        enforcement (Union[Unset, AiSpendLimitEnforcement]):
-        state (Union[Unset, AiSpendLimitState]):
-        read_back (Union[Unset, AiSpendLimitReadBack]):
-        error (Union[Unset, str]):
-        set_at (Union[Unset, str]):
-        set_by (Union[Unset, str]):
-        history (Union[Unset, List['AiSpendLimitHistoryItem']]):
+        po_id (str | Unset):
+        line_no (float | Unset):
+        invoicer_id (str | Unset):
+        invoicer (AiSpendLimitInvoicer | Unset):
+        target (str | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        period (str | Unset):
+        provider_ref (str | Unset):
+        enforcement (AiSpendLimitEnforcement | Unset):
+        state (AiSpendLimitState | Unset):
+        read_back (AiSpendLimitReadBack | Unset):
+        error (str | Unset):
+        set_at (str | Unset):
+        set_by (str | Unset):
+        history (list[AiSpendLimitHistoryItem] | Unset):
     """
 
-    po_id: Union[Unset, str] = UNSET
-    line_no: Union[Unset, float] = UNSET
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiSpendLimitInvoicer] = UNSET
-    target: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    period: Union[Unset, str] = UNSET
-    provider_ref: Union[Unset, str] = UNSET
-    enforcement: Union[Unset, AiSpendLimitEnforcement] = UNSET
-    state: Union[Unset, AiSpendLimitState] = UNSET
-    read_back: Union[Unset, "AiSpendLimitReadBack"] = UNSET
-    error: Union[Unset, str] = UNSET
-    set_at: Union[Unset, str] = UNSET
-    set_by: Union[Unset, str] = UNSET
-    history: Union[Unset, List["AiSpendLimitHistoryItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_id: str | Unset = UNSET
+    line_no: float | Unset = UNSET
+    invoicer_id: str | Unset = UNSET
+    invoicer: AiSpendLimitInvoicer | Unset = UNSET
+    target: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    period: str | Unset = UNSET
+    provider_ref: str | Unset = UNSET
+    enforcement: AiSpendLimitEnforcement | Unset = UNSET
+    state: AiSpendLimitState | Unset = UNSET
+    read_back: AiSpendLimitReadBack | Unset = UNSET
+    error: str | Unset = UNSET
+    set_at: str | Unset = UNSET
+    set_by: str | Unset = UNSET
+    history: list[AiSpendLimitHistoryItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         po_id = self.po_id
 
         line_no = self.line_no
 
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
@@ -83,15 +87,15 @@ class AiSpendLimit:
 
         provider_ref = self.provider_ref
 
-        enforcement: Union[Unset, str] = UNSET
+        enforcement: str | Unset = UNSET
         if not isinstance(self.enforcement, Unset):
             enforcement = self.enforcement
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        read_back: Union[Unset, Dict[str, Any]] = UNSET
+        read_back: dict[str, Any] | Unset = UNSET
         if not isinstance(self.read_back, Unset):
             read_back = self.read_back.to_dict()
 
@@ -101,14 +105,14 @@ class AiSpendLimit:
 
         set_by = self.set_by
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if po_id is not UNSET:
@@ -147,11 +151,11 @@ class AiSpendLimit:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_spend_limit_history_item import AiSpendLimitHistoryItem
         from ..models.ai_spend_limit_read_back import AiSpendLimitReadBack
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         po_id = d.pop("poId", UNSET)
 
         line_no = d.pop("lineNo", UNSET)
@@ -159,7 +163,7 @@ class AiSpendLimit:
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiSpendLimitInvoicer]
+        invoicer: AiSpendLimitInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -176,21 +180,21 @@ class AiSpendLimit:
         provider_ref = d.pop("providerRef", UNSET)
 
         _enforcement = d.pop("enforcement", UNSET)
-        enforcement: Union[Unset, AiSpendLimitEnforcement]
+        enforcement: AiSpendLimitEnforcement | Unset
         if isinstance(_enforcement, Unset):
             enforcement = UNSET
         else:
             enforcement = check_ai_spend_limit_enforcement(_enforcement)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, AiSpendLimitState]
+        state: AiSpendLimitState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = check_ai_spend_limit_state(_state)
 
         _read_back = d.pop("readBack", UNSET)
-        read_back: Union[Unset, AiSpendLimitReadBack]
+        read_back: AiSpendLimitReadBack | Unset
         if isinstance(_read_back, Unset):
             read_back = UNSET
         else:
@@ -202,12 +206,14 @@ class AiSpendLimit:
 
         set_by = d.pop("setBy", UNSET)
 
-        history = []
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = AiSpendLimitHistoryItem.from_dict(history_item_data)
+        history: list[AiSpendLimitHistoryItem] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = AiSpendLimitHistoryItem.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
         ai_spend_limit = cls(
             po_id=po_id,
@@ -232,7 +238,7 @@ class AiSpendLimit:
         return ai_spend_limit
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

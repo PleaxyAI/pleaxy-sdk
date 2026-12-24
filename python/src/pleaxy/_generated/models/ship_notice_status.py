@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ShipNoticeStatus = Literal["canceled", "planned", "shipped"]
 
-SHIP_NOTICE_STATUS_VALUES: Set[ShipNoticeStatus] = {
+SHIP_NOTICE_STATUS_VALUES: set[ShipNoticeStatus] = {
     "canceled",
     "planned",
     "shipped",

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingActivityAction = Literal[
     "answer_saved",
@@ -23,7 +23,7 @@ SourcingActivityAction = Literal[
     "withdrawn",
 ]
 
-SOURCING_ACTIVITY_ACTION_VALUES: Set[SourcingActivityAction] = {
+SOURCING_ACTIVITY_ACTION_VALUES: set[SourcingActivityAction] = {
     "answer_saved",
     "answer_submitted",
     "auction_extended",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.return_receipt_input_want import (
     ReturnReceiptInputWant,
@@ -22,21 +26,21 @@ class ReturnReceiptInput:
     """
     Attributes:
         returned_at (str): The day the goods were sent back (YYYY-MM-DD). Not in the future.
-        lines (List['ReceiptLineInput']): What goes back, per line of the receipt: qty on a line ordered by quantity,
+        lines (list[ReceiptLineInput]): What goes back, per line of the receipt: qty on a line ordered by quantity,
             amount on one ordered by amount.
         reason (str): Why, e.g. damaged on arrival. The supplier sees it.
         want (ReturnReceiptInputWant): What the buyer asks the supplier for.
-        attachment (Union[Unset, ReceiptAttachmentInput]):
+        attachment (ReceiptAttachmentInput | Unset):
     """
 
     returned_at: str
-    lines: List["ReceiptLineInput"]
+    lines: list[ReceiptLineInput]
     reason: str
     want: ReturnReceiptInputWant
-    attachment: Union[Unset, "ReceiptAttachmentInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    attachment: ReceiptAttachmentInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         returned_at = self.returned_at
 
         lines = []
@@ -48,11 +52,11 @@ class ReturnReceiptInput:
 
         want: str = self.want
 
-        attachment: Union[Unset, Dict[str, Any]] = UNSET
+        attachment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -68,11 +72,11 @@ class ReturnReceiptInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.receipt_attachment_input import ReceiptAttachmentInput
         from ..models.receipt_line_input import ReceiptLineInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         returned_at = d.pop("returnedAt")
 
         lines = []
@@ -87,7 +91,7 @@ class ReturnReceiptInput:
         want = check_return_receipt_input_want(d.pop("want"))
 
         _attachment = d.pop("attachment", UNSET)
-        attachment: Union[Unset, ReceiptAttachmentInput]
+        attachment: ReceiptAttachmentInput | Unset
         if isinstance(_attachment, Unset):
             attachment = UNSET
         else:
@@ -105,7 +109,7 @@ class ReturnReceiptInput:
         return return_receipt_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

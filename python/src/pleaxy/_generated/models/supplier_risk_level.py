@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierRiskLevel = Literal["attention", "blocked", "ok"]
 
-SUPPLIER_RISK_LEVEL_VALUES: Set[SupplierRiskLevel] = {
+SUPPLIER_RISK_LEVEL_VALUES: set[SupplierRiskLevel] = {
     "attention",
     "blocked",
     "ok",

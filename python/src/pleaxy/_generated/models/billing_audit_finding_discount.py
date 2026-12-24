@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,38 +16,38 @@ T = TypeVar("T", bound="BillingAuditFindingDiscount")
 class BillingAuditFindingDiscount:
     """
     Attributes:
-        percent (Union[Unset, float]):
-        expected (Union[Unset, float]):
-        applied (Union[Unset, float]):
-        excludes (Union[Unset, List[str]]):
-        applies_to (Union[Unset, List[str]]):
-        excluded (Union[Unset, float]):
-        tiered (Union[Unset, bool]):
-        fixed_owed (Union[Unset, float]):
+        percent (float | Unset):
+        expected (float | Unset):
+        applied (float | Unset):
+        excludes (list[str] | Unset):
+        applies_to (list[str] | Unset):
+        excluded (float | Unset):
+        tiered (bool | Unset):
+        fixed_owed (float | Unset):
     """
 
-    percent: Union[Unset, float] = UNSET
-    expected: Union[Unset, float] = UNSET
-    applied: Union[Unset, float] = UNSET
-    excludes: Union[Unset, List[str]] = UNSET
-    applies_to: Union[Unset, List[str]] = UNSET
-    excluded: Union[Unset, float] = UNSET
-    tiered: Union[Unset, bool] = UNSET
-    fixed_owed: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    percent: float | Unset = UNSET
+    expected: float | Unset = UNSET
+    applied: float | Unset = UNSET
+    excludes: list[str] | Unset = UNSET
+    applies_to: list[str] | Unset = UNSET
+    excluded: float | Unset = UNSET
+    tiered: bool | Unset = UNSET
+    fixed_owed: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         percent = self.percent
 
         expected = self.expected
 
         applied = self.applied
 
-        excludes: Union[Unset, List[str]] = UNSET
+        excludes: list[str] | Unset = UNSET
         if not isinstance(self.excludes, Unset):
             excludes = self.excludes
 
-        applies_to: Union[Unset, List[str]] = UNSET
+        applies_to: list[str] | Unset = UNSET
         if not isinstance(self.applies_to, Unset):
             applies_to = self.applies_to
 
@@ -53,7 +57,7 @@ class BillingAuditFindingDiscount:
 
         fixed_owed = self.fixed_owed
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if percent is not UNSET:
@@ -76,17 +80,17 @@ class BillingAuditFindingDiscount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         percent = d.pop("percent", UNSET)
 
         expected = d.pop("expected", UNSET)
 
         applied = d.pop("applied", UNSET)
 
-        excludes = cast(List[str], d.pop("excludes", UNSET))
+        excludes = cast(list[str], d.pop("excludes", UNSET))
 
-        applies_to = cast(List[str], d.pop("appliesTo", UNSET))
+        applies_to = cast(list[str], d.pop("appliesTo", UNSET))
 
         excluded = d.pop("excluded", UNSET)
 
@@ -109,7 +113,7 @@ class BillingAuditFindingDiscount:
         return billing_audit_finding_discount
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

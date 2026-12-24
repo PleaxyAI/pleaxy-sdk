@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EInvoiceSummaryContainer = Literal["pdf"]
 
-E_INVOICE_SUMMARY_CONTAINER_VALUES: Set[EInvoiceSummaryContainer] = {
+E_INVOICE_SUMMARY_CONTAINER_VALUES: set[EInvoiceSummaryContainer] = {
     "pdf",
 }
 

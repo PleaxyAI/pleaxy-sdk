@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalChainSettingsSource = Literal["default"]
 
-APPROVAL_CHAIN_SETTINGS_SOURCE_VALUES: Set[ApprovalChainSettingsSource] = {
+APPROVAL_CHAIN_SETTINGS_SOURCE_VALUES: set[ApprovalChainSettingsSource] = {
     "default",
 }
 

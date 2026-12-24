@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoicePaymentRecordStatus = Literal["exported", "recorded", "stripe"]
 
-INVOICE_PAYMENT_RECORD_STATUS_VALUES: Set[InvoicePaymentRecordStatus] = {
+INVOICE_PAYMENT_RECORD_STATUS_VALUES: set[InvoicePaymentRecordStatus] = {
     "exported",
     "recorded",
     "stripe",

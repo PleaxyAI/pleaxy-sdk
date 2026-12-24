@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_renewal_rule import AiRenewalRule
+from ...models.api_error import ApiError
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/renewal-rule",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiRenewalRule]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiRenewalRule | ApiError:
     if response.status_code == 200:
         response_200 = AiRenewalRule.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiRenewalRule]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiRenewalRule | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[AiRenewalRule]:
+    client: AuthenticatedClient | Client,
+) -> Response[AiRenewalRule | ApiError]:
     """[Buyer] The renewal automation rule: whether next month's AI orders are drafted from the forecast,
     from which day of the month, whether this month's uncovered spend is drafted too, and their last
     runs. 'view' on purchase orders.
@@ -55,7 +56,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiRenewalRule]
+        Response[AiRenewalRule | ApiError]
     """
 
     kwargs = _get_kwargs()
@@ -69,8 +70,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[AiRenewalRule]:
+    client: AuthenticatedClient | Client,
+) -> AiRenewalRule | ApiError | None:
     """[Buyer] The renewal automation rule: whether next month's AI orders are drafted from the forecast,
     from which day of the month, whether this month's uncovered spend is drafted too, and their last
     runs. 'view' on purchase orders.
@@ -80,7 +81,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiRenewalRule
+        AiRenewalRule | ApiError
     """
 
     return sync_detailed(
@@ -90,8 +91,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[AiRenewalRule]:
+    client: AuthenticatedClient | Client,
+) -> Response[AiRenewalRule | ApiError]:
     """[Buyer] The renewal automation rule: whether next month's AI orders are drafted from the forecast,
     from which day of the month, whether this month's uncovered spend is drafted too, and their last
     runs. 'view' on purchase orders.
@@ -101,7 +102,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiRenewalRule]
+        Response[AiRenewalRule | ApiError]
     """
 
     kwargs = _get_kwargs()
@@ -113,8 +114,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[AiRenewalRule]:
+    client: AuthenticatedClient | Client,
+) -> AiRenewalRule | ApiError | None:
     """[Buyer] The renewal automation rule: whether next month's AI orders are drafted from the forecast,
     from which day of the month, whether this month's uncovered spend is drafted too, and their last
     runs. 'view' on purchase orders.
@@ -124,7 +125,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiRenewalRule
+        AiRenewalRule | ApiError
     """
 
     return (

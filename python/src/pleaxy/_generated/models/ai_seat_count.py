@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_seat_count_invoicer import (
     AiSeatCountInvoicer,
@@ -17,26 +21,26 @@ T = TypeVar("T", bound="AiSeatCount")
 class AiSeatCount:
     """
     Attributes:
-        invoicer (Union[Unset, AiSeatCountInvoicer]):
-        product (Union[Unset, str]):
-        period (Union[Unset, str]):
-        active_users (Union[Unset, float]):
-        source (Union[Unset, AiSeatCountSource]):
-        recorded_at (Union[Unset, str]):
-        recorded_by (Union[Unset, str]):
+        invoicer (AiSeatCountInvoicer | Unset):
+        product (str | Unset):
+        period (str | Unset):
+        active_users (float | Unset):
+        source (AiSeatCountSource | Unset):
+        recorded_at (str | Unset):
+        recorded_by (str | Unset):
     """
 
-    invoicer: Union[Unset, AiSeatCountInvoicer] = UNSET
-    product: Union[Unset, str] = UNSET
-    period: Union[Unset, str] = UNSET
-    active_users: Union[Unset, float] = UNSET
-    source: Union[Unset, AiSeatCountSource] = UNSET
-    recorded_at: Union[Unset, str] = UNSET
-    recorded_by: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer: AiSeatCountInvoicer | Unset = UNSET
+    product: str | Unset = UNSET
+    period: str | Unset = UNSET
+    active_users: float | Unset = UNSET
+    source: AiSeatCountSource | Unset = UNSET
+    recorded_at: str | Unset = UNSET
+    recorded_by: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        invoicer: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
@@ -46,7 +50,7 @@ class AiSeatCount:
 
         active_users = self.active_users
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -54,7 +58,7 @@ class AiSeatCount:
 
         recorded_by = self.recorded_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer is not UNSET:
@@ -75,10 +79,10 @@ class AiSeatCount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiSeatCountInvoicer]
+        invoicer: AiSeatCountInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -91,7 +95,7 @@ class AiSeatCount:
         active_users = d.pop("activeUsers", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, AiSeatCountSource]
+        source: AiSeatCountSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -115,7 +119,7 @@ class AiSeatCount:
         return ai_seat_count
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

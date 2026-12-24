@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ScreeningMatchState = Literal["closed", "confirmed", "dismissed", "open"]
 
-SCREENING_MATCH_STATE_VALUES: Set[ScreeningMatchState] = {
+SCREENING_MATCH_STATE_VALUES: set[ScreeningMatchState] = {
     "closed",
     "confirmed",
     "dismissed",

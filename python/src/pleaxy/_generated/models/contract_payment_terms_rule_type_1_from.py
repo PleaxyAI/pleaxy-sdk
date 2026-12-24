@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractPaymentTermsRuleType1From = Literal["next_month_day"]
 
-CONTRACT_PAYMENT_TERMS_RULE_TYPE_1_FROM_VALUES: Set[
+CONTRACT_PAYMENT_TERMS_RULE_TYPE_1_FROM_VALUES: set[
     ContractPaymentTermsRuleType1From
 ] = {
     "next_month_day",

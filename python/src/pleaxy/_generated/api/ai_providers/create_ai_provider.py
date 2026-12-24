@@ -1,11 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_provider import AiProvider
+from ...models.api_error import ApiError
 from ...models.create_ai_provider_input import CreateAiProviderInput
 from ...types import Response
 
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: CreateAiProviderInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/ai-providers",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiProvider]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiProvider | ApiError:
     if response.status_code == 201:
         response_201 = AiProvider.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiProvider]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiProvider | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateAiProviderInput,
-) -> Response[AiProvider]:
+) -> Response[AiProvider | ApiError]:
     """[Buyer] Connect a direct AI provider whose connector is switched on. OpenAI, Anthropic and Mistral
     take a read-only admin key, checked with one read before anything is saved and then stored KMS-
     encrypted; Snowflake gets a key pair Pleaxy generates, returned pending with its public key to
@@ -84,7 +83,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiProvider]
+        Response[AiProvider | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -100,9 +99,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateAiProviderInput,
-) -> Optional[AiProvider]:
+) -> AiProvider | ApiError | None:
     """[Buyer] Connect a direct AI provider whose connector is switched on. OpenAI, Anthropic and Mistral
     take a read-only admin key, checked with one read before anything is saved and then stored KMS-
     encrypted; Snowflake gets a key pair Pleaxy generates, returned pending with its public key to
@@ -128,7 +127,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiProvider
+        AiProvider | ApiError
     """
 
     return sync_detailed(
@@ -139,9 +138,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateAiProviderInput,
-) -> Response[AiProvider]:
+) -> Response[AiProvider | ApiError]:
     """[Buyer] Connect a direct AI provider whose connector is switched on. OpenAI, Anthropic and Mistral
     take a read-only admin key, checked with one read before anything is saved and then stored KMS-
     encrypted; Snowflake gets a key pair Pleaxy generates, returned pending with its public key to
@@ -167,7 +166,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiProvider]
+        Response[AiProvider | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -181,9 +180,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateAiProviderInput,
-) -> Optional[AiProvider]:
+) -> AiProvider | ApiError | None:
     """[Buyer] Connect a direct AI provider whose connector is switched on. OpenAI, Anthropic and Mistral
     take a read-only admin key, checked with one read before anything is saved and then stored KMS-
     encrypted; Snowflake gets a key pair Pleaxy generates, returned pending with its public key to
@@ -209,7 +208,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiProvider
+        AiProvider | ApiError
     """
 
     return (

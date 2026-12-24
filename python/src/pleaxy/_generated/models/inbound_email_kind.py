@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailKind = Literal["cxml", "text"]
 
-INBOUND_EMAIL_KIND_VALUES: Set[InboundEmailKind] = {
+INBOUND_EMAIL_KIND_VALUES: set[InboundEmailKind] = {
     "cxml",
     "text",
 }

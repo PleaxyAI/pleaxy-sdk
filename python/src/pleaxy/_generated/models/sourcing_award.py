@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_award_order import SourcingAwardOrder, check_sourcing_award_order
 from ..models.sourcing_award_outcome import (
@@ -21,39 +25,39 @@ T = TypeVar("T", bound="SourcingAward")
 class SourcingAward:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        supplier_connection_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        reason (Union[Unset, str]):
-        total (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        lines (Union[Unset, List['SourcingAwardLine']]):
-        awarded_at (Union[Unset, str]):
-        awarded_by (Union[Unset, str]):
-        order (Union[Unset, SourcingAwardOrder]):
-        po_id (Union[Unset, str]):
-        quote_import_id (Union[Unset, str]):
-        outcome (Union[Unset, SourcingAwardOutcome]):
-        contract_id (Union[Unset, str]):
+        supplier_key (str | Unset):
+        supplier_connection_id (str | Unset):
+        supplier_name (str | Unset):
+        reason (str | Unset):
+        total (float | Unset):
+        currency (str | Unset):
+        lines (list[SourcingAwardLine] | Unset):
+        awarded_at (str | Unset):
+        awarded_by (str | Unset):
+        order (SourcingAwardOrder | Unset):
+        po_id (str | Unset):
+        quote_import_id (str | Unset):
+        outcome (SourcingAwardOutcome | Unset):
+        contract_id (str | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    reason: Union[Unset, str] = UNSET
-    total: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["SourcingAwardLine"]] = UNSET
-    awarded_at: Union[Unset, str] = UNSET
-    awarded_by: Union[Unset, str] = UNSET
-    order: Union[Unset, SourcingAwardOrder] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    quote_import_id: Union[Unset, str] = UNSET
-    outcome: Union[Unset, SourcingAwardOutcome] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    reason: str | Unset = UNSET
+    total: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    lines: list[SourcingAwardLine] | Unset = UNSET
+    awarded_at: str | Unset = UNSET
+    awarded_by: str | Unset = UNSET
+    order: SourcingAwardOrder | Unset = UNSET
+    po_id: str | Unset = UNSET
+    quote_import_id: str | Unset = UNSET
+    outcome: SourcingAwardOutcome | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         supplier_connection_id = self.supplier_connection_id
@@ -66,7 +70,7 @@ class SourcingAward:
 
         currency = self.currency
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -77,7 +81,7 @@ class SourcingAward:
 
         awarded_by = self.awarded_by
 
-        order: Union[Unset, str] = UNSET
+        order: str | Unset = UNSET
         if not isinstance(self.order, Unset):
             order = self.order
 
@@ -85,13 +89,13 @@ class SourcingAward:
 
         quote_import_id = self.quote_import_id
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
         contract_id = self.contract_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -126,10 +130,10 @@ class SourcingAward:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_award_line import SourcingAwardLine
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
@@ -142,19 +146,21 @@ class SourcingAward:
 
         currency = d.pop("currency", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = SourcingAwardLine.from_dict(lines_item_data)
+        lines: list[SourcingAwardLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = SourcingAwardLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         awarded_at = d.pop("awardedAt", UNSET)
 
         awarded_by = d.pop("awardedBy", UNSET)
 
         _order = d.pop("order", UNSET)
-        order: Union[Unset, SourcingAwardOrder]
+        order: SourcingAwardOrder | Unset
         if isinstance(_order, Unset):
             order = UNSET
         else:
@@ -165,7 +171,7 @@ class SourcingAward:
         quote_import_id = d.pop("quoteImportId", UNSET)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, SourcingAwardOutcome]
+        outcome: SourcingAwardOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -194,7 +200,7 @@ class SourcingAward:
         return sourcing_award
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

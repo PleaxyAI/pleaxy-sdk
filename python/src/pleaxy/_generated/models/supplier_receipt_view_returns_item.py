@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_receipt_view_returns_item_want import (
     SupplierReceiptViewReturnsItemWant,
@@ -22,26 +26,26 @@ class SupplierReceiptViewReturnsItem:
     """
     Attributes:
         id (str):
-        at (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        reason (Union[Unset, str]):
-        lines (Union[Unset, List['ReceiptLine']]):
-        attachment (Union[Unset, ReceiptAttachment]):
-        returned_at (Union[Unset, str]):
-        want (Union[Unset, SupplierReceiptViewReturnsItemWant]):
+        at (str | Unset):
+        amount (float | Unset):
+        reason (str | Unset):
+        lines (list[ReceiptLine] | Unset):
+        attachment (ReceiptAttachment | Unset):
+        returned_at (str | Unset):
+        want (SupplierReceiptViewReturnsItemWant | Unset):
     """
 
     id: str
-    at: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    reason: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["ReceiptLine"]] = UNSET
-    attachment: Union[Unset, "ReceiptAttachment"] = UNSET
-    returned_at: Union[Unset, str] = UNSET
-    want: Union[Unset, SupplierReceiptViewReturnsItemWant] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    reason: str | Unset = UNSET
+    lines: list[ReceiptLine] | Unset = UNSET
+    attachment: ReceiptAttachment | Unset = UNSET
+    returned_at: str | Unset = UNSET
+    want: SupplierReceiptViewReturnsItemWant | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         at = self.at
@@ -50,24 +54,24 @@ class SupplierReceiptViewReturnsItem:
 
         reason = self.reason
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        attachment: Union[Unset, Dict[str, Any]] = UNSET
+        attachment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_dict()
 
         returned_at = self.returned_at
 
-        want: Union[Unset, str] = UNSET
+        want: str | Unset = UNSET
         if not isinstance(self.want, Unset):
             want = self.want
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -92,11 +96,11 @@ class SupplierReceiptViewReturnsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.receipt_attachment import ReceiptAttachment
         from ..models.receipt_line import ReceiptLine
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         at = d.pop("at", UNSET)
@@ -105,15 +109,17 @@ class SupplierReceiptViewReturnsItem:
 
         reason = d.pop("reason", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = ReceiptLine.from_dict(lines_item_data)
+        lines: list[ReceiptLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ReceiptLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         _attachment = d.pop("attachment", UNSET)
-        attachment: Union[Unset, ReceiptAttachment]
+        attachment: ReceiptAttachment | Unset
         if isinstance(_attachment, Unset):
             attachment = UNSET
         else:
@@ -122,7 +128,7 @@ class SupplierReceiptViewReturnsItem:
         returned_at = d.pop("returnedAt", UNSET)
 
         _want = d.pop("want", UNSET)
-        want: Union[Unset, SupplierReceiptViewReturnsItemWant]
+        want: SupplierReceiptViewReturnsItemWant | Unset
         if isinstance(_want, Unset):
             want = UNSET
         else:
@@ -143,7 +149,7 @@ class SupplierReceiptViewReturnsItem:
         return supplier_receipt_view_returns_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

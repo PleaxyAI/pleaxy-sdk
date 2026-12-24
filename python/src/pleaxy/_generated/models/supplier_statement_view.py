@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_statement_view_closing_balance_source import (
     SupplierStatementViewClosingBalanceSource,
@@ -38,74 +42,72 @@ class SupplierStatementView:
     """
     Attributes:
         id (str):
-        supplier_connection_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        statement_date (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        closing_balance (Union[Unset, float]):
-        closing_balance_source (Union[Unset, SupplierStatementViewClosingBalanceSource]):
-        running_balance (Union[Unset, bool]):
-        columns (Union[Unset, SupplierStatementViewColumns]):
-        skipped (Union[Unset, List['SupplierStatementViewSkippedItem']]):
-        lines (Union[Unset, List['StatementLine']]):
-        summary (Union[Unset, SupplierStatementViewSummary]):
-        checked_at (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        created_by (Union[Unset, str]):
-        created_by_name (Union[Unset, str]):
-        status (Union[Unset, SupplierStatementViewStatus]):
-        document (Union[Unset, SupplierStatementViewDocument]):
-        stated (Union[Unset, SupplierStatementViewStated]):
-        started_at (Union[Unset, str]):
-        finished_at (Union[Unset, str]):
-        error (Union[Unset, str]):
-        error_message_id (Union[Unset, str]):
-        error_params (Union[Unset, SupplierStatementViewErrorParams]):
-        messages (Union[Unset, List['StatementMessage']]):
-        documents_requested_at (Union[Unset, str]):
-        payment_details_sent_at (Union[Unset, str]):
-        rows (Union[Unset, List['StatementResultRow']]):
-        reach (Union[Unset, StatementReach]):
+        supplier_connection_id (str | Unset):
+        supplier_name (str | Unset):
+        supplier_org_id (str | Unset):
+        file_name (str | Unset):
+        statement_date (str | Unset):
+        currency (str | Unset):
+        closing_balance (float | Unset):
+        closing_balance_source (SupplierStatementViewClosingBalanceSource | Unset):
+        running_balance (bool | Unset):
+        columns (SupplierStatementViewColumns | Unset):
+        skipped (list[SupplierStatementViewSkippedItem] | Unset):
+        lines (list[StatementLine] | Unset):
+        summary (SupplierStatementViewSummary | Unset):
+        checked_at (str | Unset):
+        created_at (str | Unset):
+        created_by (str | Unset):
+        created_by_name (str | Unset):
+        status (SupplierStatementViewStatus | Unset):
+        document (SupplierStatementViewDocument | Unset):
+        stated (SupplierStatementViewStated | Unset):
+        started_at (str | Unset):
+        finished_at (str | Unset):
+        error (str | Unset):
+        error_message_id (str | Unset):
+        error_params (SupplierStatementViewErrorParams | Unset):
+        messages (list[StatementMessage] | Unset):
+        documents_requested_at (str | Unset):
+        payment_details_sent_at (str | Unset):
+        rows (list[StatementResultRow] | Unset):
+        reach (StatementReach | Unset):
     """
 
     id: str
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    statement_date: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    closing_balance: Union[Unset, float] = UNSET
-    closing_balance_source: Union[Unset, SupplierStatementViewClosingBalanceSource] = (
-        UNSET
-    )
-    running_balance: Union[Unset, bool] = UNSET
-    columns: Union[Unset, "SupplierStatementViewColumns"] = UNSET
-    skipped: Union[Unset, List["SupplierStatementViewSkippedItem"]] = UNSET
-    lines: Union[Unset, List["StatementLine"]] = UNSET
-    summary: Union[Unset, "SupplierStatementViewSummary"] = UNSET
-    checked_at: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    created_by_name: Union[Unset, str] = UNSET
-    status: Union[Unset, SupplierStatementViewStatus] = UNSET
-    document: Union[Unset, "SupplierStatementViewDocument"] = UNSET
-    stated: Union[Unset, "SupplierStatementViewStated"] = UNSET
-    started_at: Union[Unset, str] = UNSET
-    finished_at: Union[Unset, str] = UNSET
-    error: Union[Unset, str] = UNSET
-    error_message_id: Union[Unset, str] = UNSET
-    error_params: Union[Unset, "SupplierStatementViewErrorParams"] = UNSET
-    messages: Union[Unset, List["StatementMessage"]] = UNSET
-    documents_requested_at: Union[Unset, str] = UNSET
-    payment_details_sent_at: Union[Unset, str] = UNSET
-    rows: Union[Unset, List["StatementResultRow"]] = UNSET
-    reach: Union[Unset, "StatementReach"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_connection_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    statement_date: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    closing_balance: float | Unset = UNSET
+    closing_balance_source: SupplierStatementViewClosingBalanceSource | Unset = UNSET
+    running_balance: bool | Unset = UNSET
+    columns: SupplierStatementViewColumns | Unset = UNSET
+    skipped: list[SupplierStatementViewSkippedItem] | Unset = UNSET
+    lines: list[StatementLine] | Unset = UNSET
+    summary: SupplierStatementViewSummary | Unset = UNSET
+    checked_at: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    created_by_name: str | Unset = UNSET
+    status: SupplierStatementViewStatus | Unset = UNSET
+    document: SupplierStatementViewDocument | Unset = UNSET
+    stated: SupplierStatementViewStated | Unset = UNSET
+    started_at: str | Unset = UNSET
+    finished_at: str | Unset = UNSET
+    error: str | Unset = UNSET
+    error_message_id: str | Unset = UNSET
+    error_params: SupplierStatementViewErrorParams | Unset = UNSET
+    messages: list[StatementMessage] | Unset = UNSET
+    documents_requested_at: str | Unset = UNSET
+    payment_details_sent_at: str | Unset = UNSET
+    rows: list[StatementResultRow] | Unset = UNSET
+    reach: StatementReach | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         supplier_connection_id = self.supplier_connection_id
@@ -122,31 +124,31 @@ class SupplierStatementView:
 
         closing_balance = self.closing_balance
 
-        closing_balance_source: Union[Unset, str] = UNSET
+        closing_balance_source: str | Unset = UNSET
         if not isinstance(self.closing_balance_source, Unset):
             closing_balance_source = self.closing_balance_source
 
         running_balance = self.running_balance
 
-        columns: Union[Unset, Dict[str, Any]] = UNSET
+        columns: dict[str, Any] | Unset = UNSET
         if not isinstance(self.columns, Unset):
             columns = self.columns.to_dict()
 
-        skipped: Union[Unset, List[Dict[str, Any]]] = UNSET
+        skipped: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.skipped, Unset):
             skipped = []
             for skipped_item_data in self.skipped:
                 skipped_item = skipped_item_data.to_dict()
                 skipped.append(skipped_item)
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        summary: Union[Unset, Dict[str, Any]] = UNSET
+        summary: dict[str, Any] | Unset = UNSET
         if not isinstance(self.summary, Unset):
             summary = self.summary.to_dict()
 
@@ -158,15 +160,15 @@ class SupplierStatementView:
 
         created_by_name = self.created_by_name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        document: Union[Unset, Dict[str, Any]] = UNSET
+        document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.document, Unset):
             document = self.document.to_dict()
 
-        stated: Union[Unset, Dict[str, Any]] = UNSET
+        stated: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stated, Unset):
             stated = self.stated.to_dict()
 
@@ -178,11 +180,11 @@ class SupplierStatementView:
 
         error_message_id = self.error_message_id
 
-        error_params: Union[Unset, Dict[str, Any]] = UNSET
+        error_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.error_params, Unset):
             error_params = self.error_params.to_dict()
 
-        messages: Union[Unset, List[Dict[str, Any]]] = UNSET
+        messages: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.messages, Unset):
             messages = []
             for messages_item_data in self.messages:
@@ -193,18 +195,18 @@ class SupplierStatementView:
 
         payment_details_sent_at = self.payment_details_sent_at
 
-        rows: Union[Unset, List[Dict[str, Any]]] = UNSET
+        rows: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rows, Unset):
             rows = []
             for rows_item_data in self.rows:
                 rows_item = rows_item_data.to_dict()
                 rows.append(rows_item)
 
-        reach: Union[Unset, Dict[str, Any]] = UNSET
+        reach: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reach, Unset):
             reach = self.reach.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -275,7 +277,7 @@ class SupplierStatementView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.statement_line import StatementLine
         from ..models.statement_message import StatementMessage
         from ..models.statement_reach import StatementReach
@@ -297,7 +299,7 @@ class SupplierStatementView:
             SupplierStatementViewSummary,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
@@ -315,7 +317,7 @@ class SupplierStatementView:
         closing_balance = d.pop("closingBalance", UNSET)
 
         _closing_balance_source = d.pop("closingBalanceSource", UNSET)
-        closing_balance_source: Union[Unset, SupplierStatementViewClosingBalanceSource]
+        closing_balance_source: SupplierStatementViewClosingBalanceSource | Unset
         if isinstance(_closing_balance_source, Unset):
             closing_balance_source = UNSET
         else:
@@ -328,28 +330,34 @@ class SupplierStatementView:
         running_balance = d.pop("runningBalance", UNSET)
 
         _columns = d.pop("columns", UNSET)
-        columns: Union[Unset, SupplierStatementViewColumns]
+        columns: SupplierStatementViewColumns | Unset
         if isinstance(_columns, Unset):
             columns = UNSET
         else:
             columns = SupplierStatementViewColumns.from_dict(_columns)
 
-        skipped = []
         _skipped = d.pop("skipped", UNSET)
-        for skipped_item_data in _skipped or []:
-            skipped_item = SupplierStatementViewSkippedItem.from_dict(skipped_item_data)
+        skipped: list[SupplierStatementViewSkippedItem] | Unset = UNSET
+        if _skipped is not UNSET:
+            skipped = []
+            for skipped_item_data in _skipped:
+                skipped_item = SupplierStatementViewSkippedItem.from_dict(
+                    skipped_item_data
+                )
 
-            skipped.append(skipped_item)
+                skipped.append(skipped_item)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = StatementLine.from_dict(lines_item_data)
+        lines: list[StatementLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = StatementLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         _summary = d.pop("summary", UNSET)
-        summary: Union[Unset, SupplierStatementViewSummary]
+        summary: SupplierStatementViewSummary | Unset
         if isinstance(_summary, Unset):
             summary = UNSET
         else:
@@ -364,21 +372,21 @@ class SupplierStatementView:
         created_by_name = d.pop("createdByName", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SupplierStatementViewStatus]
+        status: SupplierStatementViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_supplier_statement_view_status(_status)
 
         _document = d.pop("document", UNSET)
-        document: Union[Unset, SupplierStatementViewDocument]
+        document: SupplierStatementViewDocument | Unset
         if isinstance(_document, Unset):
             document = UNSET
         else:
             document = SupplierStatementViewDocument.from_dict(_document)
 
         _stated = d.pop("stated", UNSET)
-        stated: Union[Unset, SupplierStatementViewStated]
+        stated: SupplierStatementViewStated | Unset
         if isinstance(_stated, Unset):
             stated = UNSET
         else:
@@ -393,32 +401,36 @@ class SupplierStatementView:
         error_message_id = d.pop("errorMessageId", UNSET)
 
         _error_params = d.pop("errorParams", UNSET)
-        error_params: Union[Unset, SupplierStatementViewErrorParams]
+        error_params: SupplierStatementViewErrorParams | Unset
         if isinstance(_error_params, Unset):
             error_params = UNSET
         else:
             error_params = SupplierStatementViewErrorParams.from_dict(_error_params)
 
-        messages = []
         _messages = d.pop("messages", UNSET)
-        for messages_item_data in _messages or []:
-            messages_item = StatementMessage.from_dict(messages_item_data)
+        messages: list[StatementMessage] | Unset = UNSET
+        if _messages is not UNSET:
+            messages = []
+            for messages_item_data in _messages:
+                messages_item = StatementMessage.from_dict(messages_item_data)
 
-            messages.append(messages_item)
+                messages.append(messages_item)
 
         documents_requested_at = d.pop("documentsRequestedAt", UNSET)
 
         payment_details_sent_at = d.pop("paymentDetailsSentAt", UNSET)
 
-        rows = []
         _rows = d.pop("rows", UNSET)
-        for rows_item_data in _rows or []:
-            rows_item = StatementResultRow.from_dict(rows_item_data)
+        rows: list[StatementResultRow] | Unset = UNSET
+        if _rows is not UNSET:
+            rows = []
+            for rows_item_data in _rows:
+                rows_item = StatementResultRow.from_dict(rows_item_data)
 
-            rows.append(rows_item)
+                rows.append(rows_item)
 
         _reach = d.pop("reach", UNSET)
-        reach: Union[Unset, StatementReach]
+        reach: StatementReach | Unset
         if isinstance(_reach, Unset):
             reach = UNSET
         else:
@@ -462,7 +474,7 @@ class SupplierStatementView:
         return supplier_statement_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

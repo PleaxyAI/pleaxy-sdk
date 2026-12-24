@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaymentHistoryEntryRecordMethod = Literal[
     "ach", "card", "check", "credit", "nothing_due", "other", "wire"
 ]
 
-PAYMENT_HISTORY_ENTRY_RECORD_METHOD_VALUES: Set[PaymentHistoryEntryRecordMethod] = {
+PAYMENT_HISTORY_ENTRY_RECORD_METHOD_VALUES: set[PaymentHistoryEntryRecordMethod] = {
     "ach",
     "card",
     "check",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,23 +21,23 @@ class BillToPartyInput:
     """
     Attributes:
         address (PostalAddressInput):
-        company_name (Union[Unset, str]): The company the supplier invoices. Defaults to the buyer's company name.
-        tax_id (Union[Unset, str]): That company's tax id (VAT number, CUIT, EIN...). None when left out.
+        company_name (str | Unset): The company the supplier invoices. Defaults to the buyer's company name.
+        tax_id (str | Unset): That company's tax id (VAT number, CUIT, EIN...). None when left out.
     """
 
-    address: "PostalAddressInput"
-    company_name: Union[Unset, str] = UNSET
-    tax_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    address: PostalAddressInput
+    company_name: str | Unset = UNSET
+    tax_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         address = self.address.to_dict()
 
         company_name = self.company_name
 
         tax_id = self.tax_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -48,10 +52,10 @@ class BillToPartyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.postal_address_input import PostalAddressInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         address = PostalAddressInput.from_dict(d.pop("address"))
 
         company_name = d.pop("companyName", UNSET)
@@ -68,7 +72,7 @@ class BillToPartyInput:
         return bill_to_party_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

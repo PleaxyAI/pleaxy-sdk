@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RotateWebhookSecretResultEventsItem = Literal[
     "credit_note.accepted",
@@ -22,7 +22,7 @@ RotateWebhookSecretResultEventsItem = Literal[
     "purchase_order.updated",
 ]
 
-ROTATE_WEBHOOK_SECRET_RESULT_EVENTS_ITEM_VALUES: Set[
+ROTATE_WEBHOOK_SECRET_RESULT_EVENTS_ITEM_VALUES: set[
     RotateWebhookSecretResultEventsItem
 ] = {
     "credit_note.accepted",

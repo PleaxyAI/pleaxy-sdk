@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultSupplierInvoicePaymentType1State = Literal["processing", "succeeded"]
 
-GET_INVOICE_RESULT_SUPPLIER_INVOICE_PAYMENT_TYPE_1_STATE_VALUES: Set[
+GET_INVOICE_RESULT_SUPPLIER_INVOICE_PAYMENT_TYPE_1_STATE_VALUES: set[
     GetInvoiceResultSupplierInvoicePaymentType1State
 ] = {
     "processing",

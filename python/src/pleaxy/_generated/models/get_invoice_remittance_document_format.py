@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceRemittanceDocumentFormat = Literal["cxml", "ubl"]
 
-GET_INVOICE_REMITTANCE_DOCUMENT_FORMAT_VALUES: Set[
+GET_INVOICE_REMITTANCE_DOCUMENT_FORMAT_VALUES: set[
     GetInvoiceRemittanceDocumentFormat
 ] = {
     "cxml",

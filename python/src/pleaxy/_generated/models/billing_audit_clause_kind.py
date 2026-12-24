@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingAuditClauseKind = Literal[
     "credit",
@@ -13,7 +13,7 @@ BillingAuditClauseKind = Literal[
     "tiered_pricing",
 ]
 
-BILLING_AUDIT_CLAUSE_KIND_VALUES: Set[BillingAuditClauseKind] = {
+BILLING_AUDIT_CLAUSE_KIND_VALUES: set[BillingAuditClauseKind] = {
     "credit",
     "discount",
     "early_payment_discount",

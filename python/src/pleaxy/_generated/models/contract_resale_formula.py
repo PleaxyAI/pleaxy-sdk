@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractResaleFormula = Literal["cost_plus", "fixed_rate", "public_less"]
 
-CONTRACT_RESALE_FORMULA_VALUES: Set[ContractResaleFormula] = {
+CONTRACT_RESALE_FORMULA_VALUES: set[ContractResaleFormula] = {
     "cost_plus",
     "fixed_rate",
     "public_less",

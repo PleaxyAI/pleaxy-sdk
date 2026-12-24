@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,18 +17,18 @@ class ServiceEntrySheetQueueItemReleasesItem:
     """
     Attributes:
         id (str):
-        invoice_number (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
+        invoice_number (str | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
     """
 
     id: str
-    invoice_number: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_number: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         invoice_number = self.invoice_number
@@ -33,7 +37,7 @@ class ServiceEntrySheetQueueItemReleasesItem:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -50,8 +54,8 @@ class ServiceEntrySheetQueueItemReleasesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         invoice_number = d.pop("invoiceNumber", UNSET)
@@ -71,7 +75,7 @@ class ServiceEntrySheetQueueItemReleasesItem:
         return service_entry_sheet_queue_item_releases_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

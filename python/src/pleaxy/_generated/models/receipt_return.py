@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.receipt_return_want import ReceiptReturnWant, check_receipt_return_want
 from ..types import UNSET, Unset
@@ -19,33 +23,33 @@ class ReceiptReturn:
     """
     Attributes:
         id (str):
-        lines (Union[Unset, List['ReceiptLine']]):
-        amount (Union[Unset, float]):
-        returned_at (Union[Unset, str]):
-        reason (Union[Unset, str]):
-        want (Union[Unset, ReceiptReturnWant]):
-        attachment (Union[Unset, ReceiptAttachment]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        at (Union[Unset, str]):
+        lines (list[ReceiptLine] | Unset):
+        amount (float | Unset):
+        returned_at (str | Unset):
+        reason (str | Unset):
+        want (ReceiptReturnWant | Unset):
+        attachment (ReceiptAttachment | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        at (str | Unset):
     """
 
     id: str
-    lines: Union[Unset, List["ReceiptLine"]] = UNSET
-    amount: Union[Unset, float] = UNSET
-    returned_at: Union[Unset, str] = UNSET
-    reason: Union[Unset, str] = UNSET
-    want: Union[Unset, ReceiptReturnWant] = UNSET
-    attachment: Union[Unset, "ReceiptAttachment"] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    lines: list[ReceiptLine] | Unset = UNSET
+    amount: float | Unset = UNSET
+    returned_at: str | Unset = UNSET
+    reason: str | Unset = UNSET
+    want: ReceiptReturnWant | Unset = UNSET
+    attachment: ReceiptAttachment | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -58,11 +62,11 @@ class ReceiptReturn:
 
         reason = self.reason
 
-        want: Union[Unset, str] = UNSET
+        want: str | Unset = UNSET
         if not isinstance(self.want, Unset):
             want = self.want
 
-        attachment: Union[Unset, Dict[str, Any]] = UNSET
+        attachment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_dict()
 
@@ -72,7 +76,7 @@ class ReceiptReturn:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -101,19 +105,21 @@ class ReceiptReturn:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.receipt_attachment import ReceiptAttachment
         from ..models.receipt_line import ReceiptLine
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = ReceiptLine.from_dict(lines_item_data)
+        lines: list[ReceiptLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ReceiptLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         amount = d.pop("amount", UNSET)
 
@@ -122,14 +128,14 @@ class ReceiptReturn:
         reason = d.pop("reason", UNSET)
 
         _want = d.pop("want", UNSET)
-        want: Union[Unset, ReceiptReturnWant]
+        want: ReceiptReturnWant | Unset
         if isinstance(_want, Unset):
             want = UNSET
         else:
             want = check_receipt_return_want(_want)
 
         _attachment = d.pop("attachment", UNSET)
-        attachment: Union[Unset, ReceiptAttachment]
+        attachment: ReceiptAttachment | Unset
         if isinstance(_attachment, Unset):
             attachment = UNSET
         else:
@@ -158,7 +164,7 @@ class ReceiptReturn:
         return receipt_return
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

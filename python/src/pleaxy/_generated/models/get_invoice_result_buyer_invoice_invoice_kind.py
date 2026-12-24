@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultBuyerInvoiceInvoiceKind = Literal["prepayment"]
 
-GET_INVOICE_RESULT_BUYER_INVOICE_INVOICE_KIND_VALUES: Set[
+GET_INVOICE_RESULT_BUYER_INVOICE_INVOICE_KIND_VALUES: set[
     GetInvoiceResultBuyerInvoiceInvoiceKind
 ] = {
     "prepayment",

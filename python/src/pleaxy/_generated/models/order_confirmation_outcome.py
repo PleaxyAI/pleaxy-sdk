@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrderConfirmationOutcome = Literal[
     "accepted", "backordered", "changed", "partial", "rejected"
 ]
 
-ORDER_CONFIRMATION_OUTCOME_VALUES: Set[OrderConfirmationOutcome] = {
+ORDER_CONFIRMATION_OUTCOME_VALUES: set[OrderConfirmationOutcome] = {
     "accepted",
     "backordered",
     "changed",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAiInvoicersItemLegalEntitiesItemRegion = Literal["default", "eu", "us"]
 
-LIST_AI_INVOICERS_ITEM_LEGAL_ENTITIES_ITEM_REGION_VALUES: Set[
+LIST_AI_INVOICERS_ITEM_LEGAL_ENTITIES_ITEM_REGION_VALUES: set[
     ListAiInvoicersItemLegalEntitiesItemRegion
 ] = {
     "default",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_bank_account_approval_by_side import (
     SupplierBankAccountApprovalBySide,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="SupplierBankAccountApprovalBy")
 class SupplierBankAccountApprovalBy:
     """
     Attributes:
-        sub (Union[Unset, str]):
-        name (Union[Unset, str]):
-        side (Union[Unset, SupplierBankAccountApprovalBySide]):
+        sub (str | Unset):
+        name (str | Unset):
+        side (SupplierBankAccountApprovalBySide | Unset):
     """
 
-    sub: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    side: Union[Unset, SupplierBankAccountApprovalBySide] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    sub: str | Unset = UNSET
+    name: str | Unset = UNSET
+    side: SupplierBankAccountApprovalBySide | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         sub = self.sub
 
         name = self.name
 
-        side: Union[Unset, str] = UNSET
+        side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
             side = self.side
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if sub is not UNSET:
@@ -48,14 +52,14 @@ class SupplierBankAccountApprovalBy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         sub = d.pop("sub", UNSET)
 
         name = d.pop("name", UNSET)
 
         _side = d.pop("side", UNSET)
-        side: Union[Unset, SupplierBankAccountApprovalBySide]
+        side: SupplierBankAccountApprovalBySide | Unset
         if isinstance(_side, Unset):
             side = UNSET
         else:
@@ -71,7 +75,7 @@ class SupplierBankAccountApprovalBy:
         return supplier_bank_account_approval_by
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

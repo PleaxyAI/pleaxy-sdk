@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailDraftConfirmationOperation = Literal["new", "update"]
 
-INBOUND_EMAIL_DRAFT_CONFIRMATION_OPERATION_VALUES: Set[
+INBOUND_EMAIL_DRAFT_CONFIRMATION_OPERATION_VALUES: set[
     InboundEmailDraftConfirmationOperation
 ] = {
     "new",

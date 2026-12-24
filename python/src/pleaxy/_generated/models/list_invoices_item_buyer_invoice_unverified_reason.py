@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerInvoiceUnverifiedReason = Literal[
     "debit_note",
@@ -9,7 +9,7 @@ ListInvoicesItemBuyerInvoiceUnverifiedReason = Literal[
     "payer_account_unclear",
 ]
 
-LIST_INVOICES_ITEM_BUYER_INVOICE_UNVERIFIED_REASON_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_INVOICE_UNVERIFIED_REASON_VALUES: set[
     ListInvoicesItemBuyerInvoiceUnverifiedReason
 ] = {
     "debit_note",

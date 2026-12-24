@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_provider_last_sync_error_code import (
     AiProviderLastSyncErrorCode,
@@ -36,59 +40,59 @@ class AiProvider:
     """
     Attributes:
         id (str):
-        provider (Union[Unset, AiProviderProvider]):
-        account_label (Union[Unset, str]):
-        key_hint (Union[Unset, str]):
-        status (Union[Unset, AiProviderStatus]):
-        connected_at (Union[Unset, str]):
-        connected_by (Union[Unset, str]):
-        snowflake (Union[Unset, AiProviderSnowflake]):
-        databricks (Union[Unset, AiProviderDatabricks]):
-        github (Union[Unset, AiProviderGithub]):
-        zoom (Union[Unset, AiProviderZoom]):
-        datadog (Union[Unset, AiProviderDatadog]):
-        twilio (Union[Unset, AiProviderTwilio]):
-        mongodb (Union[Unset, AiProviderMongodb]):
-        confluent (Union[Unset, AiProviderConfluent]):
-        vercel (Union[Unset, AiProviderVercel]):
-        credit_price (Union[Unset, AiProviderCreditPrice]):
-        supplier_connection_id (Union[Unset, str]):
-        last_synced_at (Union[Unset, str]):
-        last_sync_status (Union[Unset, AiProviderLastSyncStatus]):
-        last_sync_error (Union[Unset, str]):
-        last_sync_error_code (Union[Unset, AiProviderLastSyncErrorCode]):
-        currency (Union[Unset, str]):
+        provider (AiProviderProvider | Unset):
+        account_label (str | Unset):
+        key_hint (str | Unset):
+        status (AiProviderStatus | Unset):
+        connected_at (str | Unset):
+        connected_by (str | Unset):
+        snowflake (AiProviderSnowflake | Unset):
+        databricks (AiProviderDatabricks | Unset):
+        github (AiProviderGithub | Unset):
+        zoom (AiProviderZoom | Unset):
+        datadog (AiProviderDatadog | Unset):
+        twilio (AiProviderTwilio | Unset):
+        mongodb (AiProviderMongodb | Unset):
+        confluent (AiProviderConfluent | Unset):
+        vercel (AiProviderVercel | Unset):
+        credit_price (AiProviderCreditPrice | Unset):
+        supplier_connection_id (str | Unset):
+        last_synced_at (str | Unset):
+        last_sync_status (AiProviderLastSyncStatus | Unset):
+        last_sync_error (str | Unset):
+        last_sync_error_code (AiProviderLastSyncErrorCode | Unset):
+        currency (str | Unset):
     """
 
     id: str
-    provider: Union[Unset, AiProviderProvider] = UNSET
-    account_label: Union[Unset, str] = UNSET
-    key_hint: Union[Unset, str] = UNSET
-    status: Union[Unset, AiProviderStatus] = UNSET
-    connected_at: Union[Unset, str] = UNSET
-    connected_by: Union[Unset, str] = UNSET
-    snowflake: Union[Unset, "AiProviderSnowflake"] = UNSET
-    databricks: Union[Unset, "AiProviderDatabricks"] = UNSET
-    github: Union[Unset, "AiProviderGithub"] = UNSET
-    zoom: Union[Unset, "AiProviderZoom"] = UNSET
-    datadog: Union[Unset, "AiProviderDatadog"] = UNSET
-    twilio: Union[Unset, "AiProviderTwilio"] = UNSET
-    mongodb: Union[Unset, "AiProviderMongodb"] = UNSET
-    confluent: Union[Unset, "AiProviderConfluent"] = UNSET
-    vercel: Union[Unset, "AiProviderVercel"] = UNSET
-    credit_price: Union[Unset, "AiProviderCreditPrice"] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    last_synced_at: Union[Unset, str] = UNSET
-    last_sync_status: Union[Unset, AiProviderLastSyncStatus] = UNSET
-    last_sync_error: Union[Unset, str] = UNSET
-    last_sync_error_code: Union[Unset, AiProviderLastSyncErrorCode] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    provider: AiProviderProvider | Unset = UNSET
+    account_label: str | Unset = UNSET
+    key_hint: str | Unset = UNSET
+    status: AiProviderStatus | Unset = UNSET
+    connected_at: str | Unset = UNSET
+    connected_by: str | Unset = UNSET
+    snowflake: AiProviderSnowflake | Unset = UNSET
+    databricks: AiProviderDatabricks | Unset = UNSET
+    github: AiProviderGithub | Unset = UNSET
+    zoom: AiProviderZoom | Unset = UNSET
+    datadog: AiProviderDatadog | Unset = UNSET
+    twilio: AiProviderTwilio | Unset = UNSET
+    mongodb: AiProviderMongodb | Unset = UNSET
+    confluent: AiProviderConfluent | Unset = UNSET
+    vercel: AiProviderVercel | Unset = UNSET
+    credit_price: AiProviderCreditPrice | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    last_synced_at: str | Unset = UNSET
+    last_sync_status: AiProviderLastSyncStatus | Unset = UNSET
+    last_sync_error: str | Unset = UNSET
+    last_sync_error_code: AiProviderLastSyncErrorCode | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        provider: Union[Unset, str] = UNSET
+        provider: str | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider
 
@@ -96,7 +100,7 @@ class AiProvider:
 
         key_hint = self.key_hint
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -104,43 +108,43 @@ class AiProvider:
 
         connected_by = self.connected_by
 
-        snowflake: Union[Unset, Dict[str, Any]] = UNSET
+        snowflake: dict[str, Any] | Unset = UNSET
         if not isinstance(self.snowflake, Unset):
             snowflake = self.snowflake.to_dict()
 
-        databricks: Union[Unset, Dict[str, Any]] = UNSET
+        databricks: dict[str, Any] | Unset = UNSET
         if not isinstance(self.databricks, Unset):
             databricks = self.databricks.to_dict()
 
-        github: Union[Unset, Dict[str, Any]] = UNSET
+        github: dict[str, Any] | Unset = UNSET
         if not isinstance(self.github, Unset):
             github = self.github.to_dict()
 
-        zoom: Union[Unset, Dict[str, Any]] = UNSET
+        zoom: dict[str, Any] | Unset = UNSET
         if not isinstance(self.zoom, Unset):
             zoom = self.zoom.to_dict()
 
-        datadog: Union[Unset, Dict[str, Any]] = UNSET
+        datadog: dict[str, Any] | Unset = UNSET
         if not isinstance(self.datadog, Unset):
             datadog = self.datadog.to_dict()
 
-        twilio: Union[Unset, Dict[str, Any]] = UNSET
+        twilio: dict[str, Any] | Unset = UNSET
         if not isinstance(self.twilio, Unset):
             twilio = self.twilio.to_dict()
 
-        mongodb: Union[Unset, Dict[str, Any]] = UNSET
+        mongodb: dict[str, Any] | Unset = UNSET
         if not isinstance(self.mongodb, Unset):
             mongodb = self.mongodb.to_dict()
 
-        confluent: Union[Unset, Dict[str, Any]] = UNSET
+        confluent: dict[str, Any] | Unset = UNSET
         if not isinstance(self.confluent, Unset):
             confluent = self.confluent.to_dict()
 
-        vercel: Union[Unset, Dict[str, Any]] = UNSET
+        vercel: dict[str, Any] | Unset = UNSET
         if not isinstance(self.vercel, Unset):
             vercel = self.vercel.to_dict()
 
-        credit_price: Union[Unset, Dict[str, Any]] = UNSET
+        credit_price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_price, Unset):
             credit_price = self.credit_price.to_dict()
 
@@ -148,19 +152,19 @@ class AiProvider:
 
         last_synced_at = self.last_synced_at
 
-        last_sync_status: Union[Unset, str] = UNSET
+        last_sync_status: str | Unset = UNSET
         if not isinstance(self.last_sync_status, Unset):
             last_sync_status = self.last_sync_status
 
         last_sync_error = self.last_sync_error
 
-        last_sync_error_code: Union[Unset, str] = UNSET
+        last_sync_error_code: str | Unset = UNSET
         if not isinstance(self.last_sync_error_code, Unset):
             last_sync_error_code = self.last_sync_error_code
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -215,7 +219,7 @@ class AiProvider:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_provider_confluent import AiProviderConfluent
         from ..models.ai_provider_credit_price import AiProviderCreditPrice
         from ..models.ai_provider_databricks import AiProviderDatabricks
@@ -227,11 +231,11 @@ class AiProvider:
         from ..models.ai_provider_vercel import AiProviderVercel
         from ..models.ai_provider_zoom import AiProviderZoom
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, AiProviderProvider]
+        provider: AiProviderProvider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -242,7 +246,7 @@ class AiProvider:
         key_hint = d.pop("keyHint", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, AiProviderStatus]
+        status: AiProviderStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -253,70 +257,70 @@ class AiProvider:
         connected_by = d.pop("connectedBy", UNSET)
 
         _snowflake = d.pop("snowflake", UNSET)
-        snowflake: Union[Unset, AiProviderSnowflake]
+        snowflake: AiProviderSnowflake | Unset
         if isinstance(_snowflake, Unset):
             snowflake = UNSET
         else:
             snowflake = AiProviderSnowflake.from_dict(_snowflake)
 
         _databricks = d.pop("databricks", UNSET)
-        databricks: Union[Unset, AiProviderDatabricks]
+        databricks: AiProviderDatabricks | Unset
         if isinstance(_databricks, Unset):
             databricks = UNSET
         else:
             databricks = AiProviderDatabricks.from_dict(_databricks)
 
         _github = d.pop("github", UNSET)
-        github: Union[Unset, AiProviderGithub]
+        github: AiProviderGithub | Unset
         if isinstance(_github, Unset):
             github = UNSET
         else:
             github = AiProviderGithub.from_dict(_github)
 
         _zoom = d.pop("zoom", UNSET)
-        zoom: Union[Unset, AiProviderZoom]
+        zoom: AiProviderZoom | Unset
         if isinstance(_zoom, Unset):
             zoom = UNSET
         else:
             zoom = AiProviderZoom.from_dict(_zoom)
 
         _datadog = d.pop("datadog", UNSET)
-        datadog: Union[Unset, AiProviderDatadog]
+        datadog: AiProviderDatadog | Unset
         if isinstance(_datadog, Unset):
             datadog = UNSET
         else:
             datadog = AiProviderDatadog.from_dict(_datadog)
 
         _twilio = d.pop("twilio", UNSET)
-        twilio: Union[Unset, AiProviderTwilio]
+        twilio: AiProviderTwilio | Unset
         if isinstance(_twilio, Unset):
             twilio = UNSET
         else:
             twilio = AiProviderTwilio.from_dict(_twilio)
 
         _mongodb = d.pop("mongodb", UNSET)
-        mongodb: Union[Unset, AiProviderMongodb]
+        mongodb: AiProviderMongodb | Unset
         if isinstance(_mongodb, Unset):
             mongodb = UNSET
         else:
             mongodb = AiProviderMongodb.from_dict(_mongodb)
 
         _confluent = d.pop("confluent", UNSET)
-        confluent: Union[Unset, AiProviderConfluent]
+        confluent: AiProviderConfluent | Unset
         if isinstance(_confluent, Unset):
             confluent = UNSET
         else:
             confluent = AiProviderConfluent.from_dict(_confluent)
 
         _vercel = d.pop("vercel", UNSET)
-        vercel: Union[Unset, AiProviderVercel]
+        vercel: AiProviderVercel | Unset
         if isinstance(_vercel, Unset):
             vercel = UNSET
         else:
             vercel = AiProviderVercel.from_dict(_vercel)
 
         _credit_price = d.pop("creditPrice", UNSET)
-        credit_price: Union[Unset, AiProviderCreditPrice]
+        credit_price: AiProviderCreditPrice | Unset
         if isinstance(_credit_price, Unset):
             credit_price = UNSET
         else:
@@ -327,7 +331,7 @@ class AiProvider:
         last_synced_at = d.pop("lastSyncedAt", UNSET)
 
         _last_sync_status = d.pop("lastSyncStatus", UNSET)
-        last_sync_status: Union[Unset, AiProviderLastSyncStatus]
+        last_sync_status: AiProviderLastSyncStatus | Unset
         if isinstance(_last_sync_status, Unset):
             last_sync_status = UNSET
         else:
@@ -336,7 +340,7 @@ class AiProvider:
         last_sync_error = d.pop("lastSyncError", UNSET)
 
         _last_sync_error_code = d.pop("lastSyncErrorCode", UNSET)
-        last_sync_error_code: Union[Unset, AiProviderLastSyncErrorCode]
+        last_sync_error_code: AiProviderLastSyncErrorCode | Unset
         if isinstance(_last_sync_error_code, Unset):
             last_sync_error_code = UNSET
         else:
@@ -376,7 +380,7 @@ class AiProvider:
         return ai_provider
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

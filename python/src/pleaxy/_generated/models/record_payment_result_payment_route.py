@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultPaymentRoute = Literal["erp", "pleaxy"]
 
-RECORD_PAYMENT_RESULT_PAYMENT_ROUTE_VALUES: Set[RecordPaymentResultPaymentRoute] = {
+RECORD_PAYMENT_RESULT_PAYMENT_ROUTE_VALUES: set[RecordPaymentResultPaymentRoute] = {
     "erp",
     "pleaxy",
 }

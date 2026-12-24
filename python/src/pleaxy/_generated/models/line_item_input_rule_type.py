@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LineItemInputRuleType = Literal["amount", "quantity"]
 
-LINE_ITEM_INPUT_RULE_TYPE_VALUES: Set[LineItemInputRuleType] = {
+LINE_ITEM_INPUT_RULE_TYPE_VALUES: set[LineItemInputRuleType] = {
     "amount",
     "quantity",
 }

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHistoryEntryReason = Literal[
     "contested",
@@ -11,7 +11,7 @@ CreditRequestHistoryEntryReason = Literal[
     "replied",
 ]
 
-CREDIT_REQUEST_HISTORY_ENTRY_REASON_VALUES: Set[CreditRequestHistoryEntryReason] = {
+CREDIT_REQUEST_HISTORY_ENTRY_REASON_VALUES: set[CreditRequestHistoryEntryReason] = {
     "contested",
     "email_off",
     "email_refused",

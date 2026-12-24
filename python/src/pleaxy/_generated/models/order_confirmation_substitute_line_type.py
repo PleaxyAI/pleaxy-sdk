@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrderConfirmationSubstituteLineType = Literal["goods", "service"]
 
-ORDER_CONFIRMATION_SUBSTITUTE_LINE_TYPE_VALUES: Set[
+ORDER_CONFIRMATION_SUBSTITUTE_LINE_TYPE_VALUES: set[
     OrderConfirmationSubstituteLineType
 ] = {
     "goods",

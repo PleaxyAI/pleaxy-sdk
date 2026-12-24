@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BudgetCheckOutcome = Literal["no_budget", "no_rate", "off", "over", "within"]
 
-BUDGET_CHECK_OUTCOME_VALUES: Set[BudgetCheckOutcome] = {
+BUDGET_CHECK_OUTCOME_VALUES: set[BudgetCheckOutcome] = {
     "no_budget",
     "no_rate",
     "off",

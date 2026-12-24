@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailDecisionAction = Literal["dismissed", "recorded"]
 
-INBOUND_EMAIL_DECISION_ACTION_VALUES: Set[InboundEmailDecisionAction] = {
+INBOUND_EMAIL_DECISION_ACTION_VALUES: set[InboundEmailDecisionAction] = {
     "dismissed",
     "recorded",
 }

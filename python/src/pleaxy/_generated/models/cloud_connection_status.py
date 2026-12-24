@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionStatus = Literal["connected", "error", "pending"]
 
-CLOUD_CONNECTION_STATUS_VALUES: Set[CloudConnectionStatus] = {
+CLOUD_CONNECTION_STATUS_VALUES: set[CloudConnectionStatus] = {
     "connected",
     "error",
     "pending",

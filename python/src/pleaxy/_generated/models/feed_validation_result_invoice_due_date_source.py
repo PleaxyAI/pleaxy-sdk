@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceDueDateSource = Literal["default", "stated"]
 
-FEED_VALIDATION_RESULT_INVOICE_DUE_DATE_SOURCE_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_DUE_DATE_SOURCE_VALUES: set[
     FeedValidationResultInvoiceDueDateSource
 ] = {
     "default",

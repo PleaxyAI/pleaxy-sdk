@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.feed_attempt_format import FeedAttemptFormat, check_feed_attempt_format
 from ..models.feed_attempt_mode import FeedAttemptMode, check_feed_attempt_mode
@@ -19,50 +23,50 @@ T = TypeVar("T", bound="FeedAttempt")
 class FeedAttempt:
     """
     Attributes:
-        at (Union[Unset, str]):
-        mode (Union[Unset, FeedAttemptMode]):
-        format_ (Union[Unset, FeedAttemptFormat]):
-        outcome (Union[Unset, FeedAttemptOutcome]):
-        status (Union[Unset, float]):
-        code (Union[Unset, str]):
-        message (Union[Unset, str]):
-        message_id (Union[Unset, str]):
-        params (Union[Unset, FeedAttemptParams]):
-        invoice_number (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        credit_note_id (Union[Unset, str]):
-        key_id (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        at (str | Unset):
+        mode (FeedAttemptMode | Unset):
+        format_ (FeedAttemptFormat | Unset):
+        outcome (FeedAttemptOutcome | Unset):
+        status (float | Unset):
+        code (str | Unset):
+        message (str | Unset):
+        message_id (str | Unset):
+        params (FeedAttemptParams | Unset):
+        invoice_number (str | Unset):
+        invoice_id (str | Unset):
+        credit_note_id (str | Unset):
+        key_id (str | Unset):
+        cursor (str | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    mode: Union[Unset, FeedAttemptMode] = UNSET
-    format_: Union[Unset, FeedAttemptFormat] = UNSET
-    outcome: Union[Unset, FeedAttemptOutcome] = UNSET
-    status: Union[Unset, float] = UNSET
-    code: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
-    message_id: Union[Unset, str] = UNSET
-    params: Union[Unset, "FeedAttemptParams"] = UNSET
-    invoice_number: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    credit_note_id: Union[Unset, str] = UNSET
-    key_id: Union[Unset, str] = UNSET
-    cursor: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    mode: FeedAttemptMode | Unset = UNSET
+    format_: FeedAttemptFormat | Unset = UNSET
+    outcome: FeedAttemptOutcome | Unset = UNSET
+    status: float | Unset = UNSET
+    code: str | Unset = UNSET
+    message: str | Unset = UNSET
+    message_id: str | Unset = UNSET
+    params: FeedAttemptParams | Unset = UNSET
+    invoice_number: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    credit_note_id: str | Unset = UNSET
+    key_id: str | Unset = UNSET
+    cursor: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        mode: Union[Unset, str] = UNSET
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode
 
-        format_: Union[Unset, str] = UNSET
+        format_: str | Unset = UNSET
         if not isinstance(self.format_, Unset):
             format_ = self.format_
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
@@ -74,7 +78,7 @@ class FeedAttempt:
 
         message_id = self.message_id
 
-        params: Union[Unset, Dict[str, Any]] = UNSET
+        params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.params, Unset):
             params = self.params.to_dict()
 
@@ -88,7 +92,7 @@ class FeedAttempt:
 
         cursor = self.cursor
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -123,28 +127,28 @@ class FeedAttempt:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.feed_attempt_params import FeedAttemptParams
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, FeedAttemptMode]
+        mode: FeedAttemptMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = check_feed_attempt_mode(_mode)
 
         _format_ = d.pop("format", UNSET)
-        format_: Union[Unset, FeedAttemptFormat]
+        format_: FeedAttemptFormat | Unset
         if isinstance(_format_, Unset):
             format_ = UNSET
         else:
             format_ = check_feed_attempt_format(_format_)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, FeedAttemptOutcome]
+        outcome: FeedAttemptOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -159,7 +163,7 @@ class FeedAttempt:
         message_id = d.pop("messageId", UNSET)
 
         _params = d.pop("params", UNSET)
-        params: Union[Unset, FeedAttemptParams]
+        params: FeedAttemptParams | Unset
         if isinstance(_params, Unset):
             params = UNSET
         else:
@@ -196,7 +200,7 @@ class FeedAttempt:
         return feed_attempt
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

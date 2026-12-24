@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 DatadogConnectionInputSite = Literal[
     "ap1.datadoghq.com",
@@ -12,7 +12,7 @@ DatadogConnectionInputSite = Literal[
     "us5.datadoghq.com",
 ]
 
-DATADOG_CONNECTION_INPUT_SITE_VALUES: Set[DatadogConnectionInputSite] = {
+DATADOG_CONNECTION_INPUT_SITE_VALUES: set[DatadogConnectionInputSite] = {
     "ap1.datadoghq.com",
     "ap2.datadoghq.com",
     "datadoghq.com",

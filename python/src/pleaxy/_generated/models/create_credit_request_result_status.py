@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateCreditRequestResultStatus = Literal["closed", "draft", "requested"]
 
-CREATE_CREDIT_REQUEST_RESULT_STATUS_VALUES: Set[CreateCreditRequestResultStatus] = {
+CREATE_CREDIT_REQUEST_RESULT_STATUS_VALUES: set[CreateCreditRequestResultStatus] = {
     "closed",
     "draft",
     "requested",

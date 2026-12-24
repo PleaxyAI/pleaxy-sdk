@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -21,56 +25,56 @@ T = TypeVar("T", bound="AiSpendResponse")
 class AiSpendResponse:
     """
     Attributes:
-        period (Union[Unset, str]):
-        as_of (Union[Unset, str]):
-        totals (Union[Unset, List['AiSpendTotal']]):
-        groups (Union[Unset, List['AiSpendGroup']]):
-        unattributed (Union[Unset, List['AiSpendUnattributed']]):
-        not_readable (Union[Unset, List['AiSpendResponseNotReadableItem']]):
+        period (str | Unset):
+        as_of (str | Unset):
+        totals (list[AiSpendTotal] | Unset):
+        groups (list[AiSpendGroup] | Unset):
+        unattributed (list[AiSpendUnattributed] | Unset):
+        not_readable (list[AiSpendResponseNotReadableItem] | Unset):
     """
 
-    period: Union[Unset, str] = UNSET
-    as_of: Union[Unset, str] = UNSET
-    totals: Union[Unset, List["AiSpendTotal"]] = UNSET
-    groups: Union[Unset, List["AiSpendGroup"]] = UNSET
-    unattributed: Union[Unset, List["AiSpendUnattributed"]] = UNSET
-    not_readable: Union[Unset, List["AiSpendResponseNotReadableItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    period: str | Unset = UNSET
+    as_of: str | Unset = UNSET
+    totals: list[AiSpendTotal] | Unset = UNSET
+    groups: list[AiSpendGroup] | Unset = UNSET
+    unattributed: list[AiSpendUnattributed] | Unset = UNSET
+    not_readable: list[AiSpendResponseNotReadableItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         period = self.period
 
         as_of = self.as_of
 
-        totals: Union[Unset, List[Dict[str, Any]]] = UNSET
+        totals: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.totals, Unset):
             totals = []
             for totals_item_data in self.totals:
                 totals_item = totals_item_data.to_dict()
                 totals.append(totals_item)
 
-        groups: Union[Unset, List[Dict[str, Any]]] = UNSET
+        groups: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.groups, Unset):
             groups = []
             for groups_item_data in self.groups:
                 groups_item = groups_item_data.to_dict()
                 groups.append(groups_item)
 
-        unattributed: Union[Unset, List[Dict[str, Any]]] = UNSET
+        unattributed: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.unattributed, Unset):
             unattributed = []
             for unattributed_item_data in self.unattributed:
                 unattributed_item = unattributed_item_data.to_dict()
                 unattributed.append(unattributed_item)
 
-        not_readable: Union[Unset, List[Dict[str, Any]]] = UNSET
+        not_readable: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.not_readable, Unset):
             not_readable = []
             for not_readable_item_data in self.not_readable:
                 not_readable_item = not_readable_item_data.to_dict()
                 not_readable.append(not_readable_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if period is not UNSET:
@@ -89,7 +93,7 @@ class AiSpendResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_spend_group import AiSpendGroup
         from ..models.ai_spend_response_not_readable_item import (
             AiSpendResponseNotReadableItem,
@@ -97,40 +101,50 @@ class AiSpendResponse:
         from ..models.ai_spend_total import AiSpendTotal
         from ..models.ai_spend_unattributed import AiSpendUnattributed
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         period = d.pop("period", UNSET)
 
         as_of = d.pop("asOf", UNSET)
 
-        totals = []
         _totals = d.pop("totals", UNSET)
-        for totals_item_data in _totals or []:
-            totals_item = AiSpendTotal.from_dict(totals_item_data)
+        totals: list[AiSpendTotal] | Unset = UNSET
+        if _totals is not UNSET:
+            totals = []
+            for totals_item_data in _totals:
+                totals_item = AiSpendTotal.from_dict(totals_item_data)
 
-            totals.append(totals_item)
+                totals.append(totals_item)
 
-        groups = []
         _groups = d.pop("groups", UNSET)
-        for groups_item_data in _groups or []:
-            groups_item = AiSpendGroup.from_dict(groups_item_data)
+        groups: list[AiSpendGroup] | Unset = UNSET
+        if _groups is not UNSET:
+            groups = []
+            for groups_item_data in _groups:
+                groups_item = AiSpendGroup.from_dict(groups_item_data)
 
-            groups.append(groups_item)
+                groups.append(groups_item)
 
-        unattributed = []
         _unattributed = d.pop("unattributed", UNSET)
-        for unattributed_item_data in _unattributed or []:
-            unattributed_item = AiSpendUnattributed.from_dict(unattributed_item_data)
+        unattributed: list[AiSpendUnattributed] | Unset = UNSET
+        if _unattributed is not UNSET:
+            unattributed = []
+            for unattributed_item_data in _unattributed:
+                unattributed_item = AiSpendUnattributed.from_dict(
+                    unattributed_item_data
+                )
 
-            unattributed.append(unattributed_item)
+                unattributed.append(unattributed_item)
 
-        not_readable = []
         _not_readable = d.pop("notReadable", UNSET)
-        for not_readable_item_data in _not_readable or []:
-            not_readable_item = AiSpendResponseNotReadableItem.from_dict(
-                not_readable_item_data
-            )
+        not_readable: list[AiSpendResponseNotReadableItem] | Unset = UNSET
+        if _not_readable is not UNSET:
+            not_readable = []
+            for not_readable_item_data in _not_readable:
+                not_readable_item = AiSpendResponseNotReadableItem.from_dict(
+                    not_readable_item_data
+                )
 
-            not_readable.append(not_readable_item)
+                not_readable.append(not_readable_item)
 
         ai_spend_response = cls(
             period=period,
@@ -145,7 +159,7 @@ class AiSpendResponse:
         return ai_spend_response
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

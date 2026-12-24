@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="NoPoComparison")
 class NoPoComparison:
     """
     Attributes:
-        average (Union[Unset, float]):
-        invoice_ids (Union[Unset, List[str]]):
-        difference_pct (Union[Unset, float]):
-        tolerance_pct (Union[Unset, float]):
-        at (Union[Unset, str]):
+        average (float | Unset):
+        invoice_ids (list[str] | Unset):
+        difference_pct (float | Unset):
+        tolerance_pct (float | Unset):
+        at (str | Unset):
     """
 
-    average: Union[Unset, float] = UNSET
-    invoice_ids: Union[Unset, List[str]] = UNSET
-    difference_pct: Union[Unset, float] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    average: float | Unset = UNSET
+    invoice_ids: list[str] | Unset = UNSET
+    difference_pct: float | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         average = self.average
 
-        invoice_ids: Union[Unset, List[str]] = UNSET
+        invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.invoice_ids, Unset):
             invoice_ids = self.invoice_ids
 
@@ -39,7 +43,7 @@ class NoPoComparison:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if average is not UNSET:
@@ -56,11 +60,11 @@ class NoPoComparison:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         average = d.pop("average", UNSET)
 
-        invoice_ids = cast(List[str], d.pop("invoiceIds", UNSET))
+        invoice_ids = cast(list[str], d.pop("invoiceIds", UNSET))
 
         difference_pct = d.pop("differencePct", UNSET)
 
@@ -80,7 +84,7 @@ class NoPoComparison:
         return no_po_comparison
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

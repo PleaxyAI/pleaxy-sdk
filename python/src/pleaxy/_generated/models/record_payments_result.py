@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,20 +22,20 @@ T = TypeVar("T", bound="RecordPaymentsResult")
 class RecordPaymentsResult:
     """
     Attributes:
-        results (Union[Unset, List['RecordPaymentsResultResultsItem']]):
-        recorded (Union[Unset, float]):
-        already_recorded (Union[Unset, float]):
-        refused (Union[Unset, float]):
+        results (list[RecordPaymentsResultResultsItem] | Unset):
+        recorded (float | Unset):
+        already_recorded (float | Unset):
+        refused (float | Unset):
     """
 
-    results: Union[Unset, List["RecordPaymentsResultResultsItem"]] = UNSET
-    recorded: Union[Unset, float] = UNSET
-    already_recorded: Union[Unset, float] = UNSET
-    refused: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    results: list[RecordPaymentsResultResultsItem] | Unset = UNSET
+    recorded: float | Unset = UNSET
+    already_recorded: float | Unset = UNSET
+    refused: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        results: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        results: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.results, Unset):
             results = []
             for results_item_data in self.results:
@@ -44,7 +48,7 @@ class RecordPaymentsResult:
 
         refused = self.refused
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if results is not UNSET:
@@ -59,18 +63,22 @@ class RecordPaymentsResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.record_payments_result_results_item import (
             RecordPaymentsResultResultsItem,
         )
 
-        d = src_dict.copy()
-        results = []
+        d = dict(src_dict)
         _results = d.pop("results", UNSET)
-        for results_item_data in _results or []:
-            results_item = RecordPaymentsResultResultsItem.from_dict(results_item_data)
+        results: list[RecordPaymentsResultResultsItem] | Unset = UNSET
+        if _results is not UNSET:
+            results = []
+            for results_item_data in _results:
+                results_item = RecordPaymentsResultResultsItem.from_dict(
+                    results_item_data
+                )
 
-            results.append(results_item)
+                results.append(results_item)
 
         recorded = d.pop("recorded", UNSET)
 
@@ -89,7 +97,7 @@ class RecordPaymentsResult:
         return record_payments_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

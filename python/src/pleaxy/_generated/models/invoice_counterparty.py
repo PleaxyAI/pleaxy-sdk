@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_counterparty_cloud_provider import (
     InvoiceCounterpartyCloudProvider,
@@ -26,49 +30,49 @@ T = TypeVar("T", bound="InvoiceCounterparty")
 class InvoiceCounterparty:
     """
     Attributes:
-        connection_id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        region_name (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        currencies (Union[Unset, List[str]]):
-        payment_currency (Union[Unset, str]):
-        open_purchase_orders (Union[Unset, List['InvoiceCounterpartyOpenPurchaseOrdersItem']]):
-        invoice_feed_enabled (Union[Unset, bool]):
-        invoice_feed_updated_at (Union[Unset, str]):
-        feed_readiness (Union[Unset, InvoiceCounterpartyFeedReadiness]):
-        feed_accepted_count (Union[Unset, float]):
-        feed_last_accepted_at (Union[Unset, str]):
-        feed_last_valid_at (Union[Unset, str]):
-        feed_valid_count (Union[Unset, float]):
-        approved_at (Union[Unset, str]):
-        multiple_connections (Union[Unset, bool]):
-        off_platform (Union[Unset, bool]):
-        cloud_provider (Union[Unset, InvoiceCounterpartyCloudProvider]):
+        connection_id (str | Unset):
+        name (str | Unset):
+        region_name (str | Unset):
+        currency (str | Unset):
+        currencies (list[str] | Unset):
+        payment_currency (str | Unset):
+        open_purchase_orders (list[InvoiceCounterpartyOpenPurchaseOrdersItem] | Unset):
+        invoice_feed_enabled (bool | Unset):
+        invoice_feed_updated_at (str | Unset):
+        feed_readiness (InvoiceCounterpartyFeedReadiness | Unset):
+        feed_accepted_count (float | Unset):
+        feed_last_accepted_at (str | Unset):
+        feed_last_valid_at (str | Unset):
+        feed_valid_count (float | Unset):
+        approved_at (str | Unset):
+        multiple_connections (bool | Unset):
+        off_platform (bool | Unset):
+        cloud_provider (InvoiceCounterpartyCloudProvider | Unset):
     """
 
-    connection_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    region_name: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    currencies: Union[Unset, List[str]] = UNSET
-    payment_currency: Union[Unset, str] = UNSET
-    open_purchase_orders: Union[
-        Unset, List["InvoiceCounterpartyOpenPurchaseOrdersItem"]
-    ] = UNSET
-    invoice_feed_enabled: Union[Unset, bool] = UNSET
-    invoice_feed_updated_at: Union[Unset, str] = UNSET
-    feed_readiness: Union[Unset, InvoiceCounterpartyFeedReadiness] = UNSET
-    feed_accepted_count: Union[Unset, float] = UNSET
-    feed_last_accepted_at: Union[Unset, str] = UNSET
-    feed_last_valid_at: Union[Unset, str] = UNSET
-    feed_valid_count: Union[Unset, float] = UNSET
-    approved_at: Union[Unset, str] = UNSET
-    multiple_connections: Union[Unset, bool] = UNSET
-    off_platform: Union[Unset, bool] = UNSET
-    cloud_provider: Union[Unset, InvoiceCounterpartyCloudProvider] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    connection_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    region_name: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    currencies: list[str] | Unset = UNSET
+    payment_currency: str | Unset = UNSET
+    open_purchase_orders: list[InvoiceCounterpartyOpenPurchaseOrdersItem] | Unset = (
+        UNSET
+    )
+    invoice_feed_enabled: bool | Unset = UNSET
+    invoice_feed_updated_at: str | Unset = UNSET
+    feed_readiness: InvoiceCounterpartyFeedReadiness | Unset = UNSET
+    feed_accepted_count: float | Unset = UNSET
+    feed_last_accepted_at: str | Unset = UNSET
+    feed_last_valid_at: str | Unset = UNSET
+    feed_valid_count: float | Unset = UNSET
+    approved_at: str | Unset = UNSET
+    multiple_connections: bool | Unset = UNSET
+    off_platform: bool | Unset = UNSET
+    cloud_provider: InvoiceCounterpartyCloudProvider | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         connection_id = self.connection_id
 
         name = self.name
@@ -77,13 +81,13 @@ class InvoiceCounterparty:
 
         currency = self.currency
 
-        currencies: Union[Unset, List[str]] = UNSET
+        currencies: list[str] | Unset = UNSET
         if not isinstance(self.currencies, Unset):
             currencies = self.currencies
 
         payment_currency = self.payment_currency
 
-        open_purchase_orders: Union[Unset, List[Dict[str, Any]]] = UNSET
+        open_purchase_orders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.open_purchase_orders, Unset):
             open_purchase_orders = []
             for open_purchase_orders_item_data in self.open_purchase_orders:
@@ -94,7 +98,7 @@ class InvoiceCounterparty:
 
         invoice_feed_updated_at = self.invoice_feed_updated_at
 
-        feed_readiness: Union[Unset, str] = UNSET
+        feed_readiness: str | Unset = UNSET
         if not isinstance(self.feed_readiness, Unset):
             feed_readiness = self.feed_readiness
 
@@ -112,11 +116,11 @@ class InvoiceCounterparty:
 
         off_platform = self.off_platform
 
-        cloud_provider: Union[Unset, str] = UNSET
+        cloud_provider: str | Unset = UNSET
         if not isinstance(self.cloud_provider, Unset):
             cloud_provider = self.cloud_provider
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if connection_id is not UNSET:
@@ -159,12 +163,12 @@ class InvoiceCounterparty:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_counterparty_open_purchase_orders_item import (
             InvoiceCounterpartyOpenPurchaseOrdersItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         connection_id = d.pop("connectionId", UNSET)
 
         name = d.pop("name", UNSET)
@@ -173,27 +177,31 @@ class InvoiceCounterparty:
 
         currency = d.pop("currency", UNSET)
 
-        currencies = cast(List[str], d.pop("currencies", UNSET))
+        currencies = cast(list[str], d.pop("currencies", UNSET))
 
         payment_currency = d.pop("paymentCurrency", UNSET)
 
-        open_purchase_orders = []
         _open_purchase_orders = d.pop("openPurchaseOrders", UNSET)
-        for open_purchase_orders_item_data in _open_purchase_orders or []:
-            open_purchase_orders_item = (
-                InvoiceCounterpartyOpenPurchaseOrdersItem.from_dict(
-                    open_purchase_orders_item_data
+        open_purchase_orders: (
+            list[InvoiceCounterpartyOpenPurchaseOrdersItem] | Unset
+        ) = UNSET
+        if _open_purchase_orders is not UNSET:
+            open_purchase_orders = []
+            for open_purchase_orders_item_data in _open_purchase_orders:
+                open_purchase_orders_item = (
+                    InvoiceCounterpartyOpenPurchaseOrdersItem.from_dict(
+                        open_purchase_orders_item_data
+                    )
                 )
-            )
 
-            open_purchase_orders.append(open_purchase_orders_item)
+                open_purchase_orders.append(open_purchase_orders_item)
 
         invoice_feed_enabled = d.pop("invoiceFeedEnabled", UNSET)
 
         invoice_feed_updated_at = d.pop("invoiceFeedUpdatedAt", UNSET)
 
         _feed_readiness = d.pop("feedReadiness", UNSET)
-        feed_readiness: Union[Unset, InvoiceCounterpartyFeedReadiness]
+        feed_readiness: InvoiceCounterpartyFeedReadiness | Unset
         if isinstance(_feed_readiness, Unset):
             feed_readiness = UNSET
         else:
@@ -214,7 +222,7 @@ class InvoiceCounterparty:
         off_platform = d.pop("offPlatform", UNSET)
 
         _cloud_provider = d.pop("cloudProvider", UNSET)
-        cloud_provider: Union[Unset, InvoiceCounterpartyCloudProvider]
+        cloud_provider: InvoiceCounterpartyCloudProvider | Unset
         if isinstance(_cloud_provider, Unset):
             cloud_provider = UNSET
         else:
@@ -245,7 +253,7 @@ class InvoiceCounterparty:
         return invoice_counterparty
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

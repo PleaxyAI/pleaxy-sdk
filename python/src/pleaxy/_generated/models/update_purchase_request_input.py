@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,40 +22,40 @@ T = TypeVar("T", bound="UpdatePurchaseRequestInput")
 class UpdatePurchaseRequestInput:
     """
     Attributes:
-        title (Union[Unset, str]): What is needed, in a few words.
-        description (Union[Unset, str]): Why it is needed: the business reason. Required to submit.
-        cost_center (Union[Unset, str]): The cost center (a code or name on the workspace's list, stored as its code).
+        title (str | Unset): What is needed, in a few words.
+        description (str | Unset): Why it is needed: the business reason. Required to submit.
+        cost_center (str | Unset): The cost center (a code or name on the workspace's list, stored as its code).
             Required to submit when the workspace keeps a list.
-        gl_code (Union[Unset, str]): The GL account (spend category), when it isn't the cost center's.
-        supplier (Union[Unset, PurchaseRequestSupplierInput]):
-        line_items (Union[Unset, List['PurchaseRequestLineInput']]): What is needed, line by line (one line is fine for
-            an estimate).
-        currency (Union[Unset, str]): ISO 4217; the workspace's currency when absent.
-        needed_by (Union[Unset, str]): When it's needed, YYYY-MM-DD.
-        quote_import_id (Union[Unset, str]): A quote uploaded through the quote import, to attach.
-        notes (Union[Unset, str]): Anything procurement should know.
-        request_type_id (Union[Unset, str]): The request type (GET /request-types). Required when the workspace has an
-            active type. The type's GL account and line type fill in what the request leaves out.
-        answers (Union[Unset, List['PurchaseRequestAnswerInput']]): Answers to the type's questions, by fieldId. On an
-            update, the whole set (omit to keep them). A draft may leave questions blank; submitting needs every required
-            question the answers make visible.
+        gl_code (str | Unset): The GL account (spend category), when it isn't the cost center's.
+        supplier (PurchaseRequestSupplierInput | Unset):
+        line_items (list[PurchaseRequestLineInput] | Unset): What is needed, line by line (one line is fine for an
+            estimate).
+        currency (str | Unset): ISO 4217; the workspace's currency when absent.
+        needed_by (str | Unset): When it's needed, YYYY-MM-DD.
+        quote_import_id (str | Unset): A quote uploaded through the quote import, to attach.
+        notes (str | Unset): Anything procurement should know.
+        request_type_id (str | Unset): The request type (GET /request-types). Required when the workspace has an active
+            type. The type's GL account and line type fill in what the request leaves out.
+        answers (list[PurchaseRequestAnswerInput] | Unset): Answers to the type's questions, by fieldId. On an update,
+            the whole set (omit to keep them). A draft may leave questions blank; submitting needs every required question
+            the answers make visible.
     """
 
-    title: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    cost_center: Union[Unset, str] = UNSET
-    gl_code: Union[Unset, str] = UNSET
-    supplier: Union[Unset, "PurchaseRequestSupplierInput"] = UNSET
-    line_items: Union[Unset, List["PurchaseRequestLineInput"]] = UNSET
-    currency: Union[Unset, str] = UNSET
-    needed_by: Union[Unset, str] = UNSET
-    quote_import_id: Union[Unset, str] = UNSET
-    notes: Union[Unset, str] = UNSET
-    request_type_id: Union[Unset, str] = UNSET
-    answers: Union[Unset, List["PurchaseRequestAnswerInput"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    title: str | Unset = UNSET
+    description: str | Unset = UNSET
+    cost_center: str | Unset = UNSET
+    gl_code: str | Unset = UNSET
+    supplier: PurchaseRequestSupplierInput | Unset = UNSET
+    line_items: list[PurchaseRequestLineInput] | Unset = UNSET
+    currency: str | Unset = UNSET
+    needed_by: str | Unset = UNSET
+    quote_import_id: str | Unset = UNSET
+    notes: str | Unset = UNSET
+    request_type_id: str | Unset = UNSET
+    answers: list[PurchaseRequestAnswerInput] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         title = self.title
 
         description = self.description
@@ -60,11 +64,11 @@ class UpdatePurchaseRequestInput:
 
         gl_code = self.gl_code
 
-        supplier: Union[Unset, Dict[str, Any]] = UNSET
+        supplier: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier, Unset):
             supplier = self.supplier.to_dict()
 
-        line_items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        line_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_items, Unset):
             line_items = []
             for line_items_item_data in self.line_items:
@@ -81,14 +85,14 @@ class UpdatePurchaseRequestInput:
 
         request_type_id = self.request_type_id
 
-        answers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        answers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.answers, Unset):
             answers = []
             for answers_item_data in self.answers:
                 answers_item = answers_item_data.to_dict()
                 answers.append(answers_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if title is not UNSET:
@@ -119,14 +123,14 @@ class UpdatePurchaseRequestInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.purchase_request_answer_input import PurchaseRequestAnswerInput
         from ..models.purchase_request_line_input import PurchaseRequestLineInput
         from ..models.purchase_request_supplier_input import (
             PurchaseRequestSupplierInput,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         title = d.pop("title", UNSET)
 
         description = d.pop("description", UNSET)
@@ -136,18 +140,22 @@ class UpdatePurchaseRequestInput:
         gl_code = d.pop("glCode", UNSET)
 
         _supplier = d.pop("supplier", UNSET)
-        supplier: Union[Unset, PurchaseRequestSupplierInput]
+        supplier: PurchaseRequestSupplierInput | Unset
         if isinstance(_supplier, Unset):
             supplier = UNSET
         else:
             supplier = PurchaseRequestSupplierInput.from_dict(_supplier)
 
-        line_items = []
         _line_items = d.pop("lineItems", UNSET)
-        for line_items_item_data in _line_items or []:
-            line_items_item = PurchaseRequestLineInput.from_dict(line_items_item_data)
+        line_items: list[PurchaseRequestLineInput] | Unset = UNSET
+        if _line_items is not UNSET:
+            line_items = []
+            for line_items_item_data in _line_items:
+                line_items_item = PurchaseRequestLineInput.from_dict(
+                    line_items_item_data
+                )
 
-            line_items.append(line_items_item)
+                line_items.append(line_items_item)
 
         currency = d.pop("currency", UNSET)
 
@@ -159,12 +167,14 @@ class UpdatePurchaseRequestInput:
 
         request_type_id = d.pop("requestTypeId", UNSET)
 
-        answers = []
         _answers = d.pop("answers", UNSET)
-        for answers_item_data in _answers or []:
-            answers_item = PurchaseRequestAnswerInput.from_dict(answers_item_data)
+        answers: list[PurchaseRequestAnswerInput] | Unset = UNSET
+        if _answers is not UNSET:
+            answers = []
+            for answers_item_data in _answers:
+                answers_item = PurchaseRequestAnswerInput.from_dict(answers_item_data)
 
-            answers.append(answers_item)
+                answers.append(answers_item)
 
         update_purchase_request_input = cls(
             title=title,
@@ -185,7 +195,7 @@ class UpdatePurchaseRequestInput:
         return update_purchase_request_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddAiProviderSupplierResultCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-ADD_AI_PROVIDER_SUPPLIER_RESULT_CLOUD_PROVIDER_VALUES: Set[
+ADD_AI_PROVIDER_SUPPLIER_RESULT_CLOUD_PROVIDER_VALUES: set[
     AddAiProviderSupplierResultCloudProvider
 ] = {
     "aws",

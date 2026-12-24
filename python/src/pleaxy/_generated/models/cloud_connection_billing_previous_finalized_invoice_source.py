@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionBillingPreviousFinalizedInvoiceSource = Literal[
     "aws_invoice",
@@ -11,7 +11,7 @@ CloudConnectionBillingPreviousFinalizedInvoiceSource = Literal[
     "usage_api_closed_month",
 ]
 
-CLOUD_CONNECTION_BILLING_PREVIOUS_FINALIZED_INVOICE_SOURCE_VALUES: Set[
+CLOUD_CONNECTION_BILLING_PREVIOUS_FINALIZED_INVOICE_SOURCE_VALUES: set[
     CloudConnectionBillingPreviousFinalizedInvoiceSource
 ] = {
     "aws_invoice",

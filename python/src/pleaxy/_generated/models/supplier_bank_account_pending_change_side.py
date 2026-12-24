@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountPendingChangeSide = Literal["buyer", "supplier"]
 
-SUPPLIER_BANK_ACCOUNT_PENDING_CHANGE_SIDE_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_PENDING_CHANGE_SIDE_VALUES: set[
     SupplierBankAccountPendingChangeSide
 ] = {
     "buyer",

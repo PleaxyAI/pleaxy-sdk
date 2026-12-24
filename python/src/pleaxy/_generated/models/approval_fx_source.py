@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalFxSource = Literal["none", "override", "provider"]
 
-APPROVAL_FX_SOURCE_VALUES: Set[ApprovalFxSource] = {
+APPROVAL_FX_SOURCE_VALUES: set[ApprovalFxSource] = {
     "none",
     "override",
     "provider",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.bank_account_view_reveals_item_via_bank_file import (
     BankAccountViewRevealsItemViaBankFile,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="BankAccountViewRevealsItemVia")
 class BankAccountViewRevealsItemVia:
     """
     Attributes:
-        bank_file (Union[Unset, BankAccountViewRevealsItemViaBankFile]):
-        export_id (Union[Unset, str]):
+        bank_file (BankAccountViewRevealsItemViaBankFile | Unset):
+        export_id (str | Unset):
     """
 
-    bank_file: Union[Unset, BankAccountViewRevealsItemViaBankFile] = UNSET
-    export_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    bank_file: BankAccountViewRevealsItemViaBankFile | Unset = UNSET
+    export_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        bank_file: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        bank_file: str | Unset = UNSET
         if not isinstance(self.bank_file, Unset):
             bank_file = self.bank_file
 
         export_id = self.export_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if bank_file is not UNSET:
@@ -42,10 +46,10 @@ class BankAccountViewRevealsItemVia:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _bank_file = d.pop("bankFile", UNSET)
-        bank_file: Union[Unset, BankAccountViewRevealsItemViaBankFile]
+        bank_file: BankAccountViewRevealsItemViaBankFile | Unset
         if isinstance(_bank_file, Unset):
             bank_file = UNSET
         else:
@@ -62,7 +66,7 @@ class BankAccountViewRevealsItemVia:
         return bank_account_view_reveals_item_via
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

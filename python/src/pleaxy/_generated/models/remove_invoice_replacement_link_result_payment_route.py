@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultPaymentRoute = Literal["erp", "pleaxy"]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_PAYMENT_ROUTE_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_PAYMENT_ROUTE_VALUES: set[
     RemoveInvoiceReplacementLinkResultPaymentRoute
 ] = {
     "erp",

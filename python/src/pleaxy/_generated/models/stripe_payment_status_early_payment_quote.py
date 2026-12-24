@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.stripe_payment_status_early_payment_quote_currency import (
     StripePaymentStatusEarlyPaymentQuoteCurrency,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="StripePaymentStatusEarlyPaymentQuote")
 class StripePaymentStatusEarlyPaymentQuote:
     """
     Attributes:
-        amount (Union[Unset, float]):
-        fee (Union[Unset, float]):
-        total (Union[Unset, float]):
-        currency (Union[Unset, StripePaymentStatusEarlyPaymentQuoteCurrency]):
+        amount (float | Unset):
+        fee (float | Unset):
+        total (float | Unset):
+        currency (StripePaymentStatusEarlyPaymentQuoteCurrency | Unset):
     """
 
-    amount: Union[Unset, float] = UNSET
-    fee: Union[Unset, float] = UNSET
-    total: Union[Unset, float] = UNSET
-    currency: Union[Unset, StripePaymentStatusEarlyPaymentQuoteCurrency] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    fee: float | Unset = UNSET
+    total: float | Unset = UNSET
+    currency: StripePaymentStatusEarlyPaymentQuoteCurrency | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         amount = self.amount
 
         fee = self.fee
 
         total = self.total
 
-        currency: Union[Unset, str] = UNSET
+        currency: str | Unset = UNSET
         if not isinstance(self.currency, Unset):
             currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if amount is not UNSET:
@@ -54,8 +58,8 @@ class StripePaymentStatusEarlyPaymentQuote:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         amount = d.pop("amount", UNSET)
 
         fee = d.pop("fee", UNSET)
@@ -63,7 +67,7 @@ class StripePaymentStatusEarlyPaymentQuote:
         total = d.pop("total", UNSET)
 
         _currency = d.pop("currency", UNSET)
-        currency: Union[Unset, StripePaymentStatusEarlyPaymentQuoteCurrency]
+        currency: StripePaymentStatusEarlyPaymentQuoteCurrency | Unset
         if isinstance(_currency, Unset):
             currency = UNSET
         else:
@@ -82,7 +86,7 @@ class StripePaymentStatusEarlyPaymentQuote:
         return stripe_payment_status_early_payment_quote
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

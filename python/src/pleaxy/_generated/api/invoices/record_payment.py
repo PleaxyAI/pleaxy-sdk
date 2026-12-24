@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.record_payment_input import RecordPaymentInput
 from ...models.record_payment_result import RecordPaymentResult
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     invoice_id: str,
     *,
     body: RecordPaymentInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/{invoice_id}/payment-record".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RecordPaymentResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RecordPaymentResult:
     if response.status_code == 201:
         response_201 = RecordPaymentResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RecordPaymentResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RecordPaymentResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RecordPaymentInput,
-) -> Response[RecordPaymentResult]:
+) -> Response[ApiError | RecordPaymentResult]:
     """[Buyer] Record a payment the buyer already made outside Pleaxy, in full: { method:
     ach|wire|check|card|other, paymentDate: YYYY-MM-DD, reference }, optionally with a remittance for
     the supplier: { remittance: { note?, file?: { fileId, fileName } } } (see SendRemittance). Pleaxy
@@ -83,7 +83,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RecordPaymentResult]
+        Response[ApiError | RecordPaymentResult]
     """
 
     kwargs = _get_kwargs(
@@ -101,9 +101,9 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RecordPaymentInput,
-) -> Optional[RecordPaymentResult]:
+) -> ApiError | RecordPaymentResult | None:
     """[Buyer] Record a payment the buyer already made outside Pleaxy, in full: { method:
     ach|wire|check|card|other, paymentDate: YYYY-MM-DD, reference }, optionally with a remittance for
     the supplier: { remittance: { note?, file?: { fileId, fileName } } } (see SendRemittance). Pleaxy
@@ -124,7 +124,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RecordPaymentResult
+        ApiError | RecordPaymentResult
     """
 
     return sync_detailed(
@@ -137,9 +137,9 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RecordPaymentInput,
-) -> Response[RecordPaymentResult]:
+) -> Response[ApiError | RecordPaymentResult]:
     """[Buyer] Record a payment the buyer already made outside Pleaxy, in full: { method:
     ach|wire|check|card|other, paymentDate: YYYY-MM-DD, reference }, optionally with a remittance for
     the supplier: { remittance: { note?, file?: { fileId, fileName } } } (see SendRemittance). Pleaxy
@@ -160,7 +160,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RecordPaymentResult]
+        Response[ApiError | RecordPaymentResult]
     """
 
     kwargs = _get_kwargs(
@@ -176,9 +176,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RecordPaymentInput,
-) -> Optional[RecordPaymentResult]:
+) -> ApiError | RecordPaymentResult | None:
     """[Buyer] Record a payment the buyer already made outside Pleaxy, in full: { method:
     ach|wire|check|card|other, paymentDate: YYYY-MM-DD, reference }, optionally with a remittance for
     the supplier: { remittance: { note?, file?: { fileId, fileName } } } (see SendRemittance). Pleaxy
@@ -199,7 +199,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RecordPaymentResult
+        ApiError | RecordPaymentResult
     """
 
     return (

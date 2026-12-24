@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.due_rule_input_from import DueRuleInputFrom, check_due_rule_input_from
 from ..types import UNSET, Unset
@@ -14,24 +18,24 @@ class DueRuleInput:
     """
     Attributes:
         from_ (DueRuleInputFrom):
-        days (Union[Unset, float]): `invoice_date` and `end_of_month`: how many days after (0 to 365).
-        day (Union[Unset, float]): `next_month_day`: the day of the month after the invoice's (1 to 31; a shorter
-            month's last day).
+        days (float | Unset): `invoice_date` and `end_of_month`: how many days after (0 to 365).
+        day (float | Unset): `next_month_day`: the day of the month after the invoice's (1 to 31; a shorter month's last
+            day).
     """
 
     from_: DueRuleInputFrom
-    days: Union[Unset, float] = UNSET
-    day: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    days: float | Unset = UNSET
+    day: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_: str = self.from_
 
         days = self.days
 
         day = self.day
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -46,8 +50,8 @@ class DueRuleInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         from_ = check_due_rule_input_from(d.pop("from"))
 
         days = d.pop("days", UNSET)
@@ -64,7 +68,7 @@ class DueRuleInput:
         return due_rule_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReceiptAttachmentContentType = Literal["application/pdf", "image/jpeg", "image/png"]
 
-RECEIPT_ATTACHMENT_CONTENT_TYPE_VALUES: Set[ReceiptAttachmentContentType] = {
+RECEIPT_ATTACHMENT_CONTENT_TYPE_VALUES: set[ReceiptAttachmentContentType] = {
     "application/pdf",
     "image/jpeg",
     "image/png",

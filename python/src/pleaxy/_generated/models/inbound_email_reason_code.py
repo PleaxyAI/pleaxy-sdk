@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailReasonCode = Literal[
     "autoReply",
@@ -10,7 +10,7 @@ InboundEmailReasonCode = Literal[
     "unreadable",
 ]
 
-INBOUND_EMAIL_REASON_CODE_VALUES: Set[InboundEmailReasonCode] = {
+INBOUND_EMAIL_REASON_CODE_VALUES: set[InboundEmailReasonCode] = {
     "autoReply",
     "dailyLimit",
     "notFulfillment",

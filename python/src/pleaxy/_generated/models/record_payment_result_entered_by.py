@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultEnteredBy = Literal["buyer", "supplier"]
 
-RECORD_PAYMENT_RESULT_ENTERED_BY_VALUES: Set[RecordPaymentResultEnteredBy] = {
+RECORD_PAYMENT_RESULT_ENTERED_BY_VALUES: set[RecordPaymentResultEnteredBy] = {
     "buyer",
     "supplier",
 }

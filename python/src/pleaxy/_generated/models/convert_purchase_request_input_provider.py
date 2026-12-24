@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ConvertPurchaseRequestInputProvider = Literal["aws", "azure", "gcp", "oci"]
 
-CONVERT_PURCHASE_REQUEST_INPUT_PROVIDER_VALUES: Set[
+CONVERT_PURCHASE_REQUEST_INPUT_PROVIDER_VALUES: set[
     ConvertPurchaseRequestInputProvider
 ] = {
     "aws",

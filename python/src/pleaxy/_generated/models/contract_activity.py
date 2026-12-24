@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,40 +24,40 @@ T = TypeVar("T", bound="ContractActivity")
 class ContractActivity:
     """
     Attributes:
-        contract_id (Union[Unset, str]):
-        purchase_orders (Union[Unset, List['ContractActivityPurchaseOrdersItem']]):
-        invoices (Union[Unset, List['ContractActivityInvoicesItem']]):
-        spend (Union[Unset, ContractActivitySpend]):
+        contract_id (str | Unset):
+        purchase_orders (list[ContractActivityPurchaseOrdersItem] | Unset):
+        invoices (list[ContractActivityInvoicesItem] | Unset):
+        spend (ContractActivitySpend | Unset):
     """
 
-    contract_id: Union[Unset, str] = UNSET
-    purchase_orders: Union[Unset, List["ContractActivityPurchaseOrdersItem"]] = UNSET
-    invoices: Union[Unset, List["ContractActivityInvoicesItem"]] = UNSET
-    spend: Union[Unset, "ContractActivitySpend"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contract_id: str | Unset = UNSET
+    purchase_orders: list[ContractActivityPurchaseOrdersItem] | Unset = UNSET
+    invoices: list[ContractActivityInvoicesItem] | Unset = UNSET
+    spend: ContractActivitySpend | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         contract_id = self.contract_id
 
-        purchase_orders: Union[Unset, List[Dict[str, Any]]] = UNSET
+        purchase_orders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.purchase_orders, Unset):
             purchase_orders = []
             for purchase_orders_item_data in self.purchase_orders:
                 purchase_orders_item = purchase_orders_item_data.to_dict()
                 purchase_orders.append(purchase_orders_item)
 
-        invoices: Union[Unset, List[Dict[str, Any]]] = UNSET
+        invoices: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.invoices, Unset):
             invoices = []
             for invoices_item_data in self.invoices:
                 invoices_item = invoices_item_data.to_dict()
                 invoices.append(invoices_item)
 
-        spend: Union[Unset, Dict[str, Any]] = UNSET
+        spend: dict[str, Any] | Unset = UNSET
         if not isinstance(self.spend, Unset):
             spend = self.spend.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if contract_id is not UNSET:
@@ -68,7 +72,7 @@ class ContractActivity:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_activity_invoices_item import (
             ContractActivityInvoicesItem,
         )
@@ -77,27 +81,33 @@ class ContractActivity:
         )
         from ..models.contract_activity_spend import ContractActivitySpend
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         contract_id = d.pop("contractId", UNSET)
 
-        purchase_orders = []
         _purchase_orders = d.pop("purchaseOrders", UNSET)
-        for purchase_orders_item_data in _purchase_orders or []:
-            purchase_orders_item = ContractActivityPurchaseOrdersItem.from_dict(
-                purchase_orders_item_data
-            )
+        purchase_orders: list[ContractActivityPurchaseOrdersItem] | Unset = UNSET
+        if _purchase_orders is not UNSET:
+            purchase_orders = []
+            for purchase_orders_item_data in _purchase_orders:
+                purchase_orders_item = ContractActivityPurchaseOrdersItem.from_dict(
+                    purchase_orders_item_data
+                )
 
-            purchase_orders.append(purchase_orders_item)
+                purchase_orders.append(purchase_orders_item)
 
-        invoices = []
         _invoices = d.pop("invoices", UNSET)
-        for invoices_item_data in _invoices or []:
-            invoices_item = ContractActivityInvoicesItem.from_dict(invoices_item_data)
+        invoices: list[ContractActivityInvoicesItem] | Unset = UNSET
+        if _invoices is not UNSET:
+            invoices = []
+            for invoices_item_data in _invoices:
+                invoices_item = ContractActivityInvoicesItem.from_dict(
+                    invoices_item_data
+                )
 
-            invoices.append(invoices_item)
+                invoices.append(invoices_item)
 
         _spend = d.pop("spend", UNSET)
-        spend: Union[Unset, ContractActivitySpend]
+        spend: ContractActivitySpend | Unset
         if isinstance(_spend, Unset):
             spend = UNSET
         else:
@@ -114,7 +124,7 @@ class ContractActivity:
         return contract_activity
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

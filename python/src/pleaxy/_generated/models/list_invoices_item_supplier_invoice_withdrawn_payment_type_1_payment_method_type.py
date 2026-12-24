@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType = Literal[
     "card", "us_bank_account"
 ]
 
-LIST_INVOICES_ITEM_SUPPLIER_INVOICE_WITHDRAWN_PAYMENT_TYPE_1_PAYMENT_METHOD_TYPE_VALUES: Set[
+LIST_INVOICES_ITEM_SUPPLIER_INVOICE_WITHDRAWN_PAYMENT_TYPE_1_PAYMENT_METHOD_TYPE_VALUES: set[
     ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1PaymentMethodType
 ] = {
     "card",

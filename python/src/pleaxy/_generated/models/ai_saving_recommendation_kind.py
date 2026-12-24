@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSavingRecommendationKind = Literal["batch", "cache", "reserve"]
 
-AI_SAVING_RECOMMENDATION_KIND_VALUES: Set[AiSavingRecommendationKind] = {
+AI_SAVING_RECOMMENDATION_KIND_VALUES: set[AiSavingRecommendationKind] = {
     "batch",
     "cache",
     "reserve",

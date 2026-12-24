@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendResponseNotReadableItemReason = Literal["needs_current_cost", "not_synced_yet"]
 
-AI_SPEND_RESPONSE_NOT_READABLE_ITEM_REASON_VALUES: Set[
+AI_SPEND_RESPONSE_NOT_READABLE_ITEM_REASON_VALUES: set[
     AiSpendResponseNotReadableItemReason
 ] = {
     "needs_current_cost",

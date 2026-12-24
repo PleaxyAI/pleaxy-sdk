@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,34 +16,34 @@ T = TypeVar("T", bound="SourcingAuctionBidder")
 class SourcingAuctionBidder:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        rank (Union[Unset, float]):
-        opening_total (Union[None, Unset, float]):
-        total (Union[Unset, float]):
-        reduction_pct (Union[None, Unset, float]):
-        bids (Union[Unset, float]):
-        last_bid_at (Union[Unset, str]):
+        supplier_key (str | Unset):
+        supplier_name (str | Unset):
+        rank (float | Unset):
+        opening_total (float | None | Unset):
+        total (float | Unset):
+        reduction_pct (float | None | Unset):
+        bids (float | Unset):
+        last_bid_at (str | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    rank: Union[Unset, float] = UNSET
-    opening_total: Union[None, Unset, float] = UNSET
-    total: Union[Unset, float] = UNSET
-    reduction_pct: Union[None, Unset, float] = UNSET
-    bids: Union[Unset, float] = UNSET
-    last_bid_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    rank: float | Unset = UNSET
+    opening_total: float | None | Unset = UNSET
+    total: float | Unset = UNSET
+    reduction_pct: float | None | Unset = UNSET
+    bids: float | Unset = UNSET
+    last_bid_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         supplier_name = self.supplier_name
 
         rank = self.rank
 
-        opening_total: Union[None, Unset, float]
+        opening_total: float | None | Unset
         if isinstance(self.opening_total, Unset):
             opening_total = UNSET
         else:
@@ -47,7 +51,7 @@ class SourcingAuctionBidder:
 
         total = self.total
 
-        reduction_pct: Union[None, Unset, float]
+        reduction_pct: float | None | Unset
         if isinstance(self.reduction_pct, Unset):
             reduction_pct = UNSET
         else:
@@ -57,7 +61,7 @@ class SourcingAuctionBidder:
 
         last_bid_at = self.last_bid_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -80,31 +84,31 @@ class SourcingAuctionBidder:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         supplier_name = d.pop("supplierName", UNSET)
 
         rank = d.pop("rank", UNSET)
 
-        def _parse_opening_total(data: object) -> Union[None, Unset, float]:
+        def _parse_opening_total(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         opening_total = _parse_opening_total(d.pop("openingTotal", UNSET))
 
         total = d.pop("total", UNSET)
 
-        def _parse_reduction_pct(data: object) -> Union[None, Unset, float]:
+        def _parse_reduction_pct(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         reduction_pct = _parse_reduction_pct(d.pop("reductionPct", UNSET))
 
@@ -127,7 +131,7 @@ class SourcingAuctionBidder:
         return sourcing_auction_bidder
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateFeedInvoiceInputDocumentType = Literal["debit_note", "invoice"]
 
-CREATE_FEED_INVOICE_INPUT_DOCUMENT_TYPE_VALUES: Set[
+CREATE_FEED_INVOICE_INPUT_DOCUMENT_TYPE_VALUES: set[
     CreateFeedInvoiceInputDocumentType
 ] = {
     "debit_note",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,29 +21,29 @@ class SupplierRemittanceView:
     """
     Attributes:
         id (str):
-        note (Union[Unset, str]):
-        sent_at (Union[Unset, str]):
-        file (Union[Unset, SupplierRemittanceViewFile]):
+        note (str | Unset):
+        sent_at (str | Unset):
+        file (SupplierRemittanceViewFile | Unset):
     """
 
     id: str
-    note: Union[Unset, str] = UNSET
-    sent_at: Union[Unset, str] = UNSET
-    file: Union[Unset, "SupplierRemittanceViewFile"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    note: str | Unset = UNSET
+    sent_at: str | Unset = UNSET
+    file: SupplierRemittanceViewFile | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         note = self.note
 
         sent_at = self.sent_at
 
-        file: Union[Unset, Dict[str, Any]] = UNSET
+        file: dict[str, Any] | Unset = UNSET
         if not isinstance(self.file, Unset):
             file = self.file.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -56,10 +60,10 @@ class SupplierRemittanceView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_remittance_view_file import SupplierRemittanceViewFile
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         note = d.pop("note", UNSET)
@@ -67,7 +71,7 @@ class SupplierRemittanceView:
         sent_at = d.pop("sentAt", UNSET)
 
         _file = d.pop("file", UNSET)
-        file: Union[Unset, SupplierRemittanceViewFile]
+        file: SupplierRemittanceViewFile | Unset
         if isinstance(_file, Unset):
             file = UNSET
         else:
@@ -84,7 +88,7 @@ class SupplierRemittanceView:
         return supplier_remittance_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="MarkAllNotificationsReadResult")
 class MarkAllNotificationsReadResult:
     """
     Attributes:
-        updated (Union[Unset, float]):
-        remaining (Union[Unset, bool]):
-        next_cursor (Union[Unset, str]):
+        updated (float | Unset):
+        remaining (bool | Unset):
+        next_cursor (str | Unset):
     """
 
-    updated: Union[Unset, float] = UNSET
-    remaining: Union[Unset, bool] = UNSET
-    next_cursor: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    updated: float | Unset = UNSET
+    remaining: bool | Unset = UNSET
+    next_cursor: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         updated = self.updated
 
         remaining = self.remaining
 
         next_cursor = self.next_cursor
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if updated is not UNSET:
@@ -42,8 +46,8 @@ class MarkAllNotificationsReadResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         updated = d.pop("updated", UNSET)
 
         remaining = d.pop("remaining", UNSET)
@@ -60,7 +64,7 @@ class MarkAllNotificationsReadResult:
         return mark_all_notifications_read_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

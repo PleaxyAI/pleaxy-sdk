@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudSetupViewState = Literal[
     "failed",
@@ -9,7 +9,7 @@ CloudSetupViewState = Literal[
     "verifying",
 ]
 
-CLOUD_SETUP_VIEW_STATE_VALUES: Set[CloudSetupViewState] = {
+CLOUD_SETUP_VIEW_STATE_VALUES: set[CloudSetupViewState] = {
     "failed",
     "resumable",
     "start_over",

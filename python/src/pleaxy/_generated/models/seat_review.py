@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,23 +16,23 @@ T = TypeVar("T", bound="SeatReview")
 class SeatReview:
     """
     Attributes:
-        app_label (Union[Unset, str]):
-        paid (Union[Unset, float]):
-        active (Union[Unset, float]):
-        unused (Union[Unset, float]):
-        window_days (Union[Unset, float]):
-        read_at (Union[Unset, str]):
+        app_label (str | Unset):
+        paid (float | Unset):
+        active (float | Unset):
+        unused (float | Unset):
+        window_days (float | Unset):
+        read_at (str | Unset):
     """
 
-    app_label: Union[Unset, str] = UNSET
-    paid: Union[Unset, float] = UNSET
-    active: Union[Unset, float] = UNSET
-    unused: Union[Unset, float] = UNSET
-    window_days: Union[Unset, float] = UNSET
-    read_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    app_label: str | Unset = UNSET
+    paid: float | Unset = UNSET
+    active: float | Unset = UNSET
+    unused: float | Unset = UNSET
+    window_days: float | Unset = UNSET
+    read_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         app_label = self.app_label
 
         paid = self.paid
@@ -41,7 +45,7 @@ class SeatReview:
 
         read_at = self.read_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if app_label is not UNSET:
@@ -60,8 +64,8 @@ class SeatReview:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         app_label = d.pop("appLabel", UNSET)
 
         paid = d.pop("paid", UNSET)
@@ -87,7 +91,7 @@ class SeatReview:
         return seat_review
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

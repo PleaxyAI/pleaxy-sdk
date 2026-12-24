@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_rejection_reason_code import (
     InvoiceRejectionReasonCode,
@@ -16,18 +20,18 @@ T = TypeVar("T", bound="InvoiceRejection")
 class InvoiceRejection:
     """
     Attributes:
-        reason_code (Union[Unset, InvoiceRejectionReasonCode]):
-        reason (Union[Unset, str]):
-        at (Union[Unset, str]):
+        reason_code (InvoiceRejectionReasonCode | Unset):
+        reason (str | Unset):
+        at (str | Unset):
     """
 
-    reason_code: Union[Unset, InvoiceRejectionReasonCode] = UNSET
-    reason: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    reason_code: InvoiceRejectionReasonCode | Unset = UNSET
+    reason: str | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        reason_code: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        reason_code: str | Unset = UNSET
         if not isinstance(self.reason_code, Unset):
             reason_code = self.reason_code
 
@@ -35,7 +39,7 @@ class InvoiceRejection:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if reason_code is not UNSET:
@@ -48,10 +52,10 @@ class InvoiceRejection:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _reason_code = d.pop("reasonCode", UNSET)
-        reason_code: Union[Unset, InvoiceRejectionReasonCode]
+        reason_code: InvoiceRejectionReasonCode | Unset
         if isinstance(_reason_code, Unset):
             reason_code = UNSET
         else:
@@ -71,7 +75,7 @@ class InvoiceRejection:
         return invoice_rejection
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

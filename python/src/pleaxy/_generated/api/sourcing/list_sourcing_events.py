@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.buyer_sourcing_event_summary import BuyerSourcingEventSummary
 from ...models.list_sourcing_events_status import (
     ListSourcingEventsStatus,
@@ -14,11 +14,12 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    status: Union[Unset, ListSourcingEventsStatus] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    status: ListSourcingEventsStatus | Unset = UNSET,
+) -> dict[str, Any]:
 
-    json_status: Union[Unset, str] = UNSET
+    params: dict[str, Any] = {}
+
+    json_status: str | Unset = UNSET
     if not isinstance(status, Unset):
         json_status = status
 
@@ -26,7 +27,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/sourcing-events",
         "params": params,
@@ -36,8 +37,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["BuyerSourcingEventSummary"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[BuyerSourcingEventSummary]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -49,15 +50,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["BuyerSourcingEventSummary"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[BuyerSourcingEventSummary]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,20 +69,20 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListSourcingEventsStatus] = UNSET,
-) -> Response[List["BuyerSourcingEventSummary"]]:
+    client: AuthenticatedClient | Client,
+    status: ListSourcingEventsStatus | Unset = UNSET,
+) -> Response[ApiError | list[BuyerSourcingEventSummary]]:
     """[Buyer] The workspace's RFQs, newest first, with answer counts and (unless sealed) the lowest total
 
     Args:
-        status (Union[Unset, ListSourcingEventsStatus]):
+        status (ListSourcingEventsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['BuyerSourcingEventSummary']]
+        Response[ApiError | list[BuyerSourcingEventSummary]]
     """
 
     kwargs = _get_kwargs(
@@ -97,20 +98,20 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListSourcingEventsStatus] = UNSET,
-) -> Optional[List["BuyerSourcingEventSummary"]]:
+    client: AuthenticatedClient | Client,
+    status: ListSourcingEventsStatus | Unset = UNSET,
+) -> ApiError | list[BuyerSourcingEventSummary] | None:
     """[Buyer] The workspace's RFQs, newest first, with answer counts and (unless sealed) the lowest total
 
     Args:
-        status (Union[Unset, ListSourcingEventsStatus]):
+        status (ListSourcingEventsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['BuyerSourcingEventSummary']
+        ApiError | list[BuyerSourcingEventSummary]
     """
 
     return sync_detailed(
@@ -121,20 +122,20 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListSourcingEventsStatus] = UNSET,
-) -> Response[List["BuyerSourcingEventSummary"]]:
+    client: AuthenticatedClient | Client,
+    status: ListSourcingEventsStatus | Unset = UNSET,
+) -> Response[ApiError | list[BuyerSourcingEventSummary]]:
     """[Buyer] The workspace's RFQs, newest first, with answer counts and (unless sealed) the lowest total
 
     Args:
-        status (Union[Unset, ListSourcingEventsStatus]):
+        status (ListSourcingEventsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['BuyerSourcingEventSummary']]
+        Response[ApiError | list[BuyerSourcingEventSummary]]
     """
 
     kwargs = _get_kwargs(
@@ -148,20 +149,20 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListSourcingEventsStatus] = UNSET,
-) -> Optional[List["BuyerSourcingEventSummary"]]:
+    client: AuthenticatedClient | Client,
+    status: ListSourcingEventsStatus | Unset = UNSET,
+) -> ApiError | list[BuyerSourcingEventSummary] | None:
     """[Buyer] The workspace's RFQs, newest first, with answer counts and (unless sealed) the lowest total
 
     Args:
-        status (Union[Unset, ListSourcingEventsStatus]):
+        status (ListSourcingEventsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['BuyerSourcingEventSummary']
+        ApiError | list[BuyerSourcingEventSummary]
     """
 
     return (

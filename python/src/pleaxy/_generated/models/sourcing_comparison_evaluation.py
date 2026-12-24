@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SourcingComparisonEvaluation")
 class SourcingComparisonEvaluation:
     """
     Attributes:
-        criteria (Union[Unset, List['SourcingEvaluationCriterion']]):
-        evaluators (Union[Unset, float]):
-        submitted (Union[Unset, float]):
-        complete (Union[Unset, bool]):
-        hidden (Union[Unset, bool]):
+        criteria (list[SourcingEvaluationCriterion] | Unset):
+        evaluators (float | Unset):
+        submitted (float | Unset):
+        complete (bool | Unset):
+        hidden (bool | Unset):
     """
 
-    criteria: Union[Unset, List["SourcingEvaluationCriterion"]] = UNSET
-    evaluators: Union[Unset, float] = UNSET
-    submitted: Union[Unset, float] = UNSET
-    complete: Union[Unset, bool] = UNSET
-    hidden: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    criteria: list[SourcingEvaluationCriterion] | Unset = UNSET
+    evaluators: float | Unset = UNSET
+    submitted: float | Unset = UNSET
+    complete: bool | Unset = UNSET
+    hidden: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        criteria: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        criteria: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.criteria, Unset):
             criteria = []
             for criteria_item_data in self.criteria:
@@ -46,7 +50,7 @@ class SourcingComparisonEvaluation:
 
         hidden = self.hidden
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if criteria is not UNSET:
@@ -63,16 +67,20 @@ class SourcingComparisonEvaluation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_evaluation_criterion import SourcingEvaluationCriterion
 
-        d = src_dict.copy()
-        criteria = []
+        d = dict(src_dict)
         _criteria = d.pop("criteria", UNSET)
-        for criteria_item_data in _criteria or []:
-            criteria_item = SourcingEvaluationCriterion.from_dict(criteria_item_data)
+        criteria: list[SourcingEvaluationCriterion] | Unset = UNSET
+        if _criteria is not UNSET:
+            criteria = []
+            for criteria_item_data in _criteria:
+                criteria_item = SourcingEvaluationCriterion.from_dict(
+                    criteria_item_data
+                )
 
-            criteria.append(criteria_item)
+                criteria.append(criteria_item)
 
         evaluators = d.pop("evaluators", UNSET)
 
@@ -94,7 +102,7 @@ class SourcingComparisonEvaluation:
         return sourcing_comparison_evaluation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

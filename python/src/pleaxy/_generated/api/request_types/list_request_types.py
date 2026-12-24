@@ -1,25 +1,26 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.request_type import RequestType
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    include_inactive: Union[Unset, bool] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    include_inactive: bool | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["includeInactive"] = include_inactive
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/request-types",
         "params": params,
@@ -29,8 +30,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["RequestType"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[RequestType]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -40,15 +41,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["RequestType"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[RequestType]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,21 +60,21 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    include_inactive: Union[Unset, bool] = UNSET,
-) -> Response[List["RequestType"]]:
+    client: AuthenticatedClient | Client,
+    include_inactive: bool | Unset = UNSET,
+) -> Response[ApiError | list[RequestType]]:
     """[Buyer] The workspace's request types in picker order, each with its intake form; active ones unless
     includeInactive=true
 
     Args:
-        include_inactive (Union[Unset, bool]):
+        include_inactive (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['RequestType']]
+        Response[ApiError | list[RequestType]]
     """
 
     kwargs = _get_kwargs(
@@ -89,21 +90,21 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    include_inactive: Union[Unset, bool] = UNSET,
-) -> Optional[List["RequestType"]]:
+    client: AuthenticatedClient | Client,
+    include_inactive: bool | Unset = UNSET,
+) -> ApiError | list[RequestType] | None:
     """[Buyer] The workspace's request types in picker order, each with its intake form; active ones unless
     includeInactive=true
 
     Args:
-        include_inactive (Union[Unset, bool]):
+        include_inactive (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['RequestType']
+        ApiError | list[RequestType]
     """
 
     return sync_detailed(
@@ -114,21 +115,21 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    include_inactive: Union[Unset, bool] = UNSET,
-) -> Response[List["RequestType"]]:
+    client: AuthenticatedClient | Client,
+    include_inactive: bool | Unset = UNSET,
+) -> Response[ApiError | list[RequestType]]:
     """[Buyer] The workspace's request types in picker order, each with its intake form; active ones unless
     includeInactive=true
 
     Args:
-        include_inactive (Union[Unset, bool]):
+        include_inactive (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['RequestType']]
+        Response[ApiError | list[RequestType]]
     """
 
     kwargs = _get_kwargs(
@@ -142,21 +143,21 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    include_inactive: Union[Unset, bool] = UNSET,
-) -> Optional[List["RequestType"]]:
+    client: AuthenticatedClient | Client,
+    include_inactive: bool | Unset = UNSET,
+) -> ApiError | list[RequestType] | None:
     """[Buyer] The workspace's request types in picker order, each with its intake form; active ones unless
     includeInactive=true
 
     Args:
-        include_inactive (Union[Unset, bool]):
+        include_inactive (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['RequestType']
+        ApiError | list[RequestType]
     """
 
     return (

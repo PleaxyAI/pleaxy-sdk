@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.questionnaire_field_def_doc_type import (
     QuestionnaireFieldDefDocType,
@@ -30,39 +34,39 @@ class QuestionnaireFieldDef:
     """
     Attributes:
         id (str):
-        kind (Union[Unset, QuestionnaireFieldDefKind]):
-        doc_type (Union[Unset, QuestionnaireFieldDefDocType]):
-        label (Union[Unset, str]):
-        required (Union[Unset, bool]):
-        help_text (Union[Unset, str]):
-        type (Union[Unset, QuestionnaireFieldDefType]):
-        options (Union[Unset, List['QuestionOption']]):
-        show_if (Union[Unset, QuestionCondition]):
-        section (Union[Unset, str]):
-        flag_if (Union[Unset, List[str]]):
+        kind (QuestionnaireFieldDefKind | Unset):
+        doc_type (QuestionnaireFieldDefDocType | Unset):
+        label (str | Unset):
+        required (bool | Unset):
+        help_text (str | Unset):
+        type_ (QuestionnaireFieldDefType | Unset):
+        options (list[QuestionOption] | Unset):
+        show_if (QuestionCondition | Unset):
+        section (str | Unset):
+        flag_if (list[str] | Unset):
     """
 
     id: str
-    kind: Union[Unset, QuestionnaireFieldDefKind] = UNSET
-    doc_type: Union[Unset, QuestionnaireFieldDefDocType] = UNSET
-    label: Union[Unset, str] = UNSET
-    required: Union[Unset, bool] = UNSET
-    help_text: Union[Unset, str] = UNSET
-    type: Union[Unset, QuestionnaireFieldDefType] = UNSET
-    options: Union[Unset, List["QuestionOption"]] = UNSET
-    show_if: Union[Unset, "QuestionCondition"] = UNSET
-    section: Union[Unset, str] = UNSET
-    flag_if: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: QuestionnaireFieldDefKind | Unset = UNSET
+    doc_type: QuestionnaireFieldDefDocType | Unset = UNSET
+    label: str | Unset = UNSET
+    required: bool | Unset = UNSET
+    help_text: str | Unset = UNSET
+    type_: QuestionnaireFieldDefType | Unset = UNSET
+    options: list[QuestionOption] | Unset = UNSET
+    show_if: QuestionCondition | Unset = UNSET
+    section: str | Unset = UNSET
+    flag_if: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
-        doc_type: Union[Unset, str] = UNSET
+        doc_type: str | Unset = UNSET
         if not isinstance(self.doc_type, Unset):
             doc_type = self.doc_type
 
@@ -72,28 +76,28 @@ class QuestionnaireFieldDef:
 
         help_text = self.help_text
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
-        options: Union[Unset, List[Dict[str, Any]]] = UNSET
+        options: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.options, Unset):
             options = []
             for options_item_data in self.options:
                 options_item = options_item_data.to_dict()
                 options.append(options_item)
 
-        show_if: Union[Unset, Dict[str, Any]] = UNSET
+        show_if: dict[str, Any] | Unset = UNSET
         if not isinstance(self.show_if, Unset):
             show_if = self.show_if.to_dict()
 
         section = self.section
 
-        flag_if: Union[Unset, List[str]] = UNSET
+        flag_if: list[str] | Unset = UNSET
         if not isinstance(self.flag_if, Unset):
             flag_if = self.flag_if
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -110,8 +114,8 @@ class QuestionnaireFieldDef:
             field_dict["required"] = required
         if help_text is not UNSET:
             field_dict["helpText"] = help_text
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if options is not UNSET:
             field_dict["options"] = options
         if show_if is not UNSET:
@@ -124,22 +128,22 @@ class QuestionnaireFieldDef:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.question_condition import QuestionCondition
         from ..models.question_option import QuestionOption
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, QuestionnaireFieldDefKind]
+        kind: QuestionnaireFieldDefKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
             kind = check_questionnaire_field_def_kind(_kind)
 
         _doc_type = d.pop("docType", UNSET)
-        doc_type: Union[Unset, QuestionnaireFieldDefDocType]
+        doc_type: QuestionnaireFieldDefDocType | Unset
         if isinstance(_doc_type, Unset):
             doc_type = UNSET
         else:
@@ -151,22 +155,24 @@ class QuestionnaireFieldDef:
 
         help_text = d.pop("helpText", UNSET)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, QuestionnaireFieldDefType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: QuestionnaireFieldDefType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_questionnaire_field_def_type(_type)
+            type_ = check_questionnaire_field_def_type(_type_)
 
-        options = []
         _options = d.pop("options", UNSET)
-        for options_item_data in _options or []:
-            options_item = QuestionOption.from_dict(options_item_data)
+        options: list[QuestionOption] | Unset = UNSET
+        if _options is not UNSET:
+            options = []
+            for options_item_data in _options:
+                options_item = QuestionOption.from_dict(options_item_data)
 
-            options.append(options_item)
+                options.append(options_item)
 
         _show_if = d.pop("showIf", UNSET)
-        show_if: Union[Unset, QuestionCondition]
+        show_if: QuestionCondition | Unset
         if isinstance(_show_if, Unset):
             show_if = UNSET
         else:
@@ -174,7 +180,7 @@ class QuestionnaireFieldDef:
 
         section = d.pop("section", UNSET)
 
-        flag_if = cast(List[str], d.pop("flagIf", UNSET))
+        flag_if = cast(list[str], d.pop("flagIf", UNSET))
 
         questionnaire_field_def = cls(
             id=id,
@@ -183,7 +189,7 @@ class QuestionnaireFieldDef:
             label=label,
             required=required,
             help_text=help_text,
-            type=type,
+            type_=type_,
             options=options,
             show_if=show_if,
             section=section,
@@ -194,7 +200,7 @@ class QuestionnaireFieldDef:
         return questionnaire_field_def
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,44 +23,44 @@ T = TypeVar("T", bound="AiCostCentersResponse")
 class AiCostCentersResponse:
     """
     Attributes:
-        period (Union[Unset, str]):
-        budget_mode (Union[Unset, str]):
-        rows (Union[Unset, List['AiCostCenterRow']]):
-        unattributed (Union[Unset, List['AiCostCentersResponseUnattributedItem']]):
-        thresholds (Union[Unset, List[float]]):
+        period (str | Unset):
+        budget_mode (str | Unset):
+        rows (list[AiCostCenterRow] | Unset):
+        unattributed (list[AiCostCentersResponseUnattributedItem] | Unset):
+        thresholds (list[float] | Unset):
     """
 
-    period: Union[Unset, str] = UNSET
-    budget_mode: Union[Unset, str] = UNSET
-    rows: Union[Unset, List["AiCostCenterRow"]] = UNSET
-    unattributed: Union[Unset, List["AiCostCentersResponseUnattributedItem"]] = UNSET
-    thresholds: Union[Unset, List[float]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    period: str | Unset = UNSET
+    budget_mode: str | Unset = UNSET
+    rows: list[AiCostCenterRow] | Unset = UNSET
+    unattributed: list[AiCostCentersResponseUnattributedItem] | Unset = UNSET
+    thresholds: list[float] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         period = self.period
 
         budget_mode = self.budget_mode
 
-        rows: Union[Unset, List[Dict[str, Any]]] = UNSET
+        rows: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rows, Unset):
             rows = []
             for rows_item_data in self.rows:
                 rows_item = rows_item_data.to_dict()
                 rows.append(rows_item)
 
-        unattributed: Union[Unset, List[Dict[str, Any]]] = UNSET
+        unattributed: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.unattributed, Unset):
             unattributed = []
             for unattributed_item_data in self.unattributed:
                 unattributed_item = unattributed_item_data.to_dict()
                 unattributed.append(unattributed_item)
 
-        thresholds: Union[Unset, List[float]] = UNSET
+        thresholds: list[float] | Unset = UNSET
         if not isinstance(self.thresholds, Unset):
             thresholds = self.thresholds
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if period is not UNSET:
@@ -73,34 +77,38 @@ class AiCostCentersResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_cost_center_row import AiCostCenterRow
         from ..models.ai_cost_centers_response_unattributed_item import (
             AiCostCentersResponseUnattributedItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         period = d.pop("period", UNSET)
 
         budget_mode = d.pop("budgetMode", UNSET)
 
-        rows = []
         _rows = d.pop("rows", UNSET)
-        for rows_item_data in _rows or []:
-            rows_item = AiCostCenterRow.from_dict(rows_item_data)
+        rows: list[AiCostCenterRow] | Unset = UNSET
+        if _rows is not UNSET:
+            rows = []
+            for rows_item_data in _rows:
+                rows_item = AiCostCenterRow.from_dict(rows_item_data)
 
-            rows.append(rows_item)
+                rows.append(rows_item)
 
-        unattributed = []
         _unattributed = d.pop("unattributed", UNSET)
-        for unattributed_item_data in _unattributed or []:
-            unattributed_item = AiCostCentersResponseUnattributedItem.from_dict(
-                unattributed_item_data
-            )
+        unattributed: list[AiCostCentersResponseUnattributedItem] | Unset = UNSET
+        if _unattributed is not UNSET:
+            unattributed = []
+            for unattributed_item_data in _unattributed:
+                unattributed_item = AiCostCentersResponseUnattributedItem.from_dict(
+                    unattributed_item_data
+                )
 
-            unattributed.append(unattributed_item)
+                unattributed.append(unattributed_item)
 
-        thresholds = cast(List[float], d.pop("thresholds", UNSET))
+        thresholds = cast(list[float], d.pop("thresholds", UNSET))
 
         ai_cost_centers_response = cls(
             period=period,
@@ -114,7 +122,7 @@ class AiCostCentersResponse:
         return ai_cost_centers_response
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

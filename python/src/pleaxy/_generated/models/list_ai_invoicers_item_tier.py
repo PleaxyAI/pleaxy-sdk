@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAiInvoicersItemTier = Literal[
     "data_platform", "direct", "host", "neocloud", "seats", "usage"
 ]
 
-LIST_AI_INVOICERS_ITEM_TIER_VALUES: Set[ListAiInvoicersItemTier] = {
+LIST_AI_INVOICERS_ITEM_TIER_VALUES: set[ListAiInvoicersItemTier] = {
     "data_platform",
     "direct",
     "host",
