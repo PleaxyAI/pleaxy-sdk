@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddCloudProviderAsSupplierResultStatus = Literal[
     "approved", "in_progress", "invited", "pending_invite", "rejected", "submitted"
 ]
 
-ADD_CLOUD_PROVIDER_AS_SUPPLIER_RESULT_STATUS_VALUES: Set[
+ADD_CLOUD_PROVIDER_AS_SUPPLIER_RESULT_STATUS_VALUES: set[
     AddCloudProviderAsSupplierResultStatus
 ] = {
     "approved",

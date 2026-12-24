@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 if TYPE_CHECKING:
     from ..models.record_payment_item_input import RecordPaymentItemInput
@@ -14,19 +18,19 @@ T = TypeVar("T", bound="RecordPaymentsBatchInput")
 class RecordPaymentsBatchInput:
     """
     Attributes:
-        payments (List['RecordPaymentItemInput']):
+        payments (list[RecordPaymentItemInput]):
     """
 
-    payments: List["RecordPaymentItemInput"]
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    payments: list[RecordPaymentItemInput]
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         payments = []
         for payments_item_data in self.payments:
             payments_item = payments_item_data.to_dict()
             payments.append(payments_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -37,10 +41,10 @@ class RecordPaymentsBatchInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.record_payment_item_input import RecordPaymentItemInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         payments = []
         _payments = d.pop("payments")
         for payments_item_data in _payments:
@@ -56,7 +60,7 @@ class RecordPaymentsBatchInput:
         return record_payments_batch_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

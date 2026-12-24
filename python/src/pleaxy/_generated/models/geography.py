@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.geography_preset_id import GeographyPresetId, check_geography_preset_id
 from ..types import UNSET, Unset
@@ -13,22 +17,22 @@ T = TypeVar("T", bound="Geography")
 class Geography:
     """
     Attributes:
-        preset_id (Union[Unset, GeographyPresetId]):
-        preset_version (Union[Unset, str]):
+        preset_id (GeographyPresetId | Unset):
+        preset_version (str | Unset):
     """
 
-    preset_id: Union[Unset, GeographyPresetId] = UNSET
-    preset_version: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    preset_id: GeographyPresetId | Unset = UNSET
+    preset_version: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        preset_id: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        preset_id: str | Unset = UNSET
         if not isinstance(self.preset_id, Unset):
             preset_id = self.preset_id
 
         preset_version = self.preset_version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if preset_id is not UNSET:
@@ -39,10 +43,10 @@ class Geography:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _preset_id = d.pop("presetId", UNSET)
-        preset_id: Union[Unset, GeographyPresetId]
+        preset_id: GeographyPresetId | Unset
         if isinstance(_preset_id, Unset):
             preset_id = UNSET
         else:
@@ -59,7 +63,7 @@ class Geography:
         return geography
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

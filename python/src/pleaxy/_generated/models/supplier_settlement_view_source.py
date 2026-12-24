@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierSettlementViewSource = Literal[
     "buyer_marked",
@@ -8,7 +8,7 @@ SupplierSettlementViewSource = Literal[
     "supplier_confirmed",
 ]
 
-SUPPLIER_SETTLEMENT_VIEW_SOURCE_VALUES: Set[SupplierSettlementViewSource] = {
+SUPPLIER_SETTLEMENT_VIEW_SOURCE_VALUES: set[SupplierSettlementViewSource] = {
     "buyer_marked",
     "no_money_moved",
     "no_problem_reported",

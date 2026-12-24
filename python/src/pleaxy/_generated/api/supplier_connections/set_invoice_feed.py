@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.set_invoice_feed_input import SetInvoiceFeedInput
 from ...models.set_invoice_feed_result_type_0 import SetInvoiceFeedResultType0
 from ...models.set_invoice_feed_result_type_1 import SetInvoiceFeedResultType1
@@ -15,19 +16,18 @@ def _get_kwargs(
     connection_id: str,
     *,
     body: SetInvoiceFeedInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/supplier-connections/{connection_id}/invoice-feed".format(
-            connection_id=connection_id,
+            connection_id=quote(str(connection_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -35,13 +35,13 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1:
     if response.status_code == 200:
 
         def _parse_response_200(
             data: object,
-        ) -> Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]:
+        ) -> SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -50,7 +50,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_set_invoice_feed_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -63,15 +63,15 @@ def _parse_response(
         response_200 = _parse_response_200(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,9 +83,9 @@ def _build_response(
 def sync_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetInvoiceFeedInput,
-) -> Response[Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]]:
+) -> Response[ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1]:
     """[Buyer] Turn this supplier's automated invoices on or off - whether it may send invoices to you with
     an invoices:feed API key (POST .../invoices/connections/:connectionId). On from the moment you
     approve the supplier; turning it off refuses the very next one, and invoices already received stay.
@@ -100,7 +100,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['SetInvoiceFeedResultType0', 'SetInvoiceFeedResultType1']]
+        Response[ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1]
     """
 
     kwargs = _get_kwargs(
@@ -118,9 +118,9 @@ def sync_detailed(
 def sync(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetInvoiceFeedInput,
-) -> Optional[Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]]:
+) -> ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1 | None:
     """[Buyer] Turn this supplier's automated invoices on or off - whether it may send invoices to you with
     an invoices:feed API key (POST .../invoices/connections/:connectionId). On from the moment you
     approve the supplier; turning it off refuses the very next one, and invoices already received stay.
@@ -135,7 +135,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['SetInvoiceFeedResultType0', 'SetInvoiceFeedResultType1']
+        ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1
     """
 
     return sync_detailed(
@@ -148,9 +148,9 @@ def sync(
 async def asyncio_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetInvoiceFeedInput,
-) -> Response[Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]]:
+) -> Response[ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1]:
     """[Buyer] Turn this supplier's automated invoices on or off - whether it may send invoices to you with
     an invoices:feed API key (POST .../invoices/connections/:connectionId). On from the moment you
     approve the supplier; turning it off refuses the very next one, and invoices already received stay.
@@ -165,7 +165,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['SetInvoiceFeedResultType0', 'SetInvoiceFeedResultType1']]
+        Response[ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1]
     """
 
     kwargs = _get_kwargs(
@@ -181,9 +181,9 @@ async def asyncio_detailed(
 async def asyncio(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetInvoiceFeedInput,
-) -> Optional[Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]]:
+) -> ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1 | None:
     """[Buyer] Turn this supplier's automated invoices on or off - whether it may send invoices to you with
     an invoices:feed API key (POST .../invoices/connections/:connectionId). On from the moment you
     approve the supplier; turning it off refuses the very next one, and invoices already received stay.
@@ -198,7 +198,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['SetInvoiceFeedResultType0', 'SetInvoiceFeedResultType1']
+        ApiError | SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1
     """
 
     return (

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_uncovered_spend_invoicer import (
     AiUncoveredSpendInvoicer,
@@ -20,38 +24,38 @@ T = TypeVar("T", bound="AiUncoveredSpend")
 class AiUncoveredSpend:
     """
     Attributes:
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, AiUncoveredSpendInvoicer]):
-        label (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        month_to_date (Union[Unset, float]):
-        forecast (Union[Unset, float]):
-        covered (Union[Unset, float]):
-        gap (Union[Unset, float]):
-        reason (Union[Unset, AiUncoveredSpendReason]):
-        po_ids (Union[Unset, List[str]]):
-        draft_po_ids (Union[Unset, List[str]]):
-        pending_po_ids (Union[Unset, List[str]]):
+        invoicer_id (str | Unset):
+        invoicer (AiUncoveredSpendInvoicer | Unset):
+        label (str | Unset):
+        currency (str | Unset):
+        month_to_date (float | Unset):
+        forecast (float | Unset):
+        covered (float | Unset):
+        gap (float | Unset):
+        reason (AiUncoveredSpendReason | Unset):
+        po_ids (list[str] | Unset):
+        draft_po_ids (list[str] | Unset):
+        pending_po_ids (list[str] | Unset):
     """
 
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiUncoveredSpendInvoicer] = UNSET
-    label: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    covered: Union[Unset, float] = UNSET
-    gap: Union[Unset, float] = UNSET
-    reason: Union[Unset, AiUncoveredSpendReason] = UNSET
-    po_ids: Union[Unset, List[str]] = UNSET
-    draft_po_ids: Union[Unset, List[str]] = UNSET
-    pending_po_ids: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    invoicer: AiUncoveredSpendInvoicer | Unset = UNSET
+    label: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    month_to_date: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    covered: float | Unset = UNSET
+    gap: float | Unset = UNSET
+    reason: AiUncoveredSpendReason | Unset = UNSET
+    po_ids: list[str] | Unset = UNSET
+    draft_po_ids: list[str] | Unset = UNSET
+    pending_po_ids: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
@@ -67,23 +71,23 @@ class AiUncoveredSpend:
 
         gap = self.gap
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
-        po_ids: Union[Unset, List[str]] = UNSET
+        po_ids: list[str] | Unset = UNSET
         if not isinstance(self.po_ids, Unset):
             po_ids = self.po_ids
 
-        draft_po_ids: Union[Unset, List[str]] = UNSET
+        draft_po_ids: list[str] | Unset = UNSET
         if not isinstance(self.draft_po_ids, Unset):
             draft_po_ids = self.draft_po_ids
 
-        pending_po_ids: Union[Unset, List[str]] = UNSET
+        pending_po_ids: list[str] | Unset = UNSET
         if not isinstance(self.pending_po_ids, Unset):
             pending_po_ids = self.pending_po_ids
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer_id is not UNSET:
@@ -114,12 +118,12 @@ class AiUncoveredSpend:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiUncoveredSpendInvoicer]
+        invoicer: AiUncoveredSpendInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -138,17 +142,17 @@ class AiUncoveredSpend:
         gap = d.pop("gap", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, AiUncoveredSpendReason]
+        reason: AiUncoveredSpendReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
             reason = check_ai_uncovered_spend_reason(_reason)
 
-        po_ids = cast(List[str], d.pop("poIds", UNSET))
+        po_ids = cast(list[str], d.pop("poIds", UNSET))
 
-        draft_po_ids = cast(List[str], d.pop("draftPoIds", UNSET))
+        draft_po_ids = cast(list[str], d.pop("draftPoIds", UNSET))
 
-        pending_po_ids = cast(List[str], d.pop("pendingPoIds", UNSET))
+        pending_po_ids = cast(list[str], d.pop("pendingPoIds", UNSET))
 
         ai_uncovered_spend = cls(
             invoicer_id=invoicer_id,
@@ -169,7 +173,7 @@ class AiUncoveredSpend:
         return ai_uncovered_spend
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

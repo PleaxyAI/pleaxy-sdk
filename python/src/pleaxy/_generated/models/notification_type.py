@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 NotificationType = Literal[
     "accounting_sync_failed",
@@ -125,7 +125,7 @@ NotificationType = Literal[
     "usage_contract_projection",
 ]
 
-NOTIFICATION_TYPE_VALUES: Set[NotificationType] = {
+NOTIFICATION_TYPE_VALUES: set[NotificationType] = {
     "accounting_sync_failed",
     "agent_connected",
     "agent_request",

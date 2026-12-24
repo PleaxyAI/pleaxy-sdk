@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="SupplierRiskExpiringDocumentsDocumentsItem")
 class SupplierRiskExpiringDocumentsDocumentsItem:
     """
     Attributes:
-        label (Union[Unset, str]):
-        expires_on (Union[Unset, str]):
-        days_left (Union[Unset, float]):
+        label (str | Unset):
+        expires_on (str | Unset):
+        days_left (float | Unset):
     """
 
-    label: Union[Unset, str] = UNSET
-    expires_on: Union[Unset, str] = UNSET
-    days_left: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    label: str | Unset = UNSET
+    expires_on: str | Unset = UNSET
+    days_left: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         label = self.label
 
         expires_on = self.expires_on
 
         days_left = self.days_left
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if label is not UNSET:
@@ -42,8 +46,8 @@ class SupplierRiskExpiringDocumentsDocumentsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         label = d.pop("label", UNSET)
 
         expires_on = d.pop("expiresOn", UNSET)
@@ -60,7 +64,7 @@ class SupplierRiskExpiringDocumentsDocumentsItem:
         return supplier_risk_expiring_documents_documents_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

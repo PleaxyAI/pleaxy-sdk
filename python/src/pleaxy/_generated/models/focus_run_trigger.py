@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusRunTrigger = Literal["manual", "schedule", "upload"]
 
-FOCUS_RUN_TRIGGER_VALUES: Set[FocusRunTrigger] = {
+FOCUS_RUN_TRIGGER_VALUES: set[FocusRunTrigger] = {
     "manual",
     "schedule",
     "upload",

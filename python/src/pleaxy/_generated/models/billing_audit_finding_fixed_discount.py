@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.billing_audit_finding_fixed_discount_per import (
     BillingAuditFindingFixedDiscountPer,
@@ -16,25 +20,25 @@ T = TypeVar("T", bound="BillingAuditFindingFixedDiscount")
 class BillingAuditFindingFixedDiscount:
     """
     Attributes:
-        owed (Union[Unset, float]):
-        given (Union[Unset, float]):
-        percent_owed (Union[Unset, float]):
-        applied (Union[Unset, float]):
-        per (Union[Unset, BillingAuditFindingFixedDiscountPer]):
-        start (Union[Unset, str]):
-        end (Union[Unset, str]):
+        owed (float | Unset):
+        given (float | Unset):
+        percent_owed (float | Unset):
+        applied (float | Unset):
+        per (BillingAuditFindingFixedDiscountPer | Unset):
+        start (str | Unset):
+        end (str | Unset):
     """
 
-    owed: Union[Unset, float] = UNSET
-    given: Union[Unset, float] = UNSET
-    percent_owed: Union[Unset, float] = UNSET
-    applied: Union[Unset, float] = UNSET
-    per: Union[Unset, BillingAuditFindingFixedDiscountPer] = UNSET
-    start: Union[Unset, str] = UNSET
-    end: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    owed: float | Unset = UNSET
+    given: float | Unset = UNSET
+    percent_owed: float | Unset = UNSET
+    applied: float | Unset = UNSET
+    per: BillingAuditFindingFixedDiscountPer | Unset = UNSET
+    start: str | Unset = UNSET
+    end: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         owed = self.owed
 
         given = self.given
@@ -43,7 +47,7 @@ class BillingAuditFindingFixedDiscount:
 
         applied = self.applied
 
-        per: Union[Unset, str] = UNSET
+        per: str | Unset = UNSET
         if not isinstance(self.per, Unset):
             per = self.per
 
@@ -51,7 +55,7 @@ class BillingAuditFindingFixedDiscount:
 
         end = self.end
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if owed is not UNSET:
@@ -72,8 +76,8 @@ class BillingAuditFindingFixedDiscount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         owed = d.pop("owed", UNSET)
 
         given = d.pop("given", UNSET)
@@ -83,7 +87,7 @@ class BillingAuditFindingFixedDiscount:
         applied = d.pop("applied", UNSET)
 
         _per = d.pop("per", UNSET)
-        per: Union[Unset, BillingAuditFindingFixedDiscountPer]
+        per: BillingAuditFindingFixedDiscountPer | Unset
         if isinstance(_per, Unset):
             per = UNSET
         else:
@@ -107,7 +111,7 @@ class BillingAuditFindingFixedDiscount:
         return billing_audit_finding_fixed_discount
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

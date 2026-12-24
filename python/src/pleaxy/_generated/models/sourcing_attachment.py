@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_attachment_source import (
     SourcingAttachmentSource,
@@ -17,24 +21,24 @@ class SourcingAttachment:
     """
     Attributes:
         id (str):
-        file_name (Union[Unset, str]):
-        content_type (Union[Unset, str]):
-        size_bytes (Union[Unset, float]):
-        added_at (Union[Unset, str]):
-        source (Union[Unset, SourcingAttachmentSource]):
-        shared (Union[Unset, bool]):
+        file_name (str | Unset):
+        content_type (str | Unset):
+        size_bytes (float | Unset):
+        added_at (str | Unset):
+        source (SourcingAttachmentSource | Unset):
+        shared (bool | Unset):
     """
 
     id: str
-    file_name: Union[Unset, str] = UNSET
-    content_type: Union[Unset, str] = UNSET
-    size_bytes: Union[Unset, float] = UNSET
-    added_at: Union[Unset, str] = UNSET
-    source: Union[Unset, SourcingAttachmentSource] = UNSET
-    shared: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    file_name: str | Unset = UNSET
+    content_type: str | Unset = UNSET
+    size_bytes: float | Unset = UNSET
+    added_at: str | Unset = UNSET
+    source: SourcingAttachmentSource | Unset = UNSET
+    shared: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         file_name = self.file_name
@@ -45,13 +49,13 @@ class SourcingAttachment:
 
         added_at = self.added_at
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
         shared = self.shared
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -74,8 +78,8 @@ class SourcingAttachment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         file_name = d.pop("fileName", UNSET)
@@ -87,7 +91,7 @@ class SourcingAttachment:
         added_at = d.pop("addedAt", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, SourcingAttachmentSource]
+        source: SourcingAttachmentSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -109,7 +113,7 @@ class SourcingAttachment:
         return sourcing_attachment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

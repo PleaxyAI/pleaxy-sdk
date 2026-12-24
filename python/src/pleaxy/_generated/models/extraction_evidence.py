@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.extraction_evidence_confidence import (
     ExtractionEvidenceConfidence,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="ExtractionEvidence")
 class ExtractionEvidence:
     """
     Attributes:
-        page (Union[Unset, float]):
-        quote (Union[Unset, str]):
-        confidence (Union[Unset, ExtractionEvidenceConfidence]):
+        page (float | Unset):
+        quote (str | Unset):
+        confidence (ExtractionEvidenceConfidence | Unset):
     """
 
-    page: Union[Unset, float] = UNSET
-    quote: Union[Unset, str] = UNSET
-    confidence: Union[Unset, ExtractionEvidenceConfidence] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    page: float | Unset = UNSET
+    quote: str | Unset = UNSET
+    confidence: ExtractionEvidenceConfidence | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         page = self.page
 
         quote = self.quote
 
-        confidence: Union[Unset, str] = UNSET
+        confidence: str | Unset = UNSET
         if not isinstance(self.confidence, Unset):
             confidence = self.confidence
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if page is not UNSET:
@@ -48,14 +52,14 @@ class ExtractionEvidence:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         page = d.pop("page", UNSET)
 
         quote = d.pop("quote", UNSET)
 
         _confidence = d.pop("confidence", UNSET)
-        confidence: Union[Unset, ExtractionEvidenceConfidence]
+        confidence: ExtractionEvidenceConfidence | Unset
         if isinstance(_confidence, Unset):
             confidence = UNSET
         else:
@@ -71,7 +75,7 @@ class ExtractionEvidence:
         return extraction_evidence
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedAttemptMode = Literal["submit", "validate"]
 
-FEED_ATTEMPT_MODE_VALUES: Set[FeedAttemptMode] = {
+FEED_ATTEMPT_MODE_VALUES: set[FeedAttemptMode] = {
     "submit",
     "validate",
 }

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusExportSummaryFormat = Literal["csv", "parquet"]
 
-FOCUS_EXPORT_SUMMARY_FORMAT_VALUES: Set[FocusExportSummaryFormat] = {
+FOCUS_EXPORT_SUMMARY_FORMAT_VALUES: set[FocusExportSummaryFormat] = {
     "csv",
     "parquet",
 }

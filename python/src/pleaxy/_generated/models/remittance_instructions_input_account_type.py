@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemittanceInstructionsInputAccountType = Literal["checking", "savings"]
 
-REMITTANCE_INSTRUCTIONS_INPUT_ACCOUNT_TYPE_VALUES: Set[
+REMITTANCE_INSTRUCTIONS_INPUT_ACCOUNT_TYPE_VALUES: set[
     RemittanceInstructionsInputAccountType
 ] = {
     "checking",

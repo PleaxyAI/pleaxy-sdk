@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultSource = Literal["cloud_sync", "direct", "feed", "manual", "po-flip"]
 
-RECORD_PAYMENT_RESULT_SOURCE_VALUES: Set[RecordPaymentResultSource] = {
+RECORD_PAYMENT_RESULT_SOURCE_VALUES: set[RecordPaymentResultSource] = {
     "cloud_sync",
     "direct",
     "feed",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,32 +21,32 @@ class PurchaseRequestAnswerInput:
     """
     Attributes:
         field_id (str): QuestionnaireFieldDef.id of a kind === 'custom' field
-        text_answer (Union[Unset, str]): text, long_text, number (e.g. "1250.5") and date (YYYY-MM-DD) questions
-        selected_option_ids (Union[Unset, List[str]]): yes_no ("yes"/"no"), single_choice and multi_choice questions -
-            option ids
-        file (Union[Unset, FileAnswerInput]):
+        text_answer (str | Unset): text, long_text, number (e.g. "1250.5") and date (YYYY-MM-DD) questions
+        selected_option_ids (list[str] | Unset): yes_no ("yes"/"no"), single_choice and multi_choice questions - option
+            ids
+        file (FileAnswerInput | Unset):
     """
 
     field_id: str
-    text_answer: Union[Unset, str] = UNSET
-    selected_option_ids: Union[Unset, List[str]] = UNSET
-    file: Union[Unset, "FileAnswerInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    text_answer: str | Unset = UNSET
+    selected_option_ids: list[str] | Unset = UNSET
+    file: FileAnswerInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         field_id = self.field_id
 
         text_answer = self.text_answer
 
-        selected_option_ids: Union[Unset, List[str]] = UNSET
+        selected_option_ids: list[str] | Unset = UNSET
         if not isinstance(self.selected_option_ids, Unset):
             selected_option_ids = self.selected_option_ids
 
-        file: Union[Unset, Dict[str, Any]] = UNSET
+        file: dict[str, Any] | Unset = UNSET
         if not isinstance(self.file, Unset):
             file = self.file.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -59,18 +63,18 @@ class PurchaseRequestAnswerInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.file_answer_input import FileAnswerInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         field_id = d.pop("fieldId")
 
         text_answer = d.pop("textAnswer", UNSET)
 
-        selected_option_ids = cast(List[str], d.pop("selectedOptionIds", UNSET))
+        selected_option_ids = cast(list[str], d.pop("selectedOptionIds", UNSET))
 
         _file = d.pop("file", UNSET)
-        file: Union[Unset, FileAnswerInput]
+        file: FileAnswerInput | Unset
         if isinstance(_file, Unset):
             file = UNSET
         else:
@@ -87,7 +91,7 @@ class PurchaseRequestAnswerInput:
         return purchase_request_answer_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

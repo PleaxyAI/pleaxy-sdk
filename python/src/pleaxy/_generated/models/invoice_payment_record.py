@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_payment_record_method import (
     InvoicePaymentRecordMethod,
@@ -30,52 +34,52 @@ T = TypeVar("T", bound="InvoicePaymentRecord")
 class InvoicePaymentRecord:
     """
     Attributes:
-        status (Union[Unset, InvoicePaymentRecordStatus]):
-        stripe (Union[Unset, InvoiceStripePayment]):
-        export_id (Union[Unset, str]):
-        exported_at (Union[Unset, str]):
-        exported_by (Union[Unset, str]):
-        exported_by_name (Union[Unset, str]):
-        bank_file (Union[Unset, InvoicePaymentRecordBankFile]):
-        method (Union[Unset, InvoicePaymentRecordMethod]):
-        payment_date (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        recorded_at (Union[Unset, str]):
-        recorded_by (Union[Unset, str]):
-        recorded_by_name (Union[Unset, str]):
-        advice_version (Union[Unset, float]):
-        paid_amount (Union[Unset, InvoicePaymentRecordPaidAmount]):
-        withholdings (Union[Unset, List['InvoiceBreakdownEntry']]):
-        early_payment_discount (Union[Unset, EarlyPaymentDiscountTaken]):
-        scheduled_payment_date (Union[Unset, str]):
+        status (InvoicePaymentRecordStatus | Unset):
+        stripe (InvoiceStripePayment | Unset):
+        export_id (str | Unset):
+        exported_at (str | Unset):
+        exported_by (str | Unset):
+        exported_by_name (str | Unset):
+        bank_file (InvoicePaymentRecordBankFile | Unset):
+        method (InvoicePaymentRecordMethod | Unset):
+        payment_date (str | Unset):
+        reference (str | Unset):
+        recorded_at (str | Unset):
+        recorded_by (str | Unset):
+        recorded_by_name (str | Unset):
+        advice_version (float | Unset):
+        paid_amount (InvoicePaymentRecordPaidAmount | Unset):
+        withholdings (list[InvoiceBreakdownEntry] | Unset):
+        early_payment_discount (EarlyPaymentDiscountTaken | Unset):
+        scheduled_payment_date (str | Unset):
     """
 
-    status: Union[Unset, InvoicePaymentRecordStatus] = UNSET
-    stripe: Union[Unset, "InvoiceStripePayment"] = UNSET
-    export_id: Union[Unset, str] = UNSET
-    exported_at: Union[Unset, str] = UNSET
-    exported_by: Union[Unset, str] = UNSET
-    exported_by_name: Union[Unset, str] = UNSET
-    bank_file: Union[Unset, "InvoicePaymentRecordBankFile"] = UNSET
-    method: Union[Unset, InvoicePaymentRecordMethod] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    recorded_at: Union[Unset, str] = UNSET
-    recorded_by: Union[Unset, str] = UNSET
-    recorded_by_name: Union[Unset, str] = UNSET
-    advice_version: Union[Unset, float] = UNSET
-    paid_amount: Union[Unset, "InvoicePaymentRecordPaidAmount"] = UNSET
-    withholdings: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    early_payment_discount: Union[Unset, "EarlyPaymentDiscountTaken"] = UNSET
-    scheduled_payment_date: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: InvoicePaymentRecordStatus | Unset = UNSET
+    stripe: InvoiceStripePayment | Unset = UNSET
+    export_id: str | Unset = UNSET
+    exported_at: str | Unset = UNSET
+    exported_by: str | Unset = UNSET
+    exported_by_name: str | Unset = UNSET
+    bank_file: InvoicePaymentRecordBankFile | Unset = UNSET
+    method: InvoicePaymentRecordMethod | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    recorded_at: str | Unset = UNSET
+    recorded_by: str | Unset = UNSET
+    recorded_by_name: str | Unset = UNSET
+    advice_version: float | Unset = UNSET
+    paid_amount: InvoicePaymentRecordPaidAmount | Unset = UNSET
+    withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+    early_payment_discount: EarlyPaymentDiscountTaken | Unset = UNSET
+    scheduled_payment_date: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        stripe: Union[Unset, Dict[str, Any]] = UNSET
+        stripe: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stripe, Unset):
             stripe = self.stripe.to_dict()
 
@@ -87,11 +91,11 @@ class InvoicePaymentRecord:
 
         exported_by_name = self.exported_by_name
 
-        bank_file: Union[Unset, Dict[str, Any]] = UNSET
+        bank_file: dict[str, Any] | Unset = UNSET
         if not isinstance(self.bank_file, Unset):
             bank_file = self.bank_file.to_dict()
 
-        method: Union[Unset, str] = UNSET
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method
 
@@ -107,24 +111,24 @@ class InvoicePaymentRecord:
 
         advice_version = self.advice_version
 
-        paid_amount: Union[Unset, Dict[str, Any]] = UNSET
+        paid_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_amount, Unset):
             paid_amount = self.paid_amount.to_dict()
 
-        withholdings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        withholdings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withholdings, Unset):
             withholdings = []
             for withholdings_item_data in self.withholdings:
                 withholdings_item = withholdings_item_data.to_dict()
                 withholdings.append(withholdings_item)
 
-        early_payment_discount: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_discount, Unset):
             early_payment_discount = self.early_payment_discount.to_dict()
 
         scheduled_payment_date = self.scheduled_payment_date
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -167,7 +171,7 @@ class InvoicePaymentRecord:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
         from ..models.invoice_breakdown_entry import InvoiceBreakdownEntry
         from ..models.invoice_payment_record_bank_file import (
@@ -178,16 +182,16 @@ class InvoicePaymentRecord:
         )
         from ..models.invoice_stripe_payment import InvoiceStripePayment
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, InvoicePaymentRecordStatus]
+        status: InvoicePaymentRecordStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_invoice_payment_record_status(_status)
 
         _stripe = d.pop("stripe", UNSET)
-        stripe: Union[Unset, InvoiceStripePayment]
+        stripe: InvoiceStripePayment | Unset
         if isinstance(_stripe, Unset):
             stripe = UNSET
         else:
@@ -202,14 +206,14 @@ class InvoicePaymentRecord:
         exported_by_name = d.pop("exportedByName", UNSET)
 
         _bank_file = d.pop("bankFile", UNSET)
-        bank_file: Union[Unset, InvoicePaymentRecordBankFile]
+        bank_file: InvoicePaymentRecordBankFile | Unset
         if isinstance(_bank_file, Unset):
             bank_file = UNSET
         else:
             bank_file = InvoicePaymentRecordBankFile.from_dict(_bank_file)
 
         _method = d.pop("method", UNSET)
-        method: Union[Unset, InvoicePaymentRecordMethod]
+        method: InvoicePaymentRecordMethod | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
@@ -228,21 +232,25 @@ class InvoicePaymentRecord:
         advice_version = d.pop("adviceVersion", UNSET)
 
         _paid_amount = d.pop("paidAmount", UNSET)
-        paid_amount: Union[Unset, InvoicePaymentRecordPaidAmount]
+        paid_amount: InvoicePaymentRecordPaidAmount | Unset
         if isinstance(_paid_amount, Unset):
             paid_amount = UNSET
         else:
             paid_amount = InvoicePaymentRecordPaidAmount.from_dict(_paid_amount)
 
-        withholdings = []
         _withholdings = d.pop("withholdings", UNSET)
-        for withholdings_item_data in _withholdings or []:
-            withholdings_item = InvoiceBreakdownEntry.from_dict(withholdings_item_data)
+        withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _withholdings is not UNSET:
+            withholdings = []
+            for withholdings_item_data in _withholdings:
+                withholdings_item = InvoiceBreakdownEntry.from_dict(
+                    withholdings_item_data
+                )
 
-            withholdings.append(withholdings_item)
+                withholdings.append(withholdings_item)
 
         _early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
-        early_payment_discount: Union[Unset, EarlyPaymentDiscountTaken]
+        early_payment_discount: EarlyPaymentDiscountTaken | Unset
         if isinstance(_early_payment_discount, Unset):
             early_payment_discount = UNSET
         else:
@@ -277,7 +285,7 @@ class InvoicePaymentRecord:
         return invoice_payment_record
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

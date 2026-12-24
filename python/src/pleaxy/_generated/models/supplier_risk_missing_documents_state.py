@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierRiskMissingDocumentsState = Literal["attention", "blocked", "none", "ok"]
 
-SUPPLIER_RISK_MISSING_DOCUMENTS_STATE_VALUES: Set[SupplierRiskMissingDocumentsState] = {
+SUPPLIER_RISK_MISSING_DOCUMENTS_STATE_VALUES: set[SupplierRiskMissingDocumentsState] = {
     "attention",
     "blocked",
     "none",

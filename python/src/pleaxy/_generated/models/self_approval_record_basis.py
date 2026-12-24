@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SelfApprovalRecordBasis = Literal["sole_eligible_approver"]
 
-SELF_APPROVAL_RECORD_BASIS_VALUES: Set[SelfApprovalRecordBasis] = {
+SELF_APPROVAL_RECORD_BASIS_VALUES: set[SelfApprovalRecordBasis] = {
     "sole_eligible_approver",
 }
 

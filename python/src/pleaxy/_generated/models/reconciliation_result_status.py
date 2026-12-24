@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReconciliationResultStatus = Literal["disputed", "matched", "pending", "unverified"]
 
-RECONCILIATION_RESULT_STATUS_VALUES: Set[ReconciliationResultStatus] = {
+RECONCILIATION_RESULT_STATUS_VALUES: set[ReconciliationResultStatus] = {
     "disputed",
     "matched",
     "pending",

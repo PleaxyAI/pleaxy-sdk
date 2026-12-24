@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStatusViewCxmlStatus = Literal[
     "paid", "paying", "processing", "reconciled", "rejected"
 ]
 
-INVOICE_STATUS_VIEW_CXML_STATUS_VALUES: Set[InvoiceStatusViewCxmlStatus] = {
+INVOICE_STATUS_VIEW_CXML_STATUS_VALUES: set[InvoiceStatusViewCxmlStatus] = {
     "paid",
     "paying",
     "processing",

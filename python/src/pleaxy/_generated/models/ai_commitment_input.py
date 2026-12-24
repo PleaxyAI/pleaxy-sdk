@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_commitment_input_kind import (
     AiCommitmentInputKind,
@@ -19,24 +23,24 @@ class AiCommitmentInput:
         kind (AiCommitmentInputKind): seats: `units` seats a month for the term.
         term_start (str): YYYY-MM-DD
         term_end (str): YYYY-MM-DD
-        amount (Union[Unset, float]): Committed spend, in the term's currency.
-        units (Union[Unset, float]): Reserved units (GPUs, PTUs, model units) for a capacity commitment.
-        unit (Union[Unset, str]): What a unit is, e.g. H100 GPU, PTU.
-        price (Union[Unset, float]): For capacity: the price per unit-hour.
-        overage_price (Union[Unset, float]): The rate per meter unit past the commitment.
+        amount (float | Unset): Committed spend, in the term's currency.
+        units (float | Unset): Reserved units (GPUs, PTUs, model units) for a capacity commitment.
+        unit (str | Unset): What a unit is, e.g. H100 GPU, PTU.
+        price (float | Unset): For capacity: the price per unit-hour.
+        overage_price (float | Unset): The rate per meter unit past the commitment.
     """
 
     kind: AiCommitmentInputKind
     term_start: str
     term_end: str
-    amount: Union[Unset, float] = UNSET
-    units: Union[Unset, float] = UNSET
-    unit: Union[Unset, str] = UNSET
-    price: Union[Unset, float] = UNSET
-    overage_price: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    units: float | Unset = UNSET
+    unit: str | Unset = UNSET
+    price: float | Unset = UNSET
+    overage_price: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         kind: str = self.kind
 
         term_start = self.term_start
@@ -53,7 +57,7 @@ class AiCommitmentInput:
 
         overage_price = self.overage_price
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -76,8 +80,8 @@ class AiCommitmentInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         kind = check_ai_commitment_input_kind(d.pop("kind"))
 
         term_start = d.pop("termStart")
@@ -109,7 +113,7 @@ class AiCommitmentInput:
         return ai_commitment_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

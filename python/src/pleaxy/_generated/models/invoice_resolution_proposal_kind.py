@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceResolutionProposalKind = Literal[
     "corrected_invoice", "credit_note", "explanation"
 ]
 
-INVOICE_RESOLUTION_PROPOSAL_KIND_VALUES: Set[InvoiceResolutionProposalKind] = {
+INVOICE_RESOLUTION_PROPOSAL_KIND_VALUES: set[InvoiceResolutionProposalKind] = {
     "corrected_invoice",
     "credit_note",
     "explanation",

@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.mark_all_notifications_read_audience import (
     MarkAllNotificationsReadAudience,
 )
@@ -15,9 +15,10 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     audience: MarkAllNotificationsReadAudience,
-    cursor: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    cursor: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     json_audience: str = audience
     params["audience"] = json_audience
@@ -26,7 +27,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/notifications/read-all",
         "params": params,
@@ -36,21 +37,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[MarkAllNotificationsReadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | MarkAllNotificationsReadResult:
     if response.status_code == 201:
         response_201 = MarkAllNotificationsReadResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[MarkAllNotificationsReadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | MarkAllNotificationsReadResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,22 +62,22 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: MarkAllNotificationsReadAudience,
-    cursor: Union[Unset, str] = UNSET,
-) -> Response[MarkAllNotificationsReadResult]:
+    cursor: str | Unset = UNSET,
+) -> Response[ApiError | MarkAllNotificationsReadResult]:
     """[Both] Mark all notifications as read
 
     Args:
         audience (MarkAllNotificationsReadAudience):
-        cursor (Union[Unset, str]):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MarkAllNotificationsReadResult]
+        Response[ApiError | MarkAllNotificationsReadResult]
     """
 
     kwargs = _get_kwargs(
@@ -93,22 +94,22 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: MarkAllNotificationsReadAudience,
-    cursor: Union[Unset, str] = UNSET,
-) -> Optional[MarkAllNotificationsReadResult]:
+    cursor: str | Unset = UNSET,
+) -> ApiError | MarkAllNotificationsReadResult | None:
     """[Both] Mark all notifications as read
 
     Args:
         audience (MarkAllNotificationsReadAudience):
-        cursor (Union[Unset, str]):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MarkAllNotificationsReadResult
+        ApiError | MarkAllNotificationsReadResult
     """
 
     return sync_detailed(
@@ -120,22 +121,22 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: MarkAllNotificationsReadAudience,
-    cursor: Union[Unset, str] = UNSET,
-) -> Response[MarkAllNotificationsReadResult]:
+    cursor: str | Unset = UNSET,
+) -> Response[ApiError | MarkAllNotificationsReadResult]:
     """[Both] Mark all notifications as read
 
     Args:
         audience (MarkAllNotificationsReadAudience):
-        cursor (Union[Unset, str]):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MarkAllNotificationsReadResult]
+        Response[ApiError | MarkAllNotificationsReadResult]
     """
 
     kwargs = _get_kwargs(
@@ -150,22 +151,22 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: MarkAllNotificationsReadAudience,
-    cursor: Union[Unset, str] = UNSET,
-) -> Optional[MarkAllNotificationsReadResult]:
+    cursor: str | Unset = UNSET,
+) -> ApiError | MarkAllNotificationsReadResult | None:
     """[Both] Mark all notifications as read
 
     Args:
         audience (MarkAllNotificationsReadAudience):
-        cursor (Union[Unset, str]):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MarkAllNotificationsReadResult
+        ApiError | MarkAllNotificationsReadResult
     """
 
     return (

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemSupplierCreditNoteSource = Literal["cloud_sync", "feed"]
 
-LIST_INVOICES_ITEM_SUPPLIER_CREDIT_NOTE_SOURCE_VALUES: Set[
+LIST_INVOICES_ITEM_SUPPLIER_CREDIT_NOTE_SOURCE_VALUES: set[
     ListInvoicesItemSupplierCreditNoteSource
 ] = {
     "cloud_sync",

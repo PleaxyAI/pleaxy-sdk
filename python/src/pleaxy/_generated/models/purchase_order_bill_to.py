@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_bill_to_source import (
     PurchaseOrderBillToSource,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="PurchaseOrderBillTo")
 class PurchaseOrderBillTo:
     """
     Attributes:
-        source (Union[Unset, PurchaseOrderBillToSource]):
-        company_name (Union[Unset, str]):
-        address (Union[Unset, PostalAddress]):
-        address_text (Union[Unset, str]):
-        tax_id (Union[Unset, str]):
+        source (PurchaseOrderBillToSource | Unset):
+        company_name (str | Unset):
+        address (PostalAddress | Unset):
+        address_text (str | Unset):
+        tax_id (str | Unset):
     """
 
-    source: Union[Unset, PurchaseOrderBillToSource] = UNSET
-    company_name: Union[Unset, str] = UNSET
-    address: Union[Unset, "PostalAddress"] = UNSET
-    address_text: Union[Unset, str] = UNSET
-    tax_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source: PurchaseOrderBillToSource | Unset = UNSET
+    company_name: str | Unset = UNSET
+    address: PostalAddress | Unset = UNSET
+    address_text: str | Unset = UNSET
+    tax_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        source: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
         company_name = self.company_name
 
-        address: Union[Unset, Dict[str, Any]] = UNSET
+        address: dict[str, Any] | Unset = UNSET
         if not isinstance(self.address, Unset):
             address = self.address.to_dict()
 
@@ -49,7 +53,7 @@ class PurchaseOrderBillTo:
 
         tax_id = self.tax_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if source is not UNSET:
@@ -66,12 +70,12 @@ class PurchaseOrderBillTo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.postal_address import PostalAddress
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _source = d.pop("source", UNSET)
-        source: Union[Unset, PurchaseOrderBillToSource]
+        source: PurchaseOrderBillToSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -80,7 +84,7 @@ class PurchaseOrderBillTo:
         company_name = d.pop("companyName", UNSET)
 
         _address = d.pop("address", UNSET)
-        address: Union[Unset, PostalAddress]
+        address: PostalAddress | Unset
         if isinstance(_address, Unset):
             address = UNSET
         else:
@@ -102,7 +106,7 @@ class PurchaseOrderBillTo:
         return purchase_order_bill_to
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

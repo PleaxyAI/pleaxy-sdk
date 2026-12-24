@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusRunVersion = Literal["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]
 
-FOCUS_RUN_VERSION_VALUES: Set[FocusRunVersion] = {
+FOCUS_RUN_VERSION_VALUES: set[FocusRunVersion] = {
     "1.0",
     "1.1",
     "1.2",

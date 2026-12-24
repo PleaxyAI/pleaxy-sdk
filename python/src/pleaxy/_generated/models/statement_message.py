@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.statement_message_email_status import (
     StatementMessageEmailStatus,
@@ -25,33 +29,33 @@ class StatementMessage:
     """
     Attributes:
         id (str):
-        kind (Union[Unset, StatementMessageKind]):
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        count (Union[Unset, float]):
-        items (Union[Unset, List['StatementMessageItem']]):
-        notified (Union[Unset, bool]):
-        email (Union[Unset, str]):
-        email_status (Union[Unset, StatementMessageEmailStatus]):
+        kind (StatementMessageKind | Unset):
+        at (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        count (float | Unset):
+        items (list[StatementMessageItem] | Unset):
+        notified (bool | Unset):
+        email (str | Unset):
+        email_status (StatementMessageEmailStatus | Unset):
     """
 
     id: str
-    kind: Union[Unset, StatementMessageKind] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    count: Union[Unset, float] = UNSET
-    items: Union[Unset, List["StatementMessageItem"]] = UNSET
-    notified: Union[Unset, bool] = UNSET
-    email: Union[Unset, str] = UNSET
-    email_status: Union[Unset, StatementMessageEmailStatus] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: StatementMessageKind | Unset = UNSET
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    count: float | Unset = UNSET
+    items: list[StatementMessageItem] | Unset = UNSET
+    notified: bool | Unset = UNSET
+    email: str | Unset = UNSET
+    email_status: StatementMessageEmailStatus | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -63,7 +67,7 @@ class StatementMessage:
 
         count = self.count
 
-        items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.items, Unset):
             items = []
             for items_item_data in self.items:
@@ -74,11 +78,11 @@ class StatementMessage:
 
         email = self.email
 
-        email_status: Union[Unset, str] = UNSET
+        email_status: str | Unset = UNSET
         if not isinstance(self.email_status, Unset):
             email_status = self.email_status
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -107,14 +111,14 @@ class StatementMessage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.statement_message_item import StatementMessageItem
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, StatementMessageKind]
+        kind: StatementMessageKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -128,19 +132,21 @@ class StatementMessage:
 
         count = d.pop("count", UNSET)
 
-        items = []
         _items = d.pop("items", UNSET)
-        for items_item_data in _items or []:
-            items_item = StatementMessageItem.from_dict(items_item_data)
+        items: list[StatementMessageItem] | Unset = UNSET
+        if _items is not UNSET:
+            items = []
+            for items_item_data in _items:
+                items_item = StatementMessageItem.from_dict(items_item_data)
 
-            items.append(items_item)
+                items.append(items_item)
 
         notified = d.pop("notified", UNSET)
 
         email = d.pop("email", UNSET)
 
         _email_status = d.pop("emailStatus", UNSET)
-        email_status: Union[Unset, StatementMessageEmailStatus]
+        email_status: StatementMessageEmailStatus | Unset
         if isinstance(_email_status, Unset):
             email_status = UNSET
         else:
@@ -163,7 +169,7 @@ class StatementMessage:
         return statement_message
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

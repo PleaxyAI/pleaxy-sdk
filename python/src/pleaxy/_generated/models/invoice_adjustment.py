@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_adjustment_type import (
     InvoiceAdjustmentType,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="InvoiceAdjustment")
 class InvoiceAdjustment:
     """
     Attributes:
-        type (Union[Unset, InvoiceAdjustmentType]):
-        description (Union[Unset, str]):
-        amount (Union[Unset, float]):
+        type_ (InvoiceAdjustmentType | Unset):
+        description (str | Unset):
+        amount (float | Unset):
     """
 
-    type: Union[Unset, InvoiceAdjustmentType] = UNSET
-    description: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: InvoiceAdjustmentType | Unset = UNSET
+    description: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         description = self.description
 
         amount = self.amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if description is not UNSET:
             field_dict["description"] = description
         if amount is not UNSET:
@@ -48,21 +52,21 @@ class InvoiceAdjustment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, InvoiceAdjustmentType]
-        if isinstance(_type, Unset):
-            type = UNSET
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: InvoiceAdjustmentType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_invoice_adjustment_type(_type)
+            type_ = check_invoice_adjustment_type(_type_)
 
         description = d.pop("description", UNSET)
 
         amount = d.pop("amount", UNSET)
 
         invoice_adjustment = cls(
-            type=type,
+            type_=type_,
             description=description,
             amount=amount,
         )
@@ -71,7 +75,7 @@ class InvoiceAdjustment:
         return invoice_adjustment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

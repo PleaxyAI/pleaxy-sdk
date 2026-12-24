@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.record_receipt_return_result import RecordReceiptReturnResult
 from ...models.return_receipt_input import ReturnReceiptInput
 from ...types import Response
@@ -15,20 +16,19 @@ def _get_kwargs(
     receipt_id: str,
     *,
     body: ReturnReceiptInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/receipts/{receipt_id}/returns".format(
-            po_id=po_id,
-            receipt_id=receipt_id,
+            po_id=quote(str(po_id), safe=""),
+            receipt_id=quote(str(receipt_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RecordReceiptReturnResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RecordReceiptReturnResult:
     if response.status_code == 201:
         response_201 = RecordReceiptReturnResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RecordReceiptReturnResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RecordReceiptReturnResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,9 +63,9 @@ def sync_detailed(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReturnReceiptInput,
-) -> Response[RecordReceiptReturnResult]:
+) -> Response[ApiError | RecordReceiptReturnResult]:
     """[Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when,
     why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received,
     invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may.
@@ -80,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RecordReceiptReturnResult]
+        Response[ApiError | RecordReceiptReturnResult]
     """
 
     kwargs = _get_kwargs(
@@ -100,9 +100,9 @@ def sync(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReturnReceiptInput,
-) -> Optional[RecordReceiptReturnResult]:
+) -> ApiError | RecordReceiptReturnResult | None:
     """[Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when,
     why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received,
     invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may.
@@ -117,7 +117,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RecordReceiptReturnResult
+        ApiError | RecordReceiptReturnResult
     """
 
     return sync_detailed(
@@ -132,9 +132,9 @@ async def asyncio_detailed(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReturnReceiptInput,
-) -> Response[RecordReceiptReturnResult]:
+) -> Response[ApiError | RecordReceiptReturnResult]:
     """[Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when,
     why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received,
     invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may.
@@ -149,7 +149,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RecordReceiptReturnResult]
+        Response[ApiError | RecordReceiptReturnResult]
     """
 
     kwargs = _get_kwargs(
@@ -167,9 +167,9 @@ async def asyncio(
     po_id: str,
     receipt_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReturnReceiptInput,
-) -> Optional[RecordReceiptReturnResult]:
+) -> ApiError | RecordReceiptReturnResult | None:
     """[Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when,
     why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received,
     invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may.
@@ -184,7 +184,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RecordReceiptReturnResult
+        ApiError | RecordReceiptReturnResult
     """
 
     return (

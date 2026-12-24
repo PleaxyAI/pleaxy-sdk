@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.unlink_credit_request_credit_note_result import (
     UnlinkCreditRequestCreditNoteResult,
 )
@@ -14,12 +15,13 @@ from ...types import Response
 def _get_kwargs(
     credit_request_id: str,
     credit_note_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/credit-requests/{credit_request_id}/credit-notes/{credit_note_id}".format(
-            credit_request_id=credit_request_id,
-            credit_note_id=credit_note_id,
+            credit_request_id=quote(str(credit_request_id), safe=""),
+            credit_note_id=quote(str(credit_note_id), safe=""),
         ),
     }
 
@@ -27,21 +29,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[UnlinkCreditRequestCreditNoteResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | UnlinkCreditRequestCreditNoteResult:
     if response.status_code == 200:
         response_200 = UnlinkCreditRequestCreditNoteResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[UnlinkCreditRequestCreditNoteResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | UnlinkCreditRequestCreditNoteResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,8 +56,8 @@ def sync_detailed(
     credit_request_id: str,
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[UnlinkCreditRequestCreditNoteResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | UnlinkCreditRequestCreditNoteResult]:
     """[Buyer] Take a linked credit note off the request.
 
     Args:
@@ -67,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UnlinkCreditRequestCreditNoteResult]
+        Response[ApiError | UnlinkCreditRequestCreditNoteResult]
     """
 
     kwargs = _get_kwargs(
@@ -86,8 +88,8 @@ def sync(
     credit_request_id: str,
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[UnlinkCreditRequestCreditNoteResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | UnlinkCreditRequestCreditNoteResult | None:
     """[Buyer] Take a linked credit note off the request.
 
     Args:
@@ -99,7 +101,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UnlinkCreditRequestCreditNoteResult
+        ApiError | UnlinkCreditRequestCreditNoteResult
     """
 
     return sync_detailed(
@@ -113,8 +115,8 @@ async def asyncio_detailed(
     credit_request_id: str,
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[UnlinkCreditRequestCreditNoteResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | UnlinkCreditRequestCreditNoteResult]:
     """[Buyer] Take a linked credit note off the request.
 
     Args:
@@ -126,7 +128,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[UnlinkCreditRequestCreditNoteResult]
+        Response[ApiError | UnlinkCreditRequestCreditNoteResult]
     """
 
     kwargs = _get_kwargs(
@@ -143,8 +145,8 @@ async def asyncio(
     credit_request_id: str,
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[UnlinkCreditRequestCreditNoteResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | UnlinkCreditRequestCreditNoteResult | None:
     """[Buyer] Take a linked credit note off the request.
 
     Args:
@@ -156,7 +158,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        UnlinkCreditRequestCreditNoteResult
+        ApiError | UnlinkCreditRequestCreditNoteResult
     """
 
     return (

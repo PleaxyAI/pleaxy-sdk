@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultMatchBasis = Literal["no_po_history", "purchase_order"]
 
-RECORD_PAYMENT_RESULT_MATCH_BASIS_VALUES: Set[RecordPaymentResultMatchBasis] = {
+RECORD_PAYMENT_RESULT_MATCH_BASIS_VALUES: set[RecordPaymentResultMatchBasis] = {
     "no_po_history",
     "purchase_order",
 }

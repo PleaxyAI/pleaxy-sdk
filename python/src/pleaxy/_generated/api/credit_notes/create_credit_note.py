@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.buyer_credit_note_view import BuyerCreditNoteView
 from ...models.create_credit_note_input import CreateCreditNoteInput
 from ...models.supplier_credit_note_view import SupplierCreditNoteView
@@ -14,20 +14,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: CreateCreditNoteInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    idempotency_key: str | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
     if not isinstance(idempotency_key, Unset):
         headers["Idempotency-Key"] = idempotency_key
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/credit-notes",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -35,13 +34,13 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | BuyerCreditNoteView | SupplierCreditNoteView:
     if response.status_code == 201:
 
         def _parse_response_201(
             data: object,
-        ) -> Union["BuyerCreditNoteView", "SupplierCreditNoteView"]:
+        ) -> BuyerCreditNoteView | SupplierCreditNoteView:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -50,7 +49,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_create_credit_note_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -63,15 +62,15 @@ def _parse_response(
         response_201 = _parse_response_201(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | BuyerCreditNoteView | SupplierCreditNoteView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,17 +81,17 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCreditNoteInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Response[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
+    idempotency_key: str | Unset = UNSET,
+) -> Response[ApiError | BuyerCreditNoteView | SupplierCreditNoteView]:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
     (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -100,7 +99,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['BuyerCreditNoteView', 'SupplierCreditNoteView']]
+        Response[ApiError | BuyerCreditNoteView | SupplierCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -117,17 +116,17 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCreditNoteInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
+    idempotency_key: str | Unset = UNSET,
+) -> ApiError | BuyerCreditNoteView | SupplierCreditNoteView | None:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
     (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -135,7 +134,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['BuyerCreditNoteView', 'SupplierCreditNoteView']
+        ApiError | BuyerCreditNoteView | SupplierCreditNoteView
     """
 
     return sync_detailed(
@@ -147,17 +146,17 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCreditNoteInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Response[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
+    idempotency_key: str | Unset = UNSET,
+) -> Response[ApiError | BuyerCreditNoteView | SupplierCreditNoteView]:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
     (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -165,7 +164,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['BuyerCreditNoteView', 'SupplierCreditNoteView']]
+        Response[ApiError | BuyerCreditNoteView | SupplierCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -180,17 +179,17 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCreditNoteInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[Union["BuyerCreditNoteView", "SupplierCreditNoteView"]]:
+    idempotency_key: str | Unset = UNSET,
+) -> ApiError | BuyerCreditNoteView | SupplierCreditNoteView | None:
     """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty
     (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read
     (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and
     isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateCreditNoteInput):
 
     Raises:
@@ -198,7 +197,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['BuyerCreditNoteView', 'SupplierCreditNoteView']
+        ApiError | BuyerCreditNoteView | SupplierCreditNoteView
     """
 
     return (

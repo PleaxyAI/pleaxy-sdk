@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateFocusSourceInputKind = Literal[
     "aws_s3", "azure_blob", "gcp_bigquery", "oci", "s3_compatible"
 ]
 
-CREATE_FOCUS_SOURCE_INPUT_KIND_VALUES: Set[CreateFocusSourceInputKind] = {
+CREATE_FOCUS_SOURCE_INPUT_KIND_VALUES: set[CreateFocusSourceInputKind] = {
     "aws_s3",
     "azure_blob",
     "gcp_bigquery",

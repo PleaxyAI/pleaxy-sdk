@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ModuleOfferKind = Literal["group", "module", "suite"]
 
-MODULE_OFFER_KIND_VALUES: Set[ModuleOfferKind] = {
+MODULE_OFFER_KIND_VALUES: set[ModuleOfferKind] = {
     "group",
     "module",
     "suite",

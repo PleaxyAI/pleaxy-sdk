@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_stage_group_instance_mode import (
     ApprovalStageGroupInstanceMode,
@@ -25,40 +29,40 @@ class ApprovalStageGroupInstance:
     """
     Attributes:
         id (str):
-        mode (Union[Unset, ApprovalStageGroupInstanceMode]):
-        label (Union[Unset, str]):
-        stages (Union[Unset, List['ApprovalStageInstance']]):
-        status (Union[Unset, ApprovalStageGroupInstanceStatus]):
+        mode (ApprovalStageGroupInstanceMode | Unset):
+        label (str | Unset):
+        stages (list[ApprovalStageInstance] | Unset):
+        status (ApprovalStageGroupInstanceStatus | Unset):
     """
 
     id: str
-    mode: Union[Unset, ApprovalStageGroupInstanceMode] = UNSET
-    label: Union[Unset, str] = UNSET
-    stages: Union[Unset, List["ApprovalStageInstance"]] = UNSET
-    status: Union[Unset, ApprovalStageGroupInstanceStatus] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    mode: ApprovalStageGroupInstanceMode | Unset = UNSET
+    label: str | Unset = UNSET
+    stages: list[ApprovalStageInstance] | Unset = UNSET
+    status: ApprovalStageGroupInstanceStatus | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        mode: Union[Unset, str] = UNSET
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode
 
         label = self.label
 
-        stages: Union[Unset, List[Dict[str, Any]]] = UNSET
+        stages: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.stages, Unset):
             stages = []
             for stages_item_data in self.stages:
                 stages_item = stages_item_data.to_dict()
                 stages.append(stages_item)
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -77,14 +81,14 @@ class ApprovalStageGroupInstance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_stage_instance import ApprovalStageInstance
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, ApprovalStageGroupInstanceMode]
+        mode: ApprovalStageGroupInstanceMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
@@ -92,15 +96,17 @@ class ApprovalStageGroupInstance:
 
         label = d.pop("label", UNSET)
 
-        stages = []
         _stages = d.pop("stages", UNSET)
-        for stages_item_data in _stages or []:
-            stages_item = ApprovalStageInstance.from_dict(stages_item_data)
+        stages: list[ApprovalStageInstance] | Unset = UNSET
+        if _stages is not UNSET:
+            stages = []
+            for stages_item_data in _stages:
+                stages_item = ApprovalStageInstance.from_dict(stages_item_data)
 
-            stages.append(stages_item)
+                stages.append(stages_item)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ApprovalStageGroupInstanceStatus]
+        status: ApprovalStageGroupInstanceStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -118,7 +124,7 @@ class ApprovalStageGroupInstance:
         return approval_stage_group_instance
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

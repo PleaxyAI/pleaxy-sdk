@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingAttachmentSource = Literal["request", "upload"]
 
-SOURCING_ATTACHMENT_SOURCE_VALUES: Set[SourcingAttachmentSource] = {
+SOURCING_ATTACHMENT_SOURCE_VALUES: set[SourcingAttachmentSource] = {
     "request",
     "upload",
 }

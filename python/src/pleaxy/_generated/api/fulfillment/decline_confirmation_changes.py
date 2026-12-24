@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.decline_confirmation_changes_input import DeclineConfirmationChangesInput
 from ...models.order_confirmation import OrderConfirmation
 from ...types import Response
@@ -15,20 +16,19 @@ def _get_kwargs(
     confirmation_id: str,
     *,
     body: DeclineConfirmationChangesInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/confirmations/{confirmation_id}/decline".format(
-            po_id=po_id,
-            confirmation_id=confirmation_id,
+            po_id=quote(str(po_id), safe=""),
+            confirmation_id=quote(str(confirmation_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[OrderConfirmation]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | OrderConfirmation:
     if response.status_code == 200:
         response_200 = OrderConfirmation.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[OrderConfirmation]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | OrderConfirmation]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,9 +63,9 @@ def sync_detailed(
     po_id: str,
     confirmation_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DeclineConfirmationChangesInput,
-) -> Response[OrderConfirmation]:
+) -> Response[ApiError | OrderConfirmation]:
     """[Buyer] Keep the order as it is instead of the supplier's new quantities and prices: { reason? }
     (500 characters, shown to the supplier). Answers the confirmation with its decision; the supplier is
     told (po_changes_declined). The same 409s as ApplyConfirmationChanges.
@@ -80,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OrderConfirmation]
+        Response[ApiError | OrderConfirmation]
     """
 
     kwargs = _get_kwargs(
@@ -100,9 +100,9 @@ def sync(
     po_id: str,
     confirmation_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DeclineConfirmationChangesInput,
-) -> Optional[OrderConfirmation]:
+) -> ApiError | OrderConfirmation | None:
     """[Buyer] Keep the order as it is instead of the supplier's new quantities and prices: { reason? }
     (500 characters, shown to the supplier). Answers the confirmation with its decision; the supplier is
     told (po_changes_declined). The same 409s as ApplyConfirmationChanges.
@@ -117,7 +117,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OrderConfirmation
+        ApiError | OrderConfirmation
     """
 
     return sync_detailed(
@@ -132,9 +132,9 @@ async def asyncio_detailed(
     po_id: str,
     confirmation_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DeclineConfirmationChangesInput,
-) -> Response[OrderConfirmation]:
+) -> Response[ApiError | OrderConfirmation]:
     """[Buyer] Keep the order as it is instead of the supplier's new quantities and prices: { reason? }
     (500 characters, shown to the supplier). Answers the confirmation with its decision; the supplier is
     told (po_changes_declined). The same 409s as ApplyConfirmationChanges.
@@ -149,7 +149,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OrderConfirmation]
+        Response[ApiError | OrderConfirmation]
     """
 
     kwargs = _get_kwargs(
@@ -167,9 +167,9 @@ async def asyncio(
     po_id: str,
     confirmation_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DeclineConfirmationChangesInput,
-) -> Optional[OrderConfirmation]:
+) -> ApiError | OrderConfirmation | None:
     """[Buyer] Keep the order as it is instead of the supplier's new quantities and prices: { reason? }
     (500 characters, shown to the supplier). Answers the confirmation with its decision; the supplier is
     told (po_changes_declined). The same 409s as ApplyConfirmationChanges.
@@ -184,7 +184,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OrderConfirmation
+        ApiError | OrderConfirmation
     """
 
     return (

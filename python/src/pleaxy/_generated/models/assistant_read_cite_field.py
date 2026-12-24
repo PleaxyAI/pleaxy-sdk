@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AssistantReadCiteField = Literal[
     "declined",
@@ -14,7 +14,7 @@ AssistantReadCiteField = Literal[
     "weighted",
 ]
 
-ASSISTANT_READ_CITE_FIELD_VALUES: Set[AssistantReadCiteField] = {
+ASSISTANT_READ_CITE_FIELD_VALUES: set[AssistantReadCiteField] = {
     "declined",
     "evaluation",
     "leadTime",

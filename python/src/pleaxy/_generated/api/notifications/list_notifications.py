@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_notifications_audience import (
     ListNotificationsAudience,
 )
@@ -15,15 +15,16 @@ from ...types import UNSET, Response
 def _get_kwargs(
     *,
     audience: ListNotificationsAudience,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     json_audience: str = audience
     params["audience"] = json_audience
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/notifications",
         "params": params,
@@ -33,8 +34,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["Notification"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[Notification]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -44,15 +45,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["Notification"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[Notification]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,9 +64,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsAudience,
-) -> Response[List["Notification"]]:
+) -> Response[ApiError | list[Notification]]:
     """[Both] List notifications (the 50 most recent)
 
     Args:
@@ -76,7 +77,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['Notification']]
+        Response[ApiError | list[Notification]]
     """
 
     kwargs = _get_kwargs(
@@ -92,9 +93,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsAudience,
-) -> Optional[List["Notification"]]:
+) -> ApiError | list[Notification] | None:
     """[Both] List notifications (the 50 most recent)
 
     Args:
@@ -105,7 +106,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['Notification']
+        ApiError | list[Notification]
     """
 
     return sync_detailed(
@@ -116,9 +117,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsAudience,
-) -> Response[List["Notification"]]:
+) -> Response[ApiError | list[Notification]]:
     """[Both] List notifications (the 50 most recent)
 
     Args:
@@ -129,7 +130,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['Notification']]
+        Response[ApiError | list[Notification]]
     """
 
     kwargs = _get_kwargs(
@@ -143,9 +144,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsAudience,
-) -> Optional[List["Notification"]]:
+) -> ApiError | list[Notification] | None:
     """[Both] List notifications (the 50 most recent)
 
     Args:
@@ -156,7 +157,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['Notification']
+        ApiError | list[Notification]
     """
 
     return (

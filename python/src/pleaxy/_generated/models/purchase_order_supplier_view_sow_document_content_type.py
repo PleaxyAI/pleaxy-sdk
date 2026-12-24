@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderSupplierViewSowDocumentContentType = Literal[
     "application/pdf", "image/jpeg", "image/png"
 ]
 
-PURCHASE_ORDER_SUPPLIER_VIEW_SOW_DOCUMENT_CONTENT_TYPE_VALUES: Set[
+PURCHASE_ORDER_SUPPLIER_VIEW_SOW_DOCUMENT_CONTENT_TYPE_VALUES: set[
     PurchaseOrderSupplierViewSowDocumentContentType
 ] = {
     "application/pdf",

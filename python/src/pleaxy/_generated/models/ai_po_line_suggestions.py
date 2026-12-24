@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_po_line_suggestions_invoicer import (
     AiPoLineSuggestionsInvoicer,
@@ -20,26 +24,26 @@ T = TypeVar("T", bound="AiPoLineSuggestions")
 class AiPoLineSuggestions:
     """
     Attributes:
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, AiPoLineSuggestionsInvoicer]):
-        period (Union[Unset, str]):
-        provider (Union[Unset, str]):
-        supplier_connection_id (Union[Unset, str]):
-        lines (Union[Unset, List['AiPoLineSuggestion']]):
+        invoicer_id (str | Unset):
+        invoicer (AiPoLineSuggestionsInvoicer | Unset):
+        period (str | Unset):
+        provider (str | Unset):
+        supplier_connection_id (str | Unset):
+        lines (list[AiPoLineSuggestion] | Unset):
     """
 
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiPoLineSuggestionsInvoicer] = UNSET
-    period: Union[Unset, str] = UNSET
-    provider: Union[Unset, str] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["AiPoLineSuggestion"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    invoicer: AiPoLineSuggestionsInvoicer | Unset = UNSET
+    period: str | Unset = UNSET
+    provider: str | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    lines: list[AiPoLineSuggestion] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
@@ -49,14 +53,14 @@ class AiPoLineSuggestions:
 
         supplier_connection_id = self.supplier_connection_id
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer_id is not UNSET:
@@ -75,14 +79,14 @@ class AiPoLineSuggestions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_po_line_suggestion import AiPoLineSuggestion
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiPoLineSuggestionsInvoicer]
+        invoicer: AiPoLineSuggestionsInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -94,12 +98,14 @@ class AiPoLineSuggestions:
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = AiPoLineSuggestion.from_dict(lines_item_data)
+        lines: list[AiPoLineSuggestion] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = AiPoLineSuggestion.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         ai_po_line_suggestions = cls(
             invoicer_id=invoicer_id,
@@ -114,7 +120,7 @@ class AiPoLineSuggestions:
         return ai_po_line_suggestions
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,41 +16,41 @@ T = TypeVar("T", bound="SetAiLimitCredentialInput")
 class SetAiLimitCredentialInput:
     """
     Attributes:
-        role_arn (Union[Unset, str]): AWS: the limits role the setup script created (budgets only), never the read-only
+        role_arn (str | Unset): AWS: the limits role the setup script created (budgets only), never the read-only
             billing role.
-        execution_role_arn (Union[Unset, str]): AWS, for a ceiling that stops spend: the budget action's execution role
+        execution_role_arn (str | Unset): AWS, for a ceiling that stops spend: the budget action's execution role
             (trusting budgets.amazonaws.com).
-        deny_policy_arn (Union[Unset, str]): AWS: the deny policy the budget action attaches at 100%.
-        role_names (Union[Unset, List[str]]): AWS: the roles (names, not ARNs) the deny policy is attached to, e.g. the
-            ones your apps call Bedrock with.
-        service_account_email (Union[Unset, str]): Google Cloud: the limits service account (Billing Account Costs
-            Manager, plus spend caps where wanted).
-        client_id (Union[Unset, str]): Azure: the limits app registration's client id (Cost Management Contributor on
-            the billing profile).
-        key (Union[Unset, str]): OpenAI and Anthropic: a separate admin key for the limits, never the read key. Stored
+        deny_policy_arn (str | Unset): AWS: the deny policy the budget action attaches at 100%.
+        role_names (list[str] | Unset): AWS: the roles (names, not ARNs) the deny policy is attached to, e.g. the ones
+            your apps call Bedrock with.
+        service_account_email (str | Unset): Google Cloud: the limits service account (Billing Account Costs Manager,
+            plus spend caps where wanted).
+        client_id (str | Unset): Azure: the limits app registration's client id (Cost Management Contributor on the
+            billing profile).
+        key (str | Unset): OpenAI and Anthropic: a separate admin key for the limits, never the read key. Stored
             encrypted, never returned.
-        notify_email (Union[Unset, str]): Who the provider emails when a ceiling is reached (AWS budget actions, Azure
+        notify_email (str | Unset): Who the provider emails when a ceiling is reached (AWS budget actions, Azure
             budgets).
     """
 
-    role_arn: Union[Unset, str] = UNSET
-    execution_role_arn: Union[Unset, str] = UNSET
-    deny_policy_arn: Union[Unset, str] = UNSET
-    role_names: Union[Unset, List[str]] = UNSET
-    service_account_email: Union[Unset, str] = UNSET
-    client_id: Union[Unset, str] = UNSET
-    key: Union[Unset, str] = UNSET
-    notify_email: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    role_arn: str | Unset = UNSET
+    execution_role_arn: str | Unset = UNSET
+    deny_policy_arn: str | Unset = UNSET
+    role_names: list[str] | Unset = UNSET
+    service_account_email: str | Unset = UNSET
+    client_id: str | Unset = UNSET
+    key: str | Unset = UNSET
+    notify_email: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         role_arn = self.role_arn
 
         execution_role_arn = self.execution_role_arn
 
         deny_policy_arn = self.deny_policy_arn
 
-        role_names: Union[Unset, List[str]] = UNSET
+        role_names: list[str] | Unset = UNSET
         if not isinstance(self.role_names, Unset):
             role_names = self.role_names
 
@@ -58,7 +62,7 @@ class SetAiLimitCredentialInput:
 
         notify_email = self.notify_email
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if role_arn is not UNSET:
@@ -81,15 +85,15 @@ class SetAiLimitCredentialInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         role_arn = d.pop("roleArn", UNSET)
 
         execution_role_arn = d.pop("executionRoleArn", UNSET)
 
         deny_policy_arn = d.pop("denyPolicyArn", UNSET)
 
-        role_names = cast(List[str], d.pop("roleNames", UNSET))
+        role_names = cast(list[str], d.pop("roleNames", UNSET))
 
         service_account_email = d.pop("serviceAccountEmail", UNSET)
 
@@ -114,7 +118,7 @@ class SetAiLimitCredentialInput:
         return set_ai_limit_credential_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

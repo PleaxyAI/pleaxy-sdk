@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.validate_feed_invoice_result_credit_note_credit_note_reason import (
     ValidateFeedInvoiceResultCreditNoteCreditNoteReason,
@@ -21,47 +25,47 @@ T = TypeVar("T", bound="ValidateFeedInvoiceResultCreditNoteCreditNote")
 class ValidateFeedInvoiceResultCreditNoteCreditNote:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        external_invoice_number (Union[Unset, str]):
-        adjustments (Union[Unset, List['InvoiceAdjustment']]):
-        line_items (Union[Unset, List['InvoiceLineItem']]):
-        tax_amount (Union[Unset, float]):
-        refunded (Union[Unset, float]):
-        amount (Union[Unset, float]):
-        corrects_billing (Union[Unset, bool]):
-        external_credit_note_number (Union[Unset, str]):
-        issue_date (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        reason (Union[Unset, ValidateFeedInvoiceResultCreditNoteCreditNoteReason]):
+        invoice_id (str | Unset):
+        external_invoice_number (str | Unset):
+        adjustments (list[InvoiceAdjustment] | Unset):
+        line_items (list[InvoiceLineItem] | Unset):
+        tax_amount (float | Unset):
+        refunded (float | Unset):
+        amount (float | Unset):
+        corrects_billing (bool | Unset):
+        external_credit_note_number (str | Unset):
+        issue_date (str | Unset):
+        currency (str | Unset):
+        reason (ValidateFeedInvoiceResultCreditNoteCreditNoteReason | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    external_invoice_number: Union[Unset, str] = UNSET
-    adjustments: Union[Unset, List["InvoiceAdjustment"]] = UNSET
-    line_items: Union[Unset, List["InvoiceLineItem"]] = UNSET
-    tax_amount: Union[Unset, float] = UNSET
-    refunded: Union[Unset, float] = UNSET
-    amount: Union[Unset, float] = UNSET
-    corrects_billing: Union[Unset, bool] = UNSET
-    external_credit_note_number: Union[Unset, str] = UNSET
-    issue_date: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    reason: Union[Unset, ValidateFeedInvoiceResultCreditNoteCreditNoteReason] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    external_invoice_number: str | Unset = UNSET
+    adjustments: list[InvoiceAdjustment] | Unset = UNSET
+    line_items: list[InvoiceLineItem] | Unset = UNSET
+    tax_amount: float | Unset = UNSET
+    refunded: float | Unset = UNSET
+    amount: float | Unset = UNSET
+    corrects_billing: bool | Unset = UNSET
+    external_credit_note_number: str | Unset = UNSET
+    issue_date: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    reason: ValidateFeedInvoiceResultCreditNoteCreditNoteReason | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         external_invoice_number = self.external_invoice_number
 
-        adjustments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        adjustments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.adjustments, Unset):
             adjustments = []
             for adjustments_item_data in self.adjustments:
                 adjustments_item = adjustments_item_data.to_dict()
                 adjustments.append(adjustments_item)
 
-        line_items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        line_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_items, Unset):
             line_items = []
             for line_items_item_data in self.line_items:
@@ -82,11 +86,11 @@ class ValidateFeedInvoiceResultCreditNoteCreditNote:
 
         currency = self.currency
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -117,28 +121,32 @@ class ValidateFeedInvoiceResultCreditNoteCreditNote:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_adjustment import InvoiceAdjustment
         from ..models.invoice_line_item import InvoiceLineItem
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         external_invoice_number = d.pop("externalInvoiceNumber", UNSET)
 
-        adjustments = []
         _adjustments = d.pop("adjustments", UNSET)
-        for adjustments_item_data in _adjustments or []:
-            adjustments_item = InvoiceAdjustment.from_dict(adjustments_item_data)
+        adjustments: list[InvoiceAdjustment] | Unset = UNSET
+        if _adjustments is not UNSET:
+            adjustments = []
+            for adjustments_item_data in _adjustments:
+                adjustments_item = InvoiceAdjustment.from_dict(adjustments_item_data)
 
-            adjustments.append(adjustments_item)
+                adjustments.append(adjustments_item)
 
-        line_items = []
         _line_items = d.pop("lineItems", UNSET)
-        for line_items_item_data in _line_items or []:
-            line_items_item = InvoiceLineItem.from_dict(line_items_item_data)
+        line_items: list[InvoiceLineItem] | Unset = UNSET
+        if _line_items is not UNSET:
+            line_items = []
+            for line_items_item_data in _line_items:
+                line_items_item = InvoiceLineItem.from_dict(line_items_item_data)
 
-            line_items.append(line_items_item)
+                line_items.append(line_items_item)
 
         tax_amount = d.pop("taxAmount", UNSET)
 
@@ -155,7 +163,7 @@ class ValidateFeedInvoiceResultCreditNoteCreditNote:
         currency = d.pop("currency", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, ValidateFeedInvoiceResultCreditNoteCreditNoteReason]
+        reason: ValidateFeedInvoiceResultCreditNoteCreditNoteReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -182,7 +190,7 @@ class ValidateFeedInvoiceResultCreditNoteCreditNote:
         return validate_feed_invoice_result_credit_note_credit_note
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

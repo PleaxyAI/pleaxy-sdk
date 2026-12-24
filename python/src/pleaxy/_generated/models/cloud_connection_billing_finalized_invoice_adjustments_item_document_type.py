@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType = Literal[
     "CreditNote", "VoidNote"
 ]
 
-CLOUD_CONNECTION_BILLING_FINALIZED_INVOICE_ADJUSTMENTS_ITEM_DOCUMENT_TYPE_VALUES: Set[
+CLOUD_CONNECTION_BILLING_FINALIZED_INVOICE_ADJUSTMENTS_ITEM_DOCUMENT_TYPE_VALUES: set[
     CloudConnectionBillingFinalizedInvoiceAdjustmentsItemDocumentType
 ] = {
     "CreditNote",

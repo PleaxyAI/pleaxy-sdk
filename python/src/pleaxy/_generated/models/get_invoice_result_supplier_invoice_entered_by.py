@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultSupplierInvoiceEnteredBy = Literal["buyer", "supplier"]
 
-GET_INVOICE_RESULT_SUPPLIER_INVOICE_ENTERED_BY_VALUES: Set[
+GET_INVOICE_RESULT_SUPPLIER_INVOICE_ENTERED_BY_VALUES: set[
     GetInvoiceResultSupplierInvoiceEnteredBy
 ] = {
     "buyer",

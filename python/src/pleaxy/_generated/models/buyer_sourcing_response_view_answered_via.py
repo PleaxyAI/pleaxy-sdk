@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BuyerSourcingResponseViewAnsweredVia = Literal["link"]
 
-BUYER_SOURCING_RESPONSE_VIEW_ANSWERED_VIA_VALUES: Set[
+BUYER_SOURCING_RESPONSE_VIEW_ANSWERED_VIA_VALUES: set[
     BuyerSourcingResponseViewAnsweredVia
 ] = {
     "link",

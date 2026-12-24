@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.screening_match_closed_reason import (
     ScreeningMatchClosedReason,
@@ -28,47 +32,47 @@ class ScreeningMatch:
     """
     Attributes:
         id (str):
-        entry_id (Union[Unset, str]):
-        list_ (Union[Unset, ScreeningMatchList]):
-        entry_name (Union[Unset, str]):
-        matched_name (Union[Unset, str]):
-        subject (Union[Unset, ScreenSubject]):
-        score (Union[Unset, float]):
-        country_mismatch (Union[Unset, bool]):
-        entry (Union[Unset, ScreeningMatchEntry]):
-        list_version (Union[Unset, str]):
-        state (Union[Unset, ScreeningMatchState]):
-        found_at (Union[Unset, str]):
-        decided_at (Union[Unset, str]):
-        decided_by (Union[Unset, ScreeningMatchDecidedBy]):
-        reason (Union[Unset, str]):
-        closed_reason (Union[Unset, ScreeningMatchClosedReason]):
+        entry_id (str | Unset):
+        list_ (ScreeningMatchList | Unset):
+        entry_name (str | Unset):
+        matched_name (str | Unset):
+        subject (ScreenSubject | Unset):
+        score (float | Unset):
+        country_mismatch (bool | Unset):
+        entry (ScreeningMatchEntry | Unset):
+        list_version (str | Unset):
+        state (ScreeningMatchState | Unset):
+        found_at (str | Unset):
+        decided_at (str | Unset):
+        decided_by (ScreeningMatchDecidedBy | Unset):
+        reason (str | Unset):
+        closed_reason (ScreeningMatchClosedReason | Unset):
     """
 
     id: str
-    entry_id: Union[Unset, str] = UNSET
-    list_: Union[Unset, ScreeningMatchList] = UNSET
-    entry_name: Union[Unset, str] = UNSET
-    matched_name: Union[Unset, str] = UNSET
-    subject: Union[Unset, "ScreenSubject"] = UNSET
-    score: Union[Unset, float] = UNSET
-    country_mismatch: Union[Unset, bool] = UNSET
-    entry: Union[Unset, "ScreeningMatchEntry"] = UNSET
-    list_version: Union[Unset, str] = UNSET
-    state: Union[Unset, ScreeningMatchState] = UNSET
-    found_at: Union[Unset, str] = UNSET
-    decided_at: Union[Unset, str] = UNSET
-    decided_by: Union[Unset, "ScreeningMatchDecidedBy"] = UNSET
-    reason: Union[Unset, str] = UNSET
-    closed_reason: Union[Unset, ScreeningMatchClosedReason] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    entry_id: str | Unset = UNSET
+    list_: ScreeningMatchList | Unset = UNSET
+    entry_name: str | Unset = UNSET
+    matched_name: str | Unset = UNSET
+    subject: ScreenSubject | Unset = UNSET
+    score: float | Unset = UNSET
+    country_mismatch: bool | Unset = UNSET
+    entry: ScreeningMatchEntry | Unset = UNSET
+    list_version: str | Unset = UNSET
+    state: ScreeningMatchState | Unset = UNSET
+    found_at: str | Unset = UNSET
+    decided_at: str | Unset = UNSET
+    decided_by: ScreeningMatchDecidedBy | Unset = UNSET
+    reason: str | Unset = UNSET
+    closed_reason: ScreeningMatchClosedReason | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         entry_id = self.entry_id
 
-        list_: Union[Unset, str] = UNSET
+        list_: str | Unset = UNSET
         if not isinstance(self.list_, Unset):
             list_ = self.list_
 
@@ -76,7 +80,7 @@ class ScreeningMatch:
 
         matched_name = self.matched_name
 
-        subject: Union[Unset, Dict[str, Any]] = UNSET
+        subject: dict[str, Any] | Unset = UNSET
         if not isinstance(self.subject, Unset):
             subject = self.subject.to_dict()
 
@@ -84,13 +88,13 @@ class ScreeningMatch:
 
         country_mismatch = self.country_mismatch
 
-        entry: Union[Unset, Dict[str, Any]] = UNSET
+        entry: dict[str, Any] | Unset = UNSET
         if not isinstance(self.entry, Unset):
             entry = self.entry.to_dict()
 
         list_version = self.list_version
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
@@ -98,17 +102,17 @@ class ScreeningMatch:
 
         decided_at = self.decided_at
 
-        decided_by: Union[Unset, Dict[str, Any]] = UNSET
+        decided_by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.decided_by, Unset):
             decided_by = self.decided_by.to_dict()
 
         reason = self.reason
 
-        closed_reason: Union[Unset, str] = UNSET
+        closed_reason: str | Unset = UNSET
         if not isinstance(self.closed_reason, Unset):
             closed_reason = self.closed_reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -149,18 +153,18 @@ class ScreeningMatch:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.screen_subject import ScreenSubject
         from ..models.screening_match_decided_by import ScreeningMatchDecidedBy
         from ..models.screening_match_entry import ScreeningMatchEntry
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         entry_id = d.pop("entryId", UNSET)
 
         _list_ = d.pop("list", UNSET)
-        list_: Union[Unset, ScreeningMatchList]
+        list_: ScreeningMatchList | Unset
         if isinstance(_list_, Unset):
             list_ = UNSET
         else:
@@ -171,7 +175,7 @@ class ScreeningMatch:
         matched_name = d.pop("matchedName", UNSET)
 
         _subject = d.pop("subject", UNSET)
-        subject: Union[Unset, ScreenSubject]
+        subject: ScreenSubject | Unset
         if isinstance(_subject, Unset):
             subject = UNSET
         else:
@@ -182,7 +186,7 @@ class ScreeningMatch:
         country_mismatch = d.pop("countryMismatch", UNSET)
 
         _entry = d.pop("entry", UNSET)
-        entry: Union[Unset, ScreeningMatchEntry]
+        entry: ScreeningMatchEntry | Unset
         if isinstance(_entry, Unset):
             entry = UNSET
         else:
@@ -191,7 +195,7 @@ class ScreeningMatch:
         list_version = d.pop("listVersion", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, ScreeningMatchState]
+        state: ScreeningMatchState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -202,7 +206,7 @@ class ScreeningMatch:
         decided_at = d.pop("decidedAt", UNSET)
 
         _decided_by = d.pop("decidedBy", UNSET)
-        decided_by: Union[Unset, ScreeningMatchDecidedBy]
+        decided_by: ScreeningMatchDecidedBy | Unset
         if isinstance(_decided_by, Unset):
             decided_by = UNSET
         else:
@@ -211,7 +215,7 @@ class ScreeningMatch:
         reason = d.pop("reason", UNSET)
 
         _closed_reason = d.pop("closedReason", UNSET)
-        closed_reason: Union[Unset, ScreeningMatchClosedReason]
+        closed_reason: ScreeningMatchClosedReason | Unset
         if isinstance(_closed_reason, Unset):
             closed_reason = UNSET
         else:
@@ -240,7 +244,7 @@ class ScreeningMatch:
         return screening_match
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

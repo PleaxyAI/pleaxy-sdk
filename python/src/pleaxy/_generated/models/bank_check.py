@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.bank_check_method import BankCheckMethod, check_bank_check_method
 from ..types import UNSET, Unset
@@ -13,18 +17,18 @@ T = TypeVar("T", bound="BankCheck")
 class BankCheck:
     """
     Attributes:
-        method (Union[Unset, BankCheckMethod]):
-        detail (Union[Unset, str]):
-        note (Union[Unset, str]):
+        method (BankCheckMethod | Unset):
+        detail (str | Unset):
+        note (str | Unset):
     """
 
-    method: Union[Unset, BankCheckMethod] = UNSET
-    detail: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    method: BankCheckMethod | Unset = UNSET
+    detail: str | Unset = UNSET
+    note: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        method: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method
 
@@ -32,7 +36,7 @@ class BankCheck:
 
         note = self.note
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if method is not UNSET:
@@ -45,10 +49,10 @@ class BankCheck:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _method = d.pop("method", UNSET)
-        method: Union[Unset, BankCheckMethod]
+        method: BankCheckMethod | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
@@ -68,7 +72,7 @@ class BankCheck:
         return bank_check
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

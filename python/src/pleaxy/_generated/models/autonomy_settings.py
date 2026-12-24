@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="AutonomySettings")
 class AutonomySettings:
     """
     Attributes:
-        enabled (Union[Unset, bool]):
-        max_auto_approve_amount (Union[Unset, float]):
-        approval_threshold (Union[Unset, float]):
-        invoice (Union[Unset, InvoiceAutonomySettings]):
+        enabled (bool | Unset):
+        max_auto_approve_amount (float | Unset):
+        approval_threshold (float | Unset):
+        invoice (InvoiceAutonomySettings | Unset):
     """
 
-    enabled: Union[Unset, bool] = UNSET
-    max_auto_approve_amount: Union[Unset, float] = UNSET
-    approval_threshold: Union[Unset, float] = UNSET
-    invoice: Union[Unset, "InvoiceAutonomySettings"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    enabled: bool | Unset = UNSET
+    max_auto_approve_amount: float | Unset = UNSET
+    approval_threshold: float | Unset = UNSET
+    invoice: InvoiceAutonomySettings | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
         max_auto_approve_amount = self.max_auto_approve_amount
 
         approval_threshold = self.approval_threshold
 
-        invoice: Union[Unset, Dict[str, Any]] = UNSET
+        invoice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.invoice, Unset):
             invoice = self.invoice.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enabled is not UNSET:
@@ -54,10 +58,10 @@ class AutonomySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_autonomy_settings import InvoiceAutonomySettings
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
         max_auto_approve_amount = d.pop("maxAutoApproveAmount", UNSET)
@@ -65,7 +69,7 @@ class AutonomySettings:
         approval_threshold = d.pop("approvalThreshold", UNSET)
 
         _invoice = d.pop("invoice", UNSET)
-        invoice: Union[Unset, InvoiceAutonomySettings]
+        invoice: InvoiceAutonomySettings | Unset
         if isinstance(_invoice, Unset):
             invoice = UNSET
         else:
@@ -82,7 +86,7 @@ class AutonomySettings:
         return autonomy_settings
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

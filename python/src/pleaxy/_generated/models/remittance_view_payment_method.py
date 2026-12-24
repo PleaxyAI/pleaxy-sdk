@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemittanceViewPaymentMethod = Literal[
     "ach", "card", "check", "credit", "nothing_due", "other", "stripe", "wire"
 ]
 
-REMITTANCE_VIEW_PAYMENT_METHOD_VALUES: Set[RemittanceViewPaymentMethod] = {
+REMITTANCE_VIEW_PAYMENT_METHOD_VALUES: set[RemittanceViewPaymentMethod] = {
     "ach",
     "card",
     "check",

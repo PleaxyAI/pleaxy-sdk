@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultDocumentType = Literal["debit_note"]
 
-RECORD_PAYMENT_RESULT_DOCUMENT_TYPE_VALUES: Set[RecordPaymentResultDocumentType] = {
+RECORD_PAYMENT_RESULT_DOCUMENT_TYPE_VALUES: set[RecordPaymentResultDocumentType] = {
     "debit_note",
 }
 

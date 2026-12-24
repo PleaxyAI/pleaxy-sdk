@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierRiskExpiringDocumentsState = Literal["attention", "blocked", "none", "ok"]
 
-SUPPLIER_RISK_EXPIRING_DOCUMENTS_STATE_VALUES: Set[
+SUPPLIER_RISK_EXPIRING_DOCUMENTS_STATE_VALUES: set[
     SupplierRiskExpiringDocumentsState
 ] = {
     "attention",

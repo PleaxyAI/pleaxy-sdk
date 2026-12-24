@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.inbound_email import InboundEmail
 from ...types import UNSET, Response, Unset
 
@@ -13,19 +14,20 @@ def _get_kwargs(
     po_id: str,
     email_id: str,
     *,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/emails/{email_id}/record".format(
-            po_id=po_id,
-            email_id=email_id,
+            po_id=quote(str(po_id), safe=""),
+            email_id=quote(str(email_id), safe=""),
         ),
         "params": params,
     }
@@ -34,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[InboundEmail]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | InboundEmail:
     if response.status_code == 200:
         response_200 = InboundEmail.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[InboundEmail]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | InboundEmail]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,9 +63,9 @@ def sync_detailed(
     po_id: str,
     email_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[InboundEmail]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | InboundEmail]:
     """[Both] Record an email's draft (outcome draft or held) as the supplier's order confirmation or ship
     notice, from email, with the same checks as ConfirmPurchaseOrder and SendShipNotice. Answers the
     email with its decision. 409 EMAIL_DECIDED once recorded or dismissed, NOTHING_TO_RECORD for any
@@ -72,14 +74,14 @@ def sync_detailed(
     Args:
         po_id (str):
         email_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InboundEmail]
+        Response[ApiError | InboundEmail]
     """
 
     kwargs = _get_kwargs(
@@ -99,9 +101,9 @@ def sync(
     po_id: str,
     email_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[InboundEmail]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | InboundEmail | None:
     """[Both] Record an email's draft (outcome draft or held) as the supplier's order confirmation or ship
     notice, from email, with the same checks as ConfirmPurchaseOrder and SendShipNotice. Answers the
     email with its decision. 409 EMAIL_DECIDED once recorded or dismissed, NOTHING_TO_RECORD for any
@@ -110,14 +112,14 @@ def sync(
     Args:
         po_id (str):
         email_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InboundEmail
+        ApiError | InboundEmail
     """
 
     return sync_detailed(
@@ -132,9 +134,9 @@ async def asyncio_detailed(
     po_id: str,
     email_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[InboundEmail]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | InboundEmail]:
     """[Both] Record an email's draft (outcome draft or held) as the supplier's order confirmation or ship
     notice, from email, with the same checks as ConfirmPurchaseOrder and SendShipNotice. Answers the
     email with its decision. 409 EMAIL_DECIDED once recorded or dismissed, NOTHING_TO_RECORD for any
@@ -143,14 +145,14 @@ async def asyncio_detailed(
     Args:
         po_id (str):
         email_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InboundEmail]
+        Response[ApiError | InboundEmail]
     """
 
     kwargs = _get_kwargs(
@@ -168,9 +170,9 @@ async def asyncio(
     po_id: str,
     email_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[InboundEmail]:
+    client: AuthenticatedClient | Client,
+    buyer: str | Unset = UNSET,
+) -> ApiError | InboundEmail | None:
     """[Both] Record an email's draft (outcome draft or held) as the supplier's order confirmation or ship
     notice, from email, with the same checks as ConfirmPurchaseOrder and SendShipNotice. Answers the
     email with its decision. 409 EMAIL_DECIDED once recorded or dismissed, NOTHING_TO_RECORD for any
@@ -179,14 +181,14 @@ async def asyncio(
     Args:
         po_id (str):
         email_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InboundEmail
+        ApiError | InboundEmail
     """
 
     return (

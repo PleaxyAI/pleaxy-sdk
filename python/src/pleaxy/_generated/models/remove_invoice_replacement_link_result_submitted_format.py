@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultSubmittedFormat = Literal[
     "cii", "cxml", "facturae", "fatturapa", "json", "nfe", "nfse", "ubl"
 ]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_SUBMITTED_FORMAT_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_SUBMITTED_FORMAT_VALUES: set[
     RemoveInvoiceReplacementLinkResultSubmittedFormat
 ] = {
     "cii",

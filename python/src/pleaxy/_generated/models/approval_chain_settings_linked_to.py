@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalChainSettingsLinkedTo = Literal["invoice_payment", "purchase_order"]
 
-APPROVAL_CHAIN_SETTINGS_LINKED_TO_VALUES: Set[ApprovalChainSettingsLinkedTo] = {
+APPROVAL_CHAIN_SETTINGS_LINKED_TO_VALUES: set[ApprovalChainSettingsLinkedTo] = {
     "invoice_payment",
     "purchase_order",
 }

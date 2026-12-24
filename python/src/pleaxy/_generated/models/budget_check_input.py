@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -14,27 +18,26 @@ class BudgetCheckInput:
     Attributes:
         amount (float): The document's amount, in `currency`.
         currency (str): ISO 4217 currency of `amount`.
-        cost_center (Union[Unset, str]): The cost center code (or name) the document books to. Without one there is
-            nothing to check (no_budget).
-        exclude_order_id (Union[Unset, str]): An existing order being edited, so it doesn't count against itself.
-        blanket (Union[Unset, bool]): A blanket order (billed as used, up to `amount`): what is checked is
-            `expectedMonthly` for the current period's months within its term, never `amount`.
-        expected_monthly (Union[Unset, float]): With blanket: what the order is expected to bill each month, in
-            `currency`.
-        valid_until (Union[Unset, str]): With blanket: the last day it runs (YYYY-MM-DD), its lines' latest validUntil;
-            open-ended when absent.
+        cost_center (str | Unset): The cost center code (or name) the document books to. Without one there is nothing to
+            check (no_budget).
+        exclude_order_id (str | Unset): An existing order being edited, so it doesn't count against itself.
+        blanket (bool | Unset): A blanket order (billed as used, up to `amount`): what is checked is `expectedMonthly`
+            for the current period's months within its term, never `amount`.
+        expected_monthly (float | Unset): With blanket: what the order is expected to bill each month, in `currency`.
+        valid_until (str | Unset): With blanket: the last day it runs (YYYY-MM-DD), its lines' latest validUntil; open-
+            ended when absent.
     """
 
     amount: float
     currency: str
-    cost_center: Union[Unset, str] = UNSET
-    exclude_order_id: Union[Unset, str] = UNSET
-    blanket: Union[Unset, bool] = UNSET
-    expected_monthly: Union[Unset, float] = UNSET
-    valid_until: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    cost_center: str | Unset = UNSET
+    exclude_order_id: str | Unset = UNSET
+    blanket: bool | Unset = UNSET
+    expected_monthly: float | Unset = UNSET
+    valid_until: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         amount = self.amount
 
         currency = self.currency
@@ -49,7 +52,7 @@ class BudgetCheckInput:
 
         valid_until = self.valid_until
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -71,8 +74,8 @@ class BudgetCheckInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         amount = d.pop("amount")
 
         currency = d.pop("currency")
@@ -101,7 +104,7 @@ class BudgetCheckInput:
         return budget_check_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.spike_finding_subject_type_3_kind import (
     SpikeFindingSubjectType3Kind,
@@ -20,26 +24,26 @@ T = TypeVar("T", bound="SpikeFindingSubjectType3")
 class SpikeFindingSubjectType3:
     """
     Attributes:
-        kind (Union[Unset, SpikeFindingSubjectType3Kind]):
-        key (Union[Unset, str]):
-        connection_id (Union[Unset, str]):
-        provider (Union[Unset, SpikeFindingSubjectType3Provider]):
-        account (Union[Unset, str]):
-        service (Union[Unset, str]):
-        currency (Union[Unset, str]):
+        kind (SpikeFindingSubjectType3Kind | Unset):
+        key (str | Unset):
+        connection_id (str | Unset):
+        provider (SpikeFindingSubjectType3Provider | Unset):
+        account (str | Unset):
+        service (str | Unset):
+        currency (str | Unset):
     """
 
-    kind: Union[Unset, SpikeFindingSubjectType3Kind] = UNSET
-    key: Union[Unset, str] = UNSET
-    connection_id: Union[Unset, str] = UNSET
-    provider: Union[Unset, SpikeFindingSubjectType3Provider] = UNSET
-    account: Union[Unset, str] = UNSET
-    service: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: SpikeFindingSubjectType3Kind | Unset = UNSET
+    key: str | Unset = UNSET
+    connection_id: str | Unset = UNSET
+    provider: SpikeFindingSubjectType3Provider | Unset = UNSET
+    account: str | Unset = UNSET
+    service: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -47,7 +51,7 @@ class SpikeFindingSubjectType3:
 
         connection_id = self.connection_id
 
-        provider: Union[Unset, str] = UNSET
+        provider: str | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider
 
@@ -57,7 +61,7 @@ class SpikeFindingSubjectType3:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -78,10 +82,10 @@ class SpikeFindingSubjectType3:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, SpikeFindingSubjectType3Kind]
+        kind: SpikeFindingSubjectType3Kind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -92,7 +96,7 @@ class SpikeFindingSubjectType3:
         connection_id = d.pop("connectionId", UNSET)
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, SpikeFindingSubjectType3Provider]
+        provider: SpikeFindingSubjectType3Provider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -118,7 +122,7 @@ class SpikeFindingSubjectType3:
         return spike_finding_subject_type_3
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

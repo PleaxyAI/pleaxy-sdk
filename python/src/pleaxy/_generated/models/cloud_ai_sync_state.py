@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.cloud_ai_sync_state_code import (
     CloudAiSyncStateCode,
@@ -20,32 +24,32 @@ T = TypeVar("T", bound="CloudAiSyncState")
 class CloudAiSyncState:
     """
     Attributes:
-        synced_at (Union[Unset, str]):
-        status (Union[Unset, CloudAiSyncStateStatus]):
-        code (Union[Unset, CloudAiSyncStateCode]):
-        message (Union[Unset, str]):
+        synced_at (str | Unset):
+        status (CloudAiSyncStateStatus | Unset):
+        code (CloudAiSyncStateCode | Unset):
+        message (str | Unset):
     """
 
-    synced_at: Union[Unset, str] = UNSET
-    status: Union[Unset, CloudAiSyncStateStatus] = UNSET
-    code: Union[Unset, CloudAiSyncStateCode] = UNSET
-    message: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    synced_at: str | Unset = UNSET
+    status: CloudAiSyncStateStatus | Unset = UNSET
+    code: CloudAiSyncStateCode | Unset = UNSET
+    message: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         synced_at = self.synced_at
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        code: Union[Unset, str] = UNSET
+        code: str | Unset = UNSET
         if not isinstance(self.code, Unset):
             code = self.code
 
         message = self.message
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if synced_at is not UNSET:
@@ -60,19 +64,19 @@ class CloudAiSyncState:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         synced_at = d.pop("syncedAt", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CloudAiSyncStateStatus]
+        status: CloudAiSyncStateStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_cloud_ai_sync_state_status(_status)
 
         _code = d.pop("code", UNSET)
-        code: Union[Unset, CloudAiSyncStateCode]
+        code: CloudAiSyncStateCode | Unset
         if isinstance(_code, Unset):
             code = UNSET
         else:
@@ -91,7 +95,7 @@ class CloudAiSyncState:
         return cloud_ai_sync_state
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

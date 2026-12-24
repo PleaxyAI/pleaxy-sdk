@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateWebhookResultLastErrorCode = Literal[
     "blocked_address",
@@ -11,7 +11,7 @@ CreateWebhookResultLastErrorCode = Literal[
     "unreachable",
 ]
 
-CREATE_WEBHOOK_RESULT_LAST_ERROR_CODE_VALUES: Set[CreateWebhookResultLastErrorCode] = {
+CREATE_WEBHOOK_RESULT_LAST_ERROR_CODE_VALUES: set[CreateWebhookResultLastErrorCode] = {
     "blocked_address",
     "endpoint_off",
     "failed",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.spend_limit_breach_subject import (
     SpendLimitBreachSubject,
@@ -20,25 +24,25 @@ T = TypeVar("T", bound="SpendLimitBreach")
 class SpendLimitBreach:
     """
     Attributes:
-        employee_key (Union[Unset, str]):
-        employee_name (Union[Unset, str]):
-        limit_amount (Union[Unset, float]):
-        limit_currency (Union[Unset, str]):
-        fx (Union[Unset, ApprovalFx]):
-        subject (Union[Unset, SpendLimitBreachSubject]):
-        applied (Union[Unset, bool]):
+        employee_key (str | Unset):
+        employee_name (str | Unset):
+        limit_amount (float | Unset):
+        limit_currency (str | Unset):
+        fx (ApprovalFx | Unset):
+        subject (SpendLimitBreachSubject | Unset):
+        applied (bool | Unset):
     """
 
-    employee_key: Union[Unset, str] = UNSET
-    employee_name: Union[Unset, str] = UNSET
-    limit_amount: Union[Unset, float] = UNSET
-    limit_currency: Union[Unset, str] = UNSET
-    fx: Union[Unset, "ApprovalFx"] = UNSET
-    subject: Union[Unset, SpendLimitBreachSubject] = UNSET
-    applied: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    employee_key: str | Unset = UNSET
+    employee_name: str | Unset = UNSET
+    limit_amount: float | Unset = UNSET
+    limit_currency: str | Unset = UNSET
+    fx: ApprovalFx | Unset = UNSET
+    subject: SpendLimitBreachSubject | Unset = UNSET
+    applied: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         employee_key = self.employee_key
 
         employee_name = self.employee_name
@@ -47,17 +51,17 @@ class SpendLimitBreach:
 
         limit_currency = self.limit_currency
 
-        fx: Union[Unset, Dict[str, Any]] = UNSET
+        fx: dict[str, Any] | Unset = UNSET
         if not isinstance(self.fx, Unset):
             fx = self.fx.to_dict()
 
-        subject: Union[Unset, str] = UNSET
+        subject: str | Unset = UNSET
         if not isinstance(self.subject, Unset):
             subject = self.subject
 
         applied = self.applied
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if employee_key is not UNSET:
@@ -78,10 +82,10 @@ class SpendLimitBreach:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_fx import ApprovalFx
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         employee_key = d.pop("employeeKey", UNSET)
 
         employee_name = d.pop("employeeName", UNSET)
@@ -91,14 +95,14 @@ class SpendLimitBreach:
         limit_currency = d.pop("limitCurrency", UNSET)
 
         _fx = d.pop("fx", UNSET)
-        fx: Union[Unset, ApprovalFx]
+        fx: ApprovalFx | Unset
         if isinstance(_fx, Unset):
             fx = UNSET
         else:
             fx = ApprovalFx.from_dict(_fx)
 
         _subject = d.pop("subject", UNSET)
-        subject: Union[Unset, SpendLimitBreachSubject]
+        subject: SpendLimitBreachSubject | Unset
         if isinstance(_subject, Unset):
             subject = UNSET
         else:
@@ -120,7 +124,7 @@ class SpendLimitBreach:
         return spend_limit_breach
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BankDetailsConfirmationPhoneMethod = Literal["callback", "letter", "other"]
 
-BANK_DETAILS_CONFIRMATION_PHONE_METHOD_VALUES: Set[
+BANK_DETAILS_CONFIRMATION_PHONE_METHOD_VALUES: set[
     BankDetailsConfirmationPhoneMethod
 ] = {
     "callback",

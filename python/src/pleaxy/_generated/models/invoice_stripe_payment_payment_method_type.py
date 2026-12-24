@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStripePaymentPaymentMethodType = Literal["card", "us_bank_account"]
 
-INVOICE_STRIPE_PAYMENT_PAYMENT_METHOD_TYPE_VALUES: Set[
+INVOICE_STRIPE_PAYMENT_PAYMENT_METHOD_TYPE_VALUES: set[
     InvoiceStripePaymentPaymentMethodType
 ] = {
     "card",

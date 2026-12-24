@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 NotificationResolutionOutcome = Literal[
     "no_longer_needed", "you_approved", "you_rejected"
 ]
 
-NOTIFICATION_RESOLUTION_OUTCOME_VALUES: Set[NotificationResolutionOutcome] = {
+NOTIFICATION_RESOLUTION_OUTCOME_VALUES: set[NotificationResolutionOutcome] = {
     "no_longer_needed",
     "you_approved",
     "you_rejected",

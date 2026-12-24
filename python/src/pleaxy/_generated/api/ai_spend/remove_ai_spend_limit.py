@@ -1,23 +1,25 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_spend_limit import AiSpendLimit
+from ...models.api_error import ApiError
 from ...types import Response
 
 
 def _get_kwargs(
     po_id: str,
     line_no: float,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/ai-spend/limits/{po_id}/{line_no}".format(
-            po_id=po_id,
-            line_no=line_no,
+            po_id=quote(str(po_id), safe=""),
+            line_no=quote(str(line_no), safe=""),
         ),
     }
 
@@ -25,21 +27,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiSpendLimit]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiSpendLimit | ApiError:
     if response.status_code == 200:
         response_200 = AiSpendLimit.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiSpendLimit]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiSpendLimit | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,8 +54,8 @@ def sync_detailed(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[AiSpendLimit]:
+    client: AuthenticatedClient | Client,
+) -> Response[AiSpendLimit | ApiError]:
     """[Buyer] Removes the ceiling Pleaxy set for an order line (only one Pleaxy named) and records it.
     'edit' on purchase orders.
 
@@ -66,7 +68,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiSpendLimit]
+        Response[AiSpendLimit | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -85,8 +87,8 @@ def sync(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[AiSpendLimit]:
+    client: AuthenticatedClient | Client,
+) -> AiSpendLimit | ApiError | None:
     """[Buyer] Removes the ceiling Pleaxy set for an order line (only one Pleaxy named) and records it.
     'edit' on purchase orders.
 
@@ -99,7 +101,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiSpendLimit
+        AiSpendLimit | ApiError
     """
 
     return sync_detailed(
@@ -113,8 +115,8 @@ async def asyncio_detailed(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[AiSpendLimit]:
+    client: AuthenticatedClient | Client,
+) -> Response[AiSpendLimit | ApiError]:
     """[Buyer] Removes the ceiling Pleaxy set for an order line (only one Pleaxy named) and records it.
     'edit' on purchase orders.
 
@@ -127,7 +129,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiSpendLimit]
+        Response[AiSpendLimit | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -144,8 +146,8 @@ async def asyncio(
     po_id: str,
     line_no: float,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[AiSpendLimit]:
+    client: AuthenticatedClient | Client,
+) -> AiSpendLimit | ApiError | None:
     """[Buyer] Removes the ceiling Pleaxy set for an order line (only one Pleaxy named) and records it.
     'edit' on purchase orders.
 
@@ -158,7 +160,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiSpendLimit
+        AiSpendLimit | ApiError
     """
 
     return (

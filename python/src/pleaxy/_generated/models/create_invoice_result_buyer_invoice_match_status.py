@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultBuyerInvoiceMatchStatus = Literal[
     "discrepancy", "matched", "pending", "unverified"
 ]
 
-CREATE_INVOICE_RESULT_BUYER_INVOICE_MATCH_STATUS_VALUES: Set[
+CREATE_INVOICE_RESULT_BUYER_INVOICE_MATCH_STATUS_VALUES: set[
     CreateInvoiceResultBuyerInvoiceMatchStatus
 ] = {
     "discrepancy",

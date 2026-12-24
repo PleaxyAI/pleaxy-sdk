@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSeatCountSource = Literal[
     "entra", "google_workspace", "jumpcloud", "manual", "okta", "provider_console"
 ]
 
-AI_SEAT_COUNT_SOURCE_VALUES: Set[AiSeatCountSource] = {
+AI_SEAT_COUNT_SOURCE_VALUES: set[AiSeatCountSource] = {
     "entra",
     "google_workspace",
     "jumpcloud",

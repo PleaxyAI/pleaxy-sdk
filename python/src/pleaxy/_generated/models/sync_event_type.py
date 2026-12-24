@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SyncEventType = Literal[
     "credit_note.accepted",
@@ -22,7 +22,7 @@ SyncEventType = Literal[
     "purchase_order.updated",
 ]
 
-SYNC_EVENT_TYPE_VALUES: Set[SyncEventType] = {
+SYNC_EVENT_TYPE_VALUES: set[SyncEventType] = {
     "credit_note.accepted",
     "credit_note.received",
     "credit_note.rejected",

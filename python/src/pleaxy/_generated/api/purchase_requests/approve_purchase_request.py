@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.approve_purchase_request_input import ApprovePurchaseRequestInput
 from ...models.purchase_request import PurchaseRequest
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     request_id: str,
     *,
     body: ApprovePurchaseRequestInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-requests/{request_id}/approve".format(
-            request_id=request_id,
+            request_id=quote(str(request_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PurchaseRequest]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | PurchaseRequest:
     if response.status_code == 200:
         response_200 = PurchaseRequest.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PurchaseRequest]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | PurchaseRequest]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ApprovePurchaseRequestInput,
-) -> Response[PurchaseRequest]:
+) -> Response[ApiError | PurchaseRequest]:
     """[Buyer] Approve a purchase request - only the current step's approver, signed in
 
     Args:
@@ -74,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PurchaseRequest]
+        Response[ApiError | PurchaseRequest]
     """
 
     kwargs = _get_kwargs(
@@ -92,9 +92,9 @@ def sync_detailed(
 def sync(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ApprovePurchaseRequestInput,
-) -> Optional[PurchaseRequest]:
+) -> ApiError | PurchaseRequest | None:
     """[Buyer] Approve a purchase request - only the current step's approver, signed in
 
     Args:
@@ -106,7 +106,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PurchaseRequest
+        ApiError | PurchaseRequest
     """
 
     return sync_detailed(
@@ -119,9 +119,9 @@ def sync(
 async def asyncio_detailed(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ApprovePurchaseRequestInput,
-) -> Response[PurchaseRequest]:
+) -> Response[ApiError | PurchaseRequest]:
     """[Buyer] Approve a purchase request - only the current step's approver, signed in
 
     Args:
@@ -133,7 +133,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PurchaseRequest]
+        Response[ApiError | PurchaseRequest]
     """
 
     kwargs = _get_kwargs(
@@ -149,9 +149,9 @@ async def asyncio_detailed(
 async def asyncio(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ApprovePurchaseRequestInput,
-) -> Optional[PurchaseRequest]:
+) -> ApiError | PurchaseRequest | None:
     """[Buyer] Approve a purchase request - only the current step's approver, signed in
 
     Args:
@@ -163,7 +163,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PurchaseRequest
+        ApiError | PurchaseRequest
     """
 
     return (

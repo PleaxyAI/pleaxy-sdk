@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateInvoiceResultSupplierInvoicePaymentType0Method = Literal[
     "ach", "card", "check", "credit", "nothing_due", "other", "wire"
 ]
 
-CREATE_INVOICE_RESULT_SUPPLIER_INVOICE_PAYMENT_TYPE_0_METHOD_VALUES: Set[
+CREATE_INVOICE_RESULT_SUPPLIER_INVOICE_PAYMENT_TYPE_0_METHOD_VALUES: set[
     CreateInvoiceResultSupplierInvoicePaymentType0Method
 ] = {
     "ach",

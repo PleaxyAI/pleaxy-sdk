@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RotateWebhookSecretResultLastErrorCode = Literal[
     "blocked_address",
@@ -11,7 +11,7 @@ RotateWebhookSecretResultLastErrorCode = Literal[
     "unreachable",
 ]
 
-ROTATE_WEBHOOK_SECRET_RESULT_LAST_ERROR_CODE_VALUES: Set[
+ROTATE_WEBHOOK_SECRET_RESULT_LAST_ERROR_CODE_VALUES: set[
     RotateWebhookSecretResultLastErrorCode
 ] = {
     "blocked_address",

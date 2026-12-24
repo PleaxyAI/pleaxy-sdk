@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -24,34 +28,32 @@ T = TypeVar("T", bound="CloudConnectionBilling")
 class CloudConnectionBilling:
     """
     Attributes:
-        finalized_invoice (Union[Unset, CloudConnectionBillingFinalizedInvoice]):
-        previous_finalized_invoice (Union[Unset, CloudConnectionBillingPreviousFinalizedInvoice]):
-        current_period_estimate (Union[Unset, CloudConnectionBillingCurrentPeriodEstimate]):
+        finalized_invoice (CloudConnectionBillingFinalizedInvoice | Unset):
+        previous_finalized_invoice (CloudConnectionBillingPreviousFinalizedInvoice | Unset):
+        current_period_estimate (CloudConnectionBillingCurrentPeriodEstimate | Unset):
     """
 
-    finalized_invoice: Union[Unset, "CloudConnectionBillingFinalizedInvoice"] = UNSET
-    previous_finalized_invoice: Union[
-        Unset, "CloudConnectionBillingPreviousFinalizedInvoice"
-    ] = UNSET
-    current_period_estimate: Union[
-        Unset, "CloudConnectionBillingCurrentPeriodEstimate"
-    ] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    finalized_invoice: CloudConnectionBillingFinalizedInvoice | Unset = UNSET
+    previous_finalized_invoice: (
+        CloudConnectionBillingPreviousFinalizedInvoice | Unset
+    ) = UNSET
+    current_period_estimate: CloudConnectionBillingCurrentPeriodEstimate | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        finalized_invoice: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        finalized_invoice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.finalized_invoice, Unset):
             finalized_invoice = self.finalized_invoice.to_dict()
 
-        previous_finalized_invoice: Union[Unset, Dict[str, Any]] = UNSET
+        previous_finalized_invoice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.previous_finalized_invoice, Unset):
             previous_finalized_invoice = self.previous_finalized_invoice.to_dict()
 
-        current_period_estimate: Union[Unset, Dict[str, Any]] = UNSET
+        current_period_estimate: dict[str, Any] | Unset = UNSET
         if not isinstance(self.current_period_estimate, Unset):
             current_period_estimate = self.current_period_estimate.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if finalized_invoice is not UNSET:
@@ -64,7 +66,7 @@ class CloudConnectionBilling:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_connection_billing_current_period_estimate import (
             CloudConnectionBillingCurrentPeriodEstimate,
         )
@@ -75,9 +77,9 @@ class CloudConnectionBilling:
             CloudConnectionBillingPreviousFinalizedInvoice,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _finalized_invoice = d.pop("finalizedInvoice", UNSET)
-        finalized_invoice: Union[Unset, CloudConnectionBillingFinalizedInvoice]
+        finalized_invoice: CloudConnectionBillingFinalizedInvoice | Unset
         if isinstance(_finalized_invoice, Unset):
             finalized_invoice = UNSET
         else:
@@ -86,9 +88,9 @@ class CloudConnectionBilling:
             )
 
         _previous_finalized_invoice = d.pop("previousFinalizedInvoice", UNSET)
-        previous_finalized_invoice: Union[
-            Unset, CloudConnectionBillingPreviousFinalizedInvoice
-        ]
+        previous_finalized_invoice: (
+            CloudConnectionBillingPreviousFinalizedInvoice | Unset
+        )
         if isinstance(_previous_finalized_invoice, Unset):
             previous_finalized_invoice = UNSET
         else:
@@ -99,9 +101,7 @@ class CloudConnectionBilling:
             )
 
         _current_period_estimate = d.pop("currentPeriodEstimate", UNSET)
-        current_period_estimate: Union[
-            Unset, CloudConnectionBillingCurrentPeriodEstimate
-        ]
+        current_period_estimate: CloudConnectionBillingCurrentPeriodEstimate | Unset
         if isinstance(_current_period_estimate, Unset):
             current_period_estimate = UNSET
         else:
@@ -121,7 +121,7 @@ class CloudConnectionBilling:
         return cloud_connection_billing
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

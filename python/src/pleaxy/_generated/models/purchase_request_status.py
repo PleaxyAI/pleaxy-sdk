@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseRequestStatus = Literal[
     "approved",
@@ -10,7 +10,7 @@ PurchaseRequestStatus = Literal[
     "sourcing",
 ]
 
-PURCHASE_REQUEST_STATUS_VALUES: Set[PurchaseRequestStatus] = {
+PURCHASE_REQUEST_STATUS_VALUES: set[PurchaseRequestStatus] = {
     "approved",
     "canceled",
     "draft",

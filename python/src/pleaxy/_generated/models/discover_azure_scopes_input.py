@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,18 +23,18 @@ class DiscoverAzureScopesInput:
         azure_billing_account_id (str): The billing account ID: a Microsoft Customer Agreement account
             (<guid>:<guid>_YYYY-MM-DD), or an Enterprise Agreement enrollment number (digits). Read directly: an app with
             only Billing profile reader can't list billing accounts.
-        azure_billing_profile_id (Union[Unset, str]): Microsoft Customer Agreement only: the billing profile ID the app
-            has Billing profile reader on. Left out (or empty) for an Enterprise Agreement enrollment.
+        azure_billing_profile_id (str | Unset): Microsoft Customer Agreement only: the billing profile ID the app has
+            Billing profile reader on. Left out (or empty) for an Enterprise Agreement enrollment.
     """
 
     azure_connection_id: str
     azure_tenant_id: str
     azure_client_id: str
     azure_billing_account_id: str
-    azure_billing_profile_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    azure_billing_profile_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         azure_connection_id = self.azure_connection_id
 
         azure_tenant_id = self.azure_tenant_id
@@ -41,7 +45,7 @@ class DiscoverAzureScopesInput:
 
         azure_billing_profile_id = self.azure_billing_profile_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -57,8 +61,8 @@ class DiscoverAzureScopesInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         azure_connection_id = d.pop("azureConnectionId")
 
         azure_tenant_id = d.pop("azureTenantId")
@@ -81,7 +85,7 @@ class DiscoverAzureScopesInput:
         return discover_azure_scopes_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

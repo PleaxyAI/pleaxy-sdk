@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountRevealsItemViaBankFile = Literal["nacha", "pain001"]
 
-SUPPLIER_BANK_ACCOUNT_REVEALS_ITEM_VIA_BANK_FILE_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_REVEALS_ITEM_VIA_BANK_FILE_VALUES: set[
     SupplierBankAccountRevealsItemViaBankFile
 ] = {
     "nacha",

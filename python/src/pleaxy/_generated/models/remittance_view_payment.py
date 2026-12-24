@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.remittance_view_payment_method import (
     RemittanceViewPaymentMethod,
@@ -27,34 +31,30 @@ T = TypeVar("T", bound="RemittanceViewPayment")
 class RemittanceViewPayment:
     """
     Attributes:
-        method (Union[Unset, RemittanceViewPaymentMethod]):
-        payment_date (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        recorded_at (Union[Unset, str]):
-        advice_version (Union[Unset, float]):
-        withheld (Union[Unset, List['InvoiceBreakdownEntry']]):
-        early_payment_discount (Union[Unset, RemittanceViewPaymentEarlyPaymentDiscount]):
-        net_paid (Union[Unset, RemittanceViewPaymentNetPaid]):
-        paid_in_other_currency (Union[Unset, RemittanceViewPaymentPaidInOtherCurrency]):
+        method (RemittanceViewPaymentMethod | Unset):
+        payment_date (str | Unset):
+        reference (str | Unset):
+        recorded_at (str | Unset):
+        advice_version (float | Unset):
+        withheld (list[InvoiceBreakdownEntry] | Unset):
+        early_payment_discount (RemittanceViewPaymentEarlyPaymentDiscount | Unset):
+        net_paid (RemittanceViewPaymentNetPaid | Unset):
+        paid_in_other_currency (RemittanceViewPaymentPaidInOtherCurrency | Unset):
     """
 
-    method: Union[Unset, RemittanceViewPaymentMethod] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    recorded_at: Union[Unset, str] = UNSET
-    advice_version: Union[Unset, float] = UNSET
-    withheld: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    early_payment_discount: Union[
-        Unset, "RemittanceViewPaymentEarlyPaymentDiscount"
-    ] = UNSET
-    net_paid: Union[Unset, "RemittanceViewPaymentNetPaid"] = UNSET
-    paid_in_other_currency: Union[Unset, "RemittanceViewPaymentPaidInOtherCurrency"] = (
-        UNSET
-    )
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    method: RemittanceViewPaymentMethod | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    recorded_at: str | Unset = UNSET
+    advice_version: float | Unset = UNSET
+    withheld: list[InvoiceBreakdownEntry] | Unset = UNSET
+    early_payment_discount: RemittanceViewPaymentEarlyPaymentDiscount | Unset = UNSET
+    net_paid: RemittanceViewPaymentNetPaid | Unset = UNSET
+    paid_in_other_currency: RemittanceViewPaymentPaidInOtherCurrency | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        method: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method
 
@@ -66,26 +66,26 @@ class RemittanceViewPayment:
 
         advice_version = self.advice_version
 
-        withheld: Union[Unset, List[Dict[str, Any]]] = UNSET
+        withheld: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withheld, Unset):
             withheld = []
             for withheld_item_data in self.withheld:
                 withheld_item = withheld_item_data.to_dict()
                 withheld.append(withheld_item)
 
-        early_payment_discount: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_discount, Unset):
             early_payment_discount = self.early_payment_discount.to_dict()
 
-        net_paid: Union[Unset, Dict[str, Any]] = UNSET
+        net_paid: dict[str, Any] | Unset = UNSET
         if not isinstance(self.net_paid, Unset):
             net_paid = self.net_paid.to_dict()
 
-        paid_in_other_currency: Union[Unset, Dict[str, Any]] = UNSET
+        paid_in_other_currency: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_in_other_currency, Unset):
             paid_in_other_currency = self.paid_in_other_currency.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if method is not UNSET:
@@ -110,7 +110,7 @@ class RemittanceViewPayment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_breakdown_entry import InvoiceBreakdownEntry
         from ..models.remittance_view_payment_early_payment_discount import (
             RemittanceViewPaymentEarlyPaymentDiscount,
@@ -122,9 +122,9 @@ class RemittanceViewPayment:
             RemittanceViewPaymentPaidInOtherCurrency,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _method = d.pop("method", UNSET)
-        method: Union[Unset, RemittanceViewPaymentMethod]
+        method: RemittanceViewPaymentMethod | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
@@ -138,15 +138,17 @@ class RemittanceViewPayment:
 
         advice_version = d.pop("adviceVersion", UNSET)
 
-        withheld = []
         _withheld = d.pop("withheld", UNSET)
-        for withheld_item_data in _withheld or []:
-            withheld_item = InvoiceBreakdownEntry.from_dict(withheld_item_data)
+        withheld: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _withheld is not UNSET:
+            withheld = []
+            for withheld_item_data in _withheld:
+                withheld_item = InvoiceBreakdownEntry.from_dict(withheld_item_data)
 
-            withheld.append(withheld_item)
+                withheld.append(withheld_item)
 
         _early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
-        early_payment_discount: Union[Unset, RemittanceViewPaymentEarlyPaymentDiscount]
+        early_payment_discount: RemittanceViewPaymentEarlyPaymentDiscount | Unset
         if isinstance(_early_payment_discount, Unset):
             early_payment_discount = UNSET
         else:
@@ -157,14 +159,14 @@ class RemittanceViewPayment:
             )
 
         _net_paid = d.pop("netPaid", UNSET)
-        net_paid: Union[Unset, RemittanceViewPaymentNetPaid]
+        net_paid: RemittanceViewPaymentNetPaid | Unset
         if isinstance(_net_paid, Unset):
             net_paid = UNSET
         else:
             net_paid = RemittanceViewPaymentNetPaid.from_dict(_net_paid)
 
         _paid_in_other_currency = d.pop("paidInOtherCurrency", UNSET)
-        paid_in_other_currency: Union[Unset, RemittanceViewPaymentPaidInOtherCurrency]
+        paid_in_other_currency: RemittanceViewPaymentPaidInOtherCurrency | Unset
         if isinstance(_paid_in_other_currency, Unset):
             paid_in_other_currency = UNSET
         else:
@@ -188,7 +190,7 @@ class RemittanceViewPayment:
         return remittance_view_payment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

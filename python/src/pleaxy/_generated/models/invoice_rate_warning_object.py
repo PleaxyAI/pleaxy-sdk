@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceRateWarningObject = Literal["payment", "tax"]
 
-INVOICE_RATE_WARNING_OBJECT_VALUES: Set[InvoiceRateWarningObject] = {
+INVOICE_RATE_WARNING_OBJECT_VALUES: set[InvoiceRateWarningObject] = {
     "payment",
     "tax",
 }

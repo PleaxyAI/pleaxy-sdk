@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.credit_note_history_entry_action import (
     CreditNoteHistoryEntryAction,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="CreditNoteHistoryEntry")
 class CreditNoteHistoryEntry:
     """
     Attributes:
-        action (Union[Unset, CreditNoteHistoryEntryAction]):
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        export_id (Union[Unset, str]):
+        action (CreditNoteHistoryEntryAction | Unset):
+        at (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        invoice_id (str | Unset):
+        amount (float | Unset):
+        export_id (str | Unset):
     """
 
-    action: Union[Unset, CreditNoteHistoryEntryAction] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    export_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    action: CreditNoteHistoryEntryAction | Unset = UNSET
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    export_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        action: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
@@ -51,7 +55,7 @@ class CreditNoteHistoryEntry:
 
         export_id = self.export_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if action is not UNSET:
@@ -72,10 +76,10 @@ class CreditNoteHistoryEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _action = d.pop("action", UNSET)
-        action: Union[Unset, CreditNoteHistoryEntryAction]
+        action: CreditNoteHistoryEntryAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
@@ -107,7 +111,7 @@ class CreditNoteHistoryEntry:
         return credit_note_history_entry
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

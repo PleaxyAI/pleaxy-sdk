@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 T = TypeVar("T", bound="AddReplacementLinksInput")
 
@@ -10,17 +14,17 @@ T = TypeVar("T", bound="AddReplacementLinksInput")
 class AddReplacementLinksInput:
     """
     Attributes:
-        invoice_ids (List[str]): The Pleaxy ids of the invoices and debit notes this invoice replaces, from the same
+        invoice_ids (list[str]): The Pleaxy ids of the invoices and debit notes this invoice replaces, from the same
             supplier. 1–20; links already there are kept.
     """
 
-    invoice_ids: List[str]
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_ids: list[str]
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_ids = self.invoice_ids
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -31,9 +35,9 @@ class AddReplacementLinksInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        invoice_ids = cast(List[str], d.pop("invoiceIds"))
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        invoice_ids = cast(list[str], d.pop("invoiceIds"))
 
         add_replacement_links_input = cls(
             invoice_ids=invoice_ids,
@@ -43,7 +47,7 @@ class AddReplacementLinksInput:
         return add_replacement_links_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

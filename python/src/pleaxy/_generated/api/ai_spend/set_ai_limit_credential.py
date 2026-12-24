@@ -1,11 +1,12 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_limit_credential import AiLimitCredential
+from ...models.api_error import ApiError
 from ...models.set_ai_limit_credential_input import SetAiLimitCredentialInput
 from ...types import Response
 
@@ -14,19 +15,18 @@ def _get_kwargs(
     invoicer_id: str,
     *,
     body: SetAiLimitCredentialInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/ai-spend/limit-credentials/{invoicer_id}".format(
-            invoicer_id=invoicer_id,
+            invoicer_id=quote(str(invoicer_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiLimitCredential]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiLimitCredential | ApiError:
     if response.status_code == 200:
         response_200 = AiLimitCredential.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiLimitCredential]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiLimitCredential | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiLimitCredentialInput,
-) -> Response[AiLimitCredential]:
+) -> Response[AiLimitCredential | ApiError]:
     """[Buyer] The separate write credential for one invoicer's ceilings - an AWS limits role, a Google
     Cloud limits service account, an Azure limits app, or an OpenAI or Anthropic admin key - checked
     with one read before it is saved. Never the read-only connection's. Logged-in users only, 'edit' on
@@ -77,7 +77,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiLimitCredential]
+        Response[AiLimitCredential | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -95,9 +95,9 @@ def sync_detailed(
 def sync(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiLimitCredentialInput,
-) -> Optional[AiLimitCredential]:
+) -> AiLimitCredential | ApiError | None:
     """[Buyer] The separate write credential for one invoicer's ceilings - an AWS limits role, a Google
     Cloud limits service account, an Azure limits app, or an OpenAI or Anthropic admin key - checked
     with one read before it is saved. Never the read-only connection's. Logged-in users only, 'edit' on
@@ -112,7 +112,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiLimitCredential
+        AiLimitCredential | ApiError
     """
 
     return sync_detailed(
@@ -125,9 +125,9 @@ def sync(
 async def asyncio_detailed(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiLimitCredentialInput,
-) -> Response[AiLimitCredential]:
+) -> Response[AiLimitCredential | ApiError]:
     """[Buyer] The separate write credential for one invoicer's ceilings - an AWS limits role, a Google
     Cloud limits service account, an Azure limits app, or an OpenAI or Anthropic admin key - checked
     with one read before it is saved. Never the read-only connection's. Logged-in users only, 'edit' on
@@ -142,7 +142,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiLimitCredential]
+        Response[AiLimitCredential | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -158,9 +158,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiLimitCredentialInput,
-) -> Optional[AiLimitCredential]:
+) -> AiLimitCredential | ApiError | None:
     """[Buyer] The separate write credential for one invoicer's ceilings - an AWS limits role, a Google
     Cloud limits service account, an Azure limits app, or an OpenAI or Anthropic admin key - checked
     with one read before it is saved. Never the read-only connection's. Logged-in users only, 'edit' on
@@ -175,7 +175,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiLimitCredential
+        AiLimitCredential | ApiError
     """
 
     return (

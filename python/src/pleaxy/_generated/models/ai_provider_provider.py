@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiProviderProvider = Literal[
     "anthropic",
@@ -25,7 +25,7 @@ AiProviderProvider = Literal[
     "zoom",
 ]
 
-AI_PROVIDER_PROVIDER_VALUES: Set[AiProviderProvider] = {
+AI_PROVIDER_PROVIDER_VALUES: set[AiProviderProvider] = {
     "anthropic",
     "cohere",
     "confluent",

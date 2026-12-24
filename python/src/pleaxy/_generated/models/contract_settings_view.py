@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="ContractSettingsView")
 class ContractSettingsView:
     """
     Attributes:
-        default_tolerance_pct (Union[Unset, float]):
-        acknowledgement_required (Union[Unset, bool]):
-        version (Union[Unset, float]):
-        updated_by (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
+        default_tolerance_pct (float | Unset):
+        acknowledgement_required (bool | Unset):
+        version (float | Unset):
+        updated_by (str | Unset):
+        updated_at (str | Unset):
     """
 
-    default_tolerance_pct: Union[Unset, float] = UNSET
-    acknowledgement_required: Union[Unset, bool] = UNSET
-    version: Union[Unset, float] = UNSET
-    updated_by: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    default_tolerance_pct: float | Unset = UNSET
+    acknowledgement_required: bool | Unset = UNSET
+    version: float | Unset = UNSET
+    updated_by: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         default_tolerance_pct = self.default_tolerance_pct
 
         acknowledgement_required = self.acknowledgement_required
@@ -37,7 +41,7 @@ class ContractSettingsView:
 
         updated_at = self.updated_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if default_tolerance_pct is not UNSET:
@@ -54,8 +58,8 @@ class ContractSettingsView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         default_tolerance_pct = d.pop("defaultTolerancePct", UNSET)
 
         acknowledgement_required = d.pop("acknowledgementRequired", UNSET)
@@ -78,7 +82,7 @@ class ContractSettingsView:
         return contract_settings_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

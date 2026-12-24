@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailOutcome = Literal[
     "applied", "draft", "failed", "held", "ignored", "noAction", "test"
 ]
 
-INBOUND_EMAIL_OUTCOME_VALUES: Set[InboundEmailOutcome] = {
+INBOUND_EMAIL_OUTCOME_VALUES: set[InboundEmailOutcome] = {
     "applied",
     "draft",
     "failed",

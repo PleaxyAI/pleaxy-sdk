@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.focus_issuer_view import FocusIssuerView
 from ...models.map_focus_issuer_input import MapFocusIssuerInput
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     issuer: str,
     *,
     body: MapFocusIssuerInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/focus-sources/issuers/{issuer}".format(
-            issuer=issuer,
+            issuer=quote(str(issuer), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,8 +34,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["FocusIssuerView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[FocusIssuerView]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -45,15 +45,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["FocusIssuerView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[FocusIssuerView]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,9 +65,9 @@ def _build_response(
 def sync_detailed(
     issuer: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MapFocusIssuerInput,
-) -> Response[List["FocusIssuerView"]]:
+) -> Response[ApiError | list[FocusIssuerView]]:
     """[Buyer] Map a FOCUS invoice issuer to one of the workspace's suppliers (supplierConnectionId), or
     forget the mapping (null). 'edit' on invoices.
 
@@ -80,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['FocusIssuerView']]
+        Response[ApiError | list[FocusIssuerView]]
     """
 
     kwargs = _get_kwargs(
@@ -98,9 +98,9 @@ def sync_detailed(
 def sync(
     issuer: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MapFocusIssuerInput,
-) -> Optional[List["FocusIssuerView"]]:
+) -> ApiError | list[FocusIssuerView] | None:
     """[Buyer] Map a FOCUS invoice issuer to one of the workspace's suppliers (supplierConnectionId), or
     forget the mapping (null). 'edit' on invoices.
 
@@ -113,7 +113,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['FocusIssuerView']
+        ApiError | list[FocusIssuerView]
     """
 
     return sync_detailed(
@@ -126,9 +126,9 @@ def sync(
 async def asyncio_detailed(
     issuer: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MapFocusIssuerInput,
-) -> Response[List["FocusIssuerView"]]:
+) -> Response[ApiError | list[FocusIssuerView]]:
     """[Buyer] Map a FOCUS invoice issuer to one of the workspace's suppliers (supplierConnectionId), or
     forget the mapping (null). 'edit' on invoices.
 
@@ -141,7 +141,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['FocusIssuerView']]
+        Response[ApiError | list[FocusIssuerView]]
     """
 
     kwargs = _get_kwargs(
@@ -157,9 +157,9 @@ async def asyncio_detailed(
 async def asyncio(
     issuer: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MapFocusIssuerInput,
-) -> Optional[List["FocusIssuerView"]]:
+) -> ApiError | list[FocusIssuerView] | None:
     """[Buyer] Map a FOCUS invoice issuer to one of the workspace's suppliers (supplierConnectionId), or
     forget the mapping (null). 'edit' on invoices.
 
@@ -172,7 +172,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['FocusIssuerView']
+        ApiError | list[FocusIssuerView]
     """
 
     return (

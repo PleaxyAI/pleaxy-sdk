@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,23 +16,23 @@ T = TypeVar("T", bound="AiProviderSnowflake")
 class AiProviderSnowflake:
     """
     Attributes:
-        account (Union[Unset, str]):
-        user (Union[Unset, str]):
-        warehouse (Union[Unset, str]):
-        role (Union[Unset, str]):
-        public_key_pem (Union[Unset, str]):
-        public_key_fingerprint (Union[Unset, str]):
+        account (str | Unset):
+        user (str | Unset):
+        warehouse (str | Unset):
+        role (str | Unset):
+        public_key_pem (str | Unset):
+        public_key_fingerprint (str | Unset):
     """
 
-    account: Union[Unset, str] = UNSET
-    user: Union[Unset, str] = UNSET
-    warehouse: Union[Unset, str] = UNSET
-    role: Union[Unset, str] = UNSET
-    public_key_pem: Union[Unset, str] = UNSET
-    public_key_fingerprint: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    account: str | Unset = UNSET
+    user: str | Unset = UNSET
+    warehouse: str | Unset = UNSET
+    role: str | Unset = UNSET
+    public_key_pem: str | Unset = UNSET
+    public_key_fingerprint: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         account = self.account
 
         user = self.user
@@ -41,7 +45,7 @@ class AiProviderSnowflake:
 
         public_key_fingerprint = self.public_key_fingerprint
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if account is not UNSET:
@@ -60,8 +64,8 @@ class AiProviderSnowflake:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         account = d.pop("account", UNSET)
 
         user = d.pop("user", UNSET)
@@ -87,7 +91,7 @@ class AiProviderSnowflake:
         return ai_provider_snowflake
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

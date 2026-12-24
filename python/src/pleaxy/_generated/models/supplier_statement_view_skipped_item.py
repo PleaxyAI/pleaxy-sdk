@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_statement_view_skipped_item_reason import (
     SupplierStatementViewSkippedItemReason,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SupplierStatementViewSkippedItem")
 class SupplierStatementViewSkippedItem:
     """
     Attributes:
-        row (Union[Unset, float]):
-        reason (Union[Unset, SupplierStatementViewSkippedItemReason]):
+        row (float | Unset):
+        reason (SupplierStatementViewSkippedItemReason | Unset):
     """
 
-    row: Union[Unset, float] = UNSET
-    reason: Union[Unset, SupplierStatementViewSkippedItemReason] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    row: float | Unset = UNSET
+    reason: SupplierStatementViewSkippedItemReason | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         row = self.row
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if row is not UNSET:
@@ -42,12 +46,12 @@ class SupplierStatementViewSkippedItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         row = d.pop("row", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, SupplierStatementViewSkippedItemReason]
+        reason: SupplierStatementViewSkippedItemReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
@@ -62,7 +66,7 @@ class SupplierStatementViewSkippedItem:
         return supplier_statement_view_skipped_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

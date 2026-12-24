@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusSourceViewKind = Literal[
     "aws_s3", "azure_blob", "gcp_bigquery", "oci", "s3_compatible", "upload"
 ]
 
-FOCUS_SOURCE_VIEW_KIND_VALUES: Set[FocusSourceViewKind] = {
+FOCUS_SOURCE_VIEW_KIND_VALUES: set[FocusSourceViewKind] = {
     "aws_s3",
     "azure_blob",
     "gcp_bigquery",

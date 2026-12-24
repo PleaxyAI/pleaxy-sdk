@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddCloudProviderAsSupplierResultAiProvider = Literal[
     "anthropic",
@@ -25,7 +25,7 @@ AddCloudProviderAsSupplierResultAiProvider = Literal[
     "zoom",
 ]
 
-ADD_CLOUD_PROVIDER_AS_SUPPLIER_RESULT_AI_PROVIDER_VALUES: Set[
+ADD_CLOUD_PROVIDER_AS_SUPPLIER_RESULT_AI_PROVIDER_VALUES: set[
     AddCloudProviderAsSupplierResultAiProvider
 ] = {
     "anthropic",

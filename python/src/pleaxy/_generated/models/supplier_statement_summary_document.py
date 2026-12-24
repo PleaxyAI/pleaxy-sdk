@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_statement_summary_document_content_type import (
     SupplierStatementSummaryDocumentContentType,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SupplierStatementSummaryDocument")
 class SupplierStatementSummaryDocument:
     """
     Attributes:
-        content_type (Union[Unset, SupplierStatementSummaryDocumentContentType]):
-        size_bytes (Union[Unset, float]):
+        content_type (SupplierStatementSummaryDocumentContentType | Unset):
+        size_bytes (float | Unset):
     """
 
-    content_type: Union[Unset, SupplierStatementSummaryDocumentContentType] = UNSET
-    size_bytes: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    content_type: SupplierStatementSummaryDocumentContentType | Unset = UNSET
+    size_bytes: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        content_type: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        content_type: str | Unset = UNSET
         if not isinstance(self.content_type, Unset):
             content_type = self.content_type
 
         size_bytes = self.size_bytes
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if content_type is not UNSET:
@@ -42,10 +46,10 @@ class SupplierStatementSummaryDocument:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _content_type = d.pop("contentType", UNSET)
-        content_type: Union[Unset, SupplierStatementSummaryDocumentContentType]
+        content_type: SupplierStatementSummaryDocumentContentType | Unset
         if isinstance(_content_type, Unset):
             content_type = UNSET
         else:
@@ -64,7 +68,7 @@ class SupplierStatementSummaryDocument:
         return supplier_statement_summary_document
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

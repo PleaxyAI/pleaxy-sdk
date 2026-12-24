@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetCreditSettlementResultCreditSettlement = Literal["accounting_system", "pleaxy"]
 
-GET_CREDIT_SETTLEMENT_RESULT_CREDIT_SETTLEMENT_VALUES: Set[
+GET_CREDIT_SETTLEMENT_RESULT_CREDIT_SETTLEMENT_VALUES: set[
     GetCreditSettlementResultCreditSettlement
 ] = {
     "accounting_system",

@@ -1,11 +1,12 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.acknowledge_contract_input import AcknowledgeContractInput
+from ...models.api_error import ApiError
 from ...models.contract_supplier_view import ContractSupplierView
 from ...types import Response
 
@@ -14,19 +15,18 @@ def _get_kwargs(
     contract_id: str,
     *,
     body: AcknowledgeContractInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/contracts/{contract_id}/acknowledge".format(
-            contract_id=contract_id,
+            contract_id=quote(str(contract_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ContractSupplierView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ContractSupplierView:
     if response.status_code == 201:
         response_201 = ContractSupplierView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ContractSupplierView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ContractSupplierView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AcknowledgeContractInput,
-) -> Response[ContractSupplierView]:
+) -> Response[ApiError | ContractSupplierView]:
     """[Supplier] Acknowledge the current version of a contract's terms. Only the version the contract
     shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An
     answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting:
@@ -77,7 +77,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ContractSupplierView]
+        Response[ApiError | ContractSupplierView]
     """
 
     kwargs = _get_kwargs(
@@ -95,9 +95,9 @@ def sync_detailed(
 def sync(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AcknowledgeContractInput,
-) -> Optional[ContractSupplierView]:
+) -> ApiError | ContractSupplierView | None:
     """[Supplier] Acknowledge the current version of a contract's terms. Only the version the contract
     shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An
     answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting:
@@ -112,7 +112,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ContractSupplierView
+        ApiError | ContractSupplierView
     """
 
     return sync_detailed(
@@ -125,9 +125,9 @@ def sync(
 async def asyncio_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AcknowledgeContractInput,
-) -> Response[ContractSupplierView]:
+) -> Response[ApiError | ContractSupplierView]:
     """[Supplier] Acknowledge the current version of a contract's terms. Only the version the contract
     shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An
     answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting:
@@ -142,7 +142,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ContractSupplierView]
+        Response[ApiError | ContractSupplierView]
     """
 
     kwargs = _get_kwargs(
@@ -158,9 +158,9 @@ async def asyncio_detailed(
 async def asyncio(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AcknowledgeContractInput,
-) -> Optional[ContractSupplierView]:
+) -> ApiError | ContractSupplierView | None:
     """[Supplier] Acknowledge the current version of a contract's terms. Only the version the contract
     shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An
     answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting:
@@ -175,7 +175,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ContractSupplierView
+        ApiError | ContractSupplierView
     """
 
     return (

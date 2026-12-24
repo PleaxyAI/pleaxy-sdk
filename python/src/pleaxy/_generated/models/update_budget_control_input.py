@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.update_budget_control_input_mode import (
     UpdateBudgetControlInputMode,
@@ -20,26 +24,26 @@ T = TypeVar("T", bound="UpdateBudgetControlInput")
 class UpdateBudgetControlInput:
     """
     Attributes:
-        mode (Union[Unset, UpdateBudgetControlInputMode]): off: no check. warn: an order over budget goes ahead, never
-            auto-approved, with a warning. block: it is refused.
-        period (Union[Unset, UpdateBudgetControlInputPeriod]): The budget period a check uses: the fiscal month, quarter
-            or year containing the day it runs.
+        mode (UpdateBudgetControlInputMode | Unset): off: no check. warn: an order over budget goes ahead, never auto-
+            approved, with a warning. block: it is refused.
+        period (UpdateBudgetControlInputPeriod | Unset): The budget period a check uses: the fiscal month, quarter or
+            year containing the day it runs.
     """
 
-    mode: Union[Unset, UpdateBudgetControlInputMode] = UNSET
-    period: Union[Unset, UpdateBudgetControlInputPeriod] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    mode: UpdateBudgetControlInputMode | Unset = UNSET
+    period: UpdateBudgetControlInputPeriod | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        mode: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode
 
-        period: Union[Unset, str] = UNSET
+        period: str | Unset = UNSET
         if not isinstance(self.period, Unset):
             period = self.period
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if mode is not UNSET:
@@ -50,17 +54,17 @@ class UpdateBudgetControlInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, UpdateBudgetControlInputMode]
+        mode: UpdateBudgetControlInputMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = check_update_budget_control_input_mode(_mode)
 
         _period = d.pop("period", UNSET)
-        period: Union[Unset, UpdateBudgetControlInputPeriod]
+        period: UpdateBudgetControlInputPeriod | Unset
         if isinstance(_period, Unset):
             period = UNSET
         else:
@@ -75,7 +79,7 @@ class UpdateBudgetControlInput:
         return update_budget_control_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

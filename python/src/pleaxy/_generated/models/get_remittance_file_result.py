@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="GetRemittanceFileResult")
 class GetRemittanceFileResult:
     """
     Attributes:
-        url (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        content_type (Union[Unset, str]):
+        url (str | Unset):
+        file_name (str | Unset):
+        content_type (str | Unset):
     """
 
-    url: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    content_type: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    url: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    content_type: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         url = self.url
 
         file_name = self.file_name
 
         content_type = self.content_type
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if url is not UNSET:
@@ -42,8 +46,8 @@ class GetRemittanceFileResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         url = d.pop("url", UNSET)
 
         file_name = d.pop("fileName", UNSET)
@@ -60,7 +64,7 @@ class GetRemittanceFileResult:
         return get_remittance_file_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

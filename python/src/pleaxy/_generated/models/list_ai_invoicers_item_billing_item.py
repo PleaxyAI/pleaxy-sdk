@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListAiInvoicersItemBillingItem = Literal["invoice", "prepaid_credits"]
 
-LIST_AI_INVOICERS_ITEM_BILLING_ITEM_VALUES: Set[ListAiInvoicersItemBillingItem] = {
+LIST_AI_INVOICERS_ITEM_BILLING_ITEM_VALUES: set[ListAiInvoicersItemBillingItem] = {
     "invoice",
     "prepaid_credits",
 }

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_stripe_payment_payment_method_type import (
     InvoiceStripePaymentPaymentMethodType,
@@ -24,39 +28,39 @@ T = TypeVar("T", bound="InvoiceStripePayment")
 class InvoiceStripePayment:
     """
     Attributes:
-        account_id (Union[Unset, str]):
-        checkout_session_id (Union[Unset, str]):
-        checkout_expires_at (Union[Unset, str]):
-        fee_cents (Union[Unset, float]):
-        total_cents (Union[Unset, float]):
-        state (Union[Unset, InvoiceStripePaymentState]):
-        payment_intent_id (Union[Unset, str]):
-        payment_method_type (Union[Unset, InvoiceStripePaymentPaymentMethodType]):
-        started_at (Union[Unset, str]):
-        started_by (Union[Unset, str]):
-        started_by_name (Union[Unset, str]):
-        succeeded_at (Union[Unset, str]):
-        early_payment_discount (Union[Unset, EarlyPaymentDiscountTaken]):
-        initiated_date (Union[Unset, str]):
+        account_id (str | Unset):
+        checkout_session_id (str | Unset):
+        checkout_expires_at (str | Unset):
+        fee_cents (float | Unset):
+        total_cents (float | Unset):
+        state (InvoiceStripePaymentState | Unset):
+        payment_intent_id (str | Unset):
+        payment_method_type (InvoiceStripePaymentPaymentMethodType | Unset):
+        started_at (str | Unset):
+        started_by (str | Unset):
+        started_by_name (str | Unset):
+        succeeded_at (str | Unset):
+        early_payment_discount (EarlyPaymentDiscountTaken | Unset):
+        initiated_date (str | Unset):
     """
 
-    account_id: Union[Unset, str] = UNSET
-    checkout_session_id: Union[Unset, str] = UNSET
-    checkout_expires_at: Union[Unset, str] = UNSET
-    fee_cents: Union[Unset, float] = UNSET
-    total_cents: Union[Unset, float] = UNSET
-    state: Union[Unset, InvoiceStripePaymentState] = UNSET
-    payment_intent_id: Union[Unset, str] = UNSET
-    payment_method_type: Union[Unset, InvoiceStripePaymentPaymentMethodType] = UNSET
-    started_at: Union[Unset, str] = UNSET
-    started_by: Union[Unset, str] = UNSET
-    started_by_name: Union[Unset, str] = UNSET
-    succeeded_at: Union[Unset, str] = UNSET
-    early_payment_discount: Union[Unset, "EarlyPaymentDiscountTaken"] = UNSET
-    initiated_date: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    account_id: str | Unset = UNSET
+    checkout_session_id: str | Unset = UNSET
+    checkout_expires_at: str | Unset = UNSET
+    fee_cents: float | Unset = UNSET
+    total_cents: float | Unset = UNSET
+    state: InvoiceStripePaymentState | Unset = UNSET
+    payment_intent_id: str | Unset = UNSET
+    payment_method_type: InvoiceStripePaymentPaymentMethodType | Unset = UNSET
+    started_at: str | Unset = UNSET
+    started_by: str | Unset = UNSET
+    started_by_name: str | Unset = UNSET
+    succeeded_at: str | Unset = UNSET
+    early_payment_discount: EarlyPaymentDiscountTaken | Unset = UNSET
+    initiated_date: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         account_id = self.account_id
 
         checkout_session_id = self.checkout_session_id
@@ -67,13 +71,13 @@ class InvoiceStripePayment:
 
         total_cents = self.total_cents
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
         payment_intent_id = self.payment_intent_id
 
-        payment_method_type: Union[Unset, str] = UNSET
+        payment_method_type: str | Unset = UNSET
         if not isinstance(self.payment_method_type, Unset):
             payment_method_type = self.payment_method_type
 
@@ -85,13 +89,13 @@ class InvoiceStripePayment:
 
         succeeded_at = self.succeeded_at
 
-        early_payment_discount: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_discount, Unset):
             early_payment_discount = self.early_payment_discount.to_dict()
 
         initiated_date = self.initiated_date
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if account_id is not UNSET:
@@ -126,10 +130,10 @@ class InvoiceStripePayment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         account_id = d.pop("accountId", UNSET)
 
         checkout_session_id = d.pop("checkoutSessionId", UNSET)
@@ -141,7 +145,7 @@ class InvoiceStripePayment:
         total_cents = d.pop("totalCents", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, InvoiceStripePaymentState]
+        state: InvoiceStripePaymentState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -150,7 +154,7 @@ class InvoiceStripePayment:
         payment_intent_id = d.pop("paymentIntentId", UNSET)
 
         _payment_method_type = d.pop("paymentMethodType", UNSET)
-        payment_method_type: Union[Unset, InvoiceStripePaymentPaymentMethodType]
+        payment_method_type: InvoiceStripePaymentPaymentMethodType | Unset
         if isinstance(_payment_method_type, Unset):
             payment_method_type = UNSET
         else:
@@ -167,7 +171,7 @@ class InvoiceStripePayment:
         succeeded_at = d.pop("succeededAt", UNSET)
 
         _early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
-        early_payment_discount: Union[Unset, EarlyPaymentDiscountTaken]
+        early_payment_discount: EarlyPaymentDiscountTaken | Unset
         if isinstance(_early_payment_discount, Unset):
             early_payment_discount = UNSET
         else:
@@ -198,7 +202,7 @@ class InvoiceStripePayment:
         return invoice_stripe_payment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

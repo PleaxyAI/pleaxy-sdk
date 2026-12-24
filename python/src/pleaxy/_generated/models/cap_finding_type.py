@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CapFindingType = Literal["contract_cap"]
 
-CAP_FINDING_TYPE_VALUES: Set[CapFindingType] = {
+CAP_FINDING_TYPE_VALUES: set[CapFindingType] = {
     "contract_cap",
 }
 

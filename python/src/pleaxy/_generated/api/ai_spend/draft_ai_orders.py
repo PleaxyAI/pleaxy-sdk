@@ -1,11 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_draft_orders_result import AiDraftOrdersResult
+from ...models.api_error import ApiError
 from ...models.draft_ai_orders_input import DraftAiOrdersInput
 from ...types import Response
 
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: DraftAiOrdersInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/ai-spend/draft-orders",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiDraftOrdersResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiDraftOrdersResult | ApiError:
     if response.status_code == 200:
         response_200 = AiDraftOrdersResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiDraftOrdersResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiDraftOrdersResult | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DraftAiOrdersInput,
-) -> Response[AiDraftOrdersResult]:
+) -> Response[AiDraftOrdersResult | ApiError]:
     """[Buyer] Drafts an order for each invoicer named, for the period (default this month): one line per
     model and meter of last month's usage at the contract rate (else the list price), each quantity the
     forecast from this month so far, scaled to the gap when open orders already cover part of it. With
@@ -75,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiDraftOrdersResult]
+        Response[AiDraftOrdersResult | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -91,9 +90,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DraftAiOrdersInput,
-) -> Optional[AiDraftOrdersResult]:
+) -> AiDraftOrdersResult | ApiError | None:
     """[Buyer] Drafts an order for each invoicer named, for the period (default this month): one line per
     model and meter of last month's usage at the contract rate (else the list price), each quantity the
     forecast from this month so far, scaled to the gap when open orders already cover part of it. With
@@ -110,7 +109,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiDraftOrdersResult
+        AiDraftOrdersResult | ApiError
     """
 
     return sync_detailed(
@@ -121,9 +120,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DraftAiOrdersInput,
-) -> Response[AiDraftOrdersResult]:
+) -> Response[AiDraftOrdersResult | ApiError]:
     """[Buyer] Drafts an order for each invoicer named, for the period (default this month): one line per
     model and meter of last month's usage at the contract rate (else the list price), each quantity the
     forecast from this month so far, scaled to the gap when open orders already cover part of it. With
@@ -140,7 +139,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiDraftOrdersResult]
+        Response[AiDraftOrdersResult | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -154,9 +153,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DraftAiOrdersInput,
-) -> Optional[AiDraftOrdersResult]:
+) -> AiDraftOrdersResult | ApiError | None:
     """[Buyer] Drafts an order for each invoicer named, for the period (default this month): one line per
     model and meter of last month's usage at the contract rate (else the list price), each quantity the
     forecast from this month so far, scaled to the gap when open orders already cover part of it. With
@@ -173,7 +172,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiDraftOrdersResult
+        AiDraftOrdersResult | ApiError
     """
 
     return (

@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateCloudConnectionInputOciHomeRegion = Literal[
     "af-casablanca-1",
@@ -49,7 +49,7 @@ CreateCloudConnectionInputOciHomeRegion = Literal[
     "us-sanjose-1",
 ]
 
-CREATE_CLOUD_CONNECTION_INPUT_OCI_HOME_REGION_VALUES: Set[
+CREATE_CLOUD_CONNECTION_INPUT_OCI_HOME_REGION_VALUES: set[
     CreateCloudConnectionInputOciHomeRegion
 ] = {
     "af-casablanca-1",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultMatchType = Literal["three_way", "two_way", "usage"]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_MATCH_TYPE_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_MATCH_TYPE_VALUES: set[
     RemoveInvoiceReplacementLinkResultMatchType
 ] = {
     "three_way",

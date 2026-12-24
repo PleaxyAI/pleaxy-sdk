@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_risk_expiring_documents_state import (
     SupplierRiskExpiringDocumentsState,
@@ -22,27 +26,27 @@ T = TypeVar("T", bound="SupplierRiskExpiringDocuments")
 class SupplierRiskExpiringDocuments:
     """
     Attributes:
-        state (Union[Unset, SupplierRiskExpiringDocumentsState]):
-        documents (Union[Unset, List['SupplierRiskExpiringDocumentsDocumentsItem']]):
+        state (SupplierRiskExpiringDocumentsState | Unset):
+        documents (list[SupplierRiskExpiringDocumentsDocumentsItem] | Unset):
     """
 
-    state: Union[Unset, SupplierRiskExpiringDocumentsState] = UNSET
-    documents: Union[Unset, List["SupplierRiskExpiringDocumentsDocumentsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    state: SupplierRiskExpiringDocumentsState | Unset = UNSET
+    documents: list[SupplierRiskExpiringDocumentsDocumentsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        state: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        documents: Union[Unset, List[Dict[str, Any]]] = UNSET
+        documents: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.documents, Unset):
             documents = []
             for documents_item_data in self.documents:
                 documents_item = documents_item_data.to_dict()
                 documents.append(documents_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if state is not UNSET:
@@ -53,27 +57,29 @@ class SupplierRiskExpiringDocuments:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_risk_expiring_documents_documents_item import (
             SupplierRiskExpiringDocumentsDocumentsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _state = d.pop("state", UNSET)
-        state: Union[Unset, SupplierRiskExpiringDocumentsState]
+        state: SupplierRiskExpiringDocumentsState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = check_supplier_risk_expiring_documents_state(_state)
 
-        documents = []
         _documents = d.pop("documents", UNSET)
-        for documents_item_data in _documents or []:
-            documents_item = SupplierRiskExpiringDocumentsDocumentsItem.from_dict(
-                documents_item_data
-            )
+        documents: list[SupplierRiskExpiringDocumentsDocumentsItem] | Unset = UNSET
+        if _documents is not UNSET:
+            documents = []
+            for documents_item_data in _documents:
+                documents_item = SupplierRiskExpiringDocumentsDocumentsItem.from_dict(
+                    documents_item_data
+                )
 
-            documents.append(documents_item)
+                documents.append(documents_item)
 
         supplier_risk_expiring_documents = cls(
             state=state,
@@ -84,7 +90,7 @@ class SupplierRiskExpiringDocuments:
         return supplier_risk_expiring_documents
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

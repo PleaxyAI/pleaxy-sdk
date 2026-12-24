@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,24 +20,24 @@ T = TypeVar("T", bound="RemoveInvoiceReplacementLinkResultPartyDetails")
 class RemoveInvoiceReplacementLinkResultPartyDetails:
     """
     Attributes:
-        supplier (Union[Unset, InvoicePartyDetails]):
-        buyer (Union[Unset, InvoicePartyDetails]):
+        supplier (InvoicePartyDetails | Unset):
+        buyer (InvoicePartyDetails | Unset):
     """
 
-    supplier: Union[Unset, "InvoicePartyDetails"] = UNSET
-    buyer: Union[Unset, "InvoicePartyDetails"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier: InvoicePartyDetails | Unset = UNSET
+    buyer: InvoicePartyDetails | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        supplier: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        supplier: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier, Unset):
             supplier = self.supplier.to_dict()
 
-        buyer: Union[Unset, Dict[str, Any]] = UNSET
+        buyer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.buyer, Unset):
             buyer = self.buyer.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier is not UNSET:
@@ -44,19 +48,19 @@ class RemoveInvoiceReplacementLinkResultPartyDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_party_details import InvoicePartyDetails
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _supplier = d.pop("supplier", UNSET)
-        supplier: Union[Unset, InvoicePartyDetails]
+        supplier: InvoicePartyDetails | Unset
         if isinstance(_supplier, Unset):
             supplier = UNSET
         else:
             supplier = InvoicePartyDetails.from_dict(_supplier)
 
         _buyer = d.pop("buyer", UNSET)
-        buyer: Union[Unset, InvoicePartyDetails]
+        buyer: InvoicePartyDetails | Unset
         if isinstance(_buyer, Unset):
             buyer = UNSET
         else:
@@ -71,7 +75,7 @@ class RemoveInvoiceReplacementLinkResultPartyDetails:
         return remove_invoice_replacement_link_result_party_details
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractSupplierViewClausesRereadStatus = Literal["done", "failed", "reading"]
 
-CONTRACT_SUPPLIER_VIEW_CLAUSES_REREAD_STATUS_VALUES: Set[
+CONTRACT_SUPPLIER_VIEW_CLAUSES_REREAD_STATUS_VALUES: set[
     ContractSupplierViewClausesRereadStatus
 ] = {
     "done",

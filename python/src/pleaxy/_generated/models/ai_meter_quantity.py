@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="AiMeterQuantity")
 class AiMeterQuantity:
     """
     Attributes:
-        meter (Union[Unset, str]):
-        unit (Union[Unset, str]):
-        quantity (Union[Unset, float]):
+        meter (str | Unset):
+        unit (str | Unset):
+        quantity (float | Unset):
     """
 
-    meter: Union[Unset, str] = UNSET
-    unit: Union[Unset, str] = UNSET
-    quantity: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    meter: str | Unset = UNSET
+    unit: str | Unset = UNSET
+    quantity: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         meter = self.meter
 
         unit = self.unit
 
         quantity = self.quantity
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if meter is not UNSET:
@@ -42,8 +46,8 @@ class AiMeterQuantity:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         meter = d.pop("meter", UNSET)
 
         unit = d.pop("unit", UNSET)
@@ -60,7 +64,7 @@ class AiMeterQuantity:
         return ai_meter_quantity
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

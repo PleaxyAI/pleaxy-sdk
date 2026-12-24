@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddContractClauseInputKind = Literal[
     "credit",
@@ -12,7 +12,7 @@ AddContractClauseInputKind = Literal[
     "tiered_pricing",
 ]
 
-ADD_CONTRACT_CLAUSE_INPUT_KIND_VALUES: Set[AddContractClauseInputKind] = {
+ADD_CONTRACT_CLAUSE_INPUT_KIND_VALUES: set[AddContractClauseInputKind] = {
     "credit",
     "discount",
     "early_payment_discount",

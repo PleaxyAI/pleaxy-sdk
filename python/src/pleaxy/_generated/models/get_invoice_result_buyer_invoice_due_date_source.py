@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultBuyerInvoiceDueDateSource = Literal["default", "stated"]
 
-GET_INVOICE_RESULT_BUYER_INVOICE_DUE_DATE_SOURCE_VALUES: Set[
+GET_INVOICE_RESULT_BUYER_INVOICE_DUE_DATE_SOURCE_VALUES: set[
     GetInvoiceResultBuyerInvoiceDueDateSource
 ] = {
     "default",

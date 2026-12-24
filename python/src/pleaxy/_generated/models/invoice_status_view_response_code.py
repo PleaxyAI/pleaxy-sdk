@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStatusViewResponseCode = Literal["AB", "AP", "IP", "PD", "RE", "UQ"]
 
-INVOICE_STATUS_VIEW_RESPONSE_CODE_VALUES: Set[InvoiceStatusViewResponseCode] = {
+INVOICE_STATUS_VIEW_RESPONSE_CODE_VALUES: set[InvoiceStatusViewResponseCode] = {
     "AB",
     "AP",
     "IP",

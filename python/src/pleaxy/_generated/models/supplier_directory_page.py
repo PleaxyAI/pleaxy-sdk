@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,18 +20,18 @@ T = TypeVar("T", bound="SupplierDirectoryPage")
 class SupplierDirectoryPage:
     """
     Attributes:
-        suppliers (Union[Unset, List['SupplierDirectoryListing']]):
-        total (Union[Unset, float]):
-        next_offset (Union[Unset, float]):
+        suppliers (list[SupplierDirectoryListing] | Unset):
+        total (float | Unset):
+        next_offset (float | Unset):
     """
 
-    suppliers: Union[Unset, List["SupplierDirectoryListing"]] = UNSET
-    total: Union[Unset, float] = UNSET
-    next_offset: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    suppliers: list[SupplierDirectoryListing] | Unset = UNSET
+    total: float | Unset = UNSET
+    next_offset: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        suppliers: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        suppliers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.suppliers, Unset):
             suppliers = []
             for suppliers_item_data in self.suppliers:
@@ -38,7 +42,7 @@ class SupplierDirectoryPage:
 
         next_offset = self.next_offset
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if suppliers is not UNSET:
@@ -51,16 +55,18 @@ class SupplierDirectoryPage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_directory_listing import SupplierDirectoryListing
 
-        d = src_dict.copy()
-        suppliers = []
+        d = dict(src_dict)
         _suppliers = d.pop("suppliers", UNSET)
-        for suppliers_item_data in _suppliers or []:
-            suppliers_item = SupplierDirectoryListing.from_dict(suppliers_item_data)
+        suppliers: list[SupplierDirectoryListing] | Unset = UNSET
+        if _suppliers is not UNSET:
+            suppliers = []
+            for suppliers_item_data in _suppliers:
+                suppliers_item = SupplierDirectoryListing.from_dict(suppliers_item_data)
 
-            suppliers.append(suppliers_item)
+                suppliers.append(suppliers_item)
 
         total = d.pop("total", UNSET)
 
@@ -76,7 +82,7 @@ class SupplierDirectoryPage:
         return supplier_directory_page
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

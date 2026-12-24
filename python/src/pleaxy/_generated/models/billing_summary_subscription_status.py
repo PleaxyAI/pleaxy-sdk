@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingSummarySubscriptionStatus = Literal[
     "active",
@@ -11,7 +11,7 @@ BillingSummarySubscriptionStatus = Literal[
     "unpaid",
 ]
 
-BILLING_SUMMARY_SUBSCRIPTION_STATUS_VALUES: Set[BillingSummarySubscriptionStatus] = {
+BILLING_SUMMARY_SUBSCRIPTION_STATUS_VALUES: set[BillingSummarySubscriptionStatus] = {
     "active",
     "canceled",
     "incomplete",

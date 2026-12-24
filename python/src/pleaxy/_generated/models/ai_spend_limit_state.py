@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendLimitState = Literal["failed", "removed", "set"]
 
-AI_SPEND_LIMIT_STATE_VALUES: Set[AiSpendLimitState] = {
+AI_SPEND_LIMIT_STATE_VALUES: set[AiSpendLimitState] = {
     "failed",
     "removed",
     "set",

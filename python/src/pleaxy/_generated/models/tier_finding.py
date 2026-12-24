@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.tier_finding_excess import TierFindingExcess, check_tier_finding_excess
 from ..models.tier_finding_type import TierFindingType, check_tier_finding_type
@@ -14,40 +18,40 @@ T = TypeVar("T", bound="TierFinding")
 class TierFinding:
     """
     Attributes:
-        type (Union[Unset, TierFindingType]):
-        billed (Union[Unset, float]):
-        projected (Union[Unset, float]):
-        total (Union[Unset, float]):
-        tier_from (Union[Unset, float]):
-        percent (Union[Unset, float]):
-        window_start (Union[Unset, str]):
-        window_end (Union[Unset, str]):
-        excess (Union[Unset, TierFindingExcess]):
-        contract_id (Union[Unset, str]):
-        contract_title (Union[Unset, str]):
-        supplier (Union[Unset, str]):
-        currency (Union[Unset, str]):
+        type_ (TierFindingType | Unset):
+        billed (float | Unset):
+        projected (float | Unset):
+        total (float | Unset):
+        tier_from (float | Unset):
+        percent (float | Unset):
+        window_start (str | Unset):
+        window_end (str | Unset):
+        excess (TierFindingExcess | Unset):
+        contract_id (str | Unset):
+        contract_title (str | Unset):
+        supplier (str | Unset):
+        currency (str | Unset):
     """
 
-    type: Union[Unset, TierFindingType] = UNSET
-    billed: Union[Unset, float] = UNSET
-    projected: Union[Unset, float] = UNSET
-    total: Union[Unset, float] = UNSET
-    tier_from: Union[Unset, float] = UNSET
-    percent: Union[Unset, float] = UNSET
-    window_start: Union[Unset, str] = UNSET
-    window_end: Union[Unset, str] = UNSET
-    excess: Union[Unset, TierFindingExcess] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_title: Union[Unset, str] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: TierFindingType | Unset = UNSET
+    billed: float | Unset = UNSET
+    projected: float | Unset = UNSET
+    total: float | Unset = UNSET
+    tier_from: float | Unset = UNSET
+    percent: float | Unset = UNSET
+    window_start: str | Unset = UNSET
+    window_end: str | Unset = UNSET
+    excess: TierFindingExcess | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_title: str | Unset = UNSET
+    supplier: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         billed = self.billed
 
@@ -63,7 +67,7 @@ class TierFinding:
 
         window_end = self.window_end
 
-        excess: Union[Unset, int] = UNSET
+        excess: int | Unset = UNSET
         if not isinstance(self.excess, Unset):
             excess = self.excess
 
@@ -75,11 +79,11 @@ class TierFinding:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if billed is not UNSET:
             field_dict["billed"] = billed
         if projected is not UNSET:
@@ -108,14 +112,14 @@ class TierFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, TierFindingType]
-        if isinstance(_type, Unset):
-            type = UNSET
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: TierFindingType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_tier_finding_type(_type)
+            type_ = check_tier_finding_type(_type_)
 
         billed = d.pop("billed", UNSET)
 
@@ -132,7 +136,7 @@ class TierFinding:
         window_end = d.pop("windowEnd", UNSET)
 
         _excess = d.pop("excess", UNSET)
-        excess: Union[Unset, TierFindingExcess]
+        excess: TierFindingExcess | Unset
         if isinstance(_excess, Unset):
             excess = UNSET
         else:
@@ -147,7 +151,7 @@ class TierFinding:
         currency = d.pop("currency", UNSET)
 
         tier_finding = cls(
-            type=type,
+            type_=type_,
             billed=billed,
             projected=projected,
             total=total,
@@ -166,7 +170,7 @@ class TierFinding:
         return tier_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

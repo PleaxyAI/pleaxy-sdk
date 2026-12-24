@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetInvoiceFeedResultType1AiProvider = Literal[
     "anthropic",
@@ -25,7 +25,7 @@ SetInvoiceFeedResultType1AiProvider = Literal[
     "zoom",
 ]
 
-SET_INVOICE_FEED_RESULT_TYPE_1_AI_PROVIDER_VALUES: Set[
+SET_INVOICE_FEED_RESULT_TYPE_1_AI_PROVIDER_VALUES: set[
     SetInvoiceFeedResultType1AiProvider
 ] = {
     "anthropic",

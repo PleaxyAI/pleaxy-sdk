@@ -1,16 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-    cast,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 if TYPE_CHECKING:
     from ..models.server_message import ServerMessage
@@ -23,14 +18,14 @@ T = TypeVar("T", bound="ServerMessageParams")
 class ServerMessageParams:
     """ """
 
-    additional_properties: Dict[str, Union["ServerMessage", bool, float, str]] = (
-        _attrs_field(init=False, factory=dict)
+    additional_properties: dict[str, bool | float | ServerMessage | str] = _attrs_field(
+        init=False, factory=dict
     )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.server_message import ServerMessage
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
             if isinstance(prop, ServerMessage):
                 field_dict[prop_name] = prop.to_dict()
@@ -40,10 +35,10 @@ class ServerMessageParams:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.server_message import ServerMessage
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         server_message_params = cls()
 
         additional_properties = {}
@@ -51,16 +46,16 @@ class ServerMessageParams:
 
             def _parse_additional_property(
                 data: object,
-            ) -> Union["ServerMessage", bool, float, str]:
+            ) -> bool | float | ServerMessage | str:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
                     additional_property_type_3 = ServerMessage.from_dict(data)
 
                     return additional_property_type_3
-                except:  # noqa: E722
+                except (TypeError, ValueError, AttributeError, KeyError):
                     pass
-                return cast(Union["ServerMessage", bool, float, str], data)
+                return cast(bool | float | ServerMessage | str, data)
 
             additional_property = _parse_additional_property(prop_dict)
 
@@ -70,15 +65,13 @@ class ServerMessageParams:
         return server_message_params
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> Union["ServerMessage", bool, float, str]:
+    def __getitem__(self, key: str) -> bool | float | ServerMessage | str:
         return self.additional_properties[key]
 
-    def __setitem__(
-        self, key: str, value: Union["ServerMessage", bool, float, str]
-    ) -> None:
+    def __setitem__(self, key: str, value: bool | float | ServerMessage | str) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

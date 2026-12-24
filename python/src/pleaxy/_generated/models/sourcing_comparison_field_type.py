@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingComparisonFieldType = Literal[
     "date",
@@ -11,7 +11,7 @@ SourcingComparisonFieldType = Literal[
     "yes_no",
 ]
 
-SOURCING_COMPARISON_FIELD_TYPE_VALUES: Set[SourcingComparisonFieldType] = {
+SOURCING_COMPARISON_FIELD_TYPE_VALUES: set[SourcingComparisonFieldType] = {
     "date",
     "file",
     "long_text",

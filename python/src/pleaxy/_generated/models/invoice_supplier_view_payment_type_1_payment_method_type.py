@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceSupplierViewPaymentType1PaymentMethodType = Literal["card", "us_bank_account"]
 
-INVOICE_SUPPLIER_VIEW_PAYMENT_TYPE_1_PAYMENT_METHOD_TYPE_VALUES: Set[
+INVOICE_SUPPLIER_VIEW_PAYMENT_TYPE_1_PAYMENT_METHOD_TYPE_VALUES: set[
     InvoiceSupplierViewPaymentType1PaymentMethodType
 ] = {
     "card",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReconciliationResultCheckedItemResult = Literal[
     "fail", "no_failures_recorded", "not_checked", "pass", "pending", "skipped"
 ]
 
-RECONCILIATION_RESULT_CHECKED_ITEM_RESULT_VALUES: Set[
+RECONCILIATION_RESULT_CHECKED_ITEM_RESULT_VALUES: set[
     ReconciliationResultCheckedItemResult
 ] = {
     "fail",

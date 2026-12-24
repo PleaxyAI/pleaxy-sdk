@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.remittance_check_changed_fields_item import (
     RemittanceCheckChangedFieldsItem,
@@ -20,20 +24,20 @@ T = TypeVar("T", bound="RemittanceCheck")
 class RemittanceCheck:
     """
     Attributes:
-        status (Union[Unset, RemittanceCheckStatus]):
-        compared_invoice_id (Union[Unset, str]):
-        compared_invoice_number (Union[Unset, str]):
-        changed_fields (Union[Unset, List[RemittanceCheckChangedFieldsItem]]):
+        status (RemittanceCheckStatus | Unset):
+        compared_invoice_id (str | Unset):
+        compared_invoice_number (str | Unset):
+        changed_fields (list[RemittanceCheckChangedFieldsItem] | Unset):
     """
 
-    status: Union[Unset, RemittanceCheckStatus] = UNSET
-    compared_invoice_id: Union[Unset, str] = UNSET
-    compared_invoice_number: Union[Unset, str] = UNSET
-    changed_fields: Union[Unset, List[RemittanceCheckChangedFieldsItem]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: RemittanceCheckStatus | Unset = UNSET
+    compared_invoice_id: str | Unset = UNSET
+    compared_invoice_number: str | Unset = UNSET
+    changed_fields: list[RemittanceCheckChangedFieldsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -41,14 +45,14 @@ class RemittanceCheck:
 
         compared_invoice_number = self.compared_invoice_number
 
-        changed_fields: Union[Unset, List[str]] = UNSET
+        changed_fields: list[str] | Unset = UNSET
         if not isinstance(self.changed_fields, Unset):
             changed_fields = []
             for changed_fields_item_data in self.changed_fields:
                 changed_fields_item: str = changed_fields_item_data
                 changed_fields.append(changed_fields_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -63,10 +67,10 @@ class RemittanceCheck:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, RemittanceCheckStatus]
+        status: RemittanceCheckStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -76,14 +80,16 @@ class RemittanceCheck:
 
         compared_invoice_number = d.pop("comparedInvoiceNumber", UNSET)
 
-        changed_fields = []
         _changed_fields = d.pop("changedFields", UNSET)
-        for changed_fields_item_data in _changed_fields or []:
-            changed_fields_item = check_remittance_check_changed_fields_item(
-                changed_fields_item_data
-            )
+        changed_fields: list[RemittanceCheckChangedFieldsItem] | Unset = UNSET
+        if _changed_fields is not UNSET:
+            changed_fields = []
+            for changed_fields_item_data in _changed_fields:
+                changed_fields_item = check_remittance_check_changed_fields_item(
+                    changed_fields_item_data
+                )
 
-            changed_fields.append(changed_fields_item)
+                changed_fields.append(changed_fields_item)
 
         remittance_check = cls(
             status=status,
@@ -96,7 +102,7 @@ class RemittanceCheck:
         return remittance_check
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BankDetailsConfirmationConfirmedVia = Literal["phone", "supplier"]
 
-BANK_DETAILS_CONFIRMATION_CONFIRMED_VIA_VALUES: Set[
+BANK_DETAILS_CONFIRMATION_CONFIRMED_VIA_VALUES: set[
     BankDetailsConfirmationConfirmedVia
 ] = {
     "phone",

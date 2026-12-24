@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoicePaymentRecordMethod = Literal[
     "ach", "card", "check", "credit", "nothing_due", "other", "wire"
 ]
 
-INVOICE_PAYMENT_RECORD_METHOD_VALUES: Set[InvoicePaymentRecordMethod] = {
+INVOICE_PAYMENT_RECORD_METHOD_VALUES: set[InvoicePaymentRecordMethod] = {
     "ach",
     "card",
     "check",

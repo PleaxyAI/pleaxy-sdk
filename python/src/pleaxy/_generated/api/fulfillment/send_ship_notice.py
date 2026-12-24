@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.create_ship_notice_input import CreateShipNoticeInput
 from ...models.ship_notice import ShipNotice
 from ...types import UNSET, Response, Unset
@@ -14,27 +15,26 @@ def _get_kwargs(
     po_id: str,
     *,
     body: CreateShipNoticeInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    params: Dict[str, Any] = {}
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/ship-notices".format(
-            po_id=po_id,
+            po_id=quote(str(po_id), safe=""),
         ),
         "params": params,
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -42,21 +42,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ShipNotice]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ShipNotice:
     if response.status_code == 201:
         response_201 = ShipNotice.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ShipNotice]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ShipNotice]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,10 +68,10 @@ def _build_response(
 def sync_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateShipNoticeInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[ShipNotice]:
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | ShipNotice]:
     """[Supplier] Tell the buyer a shipment is on its way (an advance ship notice, as a cXML
     ShipNoticeRequest would): { shipmentId, status?: shipped|planned|canceled, shipmentDate?,
     deliveryDate?, carrier?, trackingNumber?, trackingUrl? (https), note?, lines: [{ lineNo, qty }] }.
@@ -85,7 +85,7 @@ def sync_detailed(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (CreateShipNoticeInput):
 
     Raises:
@@ -93,7 +93,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ShipNotice]
+        Response[ApiError | ShipNotice]
     """
 
     kwargs = _get_kwargs(
@@ -112,10 +112,10 @@ def sync_detailed(
 def sync(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateShipNoticeInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[ShipNotice]:
+    buyer: str | Unset = UNSET,
+) -> ApiError | ShipNotice | None:
     """[Supplier] Tell the buyer a shipment is on its way (an advance ship notice, as a cXML
     ShipNoticeRequest would): { shipmentId, status?: shipped|planned|canceled, shipmentDate?,
     deliveryDate?, carrier?, trackingNumber?, trackingUrl? (https), note?, lines: [{ lineNo, qty }] }.
@@ -129,7 +129,7 @@ def sync(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (CreateShipNoticeInput):
 
     Raises:
@@ -137,7 +137,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ShipNotice
+        ApiError | ShipNotice
     """
 
     return sync_detailed(
@@ -151,10 +151,10 @@ def sync(
 async def asyncio_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateShipNoticeInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[ShipNotice]:
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | ShipNotice]:
     """[Supplier] Tell the buyer a shipment is on its way (an advance ship notice, as a cXML
     ShipNoticeRequest would): { shipmentId, status?: shipped|planned|canceled, shipmentDate?,
     deliveryDate?, carrier?, trackingNumber?, trackingUrl? (https), note?, lines: [{ lineNo, qty }] }.
@@ -168,7 +168,7 @@ async def asyncio_detailed(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (CreateShipNoticeInput):
 
     Raises:
@@ -176,7 +176,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ShipNotice]
+        Response[ApiError | ShipNotice]
     """
 
     kwargs = _get_kwargs(
@@ -193,10 +193,10 @@ async def asyncio_detailed(
 async def asyncio(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateShipNoticeInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[ShipNotice]:
+    buyer: str | Unset = UNSET,
+) -> ApiError | ShipNotice | None:
     """[Supplier] Tell the buyer a shipment is on its way (an advance ship notice, as a cXML
     ShipNoticeRequest would): { shipmentId, status?: shipped|planned|canceled, shipmentDate?,
     deliveryDate?, carrier?, trackingNumber?, trackingUrl? (https), note?, lines: [{ lineNo, qty }] }.
@@ -210,7 +210,7 @@ async def asyncio(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (CreateShipNoticeInput):
 
     Raises:
@@ -218,7 +218,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ShipNotice
+        ApiError | ShipNotice
     """
 
     return (

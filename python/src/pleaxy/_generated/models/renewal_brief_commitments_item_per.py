@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RenewalBriefCommitmentsItemPer = Literal["month", "quarter", "term", "year"]
 
-RENEWAL_BRIEF_COMMITMENTS_ITEM_PER_VALUES: Set[RenewalBriefCommitmentsItemPer] = {
+RENEWAL_BRIEF_COMMITMENTS_ITEM_PER_VALUES: set[RenewalBriefCommitmentsItemPer] = {
     "month",
     "quarter",
     "term",

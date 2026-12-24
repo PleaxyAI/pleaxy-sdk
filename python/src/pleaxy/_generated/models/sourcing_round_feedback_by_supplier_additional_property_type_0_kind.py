@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingRoundFeedbackBySupplierAdditionalPropertyType0Kind = Literal["rank"]
 
-SOURCING_ROUND_FEEDBACK_BY_SUPPLIER_ADDITIONAL_PROPERTY_TYPE_0_KIND_VALUES: Set[
+SOURCING_ROUND_FEEDBACK_BY_SUPPLIER_ADDITIONAL_PROPERTY_TYPE_0_KIND_VALUES: set[
     SourcingRoundFeedbackBySupplierAdditionalPropertyType0Kind
 ] = {
     "rank",

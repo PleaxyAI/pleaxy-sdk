@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="ContractUsageScope")
 class ContractUsageScope:
     """
     Attributes:
-        sku (Union[Unset, str]):
-        service (Union[Unset, str]):
-        region (Union[Unset, str]):
-        unit (Union[Unset, str]):
+        sku (str | Unset):
+        service (str | Unset):
+        region (str | Unset):
+        unit (str | Unset):
     """
 
-    sku: Union[Unset, str] = UNSET
-    service: Union[Unset, str] = UNSET
-    region: Union[Unset, str] = UNSET
-    unit: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    sku: str | Unset = UNSET
+    service: str | Unset = UNSET
+    region: str | Unset = UNSET
+    unit: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         sku = self.sku
 
         service = self.service
@@ -33,7 +37,7 @@ class ContractUsageScope:
 
         unit = self.unit
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if sku is not UNSET:
@@ -48,8 +52,8 @@ class ContractUsageScope:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         sku = d.pop("sku", UNSET)
 
         service = d.pop("service", UNSET)
@@ -69,7 +73,7 @@ class ContractUsageScope:
         return contract_usage_scope
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

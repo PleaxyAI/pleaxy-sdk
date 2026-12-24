@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 UpdateApprovalChainInputLinkedTo = Literal["invoice_payment", "purchase_order"]
 
-UPDATE_APPROVAL_CHAIN_INPUT_LINKED_TO_VALUES: Set[UpdateApprovalChainInputLinkedTo] = {
+UPDATE_APPROVAL_CHAIN_INPUT_LINKED_TO_VALUES: set[UpdateApprovalChainInputLinkedTo] = {
     "invoice_payment",
     "purchase_order",
 }

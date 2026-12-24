@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailDraftShipNoticeStatus = Literal["canceled", "planned", "shipped"]
 
-INBOUND_EMAIL_DRAFT_SHIP_NOTICE_STATUS_VALUES: Set[
+INBOUND_EMAIL_DRAFT_SHIP_NOTICE_STATUS_VALUES: set[
     InboundEmailDraftShipNoticeStatus
 ] = {
     "canceled",

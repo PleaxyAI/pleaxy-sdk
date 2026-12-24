@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.automation_rule_set_view_process import (
     AutomationRuleSetViewProcess,
@@ -20,22 +24,22 @@ T = TypeVar("T", bound="AutomationRuleSetView")
 class AutomationRuleSetView:
     """
     Attributes:
-        process (Union[Unset, AutomationRuleSetViewProcess]):
-        rules (Union[Unset, List['AutomationRule']]):
-        auto_approve_allowed (Union[Unset, bool]):
+        process (AutomationRuleSetViewProcess | Unset):
+        rules (list[AutomationRule] | Unset):
+        auto_approve_allowed (bool | Unset):
     """
 
-    process: Union[Unset, AutomationRuleSetViewProcess] = UNSET
-    rules: Union[Unset, List["AutomationRule"]] = UNSET
-    auto_approve_allowed: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    process: AutomationRuleSetViewProcess | Unset = UNSET
+    rules: list[AutomationRule] | Unset = UNSET
+    auto_approve_allowed: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        process: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        process: str | Unset = UNSET
         if not isinstance(self.process, Unset):
             process = self.process
 
-        rules: Union[Unset, List[Dict[str, Any]]] = UNSET
+        rules: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rules, Unset):
             rules = []
             for rules_item_data in self.rules:
@@ -44,7 +48,7 @@ class AutomationRuleSetView:
 
         auto_approve_allowed = self.auto_approve_allowed
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if process is not UNSET:
@@ -57,23 +61,25 @@ class AutomationRuleSetView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.automation_rule import AutomationRule
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _process = d.pop("process", UNSET)
-        process: Union[Unset, AutomationRuleSetViewProcess]
+        process: AutomationRuleSetViewProcess | Unset
         if isinstance(_process, Unset):
             process = UNSET
         else:
             process = check_automation_rule_set_view_process(_process)
 
-        rules = []
         _rules = d.pop("rules", UNSET)
-        for rules_item_data in _rules or []:
-            rules_item = AutomationRule.from_dict(rules_item_data)
+        rules: list[AutomationRule] | Unset = UNSET
+        if _rules is not UNSET:
+            rules = []
+            for rules_item_data in _rules:
+                rules_item = AutomationRule.from_dict(rules_item_data)
 
-            rules.append(rules_item)
+                rules.append(rules_item)
 
         auto_approve_allowed = d.pop("autoApproveAllowed", UNSET)
 
@@ -87,7 +93,7 @@ class AutomationRuleSetView:
         return automation_rule_set_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

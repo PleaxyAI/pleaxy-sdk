@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -66,142 +70,138 @@ T = TypeVar("T", bound="SupplierStatementSummarySummaryByFinding")
 class SupplierStatementSummarySummaryByFinding:
     """
     Attributes:
-        missing (Union[Unset, SupplierStatementSummarySummaryByFindingMissing]):
-        matched (Union[Unset, SupplierStatementSummarySummaryByFindingMatched]):
-        amount_differs (Union[Unset, SupplierStatementSummarySummaryByFindingAmountDiffers]):
-        paid_since (Union[Unset, SupplierStatementSummarySummaryByFindingPaidSince]):
-        paid_here (Union[Unset, SupplierStatementSummarySummaryByFindingPaidHere]):
-        number_differs (Union[Unset, SupplierStatementSummarySummaryByFindingNumberDiffers]):
-        not_payable (Union[Unset, SupplierStatementSummarySummaryByFindingNotPayable]):
-        currency_differs (Union[Unset, SupplierStatementSummarySummaryByFindingCurrencyDiffers]):
-        duplicate_line (Union[Unset, SupplierStatementSummarySummaryByFindingDuplicateLine]):
-        credit_matched (Union[Unset, SupplierStatementSummarySummaryByFindingCreditMatched]):
-        credit_amount_differs (Union[Unset, SupplierStatementSummarySummaryByFindingCreditAmountDiffers]):
-        credit_missing (Union[Unset, SupplierStatementSummarySummaryByFindingCreditMissing]):
-        payment_matched (Union[Unset, SupplierStatementSummarySummaryByFindingPaymentMatched]):
-        payment_unknown (Union[Unset, SupplierStatementSummarySummaryByFindingPaymentUnknown]):
-        not_on_statement (Union[Unset, SupplierStatementSummarySummaryByFindingNotOnStatement]):
-        credit_not_on_statement (Union[Unset, SupplierStatementSummarySummaryByFindingCreditNotOnStatement]):
-        payment_not_on_statement (Union[Unset, SupplierStatementSummarySummaryByFindingPaymentNotOnStatement]):
+        missing (SupplierStatementSummarySummaryByFindingMissing | Unset):
+        matched (SupplierStatementSummarySummaryByFindingMatched | Unset):
+        amount_differs (SupplierStatementSummarySummaryByFindingAmountDiffers | Unset):
+        paid_since (SupplierStatementSummarySummaryByFindingPaidSince | Unset):
+        paid_here (SupplierStatementSummarySummaryByFindingPaidHere | Unset):
+        number_differs (SupplierStatementSummarySummaryByFindingNumberDiffers | Unset):
+        not_payable (SupplierStatementSummarySummaryByFindingNotPayable | Unset):
+        currency_differs (SupplierStatementSummarySummaryByFindingCurrencyDiffers | Unset):
+        duplicate_line (SupplierStatementSummarySummaryByFindingDuplicateLine | Unset):
+        credit_matched (SupplierStatementSummarySummaryByFindingCreditMatched | Unset):
+        credit_amount_differs (SupplierStatementSummarySummaryByFindingCreditAmountDiffers | Unset):
+        credit_missing (SupplierStatementSummarySummaryByFindingCreditMissing | Unset):
+        payment_matched (SupplierStatementSummarySummaryByFindingPaymentMatched | Unset):
+        payment_unknown (SupplierStatementSummarySummaryByFindingPaymentUnknown | Unset):
+        not_on_statement (SupplierStatementSummarySummaryByFindingNotOnStatement | Unset):
+        credit_not_on_statement (SupplierStatementSummarySummaryByFindingCreditNotOnStatement | Unset):
+        payment_not_on_statement (SupplierStatementSummarySummaryByFindingPaymentNotOnStatement | Unset):
     """
 
-    missing: Union[Unset, "SupplierStatementSummarySummaryByFindingMissing"] = UNSET
-    matched: Union[Unset, "SupplierStatementSummarySummaryByFindingMatched"] = UNSET
-    amount_differs: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingAmountDiffers"
-    ] = UNSET
-    paid_since: Union[Unset, "SupplierStatementSummarySummaryByFindingPaidSince"] = (
+    missing: SupplierStatementSummarySummaryByFindingMissing | Unset = UNSET
+    matched: SupplierStatementSummarySummaryByFindingMatched | Unset = UNSET
+    amount_differs: SupplierStatementSummarySummaryByFindingAmountDiffers | Unset = (
         UNSET
     )
-    paid_here: Union[Unset, "SupplierStatementSummarySummaryByFindingPaidHere"] = UNSET
-    number_differs: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingNumberDiffers"
-    ] = UNSET
-    not_payable: Union[Unset, "SupplierStatementSummarySummaryByFindingNotPayable"] = (
+    paid_since: SupplierStatementSummarySummaryByFindingPaidSince | Unset = UNSET
+    paid_here: SupplierStatementSummarySummaryByFindingPaidHere | Unset = UNSET
+    number_differs: SupplierStatementSummarySummaryByFindingNumberDiffers | Unset = (
         UNSET
     )
-    currency_differs: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingCurrencyDiffers"
-    ] = UNSET
-    duplicate_line: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingDuplicateLine"
-    ] = UNSET
-    credit_matched: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingCreditMatched"
-    ] = UNSET
-    credit_amount_differs: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingCreditAmountDiffers"
-    ] = UNSET
-    credit_missing: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingCreditMissing"
-    ] = UNSET
-    payment_matched: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingPaymentMatched"
-    ] = UNSET
-    payment_unknown: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingPaymentUnknown"
-    ] = UNSET
-    not_on_statement: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingNotOnStatement"
-    ] = UNSET
-    credit_not_on_statement: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingCreditNotOnStatement"
-    ] = UNSET
-    payment_not_on_statement: Union[
-        Unset, "SupplierStatementSummarySummaryByFindingPaymentNotOnStatement"
-    ] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    not_payable: SupplierStatementSummarySummaryByFindingNotPayable | Unset = UNSET
+    currency_differs: (
+        SupplierStatementSummarySummaryByFindingCurrencyDiffers | Unset
+    ) = UNSET
+    duplicate_line: SupplierStatementSummarySummaryByFindingDuplicateLine | Unset = (
+        UNSET
+    )
+    credit_matched: SupplierStatementSummarySummaryByFindingCreditMatched | Unset = (
+        UNSET
+    )
+    credit_amount_differs: (
+        SupplierStatementSummarySummaryByFindingCreditAmountDiffers | Unset
+    ) = UNSET
+    credit_missing: SupplierStatementSummarySummaryByFindingCreditMissing | Unset = (
+        UNSET
+    )
+    payment_matched: SupplierStatementSummarySummaryByFindingPaymentMatched | Unset = (
+        UNSET
+    )
+    payment_unknown: SupplierStatementSummarySummaryByFindingPaymentUnknown | Unset = (
+        UNSET
+    )
+    not_on_statement: SupplierStatementSummarySummaryByFindingNotOnStatement | Unset = (
+        UNSET
+    )
+    credit_not_on_statement: (
+        SupplierStatementSummarySummaryByFindingCreditNotOnStatement | Unset
+    ) = UNSET
+    payment_not_on_statement: (
+        SupplierStatementSummarySummaryByFindingPaymentNotOnStatement | Unset
+    ) = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        missing: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        missing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.missing, Unset):
             missing = self.missing.to_dict()
 
-        matched: Union[Unset, Dict[str, Any]] = UNSET
+        matched: dict[str, Any] | Unset = UNSET
         if not isinstance(self.matched, Unset):
             matched = self.matched.to_dict()
 
-        amount_differs: Union[Unset, Dict[str, Any]] = UNSET
+        amount_differs: dict[str, Any] | Unset = UNSET
         if not isinstance(self.amount_differs, Unset):
             amount_differs = self.amount_differs.to_dict()
 
-        paid_since: Union[Unset, Dict[str, Any]] = UNSET
+        paid_since: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_since, Unset):
             paid_since = self.paid_since.to_dict()
 
-        paid_here: Union[Unset, Dict[str, Any]] = UNSET
+        paid_here: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_here, Unset):
             paid_here = self.paid_here.to_dict()
 
-        number_differs: Union[Unset, Dict[str, Any]] = UNSET
+        number_differs: dict[str, Any] | Unset = UNSET
         if not isinstance(self.number_differs, Unset):
             number_differs = self.number_differs.to_dict()
 
-        not_payable: Union[Unset, Dict[str, Any]] = UNSET
+        not_payable: dict[str, Any] | Unset = UNSET
         if not isinstance(self.not_payable, Unset):
             not_payable = self.not_payable.to_dict()
 
-        currency_differs: Union[Unset, Dict[str, Any]] = UNSET
+        currency_differs: dict[str, Any] | Unset = UNSET
         if not isinstance(self.currency_differs, Unset):
             currency_differs = self.currency_differs.to_dict()
 
-        duplicate_line: Union[Unset, Dict[str, Any]] = UNSET
+        duplicate_line: dict[str, Any] | Unset = UNSET
         if not isinstance(self.duplicate_line, Unset):
             duplicate_line = self.duplicate_line.to_dict()
 
-        credit_matched: Union[Unset, Dict[str, Any]] = UNSET
+        credit_matched: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_matched, Unset):
             credit_matched = self.credit_matched.to_dict()
 
-        credit_amount_differs: Union[Unset, Dict[str, Any]] = UNSET
+        credit_amount_differs: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_amount_differs, Unset):
             credit_amount_differs = self.credit_amount_differs.to_dict()
 
-        credit_missing: Union[Unset, Dict[str, Any]] = UNSET
+        credit_missing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_missing, Unset):
             credit_missing = self.credit_missing.to_dict()
 
-        payment_matched: Union[Unset, Dict[str, Any]] = UNSET
+        payment_matched: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_matched, Unset):
             payment_matched = self.payment_matched.to_dict()
 
-        payment_unknown: Union[Unset, Dict[str, Any]] = UNSET
+        payment_unknown: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_unknown, Unset):
             payment_unknown = self.payment_unknown.to_dict()
 
-        not_on_statement: Union[Unset, Dict[str, Any]] = UNSET
+        not_on_statement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.not_on_statement, Unset):
             not_on_statement = self.not_on_statement.to_dict()
 
-        credit_not_on_statement: Union[Unset, Dict[str, Any]] = UNSET
+        credit_not_on_statement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_not_on_statement, Unset):
             credit_not_on_statement = self.credit_not_on_statement.to_dict()
 
-        payment_not_on_statement: Union[Unset, Dict[str, Any]] = UNSET
+        payment_not_on_statement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_not_on_statement, Unset):
             payment_not_on_statement = self.payment_not_on_statement.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if missing is not UNSET:
@@ -242,7 +242,7 @@ class SupplierStatementSummarySummaryByFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_statement_summary_summary_by_finding_amount_differs import (
             SupplierStatementSummarySummaryByFindingAmountDiffers,
         )
@@ -295,9 +295,9 @@ class SupplierStatementSummarySummaryByFinding:
             SupplierStatementSummarySummaryByFindingPaymentUnknown,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _missing = d.pop("missing", UNSET)
-        missing: Union[Unset, SupplierStatementSummarySummaryByFindingMissing]
+        missing: SupplierStatementSummarySummaryByFindingMissing | Unset
         if isinstance(_missing, Unset):
             missing = UNSET
         else:
@@ -306,7 +306,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _matched = d.pop("matched", UNSET)
-        matched: Union[Unset, SupplierStatementSummarySummaryByFindingMatched]
+        matched: SupplierStatementSummarySummaryByFindingMatched | Unset
         if isinstance(_matched, Unset):
             matched = UNSET
         else:
@@ -315,9 +315,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _amount_differs = d.pop("amount_differs", UNSET)
-        amount_differs: Union[
-            Unset, SupplierStatementSummarySummaryByFindingAmountDiffers
-        ]
+        amount_differs: SupplierStatementSummarySummaryByFindingAmountDiffers | Unset
         if isinstance(_amount_differs, Unset):
             amount_differs = UNSET
         else:
@@ -328,7 +326,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _paid_since = d.pop("paid_since", UNSET)
-        paid_since: Union[Unset, SupplierStatementSummarySummaryByFindingPaidSince]
+        paid_since: SupplierStatementSummarySummaryByFindingPaidSince | Unset
         if isinstance(_paid_since, Unset):
             paid_since = UNSET
         else:
@@ -337,7 +335,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _paid_here = d.pop("paid_here", UNSET)
-        paid_here: Union[Unset, SupplierStatementSummarySummaryByFindingPaidHere]
+        paid_here: SupplierStatementSummarySummaryByFindingPaidHere | Unset
         if isinstance(_paid_here, Unset):
             paid_here = UNSET
         else:
@@ -346,9 +344,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _number_differs = d.pop("number_differs", UNSET)
-        number_differs: Union[
-            Unset, SupplierStatementSummarySummaryByFindingNumberDiffers
-        ]
+        number_differs: SupplierStatementSummarySummaryByFindingNumberDiffers | Unset
         if isinstance(_number_differs, Unset):
             number_differs = UNSET
         else:
@@ -359,7 +355,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _not_payable = d.pop("not_payable", UNSET)
-        not_payable: Union[Unset, SupplierStatementSummarySummaryByFindingNotPayable]
+        not_payable: SupplierStatementSummarySummaryByFindingNotPayable | Unset
         if isinstance(_not_payable, Unset):
             not_payable = UNSET
         else:
@@ -368,9 +364,9 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _currency_differs = d.pop("currency_differs", UNSET)
-        currency_differs: Union[
-            Unset, SupplierStatementSummarySummaryByFindingCurrencyDiffers
-        ]
+        currency_differs: (
+            SupplierStatementSummarySummaryByFindingCurrencyDiffers | Unset
+        )
         if isinstance(_currency_differs, Unset):
             currency_differs = UNSET
         else:
@@ -381,9 +377,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _duplicate_line = d.pop("duplicate_line", UNSET)
-        duplicate_line: Union[
-            Unset, SupplierStatementSummarySummaryByFindingDuplicateLine
-        ]
+        duplicate_line: SupplierStatementSummarySummaryByFindingDuplicateLine | Unset
         if isinstance(_duplicate_line, Unset):
             duplicate_line = UNSET
         else:
@@ -394,9 +388,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _credit_matched = d.pop("credit_matched", UNSET)
-        credit_matched: Union[
-            Unset, SupplierStatementSummarySummaryByFindingCreditMatched
-        ]
+        credit_matched: SupplierStatementSummarySummaryByFindingCreditMatched | Unset
         if isinstance(_credit_matched, Unset):
             credit_matched = UNSET
         else:
@@ -407,9 +399,9 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _credit_amount_differs = d.pop("credit_amount_differs", UNSET)
-        credit_amount_differs: Union[
-            Unset, SupplierStatementSummarySummaryByFindingCreditAmountDiffers
-        ]
+        credit_amount_differs: (
+            SupplierStatementSummarySummaryByFindingCreditAmountDiffers | Unset
+        )
         if isinstance(_credit_amount_differs, Unset):
             credit_amount_differs = UNSET
         else:
@@ -420,9 +412,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _credit_missing = d.pop("credit_missing", UNSET)
-        credit_missing: Union[
-            Unset, SupplierStatementSummarySummaryByFindingCreditMissing
-        ]
+        credit_missing: SupplierStatementSummarySummaryByFindingCreditMissing | Unset
         if isinstance(_credit_missing, Unset):
             credit_missing = UNSET
         else:
@@ -433,9 +423,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _payment_matched = d.pop("payment_matched", UNSET)
-        payment_matched: Union[
-            Unset, SupplierStatementSummarySummaryByFindingPaymentMatched
-        ]
+        payment_matched: SupplierStatementSummarySummaryByFindingPaymentMatched | Unset
         if isinstance(_payment_matched, Unset):
             payment_matched = UNSET
         else:
@@ -446,9 +434,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _payment_unknown = d.pop("payment_unknown", UNSET)
-        payment_unknown: Union[
-            Unset, SupplierStatementSummarySummaryByFindingPaymentUnknown
-        ]
+        payment_unknown: SupplierStatementSummarySummaryByFindingPaymentUnknown | Unset
         if isinstance(_payment_unknown, Unset):
             payment_unknown = UNSET
         else:
@@ -459,9 +445,7 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _not_on_statement = d.pop("not_on_statement", UNSET)
-        not_on_statement: Union[
-            Unset, SupplierStatementSummarySummaryByFindingNotOnStatement
-        ]
+        not_on_statement: SupplierStatementSummarySummaryByFindingNotOnStatement | Unset
         if isinstance(_not_on_statement, Unset):
             not_on_statement = UNSET
         else:
@@ -472,9 +456,9 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _credit_not_on_statement = d.pop("credit_not_on_statement", UNSET)
-        credit_not_on_statement: Union[
-            Unset, SupplierStatementSummarySummaryByFindingCreditNotOnStatement
-        ]
+        credit_not_on_statement: (
+            SupplierStatementSummarySummaryByFindingCreditNotOnStatement | Unset
+        )
         if isinstance(_credit_not_on_statement, Unset):
             credit_not_on_statement = UNSET
         else:
@@ -485,9 +469,9 @@ class SupplierStatementSummarySummaryByFinding:
             )
 
         _payment_not_on_statement = d.pop("payment_not_on_statement", UNSET)
-        payment_not_on_statement: Union[
-            Unset, SupplierStatementSummarySummaryByFindingPaymentNotOnStatement
-        ]
+        payment_not_on_statement: (
+            SupplierStatementSummarySummaryByFindingPaymentNotOnStatement | Unset
+        )
         if isinstance(_payment_not_on_statement, Unset):
             payment_not_on_statement = UNSET
         else:
@@ -521,7 +505,7 @@ class SupplierStatementSummarySummaryByFinding:
         return supplier_statement_summary_summary_by_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

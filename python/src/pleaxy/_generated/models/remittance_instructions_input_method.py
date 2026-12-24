@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemittanceInstructionsInputMethod = Literal[
     "ach", "bank_transfer", "check", "other", "wire"
 ]
 
-REMITTANCE_INSTRUCTIONS_INPUT_METHOD_VALUES: Set[RemittanceInstructionsInputMethod] = {
+REMITTANCE_INSTRUCTIONS_INPUT_METHOD_VALUES: set[RemittanceInstructionsInputMethod] = {
     "ach",
     "bank_transfer",
     "check",

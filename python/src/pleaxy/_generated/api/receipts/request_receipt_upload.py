@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.request_receipt_upload_input import RequestReceiptUploadInput
 from ...models.request_receipt_upload_result import RequestReceiptUploadResult
 from ...types import UNSET, Response, Unset
@@ -14,27 +15,26 @@ def _get_kwargs(
     po_id: str,
     *,
     body: RequestReceiptUploadInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    params: Dict[str, Any] = {}
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-orders/{po_id}/receipts/uploads".format(
-            po_id=po_id,
+            po_id=quote(str(po_id), safe=""),
         ),
         "params": params,
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -42,21 +42,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RequestReceiptUploadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RequestReceiptUploadResult:
     if response.status_code == 201:
         response_201 = RequestReceiptUploadResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RequestReceiptUploadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RequestReceiptUploadResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,10 +68,10 @@ def _build_response(
 def sync_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestReceiptUploadInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[RequestReceiptUploadResult]:
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | RequestReceiptUploadResult]:
     """[Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet
     (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its
     fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days.
@@ -79,7 +79,7 @@ def sync_detailed(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (RequestReceiptUploadInput):
 
     Raises:
@@ -87,7 +87,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RequestReceiptUploadResult]
+        Response[ApiError | RequestReceiptUploadResult]
     """
 
     kwargs = _get_kwargs(
@@ -106,10 +106,10 @@ def sync_detailed(
 def sync(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestReceiptUploadInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[RequestReceiptUploadResult]:
+    buyer: str | Unset = UNSET,
+) -> ApiError | RequestReceiptUploadResult | None:
     """[Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet
     (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its
     fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days.
@@ -117,7 +117,7 @@ def sync(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (RequestReceiptUploadInput):
 
     Raises:
@@ -125,7 +125,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RequestReceiptUploadResult
+        ApiError | RequestReceiptUploadResult
     """
 
     return sync_detailed(
@@ -139,10 +139,10 @@ def sync(
 async def asyncio_detailed(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestReceiptUploadInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[RequestReceiptUploadResult]:
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError | RequestReceiptUploadResult]:
     """[Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet
     (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its
     fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days.
@@ -150,7 +150,7 @@ async def asyncio_detailed(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (RequestReceiptUploadInput):
 
     Raises:
@@ -158,7 +158,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RequestReceiptUploadResult]
+        Response[ApiError | RequestReceiptUploadResult]
     """
 
     kwargs = _get_kwargs(
@@ -175,10 +175,10 @@ async def asyncio_detailed(
 async def asyncio(
     po_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestReceiptUploadInput,
-    buyer: Union[Unset, str] = UNSET,
-) -> Optional[RequestReceiptUploadResult]:
+    buyer: str | Unset = UNSET,
+) -> ApiError | RequestReceiptUploadResult | None:
     """[Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet
     (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its
     fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days.
@@ -186,7 +186,7 @@ async def asyncio(
 
     Args:
         po_id (str):
-        buyer (Union[Unset, str]):
+        buyer (str | Unset):
         body (RequestReceiptUploadInput):
 
     Raises:
@@ -194,7 +194,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RequestReceiptUploadResult
+        ApiError | RequestReceiptUploadResult
     """
 
     return (

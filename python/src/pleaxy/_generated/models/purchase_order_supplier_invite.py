@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_supplier_invite_status import (
     PurchaseOrderSupplierInviteStatus,
@@ -16,18 +20,18 @@ T = TypeVar("T", bound="PurchaseOrderSupplierInvite")
 class PurchaseOrderSupplierInvite:
     """
     Attributes:
-        status (Union[Unset, PurchaseOrderSupplierInviteStatus]):
-        connection_id (Union[Unset, str]):
-        at (Union[Unset, str]):
+        status (PurchaseOrderSupplierInviteStatus | Unset):
+        connection_id (str | Unset):
+        at (str | Unset):
     """
 
-    status: Union[Unset, PurchaseOrderSupplierInviteStatus] = UNSET
-    connection_id: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: PurchaseOrderSupplierInviteStatus | Unset = UNSET
+    connection_id: str | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -35,7 +39,7 @@ class PurchaseOrderSupplierInvite:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -48,10 +52,10 @@ class PurchaseOrderSupplierInvite:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PurchaseOrderSupplierInviteStatus]
+        status: PurchaseOrderSupplierInviteStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -71,7 +75,7 @@ class PurchaseOrderSupplierInvite:
         return purchase_order_supplier_invite
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

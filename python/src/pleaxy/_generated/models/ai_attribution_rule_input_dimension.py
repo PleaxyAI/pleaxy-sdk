@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiAttributionRuleInputDimension = Literal[
     "api_key",
@@ -12,7 +12,7 @@ AiAttributionRuleInputDimension = Literal[
     "workspace",
 ]
 
-AI_ATTRIBUTION_RULE_INPUT_DIMENSION_VALUES: Set[AiAttributionRuleInputDimension] = {
+AI_ATTRIBUTION_RULE_INPUT_DIMENSION_VALUES: set[AiAttributionRuleInputDimension] = {
     "api_key",
     "cluster",
     "compartment",

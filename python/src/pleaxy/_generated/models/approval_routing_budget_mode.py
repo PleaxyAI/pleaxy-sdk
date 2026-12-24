@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalRoutingBudgetMode = Literal["block", "off", "warn"]
 
-APPROVAL_ROUTING_BUDGET_MODE_VALUES: Set[ApprovalRoutingBudgetMode] = {
+APPROVAL_ROUTING_BUDGET_MODE_VALUES: set[ApprovalRoutingBudgetMode] = {
     "block",
     "off",
     "warn",

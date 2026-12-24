@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AnswerClaimInputKind = Literal["accepted", "contested"]
 
-ANSWER_CLAIM_INPUT_KIND_VALUES: Set[AnswerClaimInputKind] = {
+ANSWER_CLAIM_INPUT_KIND_VALUES: set[AnswerClaimInputKind] = {
     "accepted",
     "contested",
 }

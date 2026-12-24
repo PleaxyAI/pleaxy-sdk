@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_risk_flagged_answers_state import (
     SupplierRiskFlaggedAnswersState,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SupplierRiskFlaggedAnswers")
 class SupplierRiskFlaggedAnswers:
     """
     Attributes:
-        state (Union[Unset, SupplierRiskFlaggedAnswersState]):
-        count (Union[Unset, float]):
+        state (SupplierRiskFlaggedAnswersState | Unset):
+        count (float | Unset):
     """
 
-    state: Union[Unset, SupplierRiskFlaggedAnswersState] = UNSET
-    count: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    state: SupplierRiskFlaggedAnswersState | Unset = UNSET
+    count: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        state: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
         count = self.count
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if state is not UNSET:
@@ -42,10 +46,10 @@ class SupplierRiskFlaggedAnswers:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _state = d.pop("state", UNSET)
-        state: Union[Unset, SupplierRiskFlaggedAnswersState]
+        state: SupplierRiskFlaggedAnswersState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -62,7 +66,7 @@ class SupplierRiskFlaggedAnswers:
         return supplier_risk_flagged_answers
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

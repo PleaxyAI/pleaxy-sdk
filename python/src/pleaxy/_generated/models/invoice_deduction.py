@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_deduction_kind import (
     InvoiceDeductionKind,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="InvoiceDeduction")
 class InvoiceDeduction:
     """
     Attributes:
-        kind (Union[Unset, InvoiceDeductionKind]):
-        description (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        source_invoice_id (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        paid_on (Union[Unset, str]):
-        stated (Union[Unset, bool]):
+        kind (InvoiceDeductionKind | Unset):
+        description (str | Unset):
+        amount (float | Unset):
+        source_invoice_id (str | Unset):
+        reference (str | Unset):
+        paid_on (str | Unset):
+        stated (bool | Unset):
     """
 
-    kind: Union[Unset, InvoiceDeductionKind] = UNSET
-    description: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    source_invoice_id: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    paid_on: Union[Unset, str] = UNSET
-    stated: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: InvoiceDeductionKind | Unset = UNSET
+    description: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    source_invoice_id: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    paid_on: str | Unset = UNSET
+    stated: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -51,7 +55,7 @@ class InvoiceDeduction:
 
         stated = self.stated
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -72,10 +76,10 @@ class InvoiceDeduction:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, InvoiceDeductionKind]
+        kind: InvoiceDeductionKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -107,7 +111,7 @@ class InvoiceDeduction:
         return invoice_deduction
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

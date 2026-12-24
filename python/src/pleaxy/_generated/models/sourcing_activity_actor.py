@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingActivityActor = Literal["buyer", "supplier", "system"]
 
-SOURCING_ACTIVITY_ACTOR_VALUES: Set[SourcingActivityActor] = {
+SOURCING_ACTIVITY_ACTOR_VALUES: set[SourcingActivityActor] = {
     "buyer",
     "supplier",
     "system",

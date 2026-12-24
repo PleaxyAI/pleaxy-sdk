@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.buyer_sourcing_event_view_status import (
     BuyerSourcingEventViewStatus,
@@ -34,89 +38,89 @@ class BuyerSourcingEventView:
     """
     Attributes:
         id (str):
-        title (Union[Unset, str]):
-        description (Union[Unset, str]):
-        status (Union[Unset, BuyerSourcingEventViewStatus]):
-        currency (Union[Unset, str]):
-        due_at (Union[Unset, str]):
-        sealed (Union[Unset, bool]):
-        sealed_now (Union[Unset, bool]):
-        lines (Union[Unset, List['SourcingLine']]):
-        attachments (Union[Unset, List['SourcingAttachment']]):
-        from_request_id (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        gl_code (Union[Unset, str]):
-        award (Union[Unset, SourcingAward]):
-        awards (Union[Unset, List['SourcingAward']]):
-        questionnaire (Union[Unset, SourcingQuestionnaire]):
-        scoring (Union[Unset, BuyerSourcingEventViewScoring]):
-        manual_points (Union[Unset, SourcingManualPoints]):
-        assistant_read (Union[Unset, SourcingAssistantRead]):
-        round_ (Union[Unset, float]):
-        rounds (Union[Unset, List['SourcingRound']]):
-        criteria (Union[Unset, List['SourcingCriterion']]):
-        evaluators (Union[Unset, List[str]]):
-        created_by (Union[Unset, str]):
-        created_by_name (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        published_at (Union[Unset, str]):
-        closed_at (Union[Unset, str]):
-        canceled_at (Union[Unset, str]):
-        version (Union[Unset, float]):
-        invitees (Union[Unset, List['BuyerSourcingInviteeView']]):
-        answers (Union[Unset, SourcingAnswerCounts]):
-        responses (Union[Unset, List['BuyerSourcingResponseView']]):
-        questions (Union[Unset, List['BuyerSourcingQuestionView']]):
-        activity (Union[Unset, List['SourcingActivity']]):
+        title (str | Unset):
+        description (str | Unset):
+        status (BuyerSourcingEventViewStatus | Unset):
+        currency (str | Unset):
+        due_at (str | Unset):
+        sealed (bool | Unset):
+        sealed_now (bool | Unset):
+        lines (list[SourcingLine] | Unset):
+        attachments (list[SourcingAttachment] | Unset):
+        from_request_id (str | Unset):
+        cost_center (str | Unset):
+        gl_code (str | Unset):
+        award (SourcingAward | Unset):
+        awards (list[SourcingAward] | Unset):
+        questionnaire (SourcingQuestionnaire | Unset):
+        scoring (BuyerSourcingEventViewScoring | Unset):
+        manual_points (SourcingManualPoints | Unset):
+        assistant_read (SourcingAssistantRead | Unset):
+        round_ (float | Unset):
+        rounds (list[SourcingRound] | Unset):
+        criteria (list[SourcingCriterion] | Unset):
+        evaluators (list[str] | Unset):
+        created_by (str | Unset):
+        created_by_name (str | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
+        published_at (str | Unset):
+        closed_at (str | Unset):
+        canceled_at (str | Unset):
+        version (float | Unset):
+        invitees (list[BuyerSourcingInviteeView] | Unset):
+        answers (SourcingAnswerCounts | Unset):
+        responses (list[BuyerSourcingResponseView] | Unset):
+        questions (list[BuyerSourcingQuestionView] | Unset):
+        activity (list[SourcingActivity] | Unset):
     """
 
     id: str
-    title: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    status: Union[Unset, BuyerSourcingEventViewStatus] = UNSET
-    currency: Union[Unset, str] = UNSET
-    due_at: Union[Unset, str] = UNSET
-    sealed: Union[Unset, bool] = UNSET
-    sealed_now: Union[Unset, bool] = UNSET
-    lines: Union[Unset, List["SourcingLine"]] = UNSET
-    attachments: Union[Unset, List["SourcingAttachment"]] = UNSET
-    from_request_id: Union[Unset, str] = UNSET
-    cost_center: Union[Unset, str] = UNSET
-    gl_code: Union[Unset, str] = UNSET
-    award: Union[Unset, "SourcingAward"] = UNSET
-    awards: Union[Unset, List["SourcingAward"]] = UNSET
-    questionnaire: Union[Unset, "SourcingQuestionnaire"] = UNSET
-    scoring: Union[Unset, "BuyerSourcingEventViewScoring"] = UNSET
-    manual_points: Union[Unset, "SourcingManualPoints"] = UNSET
-    assistant_read: Union[Unset, "SourcingAssistantRead"] = UNSET
-    round_: Union[Unset, float] = UNSET
-    rounds: Union[Unset, List["SourcingRound"]] = UNSET
-    criteria: Union[Unset, List["SourcingCriterion"]] = UNSET
-    evaluators: Union[Unset, List[str]] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    created_by_name: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    published_at: Union[Unset, str] = UNSET
-    closed_at: Union[Unset, str] = UNSET
-    canceled_at: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    invitees: Union[Unset, List["BuyerSourcingInviteeView"]] = UNSET
-    answers: Union[Unset, "SourcingAnswerCounts"] = UNSET
-    responses: Union[Unset, List["BuyerSourcingResponseView"]] = UNSET
-    questions: Union[Unset, List["BuyerSourcingQuestionView"]] = UNSET
-    activity: Union[Unset, List["SourcingActivity"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    title: str | Unset = UNSET
+    description: str | Unset = UNSET
+    status: BuyerSourcingEventViewStatus | Unset = UNSET
+    currency: str | Unset = UNSET
+    due_at: str | Unset = UNSET
+    sealed: bool | Unset = UNSET
+    sealed_now: bool | Unset = UNSET
+    lines: list[SourcingLine] | Unset = UNSET
+    attachments: list[SourcingAttachment] | Unset = UNSET
+    from_request_id: str | Unset = UNSET
+    cost_center: str | Unset = UNSET
+    gl_code: str | Unset = UNSET
+    award: SourcingAward | Unset = UNSET
+    awards: list[SourcingAward] | Unset = UNSET
+    questionnaire: SourcingQuestionnaire | Unset = UNSET
+    scoring: BuyerSourcingEventViewScoring | Unset = UNSET
+    manual_points: SourcingManualPoints | Unset = UNSET
+    assistant_read: SourcingAssistantRead | Unset = UNSET
+    round_: float | Unset = UNSET
+    rounds: list[SourcingRound] | Unset = UNSET
+    criteria: list[SourcingCriterion] | Unset = UNSET
+    evaluators: list[str] | Unset = UNSET
+    created_by: str | Unset = UNSET
+    created_by_name: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    published_at: str | Unset = UNSET
+    closed_at: str | Unset = UNSET
+    canceled_at: str | Unset = UNSET
+    version: float | Unset = UNSET
+    invitees: list[BuyerSourcingInviteeView] | Unset = UNSET
+    answers: SourcingAnswerCounts | Unset = UNSET
+    responses: list[BuyerSourcingResponseView] | Unset = UNSET
+    questions: list[BuyerSourcingQuestionView] | Unset = UNSET
+    activity: list[SourcingActivity] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         title = self.title
 
         description = self.description
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -128,14 +132,14 @@ class BuyerSourcingEventView:
 
         sealed_now = self.sealed_now
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        attachments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        attachments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.attachments, Unset):
             attachments = []
             for attachments_item_data in self.attachments:
@@ -148,50 +152,50 @@ class BuyerSourcingEventView:
 
         gl_code = self.gl_code
 
-        award: Union[Unset, Dict[str, Any]] = UNSET
+        award: dict[str, Any] | Unset = UNSET
         if not isinstance(self.award, Unset):
             award = self.award.to_dict()
 
-        awards: Union[Unset, List[Dict[str, Any]]] = UNSET
+        awards: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.awards, Unset):
             awards = []
             for awards_item_data in self.awards:
                 awards_item = awards_item_data.to_dict()
                 awards.append(awards_item)
 
-        questionnaire: Union[Unset, Dict[str, Any]] = UNSET
+        questionnaire: dict[str, Any] | Unset = UNSET
         if not isinstance(self.questionnaire, Unset):
             questionnaire = self.questionnaire.to_dict()
 
-        scoring: Union[Unset, Dict[str, Any]] = UNSET
+        scoring: dict[str, Any] | Unset = UNSET
         if not isinstance(self.scoring, Unset):
             scoring = self.scoring.to_dict()
 
-        manual_points: Union[Unset, Dict[str, Any]] = UNSET
+        manual_points: dict[str, Any] | Unset = UNSET
         if not isinstance(self.manual_points, Unset):
             manual_points = self.manual_points.to_dict()
 
-        assistant_read: Union[Unset, Dict[str, Any]] = UNSET
+        assistant_read: dict[str, Any] | Unset = UNSET
         if not isinstance(self.assistant_read, Unset):
             assistant_read = self.assistant_read.to_dict()
 
         round_ = self.round_
 
-        rounds: Union[Unset, List[Dict[str, Any]]] = UNSET
+        rounds: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rounds, Unset):
             rounds = []
             for rounds_item_data in self.rounds:
                 rounds_item = rounds_item_data.to_dict()
                 rounds.append(rounds_item)
 
-        criteria: Union[Unset, List[Dict[str, Any]]] = UNSET
+        criteria: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.criteria, Unset):
             criteria = []
             for criteria_item_data in self.criteria:
                 criteria_item = criteria_item_data.to_dict()
                 criteria.append(criteria_item)
 
-        evaluators: Union[Unset, List[str]] = UNSET
+        evaluators: list[str] | Unset = UNSET
         if not isinstance(self.evaluators, Unset):
             evaluators = self.evaluators
 
@@ -211,39 +215,39 @@ class BuyerSourcingEventView:
 
         version = self.version
 
-        invitees: Union[Unset, List[Dict[str, Any]]] = UNSET
+        invitees: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.invitees, Unset):
             invitees = []
             for invitees_item_data in self.invitees:
                 invitees_item = invitees_item_data.to_dict()
                 invitees.append(invitees_item)
 
-        answers: Union[Unset, Dict[str, Any]] = UNSET
+        answers: dict[str, Any] | Unset = UNSET
         if not isinstance(self.answers, Unset):
             answers = self.answers.to_dict()
 
-        responses: Union[Unset, List[Dict[str, Any]]] = UNSET
+        responses: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.responses, Unset):
             responses = []
             for responses_item_data in self.responses:
                 responses_item = responses_item_data.to_dict()
                 responses.append(responses_item)
 
-        questions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        questions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.questions, Unset):
             questions = []
             for questions_item_data in self.questions:
                 questions_item = questions_item_data.to_dict()
                 questions.append(questions_item)
 
-        activity: Union[Unset, List[Dict[str, Any]]] = UNSET
+        activity: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.activity, Unset):
             activity = []
             for activity_item_data in self.activity:
                 activity_item = activity_item_data.to_dict()
                 activity.append(activity_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -324,7 +328,7 @@ class BuyerSourcingEventView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.buyer_sourcing_event_view_scoring import (
             BuyerSourcingEventViewScoring,
         )
@@ -342,7 +346,7 @@ class BuyerSourcingEventView:
         from ..models.sourcing_questionnaire import SourcingQuestionnaire
         from ..models.sourcing_round import SourcingRound
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         title = d.pop("title", UNSET)
@@ -350,7 +354,7 @@ class BuyerSourcingEventView:
         description = d.pop("description", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BuyerSourcingEventViewStatus]
+        status: BuyerSourcingEventViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -364,19 +368,23 @@ class BuyerSourcingEventView:
 
         sealed_now = d.pop("sealedNow", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = SourcingLine.from_dict(lines_item_data)
+        lines: list[SourcingLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = SourcingLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
-        attachments = []
         _attachments = d.pop("attachments", UNSET)
-        for attachments_item_data in _attachments or []:
-            attachments_item = SourcingAttachment.from_dict(attachments_item_data)
+        attachments: list[SourcingAttachment] | Unset = UNSET
+        if _attachments is not UNSET:
+            attachments = []
+            for attachments_item_data in _attachments:
+                attachments_item = SourcingAttachment.from_dict(attachments_item_data)
 
-            attachments.append(attachments_item)
+                attachments.append(attachments_item)
 
         from_request_id = d.pop("fromRequestId", UNSET)
 
@@ -385,42 +393,44 @@ class BuyerSourcingEventView:
         gl_code = d.pop("glCode", UNSET)
 
         _award = d.pop("award", UNSET)
-        award: Union[Unset, SourcingAward]
+        award: SourcingAward | Unset
         if isinstance(_award, Unset):
             award = UNSET
         else:
             award = SourcingAward.from_dict(_award)
 
-        awards = []
         _awards = d.pop("awards", UNSET)
-        for awards_item_data in _awards or []:
-            awards_item = SourcingAward.from_dict(awards_item_data)
+        awards: list[SourcingAward] | Unset = UNSET
+        if _awards is not UNSET:
+            awards = []
+            for awards_item_data in _awards:
+                awards_item = SourcingAward.from_dict(awards_item_data)
 
-            awards.append(awards_item)
+                awards.append(awards_item)
 
         _questionnaire = d.pop("questionnaire", UNSET)
-        questionnaire: Union[Unset, SourcingQuestionnaire]
+        questionnaire: SourcingQuestionnaire | Unset
         if isinstance(_questionnaire, Unset):
             questionnaire = UNSET
         else:
             questionnaire = SourcingQuestionnaire.from_dict(_questionnaire)
 
         _scoring = d.pop("scoring", UNSET)
-        scoring: Union[Unset, BuyerSourcingEventViewScoring]
+        scoring: BuyerSourcingEventViewScoring | Unset
         if isinstance(_scoring, Unset):
             scoring = UNSET
         else:
             scoring = BuyerSourcingEventViewScoring.from_dict(_scoring)
 
         _manual_points = d.pop("manualPoints", UNSET)
-        manual_points: Union[Unset, SourcingManualPoints]
+        manual_points: SourcingManualPoints | Unset
         if isinstance(_manual_points, Unset):
             manual_points = UNSET
         else:
             manual_points = SourcingManualPoints.from_dict(_manual_points)
 
         _assistant_read = d.pop("assistantRead", UNSET)
-        assistant_read: Union[Unset, SourcingAssistantRead]
+        assistant_read: SourcingAssistantRead | Unset
         if isinstance(_assistant_read, Unset):
             assistant_read = UNSET
         else:
@@ -428,21 +438,25 @@ class BuyerSourcingEventView:
 
         round_ = d.pop("round", UNSET)
 
-        rounds = []
         _rounds = d.pop("rounds", UNSET)
-        for rounds_item_data in _rounds or []:
-            rounds_item = SourcingRound.from_dict(rounds_item_data)
+        rounds: list[SourcingRound] | Unset = UNSET
+        if _rounds is not UNSET:
+            rounds = []
+            for rounds_item_data in _rounds:
+                rounds_item = SourcingRound.from_dict(rounds_item_data)
 
-            rounds.append(rounds_item)
+                rounds.append(rounds_item)
 
-        criteria = []
         _criteria = d.pop("criteria", UNSET)
-        for criteria_item_data in _criteria or []:
-            criteria_item = SourcingCriterion.from_dict(criteria_item_data)
+        criteria: list[SourcingCriterion] | Unset = UNSET
+        if _criteria is not UNSET:
+            criteria = []
+            for criteria_item_data in _criteria:
+                criteria_item = SourcingCriterion.from_dict(criteria_item_data)
 
-            criteria.append(criteria_item)
+                criteria.append(criteria_item)
 
-        evaluators = cast(List[str], d.pop("evaluators", UNSET))
+        evaluators = cast(list[str], d.pop("evaluators", UNSET))
 
         created_by = d.pop("createdBy", UNSET)
 
@@ -460,40 +474,52 @@ class BuyerSourcingEventView:
 
         version = d.pop("version", UNSET)
 
-        invitees = []
         _invitees = d.pop("invitees", UNSET)
-        for invitees_item_data in _invitees or []:
-            invitees_item = BuyerSourcingInviteeView.from_dict(invitees_item_data)
+        invitees: list[BuyerSourcingInviteeView] | Unset = UNSET
+        if _invitees is not UNSET:
+            invitees = []
+            for invitees_item_data in _invitees:
+                invitees_item = BuyerSourcingInviteeView.from_dict(invitees_item_data)
 
-            invitees.append(invitees_item)
+                invitees.append(invitees_item)
 
         _answers = d.pop("answers", UNSET)
-        answers: Union[Unset, SourcingAnswerCounts]
+        answers: SourcingAnswerCounts | Unset
         if isinstance(_answers, Unset):
             answers = UNSET
         else:
             answers = SourcingAnswerCounts.from_dict(_answers)
 
-        responses = []
         _responses = d.pop("responses", UNSET)
-        for responses_item_data in _responses or []:
-            responses_item = BuyerSourcingResponseView.from_dict(responses_item_data)
+        responses: list[BuyerSourcingResponseView] | Unset = UNSET
+        if _responses is not UNSET:
+            responses = []
+            for responses_item_data in _responses:
+                responses_item = BuyerSourcingResponseView.from_dict(
+                    responses_item_data
+                )
 
-            responses.append(responses_item)
+                responses.append(responses_item)
 
-        questions = []
         _questions = d.pop("questions", UNSET)
-        for questions_item_data in _questions or []:
-            questions_item = BuyerSourcingQuestionView.from_dict(questions_item_data)
+        questions: list[BuyerSourcingQuestionView] | Unset = UNSET
+        if _questions is not UNSET:
+            questions = []
+            for questions_item_data in _questions:
+                questions_item = BuyerSourcingQuestionView.from_dict(
+                    questions_item_data
+                )
 
-            questions.append(questions_item)
+                questions.append(questions_item)
 
-        activity = []
         _activity = d.pop("activity", UNSET)
-        for activity_item_data in _activity or []:
-            activity_item = SourcingActivity.from_dict(activity_item_data)
+        activity: list[SourcingActivity] | Unset = UNSET
+        if _activity is not UNSET:
+            activity = []
+            for activity_item_data in _activity:
+                activity_item = SourcingActivity.from_dict(activity_item_data)
 
-            activity.append(activity_item)
+                activity.append(activity_item)
 
         buyer_sourcing_event_view = cls(
             id=id,
@@ -538,7 +564,7 @@ class BuyerSourcingEventView:
         return buyer_sourcing_event_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

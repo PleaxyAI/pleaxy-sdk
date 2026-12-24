@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_deduction_input_kind import (
     InvoiceDeductionInputKind,
@@ -21,23 +25,23 @@ class InvoiceDeductionInput:
         description (str): What it is, e.g. "30% deposit" or "AWS promotional credit". 1–200 characters.
         amount (float): More than 0, in the invoice's currency, including tax. With the withholdings, less than the
             invoice total.
-        source_invoice_id (Union[Unset, str]): Prepayment only: the paid Pleaxy invoice it was - a deposit on the same
+        source_invoice_id (str | Unset): Prepayment only: the paid Pleaxy invoice it was - a deposit on the same
             purchase order from the same supplier. Its payment reference and date are filled in, and the purchase order
             isn't drawn twice for it.
-        reference (Union[Unset, str]): The payment's reference, or the seller's id for the credit. 1–64 characters. A
+        reference (str | Unset): The payment's reference, or the seller's id for the credit. 1–64 characters. A
             prepayment needs this or sourceInvoiceId.
-        paid_on (Union[Unset, str]): Prepayment only: when it was paid, YYYY-MM-DD.
+        paid_on (str | Unset): Prepayment only: when it was paid, YYYY-MM-DD.
     """
 
     kind: InvoiceDeductionInputKind
     description: str
     amount: float
-    source_invoice_id: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    paid_on: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source_invoice_id: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    paid_on: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         kind: str = self.kind
 
         description = self.description
@@ -50,7 +54,7 @@ class InvoiceDeductionInput:
 
         paid_on = self.paid_on
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -69,8 +73,8 @@ class InvoiceDeductionInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         kind = check_invoice_deduction_input_kind(d.pop("kind"))
 
         description = d.pop("description")
@@ -96,7 +100,7 @@ class InvoiceDeductionInput:
         return invoice_deduction_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

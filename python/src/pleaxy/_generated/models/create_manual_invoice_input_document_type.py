@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateManualInvoiceInputDocumentType = Literal["debit_note", "invoice"]
 
-CREATE_MANUAL_INVOICE_INPUT_DOCUMENT_TYPE_VALUES: Set[
+CREATE_MANUAL_INVOICE_INPUT_DOCUMENT_TYPE_VALUES: set[
     CreateManualInvoiceInputDocumentType
 ] = {
     "debit_note",

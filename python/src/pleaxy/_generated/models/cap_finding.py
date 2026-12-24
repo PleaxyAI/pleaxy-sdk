@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.cap_finding_type import CapFindingType, check_cap_finding_type
 from ..types import UNSET, Unset
@@ -13,34 +17,34 @@ T = TypeVar("T", bound="CapFinding")
 class CapFinding:
     """
     Attributes:
-        type (Union[Unset, CapFindingType]):
-        billed (Union[Unset, float]):
-        projected (Union[Unset, float]):
-        total (Union[Unset, float]):
-        cap (Union[Unset, float]):
-        excess (Union[Unset, float]):
-        contract_id (Union[Unset, str]):
-        contract_title (Union[Unset, str]):
-        supplier (Union[Unset, str]):
-        currency (Union[Unset, str]):
+        type_ (CapFindingType | Unset):
+        billed (float | Unset):
+        projected (float | Unset):
+        total (float | Unset):
+        cap (float | Unset):
+        excess (float | Unset):
+        contract_id (str | Unset):
+        contract_title (str | Unset):
+        supplier (str | Unset):
+        currency (str | Unset):
     """
 
-    type: Union[Unset, CapFindingType] = UNSET
-    billed: Union[Unset, float] = UNSET
-    projected: Union[Unset, float] = UNSET
-    total: Union[Unset, float] = UNSET
-    cap: Union[Unset, float] = UNSET
-    excess: Union[Unset, float] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_title: Union[Unset, str] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: CapFindingType | Unset = UNSET
+    billed: float | Unset = UNSET
+    projected: float | Unset = UNSET
+    total: float | Unset = UNSET
+    cap: float | Unset = UNSET
+    excess: float | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_title: str | Unset = UNSET
+    supplier: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         billed = self.billed
 
@@ -60,11 +64,11 @@ class CapFinding:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if billed is not UNSET:
             field_dict["billed"] = billed
         if projected is not UNSET:
@@ -87,14 +91,14 @@ class CapFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, CapFindingType]
-        if isinstance(_type, Unset):
-            type = UNSET
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: CapFindingType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_cap_finding_type(_type)
+            type_ = check_cap_finding_type(_type_)
 
         billed = d.pop("billed", UNSET)
 
@@ -115,7 +119,7 @@ class CapFinding:
         currency = d.pop("currency", UNSET)
 
         cap_finding = cls(
-            type=type,
+            type_=type_,
             billed=billed,
             projected=projected,
             total=total,
@@ -131,7 +135,7 @@ class CapFinding:
         return cap_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

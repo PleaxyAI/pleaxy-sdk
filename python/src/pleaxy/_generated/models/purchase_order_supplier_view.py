@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_supplier_view_matching import (
     PurchaseOrderSupplierViewMatching,
@@ -54,101 +58,101 @@ class PurchaseOrderSupplierView:
     """
     Attributes:
         id (str):
-        supplier (Union[Unset, str]):
-        provider (Union[Unset, PurchaseOrderSupplierViewProvider]):
-        buyer_org_id (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        status (Union[Unset, PurchaseOrderSupplierViewStatus]):
-        created_at (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        invoice_ids (Union[Unset, List[str]]):
-        invoiced_amount (Union[Unset, float]):
-        rejected_invoice_count (Union[Unset, float]):
-        last_rejected_invoice_id (Union[Unset, str]):
-        last_replaced_invoice_id (Union[Unset, str]):
-        payer_accounts (Union[Unset, List['PayerAccountRef']]):
-        bill_to (Union[Unset, str]):
-        bill_to_party (Union[Unset, PurchaseOrderBillTo]):
-        buyer_org_name (Union[Unset, str]):
-        buyer_region_name (Union[Unset, str]):
-        supplier_region_name (Union[Unset, str]):
-        supplier_site (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
-        supplier_email (Union[Unset, PurchaseOrderSupplierViewSupplierEmail]):
-        mailbox_token (Union[Unset, str]):
-        line_items (Union[Unset, List['LineItem']]):
-        version (Union[Unset, float]):
-        store_id (Union[Unset, str]):
-        delivery_address_id (Union[Unset, str]):
-        ship_to (Union[Unset, PurchaseOrderShipTo]):
-        store_order (Union[Unset, StoreOrder]):
-        matching (Union[Unset, PurchaseOrderSupplierViewMatching]):
-        received (Union[Unset, List['PurchaseOrderReceivedLine']]):
-        received_pending (Union[Unset, List['PurchaseOrderReceivedLine']]):
-        receipt_state (Union[Unset, PurchaseOrderSupplierViewReceiptState]):
-        receipt_required (Union[Unset, bool]):
-        ready_to_invoice (Union[Unset, float]):
-        receipt_tolerance (Union[Unset, PurchaseOrderSupplierViewReceiptTolerance]):
-        approval (Union[Unset, SupplierApprovalView]):
-        prior_invoiced (Union[Unset, PurchaseOrderSupplierViewPriorInvoiced]):
-        quote_document (Union[Unset, PurchaseOrderSupplierViewQuoteDocument]):
-        sow_document (Union[Unset, PurchaseOrderSupplierViewSowDocument]):
-        buyer_workspace_id (Union[Unset, str]):
+        supplier (str | Unset):
+        provider (PurchaseOrderSupplierViewProvider | Unset):
+        buyer_org_id (str | Unset):
+        supplier_org_id (str | Unset):
+        status (PurchaseOrderSupplierViewStatus | Unset):
+        created_at (str | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        invoice_id (str | Unset):
+        invoice_ids (list[str] | Unset):
+        invoiced_amount (float | Unset):
+        rejected_invoice_count (float | Unset):
+        last_rejected_invoice_id (str | Unset):
+        last_replaced_invoice_id (str | Unset):
+        payer_accounts (list[PayerAccountRef] | Unset):
+        bill_to (str | Unset):
+        bill_to_party (PurchaseOrderBillTo | Unset):
+        buyer_org_name (str | Unset):
+        buyer_region_name (str | Unset):
+        supplier_region_name (str | Unset):
+        supplier_site (str | Unset):
+        contract_id (str | Unset):
+        supplier_email (PurchaseOrderSupplierViewSupplierEmail | Unset):
+        mailbox_token (str | Unset):
+        line_items (list[LineItem] | Unset):
+        version (float | Unset):
+        store_id (str | Unset):
+        delivery_address_id (str | Unset):
+        ship_to (PurchaseOrderShipTo | Unset):
+        store_order (StoreOrder | Unset):
+        matching (PurchaseOrderSupplierViewMatching | Unset):
+        received (list[PurchaseOrderReceivedLine] | Unset):
+        received_pending (list[PurchaseOrderReceivedLine] | Unset):
+        receipt_state (PurchaseOrderSupplierViewReceiptState | Unset):
+        receipt_required (bool | Unset):
+        ready_to_invoice (float | Unset):
+        receipt_tolerance (PurchaseOrderSupplierViewReceiptTolerance | Unset):
+        approval (SupplierApprovalView | Unset):
+        prior_invoiced (PurchaseOrderSupplierViewPriorInvoiced | Unset):
+        quote_document (PurchaseOrderSupplierViewQuoteDocument | Unset):
+        sow_document (PurchaseOrderSupplierViewSowDocument | Unset):
+        buyer_workspace_id (str | Unset):
     """
 
     id: str
-    supplier: Union[Unset, str] = UNSET
-    provider: Union[Unset, PurchaseOrderSupplierViewProvider] = UNSET
-    buyer_org_id: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    status: Union[Unset, PurchaseOrderSupplierViewStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    invoice_ids: Union[Unset, List[str]] = UNSET
-    invoiced_amount: Union[Unset, float] = UNSET
-    rejected_invoice_count: Union[Unset, float] = UNSET
-    last_rejected_invoice_id: Union[Unset, str] = UNSET
-    last_replaced_invoice_id: Union[Unset, str] = UNSET
-    payer_accounts: Union[Unset, List["PayerAccountRef"]] = UNSET
-    bill_to: Union[Unset, str] = UNSET
-    bill_to_party: Union[Unset, "PurchaseOrderBillTo"] = UNSET
-    buyer_org_name: Union[Unset, str] = UNSET
-    buyer_region_name: Union[Unset, str] = UNSET
-    supplier_region_name: Union[Unset, str] = UNSET
-    supplier_site: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    supplier_email: Union[Unset, "PurchaseOrderSupplierViewSupplierEmail"] = UNSET
-    mailbox_token: Union[Unset, str] = UNSET
-    line_items: Union[Unset, List["LineItem"]] = UNSET
-    version: Union[Unset, float] = UNSET
-    store_id: Union[Unset, str] = UNSET
-    delivery_address_id: Union[Unset, str] = UNSET
-    ship_to: Union[Unset, "PurchaseOrderShipTo"] = UNSET
-    store_order: Union[Unset, "StoreOrder"] = UNSET
-    matching: Union[Unset, PurchaseOrderSupplierViewMatching] = UNSET
-    received: Union[Unset, List["PurchaseOrderReceivedLine"]] = UNSET
-    received_pending: Union[Unset, List["PurchaseOrderReceivedLine"]] = UNSET
-    receipt_state: Union[Unset, PurchaseOrderSupplierViewReceiptState] = UNSET
-    receipt_required: Union[Unset, bool] = UNSET
-    ready_to_invoice: Union[Unset, float] = UNSET
-    receipt_tolerance: Union[Unset, "PurchaseOrderSupplierViewReceiptTolerance"] = UNSET
-    approval: Union[Unset, "SupplierApprovalView"] = UNSET
-    prior_invoiced: Union[Unset, "PurchaseOrderSupplierViewPriorInvoiced"] = UNSET
-    quote_document: Union[Unset, "PurchaseOrderSupplierViewQuoteDocument"] = UNSET
-    sow_document: Union[Unset, "PurchaseOrderSupplierViewSowDocument"] = UNSET
-    buyer_workspace_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier: str | Unset = UNSET
+    provider: PurchaseOrderSupplierViewProvider | Unset = UNSET
+    buyer_org_id: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    status: PurchaseOrderSupplierViewStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    invoice_ids: list[str] | Unset = UNSET
+    invoiced_amount: float | Unset = UNSET
+    rejected_invoice_count: float | Unset = UNSET
+    last_rejected_invoice_id: str | Unset = UNSET
+    last_replaced_invoice_id: str | Unset = UNSET
+    payer_accounts: list[PayerAccountRef] | Unset = UNSET
+    bill_to: str | Unset = UNSET
+    bill_to_party: PurchaseOrderBillTo | Unset = UNSET
+    buyer_org_name: str | Unset = UNSET
+    buyer_region_name: str | Unset = UNSET
+    supplier_region_name: str | Unset = UNSET
+    supplier_site: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    supplier_email: PurchaseOrderSupplierViewSupplierEmail | Unset = UNSET
+    mailbox_token: str | Unset = UNSET
+    line_items: list[LineItem] | Unset = UNSET
+    version: float | Unset = UNSET
+    store_id: str | Unset = UNSET
+    delivery_address_id: str | Unset = UNSET
+    ship_to: PurchaseOrderShipTo | Unset = UNSET
+    store_order: StoreOrder | Unset = UNSET
+    matching: PurchaseOrderSupplierViewMatching | Unset = UNSET
+    received: list[PurchaseOrderReceivedLine] | Unset = UNSET
+    received_pending: list[PurchaseOrderReceivedLine] | Unset = UNSET
+    receipt_state: PurchaseOrderSupplierViewReceiptState | Unset = UNSET
+    receipt_required: bool | Unset = UNSET
+    ready_to_invoice: float | Unset = UNSET
+    receipt_tolerance: PurchaseOrderSupplierViewReceiptTolerance | Unset = UNSET
+    approval: SupplierApprovalView | Unset = UNSET
+    prior_invoiced: PurchaseOrderSupplierViewPriorInvoiced | Unset = UNSET
+    quote_document: PurchaseOrderSupplierViewQuoteDocument | Unset = UNSET
+    sow_document: PurchaseOrderSupplierViewSowDocument | Unset = UNSET
+    buyer_workspace_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         supplier = self.supplier
 
-        provider: Union[Unset, str] = UNSET
+        provider: str | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider
 
@@ -156,7 +160,7 @@ class PurchaseOrderSupplierView:
 
         supplier_org_id = self.supplier_org_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -168,7 +172,7 @@ class PurchaseOrderSupplierView:
 
         invoice_id = self.invoice_id
 
-        invoice_ids: Union[Unset, List[str]] = UNSET
+        invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.invoice_ids, Unset):
             invoice_ids = self.invoice_ids
 
@@ -180,7 +184,7 @@ class PurchaseOrderSupplierView:
 
         last_replaced_invoice_id = self.last_replaced_invoice_id
 
-        payer_accounts: Union[Unset, List[Dict[str, Any]]] = UNSET
+        payer_accounts: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.payer_accounts, Unset):
             payer_accounts = []
             for payer_accounts_item_data in self.payer_accounts:
@@ -189,7 +193,7 @@ class PurchaseOrderSupplierView:
 
         bill_to = self.bill_to
 
-        bill_to_party: Union[Unset, Dict[str, Any]] = UNSET
+        bill_to_party: dict[str, Any] | Unset = UNSET
         if not isinstance(self.bill_to_party, Unset):
             bill_to_party = self.bill_to_party.to_dict()
 
@@ -203,13 +207,13 @@ class PurchaseOrderSupplierView:
 
         contract_id = self.contract_id
 
-        supplier_email: Union[Unset, Dict[str, Any]] = UNSET
+        supplier_email: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier_email, Unset):
             supplier_email = self.supplier_email.to_dict()
 
         mailbox_token = self.mailbox_token
 
-        line_items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        line_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_items, Unset):
             line_items = []
             for line_items_item_data in self.line_items:
@@ -222,33 +226,33 @@ class PurchaseOrderSupplierView:
 
         delivery_address_id = self.delivery_address_id
 
-        ship_to: Union[Unset, Dict[str, Any]] = UNSET
+        ship_to: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ship_to, Unset):
             ship_to = self.ship_to.to_dict()
 
-        store_order: Union[Unset, Dict[str, Any]] = UNSET
+        store_order: dict[str, Any] | Unset = UNSET
         if not isinstance(self.store_order, Unset):
             store_order = self.store_order.to_dict()
 
-        matching: Union[Unset, str] = UNSET
+        matching: str | Unset = UNSET
         if not isinstance(self.matching, Unset):
             matching = self.matching
 
-        received: Union[Unset, List[Dict[str, Any]]] = UNSET
+        received: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.received, Unset):
             received = []
             for received_item_data in self.received:
                 received_item = received_item_data.to_dict()
                 received.append(received_item)
 
-        received_pending: Union[Unset, List[Dict[str, Any]]] = UNSET
+        received_pending: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.received_pending, Unset):
             received_pending = []
             for received_pending_item_data in self.received_pending:
                 received_pending_item = received_pending_item_data.to_dict()
                 received_pending.append(received_pending_item)
 
-        receipt_state: Union[Unset, str] = UNSET
+        receipt_state: str | Unset = UNSET
         if not isinstance(self.receipt_state, Unset):
             receipt_state = self.receipt_state
 
@@ -256,29 +260,29 @@ class PurchaseOrderSupplierView:
 
         ready_to_invoice = self.ready_to_invoice
 
-        receipt_tolerance: Union[Unset, Dict[str, Any]] = UNSET
+        receipt_tolerance: dict[str, Any] | Unset = UNSET
         if not isinstance(self.receipt_tolerance, Unset):
             receipt_tolerance = self.receipt_tolerance.to_dict()
 
-        approval: Union[Unset, Dict[str, Any]] = UNSET
+        approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
 
-        prior_invoiced: Union[Unset, Dict[str, Any]] = UNSET
+        prior_invoiced: dict[str, Any] | Unset = UNSET
         if not isinstance(self.prior_invoiced, Unset):
             prior_invoiced = self.prior_invoiced.to_dict()
 
-        quote_document: Union[Unset, Dict[str, Any]] = UNSET
+        quote_document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.quote_document, Unset):
             quote_document = self.quote_document.to_dict()
 
-        sow_document: Union[Unset, Dict[str, Any]] = UNSET
+        sow_document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sow_document, Unset):
             sow_document = self.sow_document.to_dict()
 
         buyer_workspace_id = self.buyer_workspace_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -373,7 +377,7 @@ class PurchaseOrderSupplierView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.line_item import LineItem
         from ..models.payer_account_ref import PayerAccountRef
         from ..models.purchase_order_bill_to import PurchaseOrderBillTo
@@ -397,13 +401,13 @@ class PurchaseOrderSupplierView:
         from ..models.store_order import StoreOrder
         from ..models.supplier_approval_view import SupplierApprovalView
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         supplier = d.pop("supplier", UNSET)
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, PurchaseOrderSupplierViewProvider]
+        provider: PurchaseOrderSupplierViewProvider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -414,7 +418,7 @@ class PurchaseOrderSupplierView:
         supplier_org_id = d.pop("supplierOrgId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PurchaseOrderSupplierViewStatus]
+        status: PurchaseOrderSupplierViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -428,7 +432,7 @@ class PurchaseOrderSupplierView:
 
         invoice_id = d.pop("invoiceId", UNSET)
 
-        invoice_ids = cast(List[str], d.pop("invoiceIds", UNSET))
+        invoice_ids = cast(list[str], d.pop("invoiceIds", UNSET))
 
         invoiced_amount = d.pop("invoicedAmount", UNSET)
 
@@ -438,17 +442,21 @@ class PurchaseOrderSupplierView:
 
         last_replaced_invoice_id = d.pop("lastReplacedInvoiceId", UNSET)
 
-        payer_accounts = []
         _payer_accounts = d.pop("payerAccounts", UNSET)
-        for payer_accounts_item_data in _payer_accounts or []:
-            payer_accounts_item = PayerAccountRef.from_dict(payer_accounts_item_data)
+        payer_accounts: list[PayerAccountRef] | Unset = UNSET
+        if _payer_accounts is not UNSET:
+            payer_accounts = []
+            for payer_accounts_item_data in _payer_accounts:
+                payer_accounts_item = PayerAccountRef.from_dict(
+                    payer_accounts_item_data
+                )
 
-            payer_accounts.append(payer_accounts_item)
+                payer_accounts.append(payer_accounts_item)
 
         bill_to = d.pop("billTo", UNSET)
 
         _bill_to_party = d.pop("billToParty", UNSET)
-        bill_to_party: Union[Unset, PurchaseOrderBillTo]
+        bill_to_party: PurchaseOrderBillTo | Unset
         if isinstance(_bill_to_party, Unset):
             bill_to_party = UNSET
         else:
@@ -465,7 +473,7 @@ class PurchaseOrderSupplierView:
         contract_id = d.pop("contractId", UNSET)
 
         _supplier_email = d.pop("supplierEmail", UNSET)
-        supplier_email: Union[Unset, PurchaseOrderSupplierViewSupplierEmail]
+        supplier_email: PurchaseOrderSupplierViewSupplierEmail | Unset
         if isinstance(_supplier_email, Unset):
             supplier_email = UNSET
         else:
@@ -475,12 +483,14 @@ class PurchaseOrderSupplierView:
 
         mailbox_token = d.pop("mailboxToken", UNSET)
 
-        line_items = []
         _line_items = d.pop("lineItems", UNSET)
-        for line_items_item_data in _line_items or []:
-            line_items_item = LineItem.from_dict(line_items_item_data)
+        line_items: list[LineItem] | Unset = UNSET
+        if _line_items is not UNSET:
+            line_items = []
+            for line_items_item_data in _line_items:
+                line_items_item = LineItem.from_dict(line_items_item_data)
 
-            line_items.append(line_items_item)
+                line_items.append(line_items_item)
 
         version = d.pop("version", UNSET)
 
@@ -489,44 +499,48 @@ class PurchaseOrderSupplierView:
         delivery_address_id = d.pop("deliveryAddressId", UNSET)
 
         _ship_to = d.pop("shipTo", UNSET)
-        ship_to: Union[Unset, PurchaseOrderShipTo]
+        ship_to: PurchaseOrderShipTo | Unset
         if isinstance(_ship_to, Unset):
             ship_to = UNSET
         else:
             ship_to = PurchaseOrderShipTo.from_dict(_ship_to)
 
         _store_order = d.pop("storeOrder", UNSET)
-        store_order: Union[Unset, StoreOrder]
+        store_order: StoreOrder | Unset
         if isinstance(_store_order, Unset):
             store_order = UNSET
         else:
             store_order = StoreOrder.from_dict(_store_order)
 
         _matching = d.pop("matching", UNSET)
-        matching: Union[Unset, PurchaseOrderSupplierViewMatching]
+        matching: PurchaseOrderSupplierViewMatching | Unset
         if isinstance(_matching, Unset):
             matching = UNSET
         else:
             matching = check_purchase_order_supplier_view_matching(_matching)
 
-        received = []
         _received = d.pop("received", UNSET)
-        for received_item_data in _received or []:
-            received_item = PurchaseOrderReceivedLine.from_dict(received_item_data)
+        received: list[PurchaseOrderReceivedLine] | Unset = UNSET
+        if _received is not UNSET:
+            received = []
+            for received_item_data in _received:
+                received_item = PurchaseOrderReceivedLine.from_dict(received_item_data)
 
-            received.append(received_item)
+                received.append(received_item)
 
-        received_pending = []
         _received_pending = d.pop("receivedPending", UNSET)
-        for received_pending_item_data in _received_pending or []:
-            received_pending_item = PurchaseOrderReceivedLine.from_dict(
-                received_pending_item_data
-            )
+        received_pending: list[PurchaseOrderReceivedLine] | Unset = UNSET
+        if _received_pending is not UNSET:
+            received_pending = []
+            for received_pending_item_data in _received_pending:
+                received_pending_item = PurchaseOrderReceivedLine.from_dict(
+                    received_pending_item_data
+                )
 
-            received_pending.append(received_pending_item)
+                received_pending.append(received_pending_item)
 
         _receipt_state = d.pop("receiptState", UNSET)
-        receipt_state: Union[Unset, PurchaseOrderSupplierViewReceiptState]
+        receipt_state: PurchaseOrderSupplierViewReceiptState | Unset
         if isinstance(_receipt_state, Unset):
             receipt_state = UNSET
         else:
@@ -539,7 +553,7 @@ class PurchaseOrderSupplierView:
         ready_to_invoice = d.pop("readyToInvoice", UNSET)
 
         _receipt_tolerance = d.pop("receiptTolerance", UNSET)
-        receipt_tolerance: Union[Unset, PurchaseOrderSupplierViewReceiptTolerance]
+        receipt_tolerance: PurchaseOrderSupplierViewReceiptTolerance | Unset
         if isinstance(_receipt_tolerance, Unset):
             receipt_tolerance = UNSET
         else:
@@ -548,14 +562,14 @@ class PurchaseOrderSupplierView:
             )
 
         _approval = d.pop("approval", UNSET)
-        approval: Union[Unset, SupplierApprovalView]
+        approval: SupplierApprovalView | Unset
         if isinstance(_approval, Unset):
             approval = UNSET
         else:
             approval = SupplierApprovalView.from_dict(_approval)
 
         _prior_invoiced = d.pop("priorInvoiced", UNSET)
-        prior_invoiced: Union[Unset, PurchaseOrderSupplierViewPriorInvoiced]
+        prior_invoiced: PurchaseOrderSupplierViewPriorInvoiced | Unset
         if isinstance(_prior_invoiced, Unset):
             prior_invoiced = UNSET
         else:
@@ -564,7 +578,7 @@ class PurchaseOrderSupplierView:
             )
 
         _quote_document = d.pop("quoteDocument", UNSET)
-        quote_document: Union[Unset, PurchaseOrderSupplierViewQuoteDocument]
+        quote_document: PurchaseOrderSupplierViewQuoteDocument | Unset
         if isinstance(_quote_document, Unset):
             quote_document = UNSET
         else:
@@ -573,7 +587,7 @@ class PurchaseOrderSupplierView:
             )
 
         _sow_document = d.pop("sowDocument", UNSET)
-        sow_document: Union[Unset, PurchaseOrderSupplierViewSowDocument]
+        sow_document: PurchaseOrderSupplierViewSowDocument | Unset
         if isinstance(_sow_document, Unset):
             sow_document = UNSET
         else:
@@ -631,7 +645,7 @@ class PurchaseOrderSupplierView:
         return purchase_order_supplier_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

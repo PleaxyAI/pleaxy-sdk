@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderSupplierViewQuoteDocumentDocumentType = Literal[
     "contract", "invoice", "order_form", "other", "proforma", "quote", "sow"
 ]
 
-PURCHASE_ORDER_SUPPLIER_VIEW_QUOTE_DOCUMENT_DOCUMENT_TYPE_VALUES: Set[
+PURCHASE_ORDER_SUPPLIER_VIEW_QUOTE_DOCUMENT_DOCUMENT_TYPE_VALUES: set[
     PurchaseOrderSupplierViewQuoteDocumentDocumentType
 ] = {
     "contract",

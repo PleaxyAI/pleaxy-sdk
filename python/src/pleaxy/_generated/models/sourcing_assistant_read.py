@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,20 +20,20 @@ T = TypeVar("T", bound="SourcingAssistantRead")
 class SourcingAssistantRead:
     """
     Attributes:
-        sentences (Union[Unset, List['AssistantReadSentence']]):
-        model (Union[Unset, str]):
-        generated_at (Union[Unset, str]):
-        input_hash (Union[Unset, str]):
+        sentences (list[AssistantReadSentence] | Unset):
+        model (str | Unset):
+        generated_at (str | Unset):
+        input_hash (str | Unset):
     """
 
-    sentences: Union[Unset, List["AssistantReadSentence"]] = UNSET
-    model: Union[Unset, str] = UNSET
-    generated_at: Union[Unset, str] = UNSET
-    input_hash: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    sentences: list[AssistantReadSentence] | Unset = UNSET
+    model: str | Unset = UNSET
+    generated_at: str | Unset = UNSET
+    input_hash: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        sentences: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        sentences: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sentences, Unset):
             sentences = []
             for sentences_item_data in self.sentences:
@@ -42,7 +46,7 @@ class SourcingAssistantRead:
 
         input_hash = self.input_hash
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if sentences is not UNSET:
@@ -57,16 +61,18 @@ class SourcingAssistantRead:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.assistant_read_sentence import AssistantReadSentence
 
-        d = src_dict.copy()
-        sentences = []
+        d = dict(src_dict)
         _sentences = d.pop("sentences", UNSET)
-        for sentences_item_data in _sentences or []:
-            sentences_item = AssistantReadSentence.from_dict(sentences_item_data)
+        sentences: list[AssistantReadSentence] | Unset = UNSET
+        if _sentences is not UNSET:
+            sentences = []
+            for sentences_item_data in _sentences:
+                sentences_item = AssistantReadSentence.from_dict(sentences_item_data)
 
-            sentences.append(sentences_item)
+                sentences.append(sentences_item)
 
         model = d.pop("model", UNSET)
 
@@ -85,7 +91,7 @@ class SourcingAssistantRead:
         return sourcing_assistant_read
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

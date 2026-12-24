@@ -1,25 +1,26 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_cost_centers_response import AiCostCentersResponse
+from ...models.api_error import ApiError
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    period: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    period: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["period"] = period
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/cost-centers",
         "params": params,
@@ -29,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiCostCentersResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiCostCentersResponse | ApiError:
     if response.status_code == 200:
         response_200 = AiCostCentersResponse.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiCostCentersResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiCostCentersResponse | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,22 +55,22 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Response[AiCostCentersResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> Response[AiCostCentersResponse | ApiError]:
     """[Buyer] Each cost center's budget, committed and actual (budget control's figures) with the month's
     attributed AI usage as accruing and its forecast, in the budget's currency, the percent with the
     forecast, and the alert threshold sent; plus what is unattributed. 'view' on purchase orders.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiCostCentersResponse]
+        Response[AiCostCentersResponse | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -85,22 +86,22 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Optional[AiCostCentersResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> AiCostCentersResponse | ApiError | None:
     """[Buyer] Each cost center's budget, committed and actual (budget control's figures) with the month's
     attributed AI usage as accruing and its forecast, in the budget's currency, the percent with the
     forecast, and the alert threshold sent; plus what is unattributed. 'view' on purchase orders.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiCostCentersResponse
+        AiCostCentersResponse | ApiError
     """
 
     return sync_detailed(
@@ -111,22 +112,22 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Response[AiCostCentersResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> Response[AiCostCentersResponse | ApiError]:
     """[Buyer] Each cost center's budget, committed and actual (budget control's figures) with the month's
     attributed AI usage as accruing and its forecast, in the budget's currency, the percent with the
     forecast, and the alert threshold sent; plus what is unattributed. 'view' on purchase orders.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiCostCentersResponse]
+        Response[AiCostCentersResponse | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -140,22 +141,22 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Optional[AiCostCentersResponse]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> AiCostCentersResponse | ApiError | None:
     """[Buyer] Each cost center's budget, committed and actual (budget control's figures) with the month's
     attributed AI usage as accruing and its forecast, in the budget's currency, the percent with the
     forecast, and the alert threshold sent; plus what is unattributed. 'view' on purchase orders.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiCostCentersResponse
+        AiCostCentersResponse | ApiError
     """
 
     return (

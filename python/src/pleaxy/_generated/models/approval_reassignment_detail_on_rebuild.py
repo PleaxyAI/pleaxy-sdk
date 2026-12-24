@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalReassignmentDetailOnRebuild = Literal["carried", "not-carried"]
 
-APPROVAL_REASSIGNMENT_DETAIL_ON_REBUILD_VALUES: Set[
+APPROVAL_REASSIGNMENT_DETAIL_ON_REBUILD_VALUES: set[
     ApprovalReassignmentDetailOnRebuild
 ] = {
     "carried",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusExportSummaryInclude = Literal["all", "non_cloud"]
 
-FOCUS_EXPORT_SUMMARY_INCLUDE_VALUES: Set[FocusExportSummaryInclude] = {
+FOCUS_EXPORT_SUMMARY_INCLUDE_VALUES: set[FocusExportSummaryInclude] = {
     "all",
     "non_cloud",
 }

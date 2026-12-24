@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountHistoryEntryEvent = Literal[
     "approved", "change_proposed", "change_rejected", "learned", "seeded"
 ]
 
-SUPPLIER_BANK_ACCOUNT_HISTORY_ENTRY_EVENT_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_HISTORY_ENTRY_EVENT_VALUES: set[
     SupplierBankAccountHistoryEntryEvent
 ] = {
     "approved",

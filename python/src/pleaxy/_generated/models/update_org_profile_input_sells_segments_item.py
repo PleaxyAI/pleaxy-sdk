@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 UpdateOrgProfileInputSellsSegmentsItem = Literal[
     "10",
@@ -61,7 +61,7 @@ UpdateOrgProfileInputSellsSegmentsItem = Literal[
     "95",
 ]
 
-UPDATE_ORG_PROFILE_INPUT_SELLS_SEGMENTS_ITEM_VALUES: Set[
+UPDATE_ORG_PROFILE_INPUT_SELLS_SEGMENTS_ITEM_VALUES: set[
     UpdateOrgProfileInputSellsSegmentsItem
 ] = {
     "10",

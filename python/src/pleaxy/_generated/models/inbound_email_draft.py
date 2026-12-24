@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.inbound_email_draft_kind import (
     InboundEmailDraftKind,
@@ -21,38 +25,38 @@ T = TypeVar("T", bound="InboundEmailDraft")
 class InboundEmailDraft:
     """
     Attributes:
-        kind (Union[Unset, InboundEmailDraftKind]):
-        summary (Union[Unset, str]):
-        confirmation (Union[Unset, InboundEmailDraftConfirmation]):
-        ship_notice (Union[Unset, InboundEmailDraftShipNotice]):
-        payload_id (Union[Unset, str]):
+        kind (InboundEmailDraftKind | Unset):
+        summary (str | Unset):
+        confirmation (InboundEmailDraftConfirmation | Unset):
+        ship_notice (InboundEmailDraftShipNotice | Unset):
+        payload_id (str | Unset):
     """
 
-    kind: Union[Unset, InboundEmailDraftKind] = UNSET
-    summary: Union[Unset, str] = UNSET
-    confirmation: Union[Unset, "InboundEmailDraftConfirmation"] = UNSET
-    ship_notice: Union[Unset, "InboundEmailDraftShipNotice"] = UNSET
-    payload_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: InboundEmailDraftKind | Unset = UNSET
+    summary: str | Unset = UNSET
+    confirmation: InboundEmailDraftConfirmation | Unset = UNSET
+    ship_notice: InboundEmailDraftShipNotice | Unset = UNSET
+    payload_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
         summary = self.summary
 
-        confirmation: Union[Unset, Dict[str, Any]] = UNSET
+        confirmation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.confirmation, Unset):
             confirmation = self.confirmation.to_dict()
 
-        ship_notice: Union[Unset, Dict[str, Any]] = UNSET
+        ship_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ship_notice, Unset):
             ship_notice = self.ship_notice.to_dict()
 
         payload_id = self.payload_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -69,15 +73,15 @@ class InboundEmailDraft:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inbound_email_draft_confirmation import (
             InboundEmailDraftConfirmation,
         )
         from ..models.inbound_email_draft_ship_notice import InboundEmailDraftShipNotice
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, InboundEmailDraftKind]
+        kind: InboundEmailDraftKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -86,14 +90,14 @@ class InboundEmailDraft:
         summary = d.pop("summary", UNSET)
 
         _confirmation = d.pop("confirmation", UNSET)
-        confirmation: Union[Unset, InboundEmailDraftConfirmation]
+        confirmation: InboundEmailDraftConfirmation | Unset
         if isinstance(_confirmation, Unset):
             confirmation = UNSET
         else:
             confirmation = InboundEmailDraftConfirmation.from_dict(_confirmation)
 
         _ship_notice = d.pop("shipNotice", UNSET)
-        ship_notice: Union[Unset, InboundEmailDraftShipNotice]
+        ship_notice: InboundEmailDraftShipNotice | Unset
         if isinstance(_ship_notice, Unset):
             ship_notice = UNSET
         else:
@@ -113,7 +117,7 @@ class InboundEmailDraft:
         return inbound_email_draft
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AutomationRuleSetProcess = Literal["invoice_payment", "purchase_order"]
 
-AUTOMATION_RULE_SET_PROCESS_VALUES: Set[AutomationRuleSetProcess] = {
+AUTOMATION_RULE_SET_PROCESS_VALUES: set[AutomationRuleSetProcess] = {
     "invoice_payment",
     "purchase_order",
 }

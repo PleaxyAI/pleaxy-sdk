@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.renewal_brief_commitments_item_per import (
     RenewalBriefCommitmentsItemPer,
@@ -22,32 +26,32 @@ T = TypeVar("T", bound="RenewalBriefCommitmentsItem")
 class RenewalBriefCommitmentsItem:
     """
     Attributes:
-        amount (Union[Unset, float]):
-        per (Union[Unset, RenewalBriefCommitmentsItemPer]):
-        summary (Union[Unset, str]):
-        period (Union[Unset, RenewalBriefCommitmentsItemPeriod]):
+        amount (float | Unset):
+        per (RenewalBriefCommitmentsItemPer | Unset):
+        summary (str | Unset):
+        period (RenewalBriefCommitmentsItemPeriod | Unset):
     """
 
-    amount: Union[Unset, float] = UNSET
-    per: Union[Unset, RenewalBriefCommitmentsItemPer] = UNSET
-    summary: Union[Unset, str] = UNSET
-    period: Union[Unset, "RenewalBriefCommitmentsItemPeriod"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    per: RenewalBriefCommitmentsItemPer | Unset = UNSET
+    summary: str | Unset = UNSET
+    period: RenewalBriefCommitmentsItemPeriod | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         amount = self.amount
 
-        per: Union[Unset, str] = UNSET
+        per: str | Unset = UNSET
         if not isinstance(self.per, Unset):
             per = self.per
 
         summary = self.summary
 
-        period: Union[Unset, Dict[str, Any]] = UNSET
+        period: dict[str, Any] | Unset = UNSET
         if not isinstance(self.period, Unset):
             period = self.period.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if amount is not UNSET:
@@ -62,16 +66,16 @@ class RenewalBriefCommitmentsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.renewal_brief_commitments_item_period import (
             RenewalBriefCommitmentsItemPeriod,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         amount = d.pop("amount", UNSET)
 
         _per = d.pop("per", UNSET)
-        per: Union[Unset, RenewalBriefCommitmentsItemPer]
+        per: RenewalBriefCommitmentsItemPer | Unset
         if isinstance(_per, Unset):
             per = UNSET
         else:
@@ -80,7 +84,7 @@ class RenewalBriefCommitmentsItem:
         summary = d.pop("summary", UNSET)
 
         _period = d.pop("period", UNSET)
-        period: Union[Unset, RenewalBriefCommitmentsItemPeriod]
+        period: RenewalBriefCommitmentsItemPeriod | Unset
         if isinstance(_period, Unset):
             period = UNSET
         else:
@@ -97,7 +101,7 @@ class RenewalBriefCommitmentsItem:
         return renewal_brief_commitments_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

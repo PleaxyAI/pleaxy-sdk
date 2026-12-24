@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_ai_scope_input_invoicer import (
     ContractAiScopeInputInvoicer,
@@ -27,31 +31,31 @@ class ContractAiScopeInput:
         vendor (ContractAiScopeInputVendor):
         model (str):
         meter (ContractAiScopeInputMeter):
-        invoicer (Union[Unset, ContractAiScopeInputInvoicer]):
-        region (Union[Unset, str]):
+        invoicer (ContractAiScopeInputInvoicer | Unset):
+        region (str | Unset):
     """
 
     vendor: ContractAiScopeInputVendor
     model: str
     meter: ContractAiScopeInputMeter
-    invoicer: Union[Unset, ContractAiScopeInputInvoicer] = UNSET
-    region: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer: ContractAiScopeInputInvoicer | Unset = UNSET
+    region: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         vendor: str = self.vendor
 
         model = self.model
 
         meter: str = self.meter
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
         region = self.region
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -68,8 +72,8 @@ class ContractAiScopeInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         vendor = check_contract_ai_scope_input_vendor(d.pop("vendor"))
 
         model = d.pop("model")
@@ -77,7 +81,7 @@ class ContractAiScopeInput:
         meter = check_contract_ai_scope_input_meter(d.pop("meter"))
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, ContractAiScopeInputInvoicer]
+        invoicer: ContractAiScopeInputInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -97,7 +101,7 @@ class ContractAiScopeInput:
         return contract_ai_scope_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

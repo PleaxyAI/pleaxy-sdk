@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 UnlinkCreditRequestCreditNoteResultSource = Literal["audit", "invoice"]
 
-UNLINK_CREDIT_REQUEST_CREDIT_NOTE_RESULT_SOURCE_VALUES: Set[
+UNLINK_CREDIT_REQUEST_CREDIT_NOTE_RESULT_SOURCE_VALUES: set[
     UnlinkCreditRequestCreditNoteResultSource
 ] = {
     "audit",

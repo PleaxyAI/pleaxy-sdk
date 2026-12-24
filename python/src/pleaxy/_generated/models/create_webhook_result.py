@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_webhook_result_events_item import (
     CreateWebhookResultEventsItem,
@@ -21,47 +25,47 @@ class CreateWebhookResult:
     """
     Attributes:
         id (str):
-        url (Union[Unset, str]):
-        description (Union[Unset, str]):
-        events (Union[Unset, List[CreateWebhookResultEventsItem]]):
-        enabled (Union[Unset, bool]):
-        created_at (Union[Unset, str]):
-        created_by (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        last_attempt_at (Union[Unset, str]):
-        last_status (Union[Unset, float]):
-        last_error_code (Union[Unset, CreateWebhookResultLastErrorCode]):
-        last_success_at (Union[Unset, str]):
-        failed_deliveries (Union[Unset, float]):
-        secret_hint (Union[Unset, str]):
-        secret (Union[Unset, str]):
+        url (str | Unset):
+        description (str | Unset):
+        events (list[CreateWebhookResultEventsItem] | Unset):
+        enabled (bool | Unset):
+        created_at (str | Unset):
+        created_by (str | Unset):
+        updated_at (str | Unset):
+        last_attempt_at (str | Unset):
+        last_status (float | Unset):
+        last_error_code (CreateWebhookResultLastErrorCode | Unset):
+        last_success_at (str | Unset):
+        failed_deliveries (float | Unset):
+        secret_hint (str | Unset):
+        secret (str | Unset):
     """
 
     id: str
-    url: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    events: Union[Unset, List[CreateWebhookResultEventsItem]] = UNSET
-    enabled: Union[Unset, bool] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    last_attempt_at: Union[Unset, str] = UNSET
-    last_status: Union[Unset, float] = UNSET
-    last_error_code: Union[Unset, CreateWebhookResultLastErrorCode] = UNSET
-    last_success_at: Union[Unset, str] = UNSET
-    failed_deliveries: Union[Unset, float] = UNSET
-    secret_hint: Union[Unset, str] = UNSET
-    secret: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    url: str | Unset = UNSET
+    description: str | Unset = UNSET
+    events: list[CreateWebhookResultEventsItem] | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    created_at: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    last_attempt_at: str | Unset = UNSET
+    last_status: float | Unset = UNSET
+    last_error_code: CreateWebhookResultLastErrorCode | Unset = UNSET
+    last_success_at: str | Unset = UNSET
+    failed_deliveries: float | Unset = UNSET
+    secret_hint: str | Unset = UNSET
+    secret: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         url = self.url
 
         description = self.description
 
-        events: Union[Unset, List[str]] = UNSET
+        events: list[str] | Unset = UNSET
         if not isinstance(self.events, Unset):
             events = []
             for events_item_data in self.events:
@@ -80,7 +84,7 @@ class CreateWebhookResult:
 
         last_status = self.last_status
 
-        last_error_code: Union[Unset, str] = UNSET
+        last_error_code: str | Unset = UNSET
         if not isinstance(self.last_error_code, Unset):
             last_error_code = self.last_error_code
 
@@ -92,7 +96,7 @@ class CreateWebhookResult:
 
         secret = self.secret
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -131,20 +135,22 @@ class CreateWebhookResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         url = d.pop("url", UNSET)
 
         description = d.pop("description", UNSET)
 
-        events = []
         _events = d.pop("events", UNSET)
-        for events_item_data in _events or []:
-            events_item = check_create_webhook_result_events_item(events_item_data)
+        events: list[CreateWebhookResultEventsItem] | Unset = UNSET
+        if _events is not UNSET:
+            events = []
+            for events_item_data in _events:
+                events_item = check_create_webhook_result_events_item(events_item_data)
 
-            events.append(events_item)
+                events.append(events_item)
 
         enabled = d.pop("enabled", UNSET)
 
@@ -159,7 +165,7 @@ class CreateWebhookResult:
         last_status = d.pop("lastStatus", UNSET)
 
         _last_error_code = d.pop("lastErrorCode", UNSET)
-        last_error_code: Union[Unset, CreateWebhookResultLastErrorCode]
+        last_error_code: CreateWebhookResultLastErrorCode | Unset
         if isinstance(_last_error_code, Unset):
             last_error_code = UNSET
         else:
@@ -197,7 +203,7 @@ class CreateWebhookResult:
         return create_webhook_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

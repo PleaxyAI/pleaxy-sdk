@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingComparisonStatus = Literal["awarded", "canceled", "closed", "draft", "open"]
 
-SOURCING_COMPARISON_STATUS_VALUES: Set[SourcingComparisonStatus] = {
+SOURCING_COMPARISON_STATUS_VALUES: set[SourcingComparisonStatus] = {
     "awarded",
     "canceled",
     "closed",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 T = TypeVar("T", bound="SourcingActivityDetail")
 
@@ -10,27 +14,28 @@ T = TypeVar("T", bound="SourcingActivityDetail")
 class SourcingActivityDetail:
     """ """
 
-    additional_properties: Dict[str, Union[bool, float, str]] = _attrs_field(
+    additional_properties: dict[str, bool | float | str] = _attrs_field(
         init=False, factory=dict
     )
 
-    def to_dict(self) -> Dict[str, Any]:
-        field_dict: Dict[str, Any] = {}
+    def to_dict(self) -> dict[str, Any]:
+
+        field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
             field_dict[prop_name] = prop
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         sourcing_activity_detail = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
 
-            def _parse_additional_property(data: object) -> Union[bool, float, str]:
-                return cast(Union[bool, float, str], data)
+            def _parse_additional_property(data: object) -> bool | float | str:
+                return cast(bool | float | str, data)
 
             additional_property = _parse_additional_property(prop_dict)
 
@@ -40,13 +45,13 @@ class SourcingActivityDetail:
         return sourcing_activity_detail
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> Union[bool, float, str]:
+    def __getitem__(self, key: str) -> bool | float | str:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: Union[bool, float, str]) -> None:
+    def __setitem__(self, key: str, value: bool | float | str) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

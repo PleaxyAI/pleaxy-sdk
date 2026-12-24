@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.price_amount_interval import (
     PriceAmountInterval,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="PriceAmount")
 class PriceAmount:
     """
     Attributes:
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        interval (Union[Unset, PriceAmountInterval]):
+        amount (float | Unset):
+        currency (str | Unset):
+        interval (PriceAmountInterval | Unset):
     """
 
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    interval: Union[Unset, PriceAmountInterval] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    interval: PriceAmountInterval | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         amount = self.amount
 
         currency = self.currency
 
-        interval: Union[Unset, str] = UNSET
+        interval: str | Unset = UNSET
         if not isinstance(self.interval, Unset):
             interval = self.interval
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if amount is not UNSET:
@@ -48,14 +52,14 @@ class PriceAmount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         amount = d.pop("amount", UNSET)
 
         currency = d.pop("currency", UNSET)
 
         _interval = d.pop("interval", UNSET)
-        interval: Union[Unset, PriceAmountInterval]
+        interval: PriceAmountInterval | Unset
         if isinstance(_interval, Unset):
             interval = UNSET
         else:
@@ -71,7 +75,7 @@ class PriceAmount:
         return price_amount
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

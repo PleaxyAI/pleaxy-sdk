@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.receipt_kind import ReceiptKind, check_receipt_kind
 from ..models.receipt_source import ReceiptSource, check_receipt_source
@@ -25,69 +29,69 @@ class Receipt:
     """
     Attributes:
         id (str):
-        po_id (Union[Unset, str]):
-        kind (Union[Unset, ReceiptKind]):
-        status (Union[Unset, ReceiptStatus]):
-        received_at (Union[Unset, str]):
-        period_from (Union[Unset, str]):
-        period_to (Union[Unset, str]):
-        lines (Union[Unset, List['ReceiptLine']]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        note (Union[Unset, str]):
-        shipment_id (Union[Unset, str]):
-        attachment (Union[Unset, ReceiptAttachment]):
-        source (Union[Unset, ReceiptSource]):
-        created_by (Union[Unset, str]):
-        created_by_name (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        approved_by (Union[Unset, str]):
-        approved_by_name (Union[Unset, str]):
-        approved_at (Union[Unset, str]):
-        reversal (Union[Unset, ReceiptReversal]):
-        approval (Union[Unset, ApprovalChain]):
-        approval_version (Union[Unset, float]):
-        rejection (Union[Unset, ReceiptRejection]):
-        returns (Union[Unset, List['ReceiptReturn']]):
+        po_id (str | Unset):
+        kind (ReceiptKind | Unset):
+        status (ReceiptStatus | Unset):
+        received_at (str | Unset):
+        period_from (str | Unset):
+        period_to (str | Unset):
+        lines (list[ReceiptLine] | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        note (str | Unset):
+        shipment_id (str | Unset):
+        attachment (ReceiptAttachment | Unset):
+        source (ReceiptSource | Unset):
+        created_by (str | Unset):
+        created_by_name (str | Unset):
+        created_at (str | Unset):
+        approved_by (str | Unset):
+        approved_by_name (str | Unset):
+        approved_at (str | Unset):
+        reversal (ReceiptReversal | Unset):
+        approval (ApprovalChain | Unset):
+        approval_version (float | Unset):
+        rejection (ReceiptRejection | Unset):
+        returns (list[ReceiptReturn] | Unset):
     """
 
     id: str
-    po_id: Union[Unset, str] = UNSET
-    kind: Union[Unset, ReceiptKind] = UNSET
-    status: Union[Unset, ReceiptStatus] = UNSET
-    received_at: Union[Unset, str] = UNSET
-    period_from: Union[Unset, str] = UNSET
-    period_to: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["ReceiptLine"]] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    shipment_id: Union[Unset, str] = UNSET
-    attachment: Union[Unset, "ReceiptAttachment"] = UNSET
-    source: Union[Unset, ReceiptSource] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    created_by_name: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    approved_by: Union[Unset, str] = UNSET
-    approved_by_name: Union[Unset, str] = UNSET
-    approved_at: Union[Unset, str] = UNSET
-    reversal: Union[Unset, "ReceiptReversal"] = UNSET
-    approval: Union[Unset, "ApprovalChain"] = UNSET
-    approval_version: Union[Unset, float] = UNSET
-    rejection: Union[Unset, "ReceiptRejection"] = UNSET
-    returns: Union[Unset, List["ReceiptReturn"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_id: str | Unset = UNSET
+    kind: ReceiptKind | Unset = UNSET
+    status: ReceiptStatus | Unset = UNSET
+    received_at: str | Unset = UNSET
+    period_from: str | Unset = UNSET
+    period_to: str | Unset = UNSET
+    lines: list[ReceiptLine] | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    note: str | Unset = UNSET
+    shipment_id: str | Unset = UNSET
+    attachment: ReceiptAttachment | Unset = UNSET
+    source: ReceiptSource | Unset = UNSET
+    created_by: str | Unset = UNSET
+    created_by_name: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    approved_by: str | Unset = UNSET
+    approved_by_name: str | Unset = UNSET
+    approved_at: str | Unset = UNSET
+    reversal: ReceiptReversal | Unset = UNSET
+    approval: ApprovalChain | Unset = UNSET
+    approval_version: float | Unset = UNSET
+    rejection: ReceiptRejection | Unset = UNSET
+    returns: list[ReceiptReturn] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         po_id = self.po_id
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -97,7 +101,7 @@ class Receipt:
 
         period_to = self.period_to
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -112,11 +116,11 @@ class Receipt:
 
         shipment_id = self.shipment_id
 
-        attachment: Union[Unset, Dict[str, Any]] = UNSET
+        attachment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_dict()
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -132,28 +136,28 @@ class Receipt:
 
         approved_at = self.approved_at
 
-        reversal: Union[Unset, Dict[str, Any]] = UNSET
+        reversal: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reversal, Unset):
             reversal = self.reversal.to_dict()
 
-        approval: Union[Unset, Dict[str, Any]] = UNSET
+        approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
 
         approval_version = self.approval_version
 
-        rejection: Union[Unset, Dict[str, Any]] = UNSET
+        rejection: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rejection, Unset):
             rejection = self.rejection.to_dict()
 
-        returns: Union[Unset, List[Dict[str, Any]]] = UNSET
+        returns: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.returns, Unset):
             returns = []
             for returns_item_data in self.returns:
                 returns_item = returns_item_data.to_dict()
                 returns.append(returns_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -212,7 +216,7 @@ class Receipt:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_chain import ApprovalChain
         from ..models.receipt_attachment import ReceiptAttachment
         from ..models.receipt_line import ReceiptLine
@@ -220,20 +224,20 @@ class Receipt:
         from ..models.receipt_return import ReceiptReturn
         from ..models.receipt_reversal import ReceiptReversal
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         po_id = d.pop("poId", UNSET)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, ReceiptKind]
+        kind: ReceiptKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
             kind = check_receipt_kind(_kind)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ReceiptStatus]
+        status: ReceiptStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -245,12 +249,14 @@ class Receipt:
 
         period_to = d.pop("periodTo", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = ReceiptLine.from_dict(lines_item_data)
+        lines: list[ReceiptLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ReceiptLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         amount = d.pop("amount", UNSET)
 
@@ -261,14 +267,14 @@ class Receipt:
         shipment_id = d.pop("shipmentId", UNSET)
 
         _attachment = d.pop("attachment", UNSET)
-        attachment: Union[Unset, ReceiptAttachment]
+        attachment: ReceiptAttachment | Unset
         if isinstance(_attachment, Unset):
             attachment = UNSET
         else:
             attachment = ReceiptAttachment.from_dict(_attachment)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, ReceiptSource]
+        source: ReceiptSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -287,14 +293,14 @@ class Receipt:
         approved_at = d.pop("approvedAt", UNSET)
 
         _reversal = d.pop("reversal", UNSET)
-        reversal: Union[Unset, ReceiptReversal]
+        reversal: ReceiptReversal | Unset
         if isinstance(_reversal, Unset):
             reversal = UNSET
         else:
             reversal = ReceiptReversal.from_dict(_reversal)
 
         _approval = d.pop("approval", UNSET)
-        approval: Union[Unset, ApprovalChain]
+        approval: ApprovalChain | Unset
         if isinstance(_approval, Unset):
             approval = UNSET
         else:
@@ -303,18 +309,20 @@ class Receipt:
         approval_version = d.pop("approvalVersion", UNSET)
 
         _rejection = d.pop("rejection", UNSET)
-        rejection: Union[Unset, ReceiptRejection]
+        rejection: ReceiptRejection | Unset
         if isinstance(_rejection, Unset):
             rejection = UNSET
         else:
             rejection = ReceiptRejection.from_dict(_rejection)
 
-        returns = []
         _returns = d.pop("returns", UNSET)
-        for returns_item_data in _returns or []:
-            returns_item = ReceiptReturn.from_dict(returns_item_data)
+        returns: list[ReceiptReturn] | Unset = UNSET
+        if _returns is not UNSET:
+            returns = []
+            for returns_item_data in _returns:
+                returns_item = ReceiptReturn.from_dict(returns_item_data)
 
-            returns.append(returns_item)
+                returns.append(returns_item)
 
         receipt = cls(
             id=id,
@@ -348,7 +356,7 @@ class Receipt:
         return receipt
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

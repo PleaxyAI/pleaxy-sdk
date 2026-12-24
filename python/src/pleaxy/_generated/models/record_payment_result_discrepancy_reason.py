@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultDiscrepancyReason = Literal[
     "amount", "controls", "currency", "no_po_variance"
 ]
 
-RECORD_PAYMENT_RESULT_DISCREPANCY_REASON_VALUES: Set[
+RECORD_PAYMENT_RESULT_DISCREPANCY_REASON_VALUES: set[
     RecordPaymentResultDiscrepancyReason
 ] = {
     "amount",

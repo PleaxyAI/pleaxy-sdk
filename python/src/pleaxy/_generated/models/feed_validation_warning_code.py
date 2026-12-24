@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationWarningCode = Literal["FEED_NOT_ENABLED", "RATE_DIFFERS"]
 
-FEED_VALIDATION_WARNING_CODE_VALUES: Set[FeedValidationWarningCode] = {
+FEED_VALIDATION_WARNING_CODE_VALUES: set[FeedValidationWarningCode] = {
     "FEED_NOT_ENABLED",
     "RATE_DIFFERS",
 }

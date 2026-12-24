@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,17 +24,17 @@ class AutomationRuleInput:
         conditions (AutomationRuleConditionInput):
         auto_approve (bool):
         enabled (bool):
-        id (Union[Unset, str]): Omit to create a new rule - the server assigns an id.
+        id (str | Unset): Omit to create a new rule - the server assigns an id.
     """
 
     label: str
-    conditions: "AutomationRuleConditionInput"
+    conditions: AutomationRuleConditionInput
     auto_approve: bool
     enabled: bool
-    id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         label = self.label
 
         conditions = self.conditions.to_dict()
@@ -41,7 +45,7 @@ class AutomationRuleInput:
 
         id = self.id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -57,12 +61,12 @@ class AutomationRuleInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.automation_rule_condition_input import (
             AutomationRuleConditionInput,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         label = d.pop("label")
 
         conditions = AutomationRuleConditionInput.from_dict(d.pop("conditions"))
@@ -85,7 +89,7 @@ class AutomationRuleInput:
         return automation_rule_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

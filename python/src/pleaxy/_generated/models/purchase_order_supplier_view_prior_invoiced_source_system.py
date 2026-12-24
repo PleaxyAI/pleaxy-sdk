@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderSupplierViewPriorInvoicedSourceSystem = Literal[
     "coupa", "oracle", "sap_ariba"
 ]
 
-PURCHASE_ORDER_SUPPLIER_VIEW_PRIOR_INVOICED_SOURCE_SYSTEM_VALUES: Set[
+PURCHASE_ORDER_SUPPLIER_VIEW_PRIOR_INVOICED_SOURCE_SYSTEM_VALUES: set[
     PurchaseOrderSupplierViewPriorInvoicedSourceSystem
 ] = {
     "coupa",

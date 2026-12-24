@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendLimitEnforcement = Literal["alert", "deny"]
 
-AI_SPEND_LIMIT_ENFORCEMENT_VALUES: Set[AiSpendLimitEnforcement] = {
+AI_SPEND_LIMIT_ENFORCEMENT_VALUES: set[AiSpendLimitEnforcement] = {
     "alert",
     "deny",
 }

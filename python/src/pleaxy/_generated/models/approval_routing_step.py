@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,28 +20,28 @@ T = TypeVar("T", bound="ApprovalRoutingStep")
 class ApprovalRoutingStep:
     """
     Attributes:
-        step_id (Union[Unset, str]):
-        label (Union[Unset, str]):
-        applied (Union[Unset, bool]):
-        conditions (Union[Unset, List['ApprovalStepCondition']]):
-        high_value_only (Union[Unset, bool]):
+        step_id (str | Unset):
+        label (str | Unset):
+        applied (bool | Unset):
+        conditions (list[ApprovalStepCondition] | Unset):
+        high_value_only (bool | Unset):
     """
 
-    step_id: Union[Unset, str] = UNSET
-    label: Union[Unset, str] = UNSET
-    applied: Union[Unset, bool] = UNSET
-    conditions: Union[Unset, List["ApprovalStepCondition"]] = UNSET
-    high_value_only: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    step_id: str | Unset = UNSET
+    label: str | Unset = UNSET
+    applied: bool | Unset = UNSET
+    conditions: list[ApprovalStepCondition] | Unset = UNSET
+    high_value_only: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         step_id = self.step_id
 
         label = self.label
 
         applied = self.applied
 
-        conditions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        conditions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.conditions, Unset):
             conditions = []
             for conditions_item_data in self.conditions:
@@ -46,7 +50,7 @@ class ApprovalRoutingStep:
 
         high_value_only = self.high_value_only
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if step_id is not UNSET:
@@ -63,22 +67,24 @@ class ApprovalRoutingStep:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_step_condition import ApprovalStepCondition
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         step_id = d.pop("stepId", UNSET)
 
         label = d.pop("label", UNSET)
 
         applied = d.pop("applied", UNSET)
 
-        conditions = []
         _conditions = d.pop("conditions", UNSET)
-        for conditions_item_data in _conditions or []:
-            conditions_item = ApprovalStepCondition.from_dict(conditions_item_data)
+        conditions: list[ApprovalStepCondition] | Unset = UNSET
+        if _conditions is not UNSET:
+            conditions = []
+            for conditions_item_data in _conditions:
+                conditions_item = ApprovalStepCondition.from_dict(conditions_item_data)
 
-            conditions.append(conditions_item)
+                conditions.append(conditions_item)
 
         high_value_only = d.pop("highValueOnly", UNSET)
 
@@ -94,7 +100,7 @@ class ApprovalRoutingStep:
         return approval_routing_step
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

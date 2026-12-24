@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.stripe_payment_status_payment_method_type import (
     StripePaymentStatusPaymentMethodType,
@@ -31,46 +35,46 @@ T = TypeVar("T", bound="StripePaymentStatus")
 class StripePaymentStatus:
     """
     Attributes:
-        available (Union[Unset, bool]):
-        reason (Union[Unset, StripePaymentStatusReason]):
-        state (Union[Unset, StripePaymentStatusState]):
-        payment_method_type (Union[Unset, StripePaymentStatusPaymentMethodType]):
-        quote (Union[Unset, StripePaymentStatusQuote]):
-        early_payment (Union[Unset, StripePaymentStatusEarlyPayment]):
+        available (bool | Unset):
+        reason (StripePaymentStatusReason | Unset):
+        state (StripePaymentStatusState | Unset):
+        payment_method_type (StripePaymentStatusPaymentMethodType | Unset):
+        quote (StripePaymentStatusQuote | Unset):
+        early_payment (StripePaymentStatusEarlyPayment | Unset):
     """
 
-    available: Union[Unset, bool] = UNSET
-    reason: Union[Unset, StripePaymentStatusReason] = UNSET
-    state: Union[Unset, StripePaymentStatusState] = UNSET
-    payment_method_type: Union[Unset, StripePaymentStatusPaymentMethodType] = UNSET
-    quote: Union[Unset, "StripePaymentStatusQuote"] = UNSET
-    early_payment: Union[Unset, "StripePaymentStatusEarlyPayment"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    available: bool | Unset = UNSET
+    reason: StripePaymentStatusReason | Unset = UNSET
+    state: StripePaymentStatusState | Unset = UNSET
+    payment_method_type: StripePaymentStatusPaymentMethodType | Unset = UNSET
+    quote: StripePaymentStatusQuote | Unset = UNSET
+    early_payment: StripePaymentStatusEarlyPayment | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         available = self.available
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        payment_method_type: Union[Unset, str] = UNSET
+        payment_method_type: str | Unset = UNSET
         if not isinstance(self.payment_method_type, Unset):
             payment_method_type = self.payment_method_type
 
-        quote: Union[Unset, Dict[str, Any]] = UNSET
+        quote: dict[str, Any] | Unset = UNSET
         if not isinstance(self.quote, Unset):
             quote = self.quote.to_dict()
 
-        early_payment: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment, Unset):
             early_payment = self.early_payment.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if available is not UNSET:
@@ -89,31 +93,31 @@ class StripePaymentStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.stripe_payment_status_early_payment import (
             StripePaymentStatusEarlyPayment,
         )
         from ..models.stripe_payment_status_quote import StripePaymentStatusQuote
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         available = d.pop("available", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, StripePaymentStatusReason]
+        reason: StripePaymentStatusReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
             reason = check_stripe_payment_status_reason(_reason)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, StripePaymentStatusState]
+        state: StripePaymentStatusState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = check_stripe_payment_status_state(_state)
 
         _payment_method_type = d.pop("paymentMethodType", UNSET)
-        payment_method_type: Union[Unset, StripePaymentStatusPaymentMethodType]
+        payment_method_type: StripePaymentStatusPaymentMethodType | Unset
         if isinstance(_payment_method_type, Unset):
             payment_method_type = UNSET
         else:
@@ -122,14 +126,14 @@ class StripePaymentStatus:
             )
 
         _quote = d.pop("quote", UNSET)
-        quote: Union[Unset, StripePaymentStatusQuote]
+        quote: StripePaymentStatusQuote | Unset
         if isinstance(_quote, Unset):
             quote = UNSET
         else:
             quote = StripePaymentStatusQuote.from_dict(_quote)
 
         _early_payment = d.pop("earlyPayment", UNSET)
-        early_payment: Union[Unset, StripePaymentStatusEarlyPayment]
+        early_payment: StripePaymentStatusEarlyPayment | Unset
         if isinstance(_early_payment, Unset):
             early_payment = UNSET
         else:
@@ -148,7 +152,7 @@ class StripePaymentStatus:
         return stripe_payment_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

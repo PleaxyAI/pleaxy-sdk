@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceCounterpartyCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-INVOICE_COUNTERPARTY_CLOUD_PROVIDER_VALUES: Set[InvoiceCounterpartyCloudProvider] = {
+INVOICE_COUNTERPARTY_CLOUD_PROVIDER_VALUES: set[InvoiceCounterpartyCloudProvider] = {
     "aws",
     "azure",
     "gcp",

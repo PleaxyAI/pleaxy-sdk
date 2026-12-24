@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementMessageEmailStatus = Literal["failed", "later", "sent"]
 
-STATEMENT_MESSAGE_EMAIL_STATUS_VALUES: Set[StatementMessageEmailStatus] = {
+STATEMENT_MESSAGE_EMAIL_STATUS_VALUES: set[StatementMessageEmailStatus] = {
     "failed",
     "later",
     "sent",

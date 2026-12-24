@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrderConfirmationLineInputStatus = Literal["accept", "backordered", "change", "reject"]
 
-ORDER_CONFIRMATION_LINE_INPUT_STATUS_VALUES: Set[OrderConfirmationLineInputStatus] = {
+ORDER_CONFIRMATION_LINE_INPUT_STATUS_VALUES: set[OrderConfirmationLineInputStatus] = {
     "accept",
     "backordered",
     "change",

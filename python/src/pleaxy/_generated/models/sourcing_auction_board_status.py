@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingAuctionBoardStatus = Literal["awarded", "canceled", "closed", "draft", "open"]
 
-SOURCING_AUCTION_BOARD_STATUS_VALUES: Set[SourcingAuctionBoardStatus] = {
+SOURCING_AUCTION_BOARD_STATUS_VALUES: set[SourcingAuctionBoardStatus] = {
     "awarded",
     "canceled",
     "closed",

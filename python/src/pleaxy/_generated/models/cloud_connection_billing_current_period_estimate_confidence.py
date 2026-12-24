@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionBillingCurrentPeriodEstimateConfidence = Literal["estimate_in_progress"]
 
-CLOUD_CONNECTION_BILLING_CURRENT_PERIOD_ESTIMATE_CONFIDENCE_VALUES: Set[
+CLOUD_CONNECTION_BILLING_CURRENT_PERIOD_ESTIMATE_CONFIDENCE_VALUES: set[
     CloudConnectionBillingCurrentPeriodEstimateConfidence
 ] = {
     "estimate_in_progress",

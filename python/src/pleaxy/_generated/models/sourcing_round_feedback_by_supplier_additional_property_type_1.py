@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_round_feedback_by_supplier_additional_property_type_1_kind import (
     SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind,
@@ -16,20 +20,18 @@ T = TypeVar("T", bound="SourcingRoundFeedbackBySupplierAdditionalPropertyType1")
 class SourcingRoundFeedbackBySupplierAdditionalPropertyType1:
     """
     Attributes:
-        kind (Union[Unset, SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind]):
-        lowest (Union[Unset, bool]):
-        gap_pct (Union[Unset, float]):
+        kind (SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind | Unset):
+        lowest (bool | Unset):
+        gap_pct (float | Unset):
     """
 
-    kind: Union[Unset, SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind] = (
-        UNSET
-    )
-    lowest: Union[Unset, bool] = UNSET
-    gap_pct: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind | Unset = UNSET
+    lowest: bool | Unset = UNSET
+    gap_pct: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -37,7 +39,7 @@ class SourcingRoundFeedbackBySupplierAdditionalPropertyType1:
 
         gap_pct = self.gap_pct
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -50,10 +52,10 @@ class SourcingRoundFeedbackBySupplierAdditionalPropertyType1:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind]
+        kind: SourcingRoundFeedbackBySupplierAdditionalPropertyType1Kind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -75,7 +77,7 @@ class SourcingRoundFeedbackBySupplierAdditionalPropertyType1:
         return sourcing_round_feedback_by_supplier_additional_property_type_1
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

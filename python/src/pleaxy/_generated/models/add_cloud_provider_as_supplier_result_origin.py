@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddCloudProviderAsSupplierResultOrigin = Literal["rfq"]
 
-ADD_CLOUD_PROVIDER_AS_SUPPLIER_RESULT_ORIGIN_VALUES: Set[
+ADD_CLOUD_PROVIDER_AS_SUPPLIER_RESULT_ORIGIN_VALUES: set[
     AddCloudProviderAsSupplierResultOrigin
 ] = {
     "rfq",

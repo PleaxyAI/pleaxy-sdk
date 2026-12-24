@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_held_back_state import (
     InvoiceHeldBackState,
@@ -20,33 +24,33 @@ T = TypeVar("T", bound="InvoiceHeldBack")
 class InvoiceHeldBack:
     """
     Attributes:
-        amount (Union[Unset, float]):
-        net (Union[Unset, float]):
-        tax (Union[Unset, float]):
-        claim_id (Union[Unset, str]):
-        decision_id (Union[Unset, str]):
-        at (Union[Unset, str]):
-        state (Union[Unset, InvoiceHeldBackState]):
-        carried_by (Union[Unset, str]):
-        under_protest (Union[Unset, bool]):
-        paid_later (Union[Unset, InvoiceHeldBackPaidLater]):
-        closed_at (Union[Unset, str]):
+        amount (float | Unset):
+        net (float | Unset):
+        tax (float | Unset):
+        claim_id (str | Unset):
+        decision_id (str | Unset):
+        at (str | Unset):
+        state (InvoiceHeldBackState | Unset):
+        carried_by (str | Unset):
+        under_protest (bool | Unset):
+        paid_later (InvoiceHeldBackPaidLater | Unset):
+        closed_at (str | Unset):
     """
 
-    amount: Union[Unset, float] = UNSET
-    net: Union[Unset, float] = UNSET
-    tax: Union[Unset, float] = UNSET
-    claim_id: Union[Unset, str] = UNSET
-    decision_id: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    state: Union[Unset, InvoiceHeldBackState] = UNSET
-    carried_by: Union[Unset, str] = UNSET
-    under_protest: Union[Unset, bool] = UNSET
-    paid_later: Union[Unset, "InvoiceHeldBackPaidLater"] = UNSET
-    closed_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    net: float | Unset = UNSET
+    tax: float | Unset = UNSET
+    claim_id: str | Unset = UNSET
+    decision_id: str | Unset = UNSET
+    at: str | Unset = UNSET
+    state: InvoiceHeldBackState | Unset = UNSET
+    carried_by: str | Unset = UNSET
+    under_protest: bool | Unset = UNSET
+    paid_later: InvoiceHeldBackPaidLater | Unset = UNSET
+    closed_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         amount = self.amount
 
         net = self.net
@@ -59,7 +63,7 @@ class InvoiceHeldBack:
 
         at = self.at
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
@@ -67,13 +71,13 @@ class InvoiceHeldBack:
 
         under_protest = self.under_protest
 
-        paid_later: Union[Unset, Dict[str, Any]] = UNSET
+        paid_later: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_later, Unset):
             paid_later = self.paid_later.to_dict()
 
         closed_at = self.closed_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if amount is not UNSET:
@@ -102,10 +106,10 @@ class InvoiceHeldBack:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_held_back_paid_later import InvoiceHeldBackPaidLater
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         amount = d.pop("amount", UNSET)
 
         net = d.pop("net", UNSET)
@@ -119,7 +123,7 @@ class InvoiceHeldBack:
         at = d.pop("at", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, InvoiceHeldBackState]
+        state: InvoiceHeldBackState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -130,7 +134,7 @@ class InvoiceHeldBack:
         under_protest = d.pop("underProtest", UNSET)
 
         _paid_later = d.pop("paidLater", UNSET)
-        paid_later: Union[Unset, InvoiceHeldBackPaidLater]
+        paid_later: InvoiceHeldBackPaidLater | Unset
         if isinstance(_paid_later, Unset):
             paid_later = UNSET
         else:
@@ -156,7 +160,7 @@ class InvoiceHeldBack:
         return invoice_held_back
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.contract import Contract
 from ...types import Response
 
 
 def _get_kwargs(
     contract_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/contracts/{contract_id}/send-to-supplier".format(
-            contract_id=contract_id,
+            contract_id=quote(str(contract_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Contract]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | Contract:
     if response.status_code == 201:
         response_201 = Contract.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Contract]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | Contract]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Contract]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | Contract]:
     """[Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to
     the supplier (from before acknowledgements, or linked when an invited supplier joined). While the
     answer is pending, reminds the supplier instead. A contract without a supplier account, or not
@@ -64,7 +66,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Contract]
+        Response[ApiError | Contract]
     """
 
     kwargs = _get_kwargs(
@@ -81,8 +83,8 @@ def sync_detailed(
 def sync(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Contract]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | Contract | None:
     """[Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to
     the supplier (from before acknowledgements, or linked when an invited supplier joined). While the
     answer is pending, reminds the supplier instead. A contract without a supplier account, or not
@@ -96,7 +98,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Contract
+        ApiError | Contract
     """
 
     return sync_detailed(
@@ -108,8 +110,8 @@ def sync(
 async def asyncio_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Contract]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | Contract]:
     """[Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to
     the supplier (from before acknowledgements, or linked when an invited supplier joined). While the
     answer is pending, reminds the supplier instead. A contract without a supplier account, or not
@@ -123,7 +125,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Contract]
+        Response[ApiError | Contract]
     """
 
     kwargs = _get_kwargs(
@@ -138,8 +140,8 @@ async def asyncio_detailed(
 async def asyncio(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Contract]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | Contract | None:
     """[Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to
     the supplier (from before acknowledgements, or linked when an invited supplier joined). While the
     answer is pending, reminds the supplier instead. A contract without a supplier account, or not
@@ -153,7 +155,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Contract
+        ApiError | Contract
     """
 
     return (

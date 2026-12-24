@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.bank_account_view_pending_change_side import (
     BankAccountViewPendingChangeSide,
@@ -20,32 +24,32 @@ T = TypeVar("T", bound="BankAccountViewPendingChange")
 class BankAccountViewPendingChange:
     """
     Attributes:
-        details (Union[Unset, RemittanceInstructions]):
-        invoice_id (Union[Unset, str]):
-        side (Union[Unset, BankAccountViewPendingChangeSide]):
-        at (Union[Unset, str]):
+        details (RemittanceInstructions | Unset):
+        invoice_id (str | Unset):
+        side (BankAccountViewPendingChangeSide | Unset):
+        at (str | Unset):
     """
 
-    details: Union[Unset, "RemittanceInstructions"] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    side: Union[Unset, BankAccountViewPendingChangeSide] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    details: RemittanceInstructions | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    side: BankAccountViewPendingChangeSide | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        details: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.details, Unset):
             details = self.details.to_dict()
 
         invoice_id = self.invoice_id
 
-        side: Union[Unset, str] = UNSET
+        side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
             side = self.side
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if details is not UNSET:
@@ -60,12 +64,12 @@ class BankAccountViewPendingChange:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.remittance_instructions import RemittanceInstructions
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _details = d.pop("details", UNSET)
-        details: Union[Unset, RemittanceInstructions]
+        details: RemittanceInstructions | Unset
         if isinstance(_details, Unset):
             details = UNSET
         else:
@@ -74,7 +78,7 @@ class BankAccountViewPendingChange:
         invoice_id = d.pop("invoiceId", UNSET)
 
         _side = d.pop("side", UNSET)
-        side: Union[Unset, BankAccountViewPendingChangeSide]
+        side: BankAccountViewPendingChangeSide | Unset
         if isinstance(_side, Unset):
             side = UNSET
         else:
@@ -93,7 +97,7 @@ class BankAccountViewPendingChange:
         return bank_account_view_pending_change
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

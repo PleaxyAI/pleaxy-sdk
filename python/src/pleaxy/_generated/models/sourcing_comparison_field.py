@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_comparison_field_scoring import (
     SourcingComparisonFieldScoring,
@@ -28,40 +32,40 @@ T = TypeVar("T", bound="SourcingComparisonField")
 class SourcingComparisonField:
     """
     Attributes:
-        field_id (Union[Unset, str]):
-        label (Union[Unset, str]):
-        type (Union[Unset, SourcingComparisonFieldType]):
-        section (Union[Unset, str]):
-        options (Union[Unset, List['QuestionOption']]):
-        weight (Union[Unset, float]):
-        scoring (Union[Unset, SourcingComparisonFieldScoring]):
-        option_points (Union[Unset, SourcingComparisonFieldOptionPoints]):
-        answers (Union[Unset, List['SourcingComparisonAnswer']]):
+        field_id (str | Unset):
+        label (str | Unset):
+        type_ (SourcingComparisonFieldType | Unset):
+        section (str | Unset):
+        options (list[QuestionOption] | Unset):
+        weight (float | Unset):
+        scoring (SourcingComparisonFieldScoring | Unset):
+        option_points (SourcingComparisonFieldOptionPoints | Unset):
+        answers (list[SourcingComparisonAnswer] | Unset):
     """
 
-    field_id: Union[Unset, str] = UNSET
-    label: Union[Unset, str] = UNSET
-    type: Union[Unset, SourcingComparisonFieldType] = UNSET
-    section: Union[Unset, str] = UNSET
-    options: Union[Unset, List["QuestionOption"]] = UNSET
-    weight: Union[Unset, float] = UNSET
-    scoring: Union[Unset, SourcingComparisonFieldScoring] = UNSET
-    option_points: Union[Unset, "SourcingComparisonFieldOptionPoints"] = UNSET
-    answers: Union[Unset, List["SourcingComparisonAnswer"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    field_id: str | Unset = UNSET
+    label: str | Unset = UNSET
+    type_: SourcingComparisonFieldType | Unset = UNSET
+    section: str | Unset = UNSET
+    options: list[QuestionOption] | Unset = UNSET
+    weight: float | Unset = UNSET
+    scoring: SourcingComparisonFieldScoring | Unset = UNSET
+    option_points: SourcingComparisonFieldOptionPoints | Unset = UNSET
+    answers: list[SourcingComparisonAnswer] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         field_id = self.field_id
 
         label = self.label
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         section = self.section
 
-        options: Union[Unset, List[Dict[str, Any]]] = UNSET
+        options: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.options, Unset):
             options = []
             for options_item_data in self.options:
@@ -70,30 +74,30 @@ class SourcingComparisonField:
 
         weight = self.weight
 
-        scoring: Union[Unset, str] = UNSET
+        scoring: str | Unset = UNSET
         if not isinstance(self.scoring, Unset):
             scoring = self.scoring
 
-        option_points: Union[Unset, Dict[str, Any]] = UNSET
+        option_points: dict[str, Any] | Unset = UNSET
         if not isinstance(self.option_points, Unset):
             option_points = self.option_points.to_dict()
 
-        answers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        answers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.answers, Unset):
             answers = []
             for answers_item_data in self.answers:
                 answers_item = answers_item_data.to_dict()
                 answers.append(answers_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if field_id is not UNSET:
             field_dict["fieldId"] = field_id
         if label is not UNSET:
             field_dict["label"] = label
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if section is not UNSET:
             field_dict["section"] = section
         if options is not UNSET:
@@ -110,45 +114,47 @@ class SourcingComparisonField:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.question_option import QuestionOption
         from ..models.sourcing_comparison_answer import SourcingComparisonAnswer
         from ..models.sourcing_comparison_field_option_points import (
             SourcingComparisonFieldOptionPoints,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         field_id = d.pop("fieldId", UNSET)
 
         label = d.pop("label", UNSET)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, SourcingComparisonFieldType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: SourcingComparisonFieldType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_sourcing_comparison_field_type(_type)
+            type_ = check_sourcing_comparison_field_type(_type_)
 
         section = d.pop("section", UNSET)
 
-        options = []
         _options = d.pop("options", UNSET)
-        for options_item_data in _options or []:
-            options_item = QuestionOption.from_dict(options_item_data)
+        options: list[QuestionOption] | Unset = UNSET
+        if _options is not UNSET:
+            options = []
+            for options_item_data in _options:
+                options_item = QuestionOption.from_dict(options_item_data)
 
-            options.append(options_item)
+                options.append(options_item)
 
         weight = d.pop("weight", UNSET)
 
         _scoring = d.pop("scoring", UNSET)
-        scoring: Union[Unset, SourcingComparisonFieldScoring]
+        scoring: SourcingComparisonFieldScoring | Unset
         if isinstance(_scoring, Unset):
             scoring = UNSET
         else:
             scoring = check_sourcing_comparison_field_scoring(_scoring)
 
         _option_points = d.pop("optionPoints", UNSET)
-        option_points: Union[Unset, SourcingComparisonFieldOptionPoints]
+        option_points: SourcingComparisonFieldOptionPoints | Unset
         if isinstance(_option_points, Unset):
             option_points = UNSET
         else:
@@ -156,17 +162,19 @@ class SourcingComparisonField:
                 _option_points
             )
 
-        answers = []
         _answers = d.pop("answers", UNSET)
-        for answers_item_data in _answers or []:
-            answers_item = SourcingComparisonAnswer.from_dict(answers_item_data)
+        answers: list[SourcingComparisonAnswer] | Unset = UNSET
+        if _answers is not UNSET:
+            answers = []
+            for answers_item_data in _answers:
+                answers_item = SourcingComparisonAnswer.from_dict(answers_item_data)
 
-            answers.append(answers_item)
+                answers.append(answers_item)
 
         sourcing_comparison_field = cls(
             field_id=field_id,
             label=label,
-            type=type,
+            type_=type_,
             section=section,
             options=options,
             weight=weight,
@@ -179,7 +187,7 @@ class SourcingComparisonField:
         return sourcing_comparison_field
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

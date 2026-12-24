@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.comment_meeting_view_attendee_side import (
     CommentMeetingViewAttendeeSide,
@@ -32,56 +36,56 @@ T = TypeVar("T", bound="CommentMeetingView")
 class CommentMeetingView:
     """
     Attributes:
-        status (Union[Unset, CommentMeetingViewStatus]):
-        attendees (Union[Unset, List['CommentMeetingAttendee']]):
-        can_answer (Union[Unset, bool]):
-        can_propose (Union[Unset, bool]):
-        can_cancel (Union[Unset, bool]):
-        updated_at (Union[Unset, str]):
-        link (Union[Unset, str]):
-        decline_reason (Union[Unset, str]):
-        topic (Union[Unset, str]):
-        duration_minutes (Union[Unset, float]):
-        time_zone (Union[Unset, str]):
-        times (Union[Unset, List[str]]):
-        proposed_by (Union[Unset, CommentMeetingViewProposedBy]):
-        proposer_name (Union[Unset, str]):
-        counter_proposals (Union[Unset, float]):
-        accepted_time (Union[Unset, str]):
-        attendee_name (Union[Unset, str]):
-        attendee_side (Union[Unset, CommentMeetingViewAttendeeSide]):
-        closed_by_side (Union[Unset, CommentMeetingViewClosedBySide]):
-        closed_by_name (Union[Unset, str]):
+        status (CommentMeetingViewStatus | Unset):
+        attendees (list[CommentMeetingAttendee] | Unset):
+        can_answer (bool | Unset):
+        can_propose (bool | Unset):
+        can_cancel (bool | Unset):
+        updated_at (str | Unset):
+        link (str | Unset):
+        decline_reason (str | Unset):
+        topic (str | Unset):
+        duration_minutes (float | Unset):
+        time_zone (str | Unset):
+        times (list[str] | Unset):
+        proposed_by (CommentMeetingViewProposedBy | Unset):
+        proposer_name (str | Unset):
+        counter_proposals (float | Unset):
+        accepted_time (str | Unset):
+        attendee_name (str | Unset):
+        attendee_side (CommentMeetingViewAttendeeSide | Unset):
+        closed_by_side (CommentMeetingViewClosedBySide | Unset):
+        closed_by_name (str | Unset):
     """
 
-    status: Union[Unset, CommentMeetingViewStatus] = UNSET
-    attendees: Union[Unset, List["CommentMeetingAttendee"]] = UNSET
-    can_answer: Union[Unset, bool] = UNSET
-    can_propose: Union[Unset, bool] = UNSET
-    can_cancel: Union[Unset, bool] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    link: Union[Unset, str] = UNSET
-    decline_reason: Union[Unset, str] = UNSET
-    topic: Union[Unset, str] = UNSET
-    duration_minutes: Union[Unset, float] = UNSET
-    time_zone: Union[Unset, str] = UNSET
-    times: Union[Unset, List[str]] = UNSET
-    proposed_by: Union[Unset, CommentMeetingViewProposedBy] = UNSET
-    proposer_name: Union[Unset, str] = UNSET
-    counter_proposals: Union[Unset, float] = UNSET
-    accepted_time: Union[Unset, str] = UNSET
-    attendee_name: Union[Unset, str] = UNSET
-    attendee_side: Union[Unset, CommentMeetingViewAttendeeSide] = UNSET
-    closed_by_side: Union[Unset, CommentMeetingViewClosedBySide] = UNSET
-    closed_by_name: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: CommentMeetingViewStatus | Unset = UNSET
+    attendees: list[CommentMeetingAttendee] | Unset = UNSET
+    can_answer: bool | Unset = UNSET
+    can_propose: bool | Unset = UNSET
+    can_cancel: bool | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    link: str | Unset = UNSET
+    decline_reason: str | Unset = UNSET
+    topic: str | Unset = UNSET
+    duration_minutes: float | Unset = UNSET
+    time_zone: str | Unset = UNSET
+    times: list[str] | Unset = UNSET
+    proposed_by: CommentMeetingViewProposedBy | Unset = UNSET
+    proposer_name: str | Unset = UNSET
+    counter_proposals: float | Unset = UNSET
+    accepted_time: str | Unset = UNSET
+    attendee_name: str | Unset = UNSET
+    attendee_side: CommentMeetingViewAttendeeSide | Unset = UNSET
+    closed_by_side: CommentMeetingViewClosedBySide | Unset = UNSET
+    closed_by_name: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        attendees: Union[Unset, List[Dict[str, Any]]] = UNSET
+        attendees: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.attendees, Unset):
             attendees = []
             for attendees_item_data in self.attendees:
@@ -106,11 +110,11 @@ class CommentMeetingView:
 
         time_zone = self.time_zone
 
-        times: Union[Unset, List[str]] = UNSET
+        times: list[str] | Unset = UNSET
         if not isinstance(self.times, Unset):
             times = self.times
 
-        proposed_by: Union[Unset, str] = UNSET
+        proposed_by: str | Unset = UNSET
         if not isinstance(self.proposed_by, Unset):
             proposed_by = self.proposed_by
 
@@ -122,17 +126,17 @@ class CommentMeetingView:
 
         attendee_name = self.attendee_name
 
-        attendee_side: Union[Unset, str] = UNSET
+        attendee_side: str | Unset = UNSET
         if not isinstance(self.attendee_side, Unset):
             attendee_side = self.attendee_side
 
-        closed_by_side: Union[Unset, str] = UNSET
+        closed_by_side: str | Unset = UNSET
         if not isinstance(self.closed_by_side, Unset):
             closed_by_side = self.closed_by_side
 
         closed_by_name = self.closed_by_name
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -179,23 +183,25 @@ class CommentMeetingView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.comment_meeting_attendee import CommentMeetingAttendee
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CommentMeetingViewStatus]
+        status: CommentMeetingViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_comment_meeting_view_status(_status)
 
-        attendees = []
         _attendees = d.pop("attendees", UNSET)
-        for attendees_item_data in _attendees or []:
-            attendees_item = CommentMeetingAttendee.from_dict(attendees_item_data)
+        attendees: list[CommentMeetingAttendee] | Unset = UNSET
+        if _attendees is not UNSET:
+            attendees = []
+            for attendees_item_data in _attendees:
+                attendees_item = CommentMeetingAttendee.from_dict(attendees_item_data)
 
-            attendees.append(attendees_item)
+                attendees.append(attendees_item)
 
         can_answer = d.pop("canAnswer", UNSET)
 
@@ -215,10 +221,10 @@ class CommentMeetingView:
 
         time_zone = d.pop("timeZone", UNSET)
 
-        times = cast(List[str], d.pop("times", UNSET))
+        times = cast(list[str], d.pop("times", UNSET))
 
         _proposed_by = d.pop("proposedBy", UNSET)
-        proposed_by: Union[Unset, CommentMeetingViewProposedBy]
+        proposed_by: CommentMeetingViewProposedBy | Unset
         if isinstance(_proposed_by, Unset):
             proposed_by = UNSET
         else:
@@ -233,14 +239,14 @@ class CommentMeetingView:
         attendee_name = d.pop("attendeeName", UNSET)
 
         _attendee_side = d.pop("attendeeSide", UNSET)
-        attendee_side: Union[Unset, CommentMeetingViewAttendeeSide]
+        attendee_side: CommentMeetingViewAttendeeSide | Unset
         if isinstance(_attendee_side, Unset):
             attendee_side = UNSET
         else:
             attendee_side = check_comment_meeting_view_attendee_side(_attendee_side)
 
         _closed_by_side = d.pop("closedBySide", UNSET)
-        closed_by_side: Union[Unset, CommentMeetingViewClosedBySide]
+        closed_by_side: CommentMeetingViewClosedBySide | Unset
         if isinstance(_closed_by_side, Unset):
             closed_by_side = UNSET
         else:
@@ -275,7 +281,7 @@ class CommentMeetingView:
         return comment_meeting_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

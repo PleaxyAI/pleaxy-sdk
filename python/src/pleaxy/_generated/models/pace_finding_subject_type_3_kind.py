@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaceFindingSubjectType3Kind = Literal["cloud_service"]
 
-PACE_FINDING_SUBJECT_TYPE_3_KIND_VALUES: Set[PaceFindingSubjectType3Kind] = {
+PACE_FINDING_SUBJECT_TYPE_3_KIND_VALUES: set[PaceFindingSubjectType3Kind] = {
     "cloud_service",
 }
 

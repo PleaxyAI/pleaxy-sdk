@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_org_profile_result import GetOrgProfileResult
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/profile",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetOrgProfileResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetOrgProfileResult:
     if response.status_code == 200:
         response_200 = GetOrgProfileResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetOrgProfileResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetOrgProfileResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetOrgProfileResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetOrgProfileResult]:
     """[Both] Get your organization's profile
 
     Raises:
@@ -53,7 +54,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetOrgProfileResult]
+        Response[ApiError | GetOrgProfileResult]
     """
 
     kwargs = _get_kwargs()
@@ -67,8 +68,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetOrgProfileResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetOrgProfileResult | None:
     """[Both] Get your organization's profile
 
     Raises:
@@ -76,7 +77,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetOrgProfileResult
+        ApiError | GetOrgProfileResult
     """
 
     return sync_detailed(
@@ -86,8 +87,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetOrgProfileResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetOrgProfileResult]:
     """[Both] Get your organization's profile
 
     Raises:
@@ -95,7 +96,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetOrgProfileResult]
+        Response[ApiError | GetOrgProfileResult]
     """
 
     kwargs = _get_kwargs()
@@ -107,8 +108,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetOrgProfileResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetOrgProfileResult | None:
     """[Both] Get your organization's profile
 
     Raises:
@@ -116,7 +117,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetOrgProfileResult
+        ApiError | GetOrgProfileResult
     """
 
     return (

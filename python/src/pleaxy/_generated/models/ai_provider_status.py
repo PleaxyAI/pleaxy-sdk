@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiProviderStatus = Literal["connected", "pending"]
 
-AI_PROVIDER_STATUS_VALUES: Set[AiProviderStatus] = {
+AI_PROVIDER_STATUS_VALUES: set[AiProviderStatus] = {
     "connected",
     "pending",
 }

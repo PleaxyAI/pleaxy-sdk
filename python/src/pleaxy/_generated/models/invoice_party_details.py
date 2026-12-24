@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,28 +20,28 @@ T = TypeVar("T", bound="InvoicePartyDetails")
 class InvoicePartyDetails:
     """
     Attributes:
-        name (Union[Unset, str]):
-        address_lines (Union[Unset, List[str]]):
-        address (Union[Unset, PostalAddress]):
-        tax_id (Union[Unset, str]):
-        tax_id_label (Union[Unset, str]):
+        name (str | Unset):
+        address_lines (list[str] | Unset):
+        address (PostalAddress | Unset):
+        tax_id (str | Unset):
+        tax_id_label (str | Unset):
     """
 
-    name: Union[Unset, str] = UNSET
-    address_lines: Union[Unset, List[str]] = UNSET
-    address: Union[Unset, "PostalAddress"] = UNSET
-    tax_id: Union[Unset, str] = UNSET
-    tax_id_label: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: str | Unset = UNSET
+    address_lines: list[str] | Unset = UNSET
+    address: PostalAddress | Unset = UNSET
+    tax_id: str | Unset = UNSET
+    tax_id_label: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        address_lines: Union[Unset, List[str]] = UNSET
+        address_lines: list[str] | Unset = UNSET
         if not isinstance(self.address_lines, Unset):
             address_lines = self.address_lines
 
-        address: Union[Unset, Dict[str, Any]] = UNSET
+        address: dict[str, Any] | Unset = UNSET
         if not isinstance(self.address, Unset):
             address = self.address.to_dict()
 
@@ -45,7 +49,7 @@ class InvoicePartyDetails:
 
         tax_id_label = self.tax_id_label
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if name is not UNSET:
@@ -62,16 +66,16 @@ class InvoicePartyDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.postal_address import PostalAddress
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         name = d.pop("name", UNSET)
 
-        address_lines = cast(List[str], d.pop("addressLines", UNSET))
+        address_lines = cast(list[str], d.pop("addressLines", UNSET))
 
         _address = d.pop("address", UNSET)
-        address: Union[Unset, PostalAddress]
+        address: PostalAddress | Unset
         if isinstance(_address, Unset):
             address = UNSET
         else:
@@ -93,7 +97,7 @@ class InvoicePartyDetails:
         return invoice_party_details
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

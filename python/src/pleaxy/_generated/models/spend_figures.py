@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="SpendFigures")
 class SpendFigures:
     """
     Attributes:
-        committed (Union[Unset, float]):
-        actual (Union[Unset, float]):
-        pending (Union[Unset, float]):
-        unconverted (Union[Unset, float]):
+        committed (float | Unset):
+        actual (float | Unset):
+        pending (float | Unset):
+        unconverted (float | Unset):
     """
 
-    committed: Union[Unset, float] = UNSET
-    actual: Union[Unset, float] = UNSET
-    pending: Union[Unset, float] = UNSET
-    unconverted: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    committed: float | Unset = UNSET
+    actual: float | Unset = UNSET
+    pending: float | Unset = UNSET
+    unconverted: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         committed = self.committed
 
         actual = self.actual
@@ -33,7 +37,7 @@ class SpendFigures:
 
         unconverted = self.unconverted
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if committed is not UNSET:
@@ -48,8 +52,8 @@ class SpendFigures:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         committed = d.pop("committed", UNSET)
 
         actual = d.pop("actual", UNSET)
@@ -69,7 +73,7 @@ class SpendFigures:
         return spend_figures
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

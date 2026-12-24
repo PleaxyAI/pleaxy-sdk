@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PunchoutLineOriginKind = Literal["punchout"]
 
-PUNCHOUT_LINE_ORIGIN_KIND_VALUES: Set[PunchoutLineOriginKind] = {
+PUNCHOUT_LINE_ORIGIN_KIND_VALUES: set[PunchoutLineOriginKind] = {
     "punchout",
 }
 

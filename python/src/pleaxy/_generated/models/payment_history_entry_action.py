@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaymentHistoryEntryAction = Literal[
     "bank_file",
@@ -20,7 +20,7 @@ PaymentHistoryEntryAction = Literal[
     "stripe_succeeded",
 ]
 
-PAYMENT_HISTORY_ENTRY_ACTION_VALUES: Set[PaymentHistoryEntryAction] = {
+PAYMENT_HISTORY_ENTRY_ACTION_VALUES: set[PaymentHistoryEntryAction] = {
     "bank_file",
     "credit_applied",
     "credit_removed",

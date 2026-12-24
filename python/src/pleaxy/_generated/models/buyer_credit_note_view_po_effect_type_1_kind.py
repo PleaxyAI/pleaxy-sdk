@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BuyerCreditNoteViewPoEffectType1Kind = Literal["none"]
 
-BUYER_CREDIT_NOTE_VIEW_PO_EFFECT_TYPE_1_KIND_VALUES: Set[
+BUYER_CREDIT_NOTE_VIEW_PO_EFFECT_TYPE_1_KIND_VALUES: set[
     BuyerCreditNoteViewPoEffectType1Kind
 ] = {
     "none",

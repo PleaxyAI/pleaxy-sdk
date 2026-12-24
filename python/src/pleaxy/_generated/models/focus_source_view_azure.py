@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="FocusSourceViewAzure")
 class FocusSourceViewAzure:
     """
     Attributes:
-        storage_account (Union[Unset, str]):
-        container (Union[Unset, str]):
-        directory (Union[Unset, str]):
+        storage_account (str | Unset):
+        container (str | Unset):
+        directory (str | Unset):
     """
 
-    storage_account: Union[Unset, str] = UNSET
-    container: Union[Unset, str] = UNSET
-    directory: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    storage_account: str | Unset = UNSET
+    container: str | Unset = UNSET
+    directory: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         storage_account = self.storage_account
 
         container = self.container
 
         directory = self.directory
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if storage_account is not UNSET:
@@ -42,8 +46,8 @@ class FocusSourceViewAzure:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         storage_account = d.pop("storageAccount", UNSET)
 
         container = d.pop("container", UNSET)
@@ -60,7 +64,7 @@ class FocusSourceViewAzure:
         return focus_source_view_azure
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

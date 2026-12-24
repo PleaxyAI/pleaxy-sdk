@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 TierFindingType = Literal["contract_tier"]
 
-TIER_FINDING_TYPE_VALUES: Set[TierFindingType] = {
+TIER_FINDING_TYPE_VALUES: set[TierFindingType] = {
     "contract_tier",
 }
 

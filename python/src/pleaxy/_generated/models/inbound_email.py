@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.inbound_email_kind import InboundEmailKind, check_inbound_email_kind
 from ..models.inbound_email_outcome import (
@@ -32,50 +36,50 @@ class InboundEmail:
     """
     Attributes:
         id (str):
-        po_id (Union[Unset, str]):
-        from_ (Union[Unset, str]):
-        from_name (Union[Unset, str]):
-        subject (Union[Unset, str]):
-        received_at (Union[Unset, str]):
-        trust (Union[Unset, InboundEmailTrust]):
-        kind (Union[Unset, InboundEmailKind]):
-        outcome (Union[Unset, InboundEmailOutcome]):
-        reason_code (Union[Unset, InboundEmailReasonCode]):
-        reason (Union[Unset, str]):
-        reason_message_id (Union[Unset, str]):
-        reason_params (Union[Unset, InboundEmailReasonParams]):
-        summary (Union[Unset, str]):
-        text (Union[Unset, str]):
-        attachments (Union[Unset, List['InboundEmailAttachmentsItem']]):
-        receipt_files (Union[Unset, List['ReceiptAttachment']]):
-        draft (Union[Unset, InboundEmailDraft]):
-        result (Union[Unset, InboundEmailResult]):
-        decision (Union[Unset, InboundEmailDecision]):
+        po_id (str | Unset):
+        from_ (str | Unset):
+        from_name (str | Unset):
+        subject (str | Unset):
+        received_at (str | Unset):
+        trust (InboundEmailTrust | Unset):
+        kind (InboundEmailKind | Unset):
+        outcome (InboundEmailOutcome | Unset):
+        reason_code (InboundEmailReasonCode | Unset):
+        reason (str | Unset):
+        reason_message_id (str | Unset):
+        reason_params (InboundEmailReasonParams | Unset):
+        summary (str | Unset):
+        text (str | Unset):
+        attachments (list[InboundEmailAttachmentsItem] | Unset):
+        receipt_files (list[ReceiptAttachment] | Unset):
+        draft (InboundEmailDraft | Unset):
+        result (InboundEmailResult | Unset):
+        decision (InboundEmailDecision | Unset):
     """
 
     id: str
-    po_id: Union[Unset, str] = UNSET
-    from_: Union[Unset, str] = UNSET
-    from_name: Union[Unset, str] = UNSET
-    subject: Union[Unset, str] = UNSET
-    received_at: Union[Unset, str] = UNSET
-    trust: Union[Unset, InboundEmailTrust] = UNSET
-    kind: Union[Unset, InboundEmailKind] = UNSET
-    outcome: Union[Unset, InboundEmailOutcome] = UNSET
-    reason_code: Union[Unset, InboundEmailReasonCode] = UNSET
-    reason: Union[Unset, str] = UNSET
-    reason_message_id: Union[Unset, str] = UNSET
-    reason_params: Union[Unset, "InboundEmailReasonParams"] = UNSET
-    summary: Union[Unset, str] = UNSET
-    text: Union[Unset, str] = UNSET
-    attachments: Union[Unset, List["InboundEmailAttachmentsItem"]] = UNSET
-    receipt_files: Union[Unset, List["ReceiptAttachment"]] = UNSET
-    draft: Union[Unset, "InboundEmailDraft"] = UNSET
-    result: Union[Unset, "InboundEmailResult"] = UNSET
-    decision: Union[Unset, "InboundEmailDecision"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_id: str | Unset = UNSET
+    from_: str | Unset = UNSET
+    from_name: str | Unset = UNSET
+    subject: str | Unset = UNSET
+    received_at: str | Unset = UNSET
+    trust: InboundEmailTrust | Unset = UNSET
+    kind: InboundEmailKind | Unset = UNSET
+    outcome: InboundEmailOutcome | Unset = UNSET
+    reason_code: InboundEmailReasonCode | Unset = UNSET
+    reason: str | Unset = UNSET
+    reason_message_id: str | Unset = UNSET
+    reason_params: InboundEmailReasonParams | Unset = UNSET
+    summary: str | Unset = UNSET
+    text: str | Unset = UNSET
+    attachments: list[InboundEmailAttachmentsItem] | Unset = UNSET
+    receipt_files: list[ReceiptAttachment] | Unset = UNSET
+    draft: InboundEmailDraft | Unset = UNSET
+    result: InboundEmailResult | Unset = UNSET
+    decision: InboundEmailDecision | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         po_id = self.po_id
@@ -88,19 +92,19 @@ class InboundEmail:
 
         received_at = self.received_at
 
-        trust: Union[Unset, str] = UNSET
+        trust: str | Unset = UNSET
         if not isinstance(self.trust, Unset):
             trust = self.trust
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
-        reason_code: Union[Unset, str] = UNSET
+        reason_code: str | Unset = UNSET
         if not isinstance(self.reason_code, Unset):
             reason_code = self.reason_code
 
@@ -108,7 +112,7 @@ class InboundEmail:
 
         reason_message_id = self.reason_message_id
 
-        reason_params: Union[Unset, Dict[str, Any]] = UNSET
+        reason_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reason_params, Unset):
             reason_params = self.reason_params.to_dict()
 
@@ -116,33 +120,33 @@ class InboundEmail:
 
         text = self.text
 
-        attachments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        attachments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.attachments, Unset):
             attachments = []
             for attachments_item_data in self.attachments:
                 attachments_item = attachments_item_data.to_dict()
                 attachments.append(attachments_item)
 
-        receipt_files: Union[Unset, List[Dict[str, Any]]] = UNSET
+        receipt_files: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.receipt_files, Unset):
             receipt_files = []
             for receipt_files_item_data in self.receipt_files:
                 receipt_files_item = receipt_files_item_data.to_dict()
                 receipt_files.append(receipt_files_item)
 
-        draft: Union[Unset, Dict[str, Any]] = UNSET
+        draft: dict[str, Any] | Unset = UNSET
         if not isinstance(self.draft, Unset):
             draft = self.draft.to_dict()
 
-        result: Union[Unset, Dict[str, Any]] = UNSET
+        result: dict[str, Any] | Unset = UNSET
         if not isinstance(self.result, Unset):
             result = self.result.to_dict()
 
-        decision: Union[Unset, Dict[str, Any]] = UNSET
+        decision: dict[str, Any] | Unset = UNSET
         if not isinstance(self.decision, Unset):
             decision = self.decision.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -191,7 +195,7 @@ class InboundEmail:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inbound_email_attachments_item import InboundEmailAttachmentsItem
         from ..models.inbound_email_decision import InboundEmailDecision
         from ..models.inbound_email_draft import InboundEmailDraft
@@ -199,7 +203,7 @@ class InboundEmail:
         from ..models.inbound_email_result import InboundEmailResult
         from ..models.receipt_attachment import ReceiptAttachment
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         po_id = d.pop("poId", UNSET)
@@ -213,28 +217,28 @@ class InboundEmail:
         received_at = d.pop("receivedAt", UNSET)
 
         _trust = d.pop("trust", UNSET)
-        trust: Union[Unset, InboundEmailTrust]
+        trust: InboundEmailTrust | Unset
         if isinstance(_trust, Unset):
             trust = UNSET
         else:
             trust = check_inbound_email_trust(_trust)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, InboundEmailKind]
+        kind: InboundEmailKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
             kind = check_inbound_email_kind(_kind)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, InboundEmailOutcome]
+        outcome: InboundEmailOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
             outcome = check_inbound_email_outcome(_outcome)
 
         _reason_code = d.pop("reasonCode", UNSET)
-        reason_code: Union[Unset, InboundEmailReasonCode]
+        reason_code: InboundEmailReasonCode | Unset
         if isinstance(_reason_code, Unset):
             reason_code = UNSET
         else:
@@ -245,7 +249,7 @@ class InboundEmail:
         reason_message_id = d.pop("reasonMessageId", UNSET)
 
         _reason_params = d.pop("reasonParams", UNSET)
-        reason_params: Union[Unset, InboundEmailReasonParams]
+        reason_params: InboundEmailReasonParams | Unset
         if isinstance(_reason_params, Unset):
             reason_params = UNSET
         else:
@@ -255,38 +259,44 @@ class InboundEmail:
 
         text = d.pop("text", UNSET)
 
-        attachments = []
         _attachments = d.pop("attachments", UNSET)
-        for attachments_item_data in _attachments or []:
-            attachments_item = InboundEmailAttachmentsItem.from_dict(
-                attachments_item_data
-            )
+        attachments: list[InboundEmailAttachmentsItem] | Unset = UNSET
+        if _attachments is not UNSET:
+            attachments = []
+            for attachments_item_data in _attachments:
+                attachments_item = InboundEmailAttachmentsItem.from_dict(
+                    attachments_item_data
+                )
 
-            attachments.append(attachments_item)
+                attachments.append(attachments_item)
 
-        receipt_files = []
         _receipt_files = d.pop("receiptFiles", UNSET)
-        for receipt_files_item_data in _receipt_files or []:
-            receipt_files_item = ReceiptAttachment.from_dict(receipt_files_item_data)
+        receipt_files: list[ReceiptAttachment] | Unset = UNSET
+        if _receipt_files is not UNSET:
+            receipt_files = []
+            for receipt_files_item_data in _receipt_files:
+                receipt_files_item = ReceiptAttachment.from_dict(
+                    receipt_files_item_data
+                )
 
-            receipt_files.append(receipt_files_item)
+                receipt_files.append(receipt_files_item)
 
         _draft = d.pop("draft", UNSET)
-        draft: Union[Unset, InboundEmailDraft]
+        draft: InboundEmailDraft | Unset
         if isinstance(_draft, Unset):
             draft = UNSET
         else:
             draft = InboundEmailDraft.from_dict(_draft)
 
         _result = d.pop("result", UNSET)
-        result: Union[Unset, InboundEmailResult]
+        result: InboundEmailResult | Unset
         if isinstance(_result, Unset):
             result = UNSET
         else:
             result = InboundEmailResult.from_dict(_result)
 
         _decision = d.pop("decision", UNSET)
-        decision: Union[Unset, InboundEmailDecision]
+        decision: InboundEmailDecision | Unset
         if isinstance(_decision, Unset):
             decision = UNSET
         else:
@@ -319,7 +329,7 @@ class InboundEmail:
         return inbound_email
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

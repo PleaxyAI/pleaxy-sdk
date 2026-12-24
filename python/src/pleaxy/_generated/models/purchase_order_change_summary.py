@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.purchase_order_change_summary_outcome import (
     PurchaseOrderChangeSummaryOutcome,
@@ -16,33 +20,33 @@ T = TypeVar("T", bound="PurchaseOrderChangeSummary")
 class PurchaseOrderChangeSummary:
     """
     Attributes:
-        version (Union[Unset, float]):
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        amount_from (Union[Unset, float]):
-        amount_to (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        lines_added (Union[Unset, float]):
-        lines_removed (Union[Unset, float]):
-        lines_changed (Union[Unset, float]):
-        outcome (Union[Unset, PurchaseOrderChangeSummaryOutcome]):
+        version (float | Unset):
+        at (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        amount_from (float | Unset):
+        amount_to (float | Unset):
+        currency (str | Unset):
+        lines_added (float | Unset):
+        lines_removed (float | Unset):
+        lines_changed (float | Unset):
+        outcome (PurchaseOrderChangeSummaryOutcome | Unset):
     """
 
-    version: Union[Unset, float] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    amount_from: Union[Unset, float] = UNSET
-    amount_to: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    lines_added: Union[Unset, float] = UNSET
-    lines_removed: Union[Unset, float] = UNSET
-    lines_changed: Union[Unset, float] = UNSET
-    outcome: Union[Unset, PurchaseOrderChangeSummaryOutcome] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    version: float | Unset = UNSET
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    amount_from: float | Unset = UNSET
+    amount_to: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    lines_added: float | Unset = UNSET
+    lines_removed: float | Unset = UNSET
+    lines_changed: float | Unset = UNSET
+    outcome: PurchaseOrderChangeSummaryOutcome | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         version = self.version
 
         at = self.at
@@ -63,11 +67,11 @@ class PurchaseOrderChangeSummary:
 
         lines_changed = self.lines_changed
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if version is not UNSET:
@@ -96,8 +100,8 @@ class PurchaseOrderChangeSummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         version = d.pop("version", UNSET)
 
         at = d.pop("at", UNSET)
@@ -119,7 +123,7 @@ class PurchaseOrderChangeSummary:
         lines_changed = d.pop("linesChanged", UNSET)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, PurchaseOrderChangeSummaryOutcome]
+        outcome: PurchaseOrderChangeSummaryOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -143,7 +147,7 @@ class PurchaseOrderChangeSummary:
         return purchase_order_change_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

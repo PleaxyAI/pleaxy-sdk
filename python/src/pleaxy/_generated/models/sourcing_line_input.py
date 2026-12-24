@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -14,25 +18,25 @@ class SourcingLineInput:
     Attributes:
         name (str): What is asked for, 1–200 characters.
         qty (float): How many.
-        id (Union[Unset, str]): The line's id, kept across edits so answers stay on it. Absent on a new line: the server
-            gives one.
-        unit (Union[Unset, str]): e.g. each, hour, month.
-        needed_by (Union[Unset, str]): When it is needed, YYYY-MM-DD. The comparison tells whether each answer's lead
-            time meets it.
-        notes (Union[Unset, str]): Specifications or notes for suppliers, up to 2,000 characters.
-        target_unit_price (Union[Unset, float]): The buyer's target unit price. Buyer-only: never shown to a supplier.
+        id (str | Unset): The line's id, kept across edits so answers stay on it. Absent on a new line: the server gives
+            one.
+        unit (str | Unset): e.g. each, hour, month.
+        needed_by (str | Unset): When it is needed, YYYY-MM-DD. The comparison tells whether each answer's lead time
+            meets it.
+        notes (str | Unset): Specifications or notes for suppliers, up to 2,000 characters.
+        target_unit_price (float | Unset): The buyer's target unit price. Buyer-only: never shown to a supplier.
     """
 
     name: str
     qty: float
-    id: Union[Unset, str] = UNSET
-    unit: Union[Unset, str] = UNSET
-    needed_by: Union[Unset, str] = UNSET
-    notes: Union[Unset, str] = UNSET
-    target_unit_price: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    unit: str | Unset = UNSET
+    needed_by: str | Unset = UNSET
+    notes: str | Unset = UNSET
+    target_unit_price: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         name = self.name
 
         qty = self.qty
@@ -47,7 +51,7 @@ class SourcingLineInput:
 
         target_unit_price = self.target_unit_price
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -69,8 +73,8 @@ class SourcingLineInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         name = d.pop("name")
 
         qty = d.pop("qty")
@@ -99,7 +103,7 @@ class SourcingLineInput:
         return sourcing_line_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

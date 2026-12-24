@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="EInvoiceSummaryArchive")
 class EInvoiceSummaryArchive:
     """
     Attributes:
-        key (Union[Unset, str]):
-        sha256 (Union[Unset, str]):
-        retain_until_year (Union[Unset, float]):
+        key (str | Unset):
+        sha256 (str | Unset):
+        retain_until_year (float | Unset):
     """
 
-    key: Union[Unset, str] = UNSET
-    sha256: Union[Unset, str] = UNSET
-    retain_until_year: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key: str | Unset = UNSET
+    sha256: str | Unset = UNSET
+    retain_until_year: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         key = self.key
 
         sha256 = self.sha256
 
         retain_until_year = self.retain_until_year
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if key is not UNSET:
@@ -42,8 +46,8 @@ class EInvoiceSummaryArchive:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         key = d.pop("key", UNSET)
 
         sha256 = d.pop("sha256", UNSET)
@@ -60,7 +64,7 @@ class EInvoiceSummaryArchive:
         return e_invoice_summary_archive
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

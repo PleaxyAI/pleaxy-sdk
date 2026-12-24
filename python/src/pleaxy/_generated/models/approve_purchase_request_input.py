@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,17 +16,17 @@ T = TypeVar("T", bound="ApprovePurchaseRequestInput")
 class ApprovePurchaseRequestInput:
     """
     Attributes:
-        expected_version (Union[Unset, float]): The approval version the caller saw; refused with 409 if the request
-            moved since.
+        expected_version (float | Unset): The approval version the caller saw; refused with 409 if the request moved
+            since.
     """
 
-    expected_version: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    expected_version: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         expected_version = self.expected_version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if expected_version is not UNSET:
@@ -31,8 +35,8 @@ class ApprovePurchaseRequestInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         expected_version = d.pop("expectedVersion", UNSET)
 
         approve_purchase_request_input = cls(
@@ -43,7 +47,7 @@ class ApprovePurchaseRequestInput:
         return approve_purchase_request_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

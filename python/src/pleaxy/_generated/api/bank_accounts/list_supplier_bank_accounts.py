@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.bank_account_view import BankAccountView
 from ...types import Response
 
 
 def _get_kwargs(
     connection_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/bank-accounts/suppliers/{connection_id}".format(
-            connection_id=connection_id,
+            connection_id=quote(str(connection_id), safe=""),
         ),
     }
 
@@ -23,8 +25,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["BankAccountView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[BankAccountView]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -34,15 +36,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["BankAccountView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[BankAccountView]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,8 +56,8 @@ def _build_response(
 def sync_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["BankAccountView"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[BankAccountView]]:
     """[Buyer] A supplier's bank accounts on file, one per billing lane (payee and currency): details
     masked to the last four, status unverified|verified|changing, how each was approved
     (approval.verification: supplier_confirmed|buyer_approved|paid_before, approval.check.method) and
@@ -69,7 +71,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['BankAccountView']]
+        Response[ApiError | list[BankAccountView]]
     """
 
     kwargs = _get_kwargs(
@@ -86,8 +88,8 @@ def sync_detailed(
 def sync(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["BankAccountView"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[BankAccountView] | None:
     """[Buyer] A supplier's bank accounts on file, one per billing lane (payee and currency): details
     masked to the last four, status unverified|verified|changing, how each was approved
     (approval.verification: supplier_confirmed|buyer_approved|paid_before, approval.check.method) and
@@ -101,7 +103,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['BankAccountView']
+        ApiError | list[BankAccountView]
     """
 
     return sync_detailed(
@@ -113,8 +115,8 @@ def sync(
 async def asyncio_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["BankAccountView"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[BankAccountView]]:
     """[Buyer] A supplier's bank accounts on file, one per billing lane (payee and currency): details
     masked to the last four, status unverified|verified|changing, how each was approved
     (approval.verification: supplier_confirmed|buyer_approved|paid_before, approval.check.method) and
@@ -128,7 +130,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['BankAccountView']]
+        Response[ApiError | list[BankAccountView]]
     """
 
     kwargs = _get_kwargs(
@@ -143,8 +145,8 @@ async def asyncio_detailed(
 async def asyncio(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["BankAccountView"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[BankAccountView] | None:
     """[Buyer] A supplier's bank accounts on file, one per billing lane (payee and currency): details
     masked to the last four, status unverified|verified|changing, how each was approved
     (approval.verification: supplier_confirmed|buyer_approved|paid_before, approval.check.method) and
@@ -158,7 +160,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['BankAccountView']
+        ApiError | list[BankAccountView]
     """
 
     return (

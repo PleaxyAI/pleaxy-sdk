@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountApprovalBySide = Literal["buyer", "supplier"]
 
-SUPPLIER_BANK_ACCOUNT_APPROVAL_BY_SIDE_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_APPROVAL_BY_SIDE_VALUES: set[
     SupplierBankAccountApprovalBySide
 ] = {
     "buyer",

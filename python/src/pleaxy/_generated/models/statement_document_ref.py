@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.statement_document_ref_type import (
     StatementDocumentRefType,
@@ -17,37 +21,37 @@ class StatementDocumentRef:
     """
     Attributes:
         id (str):
-        type (Union[Unset, StatementDocumentRefType]):
-        number (Union[Unset, str]):
-        date (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        open_ (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        status (Union[Unset, str]):
-        payment_date (Union[Unset, str]):
-        payment_reference (Union[Unset, str]):
-        invoice_ids (Union[Unset, List[str]]):
+        type_ (StatementDocumentRefType | Unset):
+        number (str | Unset):
+        date (str | Unset):
+        amount (float | Unset):
+        open_ (float | Unset):
+        currency (str | Unset):
+        status (str | Unset):
+        payment_date (str | Unset):
+        payment_reference (str | Unset):
+        invoice_ids (list[str] | Unset):
     """
 
     id: str
-    type: Union[Unset, StatementDocumentRefType] = UNSET
-    number: Union[Unset, str] = UNSET
-    date: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    open_: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    status: Union[Unset, str] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    payment_reference: Union[Unset, str] = UNSET
-    invoice_ids: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: StatementDocumentRefType | Unset = UNSET
+    number: str | Unset = UNSET
+    date: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    open_: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    status: str | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    payment_reference: str | Unset = UNSET
+    invoice_ids: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         number = self.number
 
@@ -65,19 +69,19 @@ class StatementDocumentRef:
 
         payment_reference = self.payment_reference
 
-        invoice_ids: Union[Unset, List[str]] = UNSET
+        invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.invoice_ids, Unset):
             invoice_ids = self.invoice_ids
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "id": id,
             }
         )
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if number is not UNSET:
             field_dict["number"] = number
         if date is not UNSET:
@@ -100,16 +104,16 @@ class StatementDocumentRef:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, StatementDocumentRefType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: StatementDocumentRefType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_statement_document_ref_type(_type)
+            type_ = check_statement_document_ref_type(_type_)
 
         number = d.pop("number", UNSET)
 
@@ -127,11 +131,11 @@ class StatementDocumentRef:
 
         payment_reference = d.pop("paymentReference", UNSET)
 
-        invoice_ids = cast(List[str], d.pop("invoiceIds", UNSET))
+        invoice_ids = cast(list[str], d.pop("invoiceIds", UNSET))
 
         statement_document_ref = cls(
             id=id,
-            type=type,
+            type_=type_,
             number=number,
             date=date,
             amount=amount,
@@ -147,7 +151,7 @@ class StatementDocumentRef:
         return statement_document_ref
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

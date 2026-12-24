@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceDocumentType = Literal["debit_note"]
 
-FEED_VALIDATION_RESULT_INVOICE_DOCUMENT_TYPE_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_DOCUMENT_TYPE_VALUES: set[
     FeedValidationResultInvoiceDocumentType
 ] = {
     "debit_note",

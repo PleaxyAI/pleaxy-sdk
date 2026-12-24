@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.feed_validation_result_invoice_payment_type_0_method import (
     FeedValidationResultInvoicePaymentType0Method,
@@ -28,39 +32,37 @@ T = TypeVar("T", bound="FeedValidationResultInvoicePaymentType0")
 class FeedValidationResultInvoicePaymentType0:
     """
     Attributes:
-        withholdings (Union[Unset, List['InvoiceBreakdownEntry']]):
-        method (Union[Unset, FeedValidationResultInvoicePaymentType0Method]):
-        payment_date (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        recorded_at (Union[Unset, str]):
-        advice_version (Union[Unset, float]):
-        paid_amount (Union[Unset, FeedValidationResultInvoicePaymentType0PaidAmount]):
-        early_payment_discount (Union[Unset, EarlyPaymentDiscountTaken]):
-        status (Union[Unset, FeedValidationResultInvoicePaymentType0Status]):
+        withholdings (list[InvoiceBreakdownEntry] | Unset):
+        method (FeedValidationResultInvoicePaymentType0Method | Unset):
+        payment_date (str | Unset):
+        reference (str | Unset):
+        recorded_at (str | Unset):
+        advice_version (float | Unset):
+        paid_amount (FeedValidationResultInvoicePaymentType0PaidAmount | Unset):
+        early_payment_discount (EarlyPaymentDiscountTaken | Unset):
+        status (FeedValidationResultInvoicePaymentType0Status | Unset):
     """
 
-    withholdings: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    method: Union[Unset, FeedValidationResultInvoicePaymentType0Method] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    recorded_at: Union[Unset, str] = UNSET
-    advice_version: Union[Unset, float] = UNSET
-    paid_amount: Union[Unset, "FeedValidationResultInvoicePaymentType0PaidAmount"] = (
-        UNSET
-    )
-    early_payment_discount: Union[Unset, "EarlyPaymentDiscountTaken"] = UNSET
-    status: Union[Unset, FeedValidationResultInvoicePaymentType0Status] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+    method: FeedValidationResultInvoicePaymentType0Method | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    recorded_at: str | Unset = UNSET
+    advice_version: float | Unset = UNSET
+    paid_amount: FeedValidationResultInvoicePaymentType0PaidAmount | Unset = UNSET
+    early_payment_discount: EarlyPaymentDiscountTaken | Unset = UNSET
+    status: FeedValidationResultInvoicePaymentType0Status | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        withholdings: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        withholdings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withholdings, Unset):
             withholdings = []
             for withholdings_item_data in self.withholdings:
                 withholdings_item = withholdings_item_data.to_dict()
                 withholdings.append(withholdings_item)
 
-        method: Union[Unset, str] = UNSET
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method
 
@@ -72,19 +74,19 @@ class FeedValidationResultInvoicePaymentType0:
 
         advice_version = self.advice_version
 
-        paid_amount: Union[Unset, Dict[str, Any]] = UNSET
+        paid_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_amount, Unset):
             paid_amount = self.paid_amount.to_dict()
 
-        early_payment_discount: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_discount, Unset):
             early_payment_discount = self.early_payment_discount.to_dict()
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if withholdings is not UNSET:
@@ -109,23 +111,27 @@ class FeedValidationResultInvoicePaymentType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
         from ..models.feed_validation_result_invoice_payment_type_0_paid_amount import (
             FeedValidationResultInvoicePaymentType0PaidAmount,
         )
         from ..models.invoice_breakdown_entry import InvoiceBreakdownEntry
 
-        d = src_dict.copy()
-        withholdings = []
+        d = dict(src_dict)
         _withholdings = d.pop("withholdings", UNSET)
-        for withholdings_item_data in _withholdings or []:
-            withholdings_item = InvoiceBreakdownEntry.from_dict(withholdings_item_data)
+        withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _withholdings is not UNSET:
+            withholdings = []
+            for withholdings_item_data in _withholdings:
+                withholdings_item = InvoiceBreakdownEntry.from_dict(
+                    withholdings_item_data
+                )
 
-            withholdings.append(withholdings_item)
+                withholdings.append(withholdings_item)
 
         _method = d.pop("method", UNSET)
-        method: Union[Unset, FeedValidationResultInvoicePaymentType0Method]
+        method: FeedValidationResultInvoicePaymentType0Method | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
@@ -140,7 +146,7 @@ class FeedValidationResultInvoicePaymentType0:
         advice_version = d.pop("adviceVersion", UNSET)
 
         _paid_amount = d.pop("paidAmount", UNSET)
-        paid_amount: Union[Unset, FeedValidationResultInvoicePaymentType0PaidAmount]
+        paid_amount: FeedValidationResultInvoicePaymentType0PaidAmount | Unset
         if isinstance(_paid_amount, Unset):
             paid_amount = UNSET
         else:
@@ -149,7 +155,7 @@ class FeedValidationResultInvoicePaymentType0:
             )
 
         _early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
-        early_payment_discount: Union[Unset, EarlyPaymentDiscountTaken]
+        early_payment_discount: EarlyPaymentDiscountTaken | Unset
         if isinstance(_early_payment_discount, Unset):
             early_payment_discount = UNSET
         else:
@@ -158,7 +164,7 @@ class FeedValidationResultInvoicePaymentType0:
             )
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, FeedValidationResultInvoicePaymentType0Status]
+        status: FeedValidationResultInvoicePaymentType0Status | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -180,7 +186,7 @@ class FeedValidationResultInvoicePaymentType0:
         return feed_validation_result_invoice_payment_type_0
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

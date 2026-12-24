@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.buyer_credit_note_view import BuyerCreditNoteView
 from ...models.reject_credit_note_input import RejectCreditNoteInput
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     credit_note_id: str,
     *,
     body: RejectCreditNoteInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/credit-notes/{credit_note_id}/reject".format(
-            credit_note_id=credit_note_id,
+            credit_note_id=quote(str(credit_note_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[BuyerCreditNoteView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | BuyerCreditNoteView:
     if response.status_code == 201:
         response_201 = BuyerCreditNoteView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[BuyerCreditNoteView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | BuyerCreditNoteView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RejectCreditNoteInput,
-) -> Response[BuyerCreditNoteView]:
+) -> Response[ApiError | BuyerCreditNoteView]:
     """[Buyer] Reject a credit note waiting for acceptance, with a reason the supplier reads.
 
     Args:
@@ -74,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BuyerCreditNoteView]
+        Response[ApiError | BuyerCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -92,9 +92,9 @@ def sync_detailed(
 def sync(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RejectCreditNoteInput,
-) -> Optional[BuyerCreditNoteView]:
+) -> ApiError | BuyerCreditNoteView | None:
     """[Buyer] Reject a credit note waiting for acceptance, with a reason the supplier reads.
 
     Args:
@@ -106,7 +106,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BuyerCreditNoteView
+        ApiError | BuyerCreditNoteView
     """
 
     return sync_detailed(
@@ -119,9 +119,9 @@ def sync(
 async def asyncio_detailed(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RejectCreditNoteInput,
-) -> Response[BuyerCreditNoteView]:
+) -> Response[ApiError | BuyerCreditNoteView]:
     """[Buyer] Reject a credit note waiting for acceptance, with a reason the supplier reads.
 
     Args:
@@ -133,7 +133,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BuyerCreditNoteView]
+        Response[ApiError | BuyerCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -149,9 +149,9 @@ async def asyncio_detailed(
 async def asyncio(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RejectCreditNoteInput,
-) -> Optional[BuyerCreditNoteView]:
+) -> ApiError | BuyerCreditNoteView | None:
     """[Buyer] Reject a credit note waiting for acceptance, with a reason the supplier reads.
 
     Args:
@@ -163,7 +163,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BuyerCreditNoteView
+        ApiError | BuyerCreditNoteView
     """
 
     return (

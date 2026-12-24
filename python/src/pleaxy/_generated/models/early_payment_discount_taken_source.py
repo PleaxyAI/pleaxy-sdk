@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EarlyPaymentDiscountTakenSource = Literal["supplier_offer"]
 
-EARLY_PAYMENT_DISCOUNT_TAKEN_SOURCE_VALUES: Set[EarlyPaymentDiscountTakenSource] = {
+EARLY_PAYMENT_DISCOUNT_TAKEN_SOURCE_VALUES: set[EarlyPaymentDiscountTakenSource] = {
     "supplier_offer",
 }
 

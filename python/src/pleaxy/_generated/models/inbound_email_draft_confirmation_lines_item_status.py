@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailDraftConfirmationLinesItemStatus = Literal[
     "accept", "backordered", "change", "reject"
 ]
 
-INBOUND_EMAIL_DRAFT_CONFIRMATION_LINES_ITEM_STATUS_VALUES: Set[
+INBOUND_EMAIL_DRAFT_CONFIRMATION_LINES_ITEM_STATUS_VALUES: set[
     InboundEmailDraftConfirmationLinesItemStatus
 ] = {
     "accept",

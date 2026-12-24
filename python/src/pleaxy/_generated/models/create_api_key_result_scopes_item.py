@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateApiKeyResultScopesItem = Literal[
     "invoices:feed", "orders:fulfill", "payments:record"
 ]
 
-CREATE_API_KEY_RESULT_SCOPES_ITEM_VALUES: Set[CreateApiKeyResultScopesItem] = {
+CREATE_API_KEY_RESULT_SCOPES_ITEM_VALUES: set[CreateApiKeyResultScopesItem] = {
     "invoices:feed",
     "orders:fulfill",
     "payments:record",

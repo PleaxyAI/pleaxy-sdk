@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_spend_check_response_outcome import (
     AiSpendCheckResponseOutcome,
@@ -23,26 +27,26 @@ T = TypeVar("T", bound="AiSpendCheckResponse")
 class AiSpendCheckResponse:
     """
     Attributes:
-        outcome (Union[Unset, AiSpendCheckResponseOutcome]):
-        period (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        month_to_date (Union[Unset, float]):
-        forecast (Union[Unset, float]):
-        purchase_orders (Union[Unset, List['AiSpendCheckPurchaseOrderLine']]):
-        budget (Union[Unset, AiSpendCheckBudget]):
+        outcome (AiSpendCheckResponseOutcome | Unset):
+        period (str | Unset):
+        currency (str | Unset):
+        month_to_date (float | Unset):
+        forecast (float | Unset):
+        purchase_orders (list[AiSpendCheckPurchaseOrderLine] | Unset):
+        budget (AiSpendCheckBudget | Unset):
     """
 
-    outcome: Union[Unset, AiSpendCheckResponseOutcome] = UNSET
-    period: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    purchase_orders: Union[Unset, List["AiSpendCheckPurchaseOrderLine"]] = UNSET
-    budget: Union[Unset, "AiSpendCheckBudget"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    outcome: AiSpendCheckResponseOutcome | Unset = UNSET
+    period: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    month_to_date: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    purchase_orders: list[AiSpendCheckPurchaseOrderLine] | Unset = UNSET
+    budget: AiSpendCheckBudget | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        outcome: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
@@ -54,18 +58,18 @@ class AiSpendCheckResponse:
 
         forecast = self.forecast
 
-        purchase_orders: Union[Unset, List[Dict[str, Any]]] = UNSET
+        purchase_orders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.purchase_orders, Unset):
             purchase_orders = []
             for purchase_orders_item_data in self.purchase_orders:
                 purchase_orders_item = purchase_orders_item_data.to_dict()
                 purchase_orders.append(purchase_orders_item)
 
-        budget: Union[Unset, Dict[str, Any]] = UNSET
+        budget: dict[str, Any] | Unset = UNSET
         if not isinstance(self.budget, Unset):
             budget = self.budget.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if outcome is not UNSET:
@@ -86,15 +90,15 @@ class AiSpendCheckResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_spend_check_budget import AiSpendCheckBudget
         from ..models.ai_spend_check_purchase_order_line import (
             AiSpendCheckPurchaseOrderLine,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, AiSpendCheckResponseOutcome]
+        outcome: AiSpendCheckResponseOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -108,17 +112,19 @@ class AiSpendCheckResponse:
 
         forecast = d.pop("forecast", UNSET)
 
-        purchase_orders = []
         _purchase_orders = d.pop("purchaseOrders", UNSET)
-        for purchase_orders_item_data in _purchase_orders or []:
-            purchase_orders_item = AiSpendCheckPurchaseOrderLine.from_dict(
-                purchase_orders_item_data
-            )
+        purchase_orders: list[AiSpendCheckPurchaseOrderLine] | Unset = UNSET
+        if _purchase_orders is not UNSET:
+            purchase_orders = []
+            for purchase_orders_item_data in _purchase_orders:
+                purchase_orders_item = AiSpendCheckPurchaseOrderLine.from_dict(
+                    purchase_orders_item_data
+                )
 
-            purchase_orders.append(purchase_orders_item)
+                purchase_orders.append(purchase_orders_item)
 
         _budget = d.pop("budget", UNSET)
-        budget: Union[Unset, AiSpendCheckBudget]
+        budget: AiSpendCheckBudget | Unset
         if isinstance(_budget, Unset):
             budget = UNSET
         else:
@@ -138,7 +144,7 @@ class AiSpendCheckResponse:
         return ai_spend_check_response
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

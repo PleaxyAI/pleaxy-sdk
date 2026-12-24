@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultMatchType = Literal["three_way", "two_way", "usage"]
 
-RECORD_PAYMENT_RESULT_MATCH_TYPE_VALUES: Set[RecordPaymentResultMatchType] = {
+RECORD_PAYMENT_RESULT_MATCH_TYPE_VALUES: set[RecordPaymentResultMatchType] = {
     "three_way",
     "two_way",
     "usage",

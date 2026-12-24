@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiUncoveredSpendReason = Literal["no_po", "over_po"]
 
-AI_UNCOVERED_SPEND_REASON_VALUES: Set[AiUncoveredSpendReason] = {
+AI_UNCOVERED_SPEND_REASON_VALUES: set[AiUncoveredSpendReason] = {
     "no_po",
     "over_po",
 }

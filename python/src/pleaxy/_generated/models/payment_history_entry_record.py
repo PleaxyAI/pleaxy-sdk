@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.payment_history_entry_record_method import (
     PaymentHistoryEntryRecordMethod,
@@ -24,35 +28,35 @@ T = TypeVar("T", bound="PaymentHistoryEntryRecord")
 class PaymentHistoryEntryRecord:
     """
     Attributes:
-        withholdings (Union[Unset, List['InvoiceBreakdownEntry']]):
-        method (Union[Unset, PaymentHistoryEntryRecordMethod]):
-        payment_date (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        recorded_at (Union[Unset, str]):
-        advice_version (Union[Unset, float]):
-        paid_amount (Union[Unset, PaymentHistoryEntryRecordPaidAmount]):
-        early_payment_discount (Union[Unset, EarlyPaymentDiscountTaken]):
+        withholdings (list[InvoiceBreakdownEntry] | Unset):
+        method (PaymentHistoryEntryRecordMethod | Unset):
+        payment_date (str | Unset):
+        reference (str | Unset):
+        recorded_at (str | Unset):
+        advice_version (float | Unset):
+        paid_amount (PaymentHistoryEntryRecordPaidAmount | Unset):
+        early_payment_discount (EarlyPaymentDiscountTaken | Unset):
     """
 
-    withholdings: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    method: Union[Unset, PaymentHistoryEntryRecordMethod] = UNSET
-    payment_date: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    recorded_at: Union[Unset, str] = UNSET
-    advice_version: Union[Unset, float] = UNSET
-    paid_amount: Union[Unset, "PaymentHistoryEntryRecordPaidAmount"] = UNSET
-    early_payment_discount: Union[Unset, "EarlyPaymentDiscountTaken"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+    method: PaymentHistoryEntryRecordMethod | Unset = UNSET
+    payment_date: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    recorded_at: str | Unset = UNSET
+    advice_version: float | Unset = UNSET
+    paid_amount: PaymentHistoryEntryRecordPaidAmount | Unset = UNSET
+    early_payment_discount: EarlyPaymentDiscountTaken | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        withholdings: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        withholdings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withholdings, Unset):
             withholdings = []
             for withholdings_item_data in self.withholdings:
                 withholdings_item = withholdings_item_data.to_dict()
                 withholdings.append(withholdings_item)
 
-        method: Union[Unset, str] = UNSET
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method
 
@@ -64,15 +68,15 @@ class PaymentHistoryEntryRecord:
 
         advice_version = self.advice_version
 
-        paid_amount: Union[Unset, Dict[str, Any]] = UNSET
+        paid_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paid_amount, Unset):
             paid_amount = self.paid_amount.to_dict()
 
-        early_payment_discount: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_discount, Unset):
             early_payment_discount = self.early_payment_discount.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if withholdings is not UNSET:
@@ -95,23 +99,27 @@ class PaymentHistoryEntryRecord:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.early_payment_discount_taken import EarlyPaymentDiscountTaken
         from ..models.invoice_breakdown_entry import InvoiceBreakdownEntry
         from ..models.payment_history_entry_record_paid_amount import (
             PaymentHistoryEntryRecordPaidAmount,
         )
 
-        d = src_dict.copy()
-        withholdings = []
+        d = dict(src_dict)
         _withholdings = d.pop("withholdings", UNSET)
-        for withholdings_item_data in _withholdings or []:
-            withholdings_item = InvoiceBreakdownEntry.from_dict(withholdings_item_data)
+        withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _withholdings is not UNSET:
+            withholdings = []
+            for withholdings_item_data in _withholdings:
+                withholdings_item = InvoiceBreakdownEntry.from_dict(
+                    withholdings_item_data
+                )
 
-            withholdings.append(withholdings_item)
+                withholdings.append(withholdings_item)
 
         _method = d.pop("method", UNSET)
-        method: Union[Unset, PaymentHistoryEntryRecordMethod]
+        method: PaymentHistoryEntryRecordMethod | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
@@ -126,14 +134,14 @@ class PaymentHistoryEntryRecord:
         advice_version = d.pop("adviceVersion", UNSET)
 
         _paid_amount = d.pop("paidAmount", UNSET)
-        paid_amount: Union[Unset, PaymentHistoryEntryRecordPaidAmount]
+        paid_amount: PaymentHistoryEntryRecordPaidAmount | Unset
         if isinstance(_paid_amount, Unset):
             paid_amount = UNSET
         else:
             paid_amount = PaymentHistoryEntryRecordPaidAmount.from_dict(_paid_amount)
 
         _early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
-        early_payment_discount: Union[Unset, EarlyPaymentDiscountTaken]
+        early_payment_discount: EarlyPaymentDiscountTaken | Unset
         if isinstance(_early_payment_discount, Unset):
             early_payment_discount = UNSET
         else:
@@ -156,7 +164,7 @@ class PaymentHistoryEntryRecord:
         return payment_history_entry_record
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultDueDateSource = Literal["default", "stated"]
 
-RECORD_PAYMENT_RESULT_DUE_DATE_SOURCE_VALUES: Set[RecordPaymentResultDueDateSource] = {
+RECORD_PAYMENT_RESULT_DUE_DATE_SOURCE_VALUES: set[RecordPaymentResultDueDateSource] = {
     "default",
     "stated",
 }

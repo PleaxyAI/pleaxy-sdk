@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.mark_credit_request_sent_result import MarkCreditRequestSentResult
 from ...models.mark_requested_input import MarkRequestedInput
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     credit_request_id: str,
     *,
     body: MarkRequestedInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/credit-requests/{credit_request_id}/requested".format(
-            credit_request_id=credit_request_id,
+            credit_request_id=quote(str(credit_request_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[MarkCreditRequestSentResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | MarkCreditRequestSentResult:
     if response.status_code == 201:
         response_201 = MarkCreditRequestSentResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[MarkCreditRequestSentResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | MarkCreditRequestSentResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MarkRequestedInput,
-) -> Response[MarkCreditRequestSentResult]:
+) -> Response[ApiError | MarkCreditRequestSentResult]:
     """[Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out).
 
     Args:
@@ -74,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MarkCreditRequestSentResult]
+        Response[ApiError | MarkCreditRequestSentResult]
     """
 
     kwargs = _get_kwargs(
@@ -92,9 +92,9 @@ def sync_detailed(
 def sync(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MarkRequestedInput,
-) -> Optional[MarkCreditRequestSentResult]:
+) -> ApiError | MarkCreditRequestSentResult | None:
     """[Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out).
 
     Args:
@@ -106,7 +106,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MarkCreditRequestSentResult
+        ApiError | MarkCreditRequestSentResult
     """
 
     return sync_detailed(
@@ -119,9 +119,9 @@ def sync(
 async def asyncio_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MarkRequestedInput,
-) -> Response[MarkCreditRequestSentResult]:
+) -> Response[ApiError | MarkCreditRequestSentResult]:
     """[Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out).
 
     Args:
@@ -133,7 +133,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[MarkCreditRequestSentResult]
+        Response[ApiError | MarkCreditRequestSentResult]
     """
 
     kwargs = _get_kwargs(
@@ -149,9 +149,9 @@ async def asyncio_detailed(
 async def asyncio(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: MarkRequestedInput,
-) -> Optional[MarkCreditRequestSentResult]:
+) -> ApiError | MarkCreditRequestSentResult | None:
     """[Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out).
 
     Args:
@@ -163,7 +163,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        MarkCreditRequestSentResult
+        ApiError | MarkCreditRequestSentResult
     """
 
     return (

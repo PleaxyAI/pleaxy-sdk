@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.invoice_buyer_view import InvoiceBuyerView
 from ...models.reassign_approval_stage_input import ReassignApprovalStageInput
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     invoice_id: str,
     *,
     body: ReassignApprovalStageInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/{invoice_id}/approval/reassign".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[InvoiceBuyerView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | InvoiceBuyerView:
     if response.status_code == 201:
         response_201 = InvoiceBuyerView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[InvoiceBuyerView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | InvoiceBuyerView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReassignApprovalStageInput,
-) -> Response[InvoiceBuyerView]:
+) -> Response[ApiError | InvoiceBuyerView]:
     """[Buyer, administrator] Reassign one pending approval step of this invoice to a different named
     employee. An approval step is actionable only by the employee it names, so this is the only way to
     move a step whose approver is gone or unassigned.
@@ -76,7 +76,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InvoiceBuyerView]
+        Response[ApiError | InvoiceBuyerView]
     """
 
     kwargs = _get_kwargs(
@@ -94,9 +94,9 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReassignApprovalStageInput,
-) -> Optional[InvoiceBuyerView]:
+) -> ApiError | InvoiceBuyerView | None:
     """[Buyer, administrator] Reassign one pending approval step of this invoice to a different named
     employee. An approval step is actionable only by the employee it names, so this is the only way to
     move a step whose approver is gone or unassigned.
@@ -110,7 +110,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InvoiceBuyerView
+        ApiError | InvoiceBuyerView
     """
 
     return sync_detailed(
@@ -123,9 +123,9 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReassignApprovalStageInput,
-) -> Response[InvoiceBuyerView]:
+) -> Response[ApiError | InvoiceBuyerView]:
     """[Buyer, administrator] Reassign one pending approval step of this invoice to a different named
     employee. An approval step is actionable only by the employee it names, so this is the only way to
     move a step whose approver is gone or unassigned.
@@ -139,7 +139,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InvoiceBuyerView]
+        Response[ApiError | InvoiceBuyerView]
     """
 
     kwargs = _get_kwargs(
@@ -155,9 +155,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ReassignApprovalStageInput,
-) -> Optional[InvoiceBuyerView]:
+) -> ApiError | InvoiceBuyerView | None:
     """[Buyer, administrator] Reassign one pending approval step of this invoice to a different named
     employee. An approval step is actionable only by the employee it names, so this is the only way to
     move a step whose approver is gone or unassigned.
@@ -171,7 +171,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InvoiceBuyerView
+        ApiError | InvoiceBuyerView
     """
 
     return (

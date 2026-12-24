@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalHistoryEntrySkipRule = Literal["requester_in_parallel_group"]
 
-APPROVAL_HISTORY_ENTRY_SKIP_RULE_VALUES: Set[ApprovalHistoryEntrySkipRule] = {
+APPROVAL_HISTORY_ENTRY_SKIP_RULE_VALUES: set[ApprovalHistoryEntrySkipRule] = {
     "requester_in_parallel_group",
 }
 

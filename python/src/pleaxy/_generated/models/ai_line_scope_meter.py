@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiLineScopeMeter = Literal[
     "audio_seconds",
@@ -20,7 +20,7 @@ AiLineScopeMeter = Literal[
     "seats",
 ]
 
-AI_LINE_SCOPE_METER_VALUES: Set[AiLineScopeMeter] = {
+AI_LINE_SCOPE_METER_VALUES: set[AiLineScopeMeter] = {
     "audio_seconds",
     "batch_input_tokens",
     "batch_output_tokens",

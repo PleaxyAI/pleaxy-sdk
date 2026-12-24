@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.buyer_sourcing_event_view import BuyerSourcingEventView
 from ...models.create_sourcing_event_input import CreateSourcingEventInput
 from ...types import UNSET, Response, Unset
@@ -13,20 +13,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: CreateSourcingEventInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    idempotency_key: str | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
     if not isinstance(idempotency_key, Unset):
         headers["Idempotency-Key"] = idempotency_key
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/sourcing-events",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +33,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[BuyerSourcingEventView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | BuyerSourcingEventView:
     if response.status_code == 201:
         response_201 = BuyerSourcingEventView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[BuyerSourcingEventView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | BuyerSourcingEventView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,16 +58,16 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateSourcingEventInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Response[BuyerSourcingEventView]:
+    idempotency_key: str | Unset = UNSET,
+) -> Response[ApiError | BuyerSourcingEventView]:
     """[Buyer] Start an RFQ as a draft: blank, or `{ fromRequestId }` from an approved request with no
     order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to
     `sourcing`)
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateSourcingEventInput):
 
     Raises:
@@ -76,7 +75,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BuyerSourcingEventView]
+        Response[ApiError | BuyerSourcingEventView]
     """
 
     kwargs = _get_kwargs(
@@ -93,16 +92,16 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateSourcingEventInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[BuyerSourcingEventView]:
+    idempotency_key: str | Unset = UNSET,
+) -> ApiError | BuyerSourcingEventView | None:
     """[Buyer] Start an RFQ as a draft: blank, or `{ fromRequestId }` from an approved request with no
     order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to
     `sourcing`)
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateSourcingEventInput):
 
     Raises:
@@ -110,7 +109,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BuyerSourcingEventView
+        ApiError | BuyerSourcingEventView
     """
 
     return sync_detailed(
@@ -122,16 +121,16 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateSourcingEventInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Response[BuyerSourcingEventView]:
+    idempotency_key: str | Unset = UNSET,
+) -> Response[ApiError | BuyerSourcingEventView]:
     """[Buyer] Start an RFQ as a draft: blank, or `{ fromRequestId }` from an approved request with no
     order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to
     `sourcing`)
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateSourcingEventInput):
 
     Raises:
@@ -139,7 +138,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BuyerSourcingEventView]
+        Response[ApiError | BuyerSourcingEventView]
     """
 
     kwargs = _get_kwargs(
@@ -154,16 +153,16 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateSourcingEventInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[BuyerSourcingEventView]:
+    idempotency_key: str | Unset = UNSET,
+) -> ApiError | BuyerSourcingEventView | None:
     """[Buyer] Start an RFQ as a draft: blank, or `{ fromRequestId }` from an approved request with no
     order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to
     `sourcing`)
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateSourcingEventInput):
 
     Raises:
@@ -171,7 +170,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BuyerSourcingEventView
+        ApiError | BuyerSourcingEventView
     """
 
     return (

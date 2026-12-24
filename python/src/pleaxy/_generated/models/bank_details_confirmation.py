@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.bank_details_confirmation_confirmed_via import (
     BankDetailsConfirmationConfirmedVia,
@@ -30,28 +34,28 @@ T = TypeVar("T", bound="BankDetailsConfirmation")
 class BankDetailsConfirmation:
     """
     Attributes:
-        status (Union[Unset, BankDetailsConfirmationStatus]):
-        requested_at (Union[Unset, str]):
-        supplier_can_confirm (Union[Unset, bool]):
-        confirmed_via (Union[Unset, BankDetailsConfirmationConfirmedVia]):
-        confirmed_at (Union[Unset, str]):
-        confirmed_by (Union[Unset, BankDetailsConfirmationConfirmedBy]):
-        phone (Union[Unset, BankDetailsConfirmationPhone]):
-        dispute (Union[Unset, BankDetailsConfirmationDispute]):
+        status (BankDetailsConfirmationStatus | Unset):
+        requested_at (str | Unset):
+        supplier_can_confirm (bool | Unset):
+        confirmed_via (BankDetailsConfirmationConfirmedVia | Unset):
+        confirmed_at (str | Unset):
+        confirmed_by (BankDetailsConfirmationConfirmedBy | Unset):
+        phone (BankDetailsConfirmationPhone | Unset):
+        dispute (BankDetailsConfirmationDispute | Unset):
     """
 
-    status: Union[Unset, BankDetailsConfirmationStatus] = UNSET
-    requested_at: Union[Unset, str] = UNSET
-    supplier_can_confirm: Union[Unset, bool] = UNSET
-    confirmed_via: Union[Unset, BankDetailsConfirmationConfirmedVia] = UNSET
-    confirmed_at: Union[Unset, str] = UNSET
-    confirmed_by: Union[Unset, "BankDetailsConfirmationConfirmedBy"] = UNSET
-    phone: Union[Unset, "BankDetailsConfirmationPhone"] = UNSET
-    dispute: Union[Unset, "BankDetailsConfirmationDispute"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: BankDetailsConfirmationStatus | Unset = UNSET
+    requested_at: str | Unset = UNSET
+    supplier_can_confirm: bool | Unset = UNSET
+    confirmed_via: BankDetailsConfirmationConfirmedVia | Unset = UNSET
+    confirmed_at: str | Unset = UNSET
+    confirmed_by: BankDetailsConfirmationConfirmedBy | Unset = UNSET
+    phone: BankDetailsConfirmationPhone | Unset = UNSET
+    dispute: BankDetailsConfirmationDispute | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -59,25 +63,25 @@ class BankDetailsConfirmation:
 
         supplier_can_confirm = self.supplier_can_confirm
 
-        confirmed_via: Union[Unset, str] = UNSET
+        confirmed_via: str | Unset = UNSET
         if not isinstance(self.confirmed_via, Unset):
             confirmed_via = self.confirmed_via
 
         confirmed_at = self.confirmed_at
 
-        confirmed_by: Union[Unset, Dict[str, Any]] = UNSET
+        confirmed_by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.confirmed_by, Unset):
             confirmed_by = self.confirmed_by.to_dict()
 
-        phone: Union[Unset, Dict[str, Any]] = UNSET
+        phone: dict[str, Any] | Unset = UNSET
         if not isinstance(self.phone, Unset):
             phone = self.phone.to_dict()
 
-        dispute: Union[Unset, Dict[str, Any]] = UNSET
+        dispute: dict[str, Any] | Unset = UNSET
         if not isinstance(self.dispute, Unset):
             dispute = self.dispute.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -100,7 +104,7 @@ class BankDetailsConfirmation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.bank_details_confirmation_confirmed_by import (
             BankDetailsConfirmationConfirmedBy,
         )
@@ -111,9 +115,9 @@ class BankDetailsConfirmation:
             BankDetailsConfirmationPhone,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BankDetailsConfirmationStatus]
+        status: BankDetailsConfirmationStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -124,7 +128,7 @@ class BankDetailsConfirmation:
         supplier_can_confirm = d.pop("supplierCanConfirm", UNSET)
 
         _confirmed_via = d.pop("confirmedVia", UNSET)
-        confirmed_via: Union[Unset, BankDetailsConfirmationConfirmedVia]
+        confirmed_via: BankDetailsConfirmationConfirmedVia | Unset
         if isinstance(_confirmed_via, Unset):
             confirmed_via = UNSET
         else:
@@ -135,21 +139,21 @@ class BankDetailsConfirmation:
         confirmed_at = d.pop("confirmedAt", UNSET)
 
         _confirmed_by = d.pop("confirmedBy", UNSET)
-        confirmed_by: Union[Unset, BankDetailsConfirmationConfirmedBy]
+        confirmed_by: BankDetailsConfirmationConfirmedBy | Unset
         if isinstance(_confirmed_by, Unset):
             confirmed_by = UNSET
         else:
             confirmed_by = BankDetailsConfirmationConfirmedBy.from_dict(_confirmed_by)
 
         _phone = d.pop("phone", UNSET)
-        phone: Union[Unset, BankDetailsConfirmationPhone]
+        phone: BankDetailsConfirmationPhone | Unset
         if isinstance(_phone, Unset):
             phone = UNSET
         else:
             phone = BankDetailsConfirmationPhone.from_dict(_phone)
 
         _dispute = d.pop("dispute", UNSET)
-        dispute: Union[Unset, BankDetailsConfirmationDispute]
+        dispute: BankDetailsConfirmationDispute | Unset
         if isinstance(_dispute, Unset):
             dispute = UNSET
         else:
@@ -170,7 +174,7 @@ class BankDetailsConfirmation:
         return bank_details_confirmation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.create_comment_input import CreateCommentInput
 from ...models.document_comment_view import DocumentCommentView
 from ...types import UNSET, Response, Unset
@@ -14,30 +15,29 @@ def _get_kwargs(
     invoice_id: str,
     *,
     body: CreateCommentInput,
-    buyer: Union[Unset, str] = UNSET,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    buyer: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
     if not isinstance(idempotency_key, Unset):
         headers["Idempotency-Key"] = idempotency_key
 
-    params: Dict[str, Any] = {}
+    params: dict[str, Any] = {}
 
     params["buyer"] = buyer
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/{invoice_id}/comments".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
         "params": params,
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -45,21 +45,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[DocumentCommentView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | DocumentCommentView:
     if response.status_code == 201:
         response_201 = DocumentCommentView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[DocumentCommentView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | DocumentCommentView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,18 +71,18 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCommentInput,
-    buyer: Union[Unset, str] = UNSET,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Response[DocumentCommentView]:
+    buyer: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
+) -> Response[ApiError | DocumentCommentView]:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
-        idempotency_key (Union[Unset, str]):
+        buyer (str | Unset):
+        idempotency_key (str | Unset):
         body (CreateCommentInput):
 
     Raises:
@@ -90,7 +90,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DocumentCommentView]
+        Response[ApiError | DocumentCommentView]
     """
 
     kwargs = _get_kwargs(
@@ -110,18 +110,18 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCommentInput,
-    buyer: Union[Unset, str] = UNSET,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[DocumentCommentView]:
+    buyer: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
+) -> ApiError | DocumentCommentView | None:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
-        idempotency_key (Union[Unset, str]):
+        buyer (str | Unset):
+        idempotency_key (str | Unset):
         body (CreateCommentInput):
 
     Raises:
@@ -129,7 +129,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DocumentCommentView
+        ApiError | DocumentCommentView
     """
 
     return sync_detailed(
@@ -144,18 +144,18 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCommentInput,
-    buyer: Union[Unset, str] = UNSET,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Response[DocumentCommentView]:
+    buyer: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
+) -> Response[ApiError | DocumentCommentView]:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
-        idempotency_key (Union[Unset, str]):
+        buyer (str | Unset):
+        idempotency_key (str | Unset):
         body (CreateCommentInput):
 
     Raises:
@@ -163,7 +163,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DocumentCommentView]
+        Response[ApiError | DocumentCommentView]
     """
 
     kwargs = _get_kwargs(
@@ -181,18 +181,18 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateCommentInput,
-    buyer: Union[Unset, str] = UNSET,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[DocumentCommentView]:
+    buyer: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
+) -> ApiError | DocumentCommentView | None:
     """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's
     comments are always shared. `mentions` notifies people in your own workspace. Human session only.
 
     Args:
         invoice_id (str):
-        buyer (Union[Unset, str]):
-        idempotency_key (Union[Unset, str]):
+        buyer (str | Unset):
+        idempotency_key (str | Unset):
         body (CreateCommentInput):
 
     Raises:
@@ -200,7 +200,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DocumentCommentView
+        ApiError | DocumentCommentView
     """
 
     return (

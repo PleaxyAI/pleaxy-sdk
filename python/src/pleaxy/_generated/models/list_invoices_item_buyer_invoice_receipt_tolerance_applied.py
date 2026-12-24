@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,25 +22,25 @@ T = TypeVar("T", bound="ListInvoicesItemBuyerInvoiceReceiptToleranceApplied")
 class ListInvoicesItemBuyerInvoiceReceiptToleranceApplied:
     """
     Attributes:
-        over (Union[Unset, float]):
-        received (Union[Unset, float]):
-        percent (Union[Unset, float]):
-        max_amount (Union[Unset, float]):
-        lines (Union[Unset, List['ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem']]):
-        at (Union[Unset, str]):
+        over (float | Unset):
+        received (float | Unset):
+        percent (float | Unset):
+        max_amount (float | Unset):
+        lines (list[ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem] | Unset):
+        at (str | Unset):
     """
 
-    over: Union[Unset, float] = UNSET
-    received: Union[Unset, float] = UNSET
-    percent: Union[Unset, float] = UNSET
-    max_amount: Union[Unset, float] = UNSET
-    lines: Union[
-        Unset, List["ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem"]
-    ] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    over: float | Unset = UNSET
+    received: float | Unset = UNSET
+    percent: float | Unset = UNSET
+    max_amount: float | Unset = UNSET
+    lines: (
+        list[ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem] | Unset
+    ) = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         over = self.over
 
         received = self.received
@@ -45,7 +49,7 @@ class ListInvoicesItemBuyerInvoiceReceiptToleranceApplied:
 
         max_amount = self.max_amount
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -54,7 +58,7 @@ class ListInvoicesItemBuyerInvoiceReceiptToleranceApplied:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if over is not UNSET:
@@ -73,12 +77,12 @@ class ListInvoicesItemBuyerInvoiceReceiptToleranceApplied:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.list_invoices_item_buyer_invoice_receipt_tolerance_applied_lines_item import (
             ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         over = d.pop("over", UNSET)
 
         received = d.pop("received", UNSET)
@@ -87,16 +91,18 @@ class ListInvoicesItemBuyerInvoiceReceiptToleranceApplied:
 
         max_amount = d.pop("maxAmount", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = (
-                ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem.from_dict(
+        lines: (
+            list[ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem] | Unset
+        ) = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ListInvoicesItemBuyerInvoiceReceiptToleranceAppliedLinesItem.from_dict(
                     lines_item_data
                 )
-            )
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         at = d.pop("at", UNSET)
 
@@ -113,7 +119,7 @@ class ListInvoicesItemBuyerInvoiceReceiptToleranceApplied:
         return list_invoices_item_buyer_invoice_receipt_tolerance_applied
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

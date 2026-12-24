@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,31 +24,31 @@ T = TypeVar("T", bound="AiRenewalRule")
 class AiRenewalRule:
     """
     Attributes:
-        enabled (Union[Unset, bool]):
-        day_of_month (Union[Unset, float]):
-        owner_sub (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        drafted_for (Union[Unset, str]):
-        last_run (Union[Unset, AiRenewalRuleLastRun]):
-        draft_uncovered (Union[Unset, bool]):
-        uncovered_checked_on (Union[Unset, str]):
-        uncovered_drafted (Union[Unset, AiRenewalRuleUncoveredDrafted]):
-        last_uncovered_run (Union[Unset, AiRenewalRuleLastUncoveredRun]):
+        enabled (bool | Unset):
+        day_of_month (float | Unset):
+        owner_sub (str | Unset):
+        updated_at (str | Unset):
+        drafted_for (str | Unset):
+        last_run (AiRenewalRuleLastRun | Unset):
+        draft_uncovered (bool | Unset):
+        uncovered_checked_on (str | Unset):
+        uncovered_drafted (AiRenewalRuleUncoveredDrafted | Unset):
+        last_uncovered_run (AiRenewalRuleLastUncoveredRun | Unset):
     """
 
-    enabled: Union[Unset, bool] = UNSET
-    day_of_month: Union[Unset, float] = UNSET
-    owner_sub: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    drafted_for: Union[Unset, str] = UNSET
-    last_run: Union[Unset, "AiRenewalRuleLastRun"] = UNSET
-    draft_uncovered: Union[Unset, bool] = UNSET
-    uncovered_checked_on: Union[Unset, str] = UNSET
-    uncovered_drafted: Union[Unset, "AiRenewalRuleUncoveredDrafted"] = UNSET
-    last_uncovered_run: Union[Unset, "AiRenewalRuleLastUncoveredRun"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    enabled: bool | Unset = UNSET
+    day_of_month: float | Unset = UNSET
+    owner_sub: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    drafted_for: str | Unset = UNSET
+    last_run: AiRenewalRuleLastRun | Unset = UNSET
+    draft_uncovered: bool | Unset = UNSET
+    uncovered_checked_on: str | Unset = UNSET
+    uncovered_drafted: AiRenewalRuleUncoveredDrafted | Unset = UNSET
+    last_uncovered_run: AiRenewalRuleLastUncoveredRun | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
         day_of_month = self.day_of_month
@@ -55,7 +59,7 @@ class AiRenewalRule:
 
         drafted_for = self.drafted_for
 
-        last_run: Union[Unset, Dict[str, Any]] = UNSET
+        last_run: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_run, Unset):
             last_run = self.last_run.to_dict()
 
@@ -63,15 +67,15 @@ class AiRenewalRule:
 
         uncovered_checked_on = self.uncovered_checked_on
 
-        uncovered_drafted: Union[Unset, Dict[str, Any]] = UNSET
+        uncovered_drafted: dict[str, Any] | Unset = UNSET
         if not isinstance(self.uncovered_drafted, Unset):
             uncovered_drafted = self.uncovered_drafted.to_dict()
 
-        last_uncovered_run: Union[Unset, Dict[str, Any]] = UNSET
+        last_uncovered_run: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_uncovered_run, Unset):
             last_uncovered_run = self.last_uncovered_run.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enabled is not UNSET:
@@ -98,7 +102,7 @@ class AiRenewalRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_renewal_rule_last_run import AiRenewalRuleLastRun
         from ..models.ai_renewal_rule_last_uncovered_run import (
             AiRenewalRuleLastUncoveredRun,
@@ -107,7 +111,7 @@ class AiRenewalRule:
             AiRenewalRuleUncoveredDrafted,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
         day_of_month = d.pop("dayOfMonth", UNSET)
@@ -119,7 +123,7 @@ class AiRenewalRule:
         drafted_for = d.pop("draftedFor", UNSET)
 
         _last_run = d.pop("lastRun", UNSET)
-        last_run: Union[Unset, AiRenewalRuleLastRun]
+        last_run: AiRenewalRuleLastRun | Unset
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
@@ -130,7 +134,7 @@ class AiRenewalRule:
         uncovered_checked_on = d.pop("uncoveredCheckedOn", UNSET)
 
         _uncovered_drafted = d.pop("uncoveredDrafted", UNSET)
-        uncovered_drafted: Union[Unset, AiRenewalRuleUncoveredDrafted]
+        uncovered_drafted: AiRenewalRuleUncoveredDrafted | Unset
         if isinstance(_uncovered_drafted, Unset):
             uncovered_drafted = UNSET
         else:
@@ -139,7 +143,7 @@ class AiRenewalRule:
             )
 
         _last_uncovered_run = d.pop("lastUncoveredRun", UNSET)
-        last_uncovered_run: Union[Unset, AiRenewalRuleLastUncoveredRun]
+        last_uncovered_run: AiRenewalRuleLastUncoveredRun | Unset
         if isinstance(_last_uncovered_run, Unset):
             last_uncovered_run = UNSET
         else:
@@ -164,7 +168,7 @@ class AiRenewalRule:
         return ai_renewal_rule
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

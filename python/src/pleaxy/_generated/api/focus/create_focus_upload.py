@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.create_focus_upload_input import CreateFocusUploadInput
 from ...models.create_focus_upload_result import CreateFocusUploadResult
 from ...types import Response
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: CreateFocusUploadInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/focus-sources/uploads",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[CreateFocusUploadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | CreateFocusUploadResult:
     if response.status_code == 201:
         response_201 = CreateFocusUploadResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[CreateFocusUploadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | CreateFocusUploadResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFocusUploadInput,
-) -> Response[CreateFocusUploadResult]:
+) -> Response[ApiError | CreateFocusUploadResult]:
     """[Buyer] Start a FOCUS file upload (.csv or .csv.gz, up to 500 MB): returns a presigned PUT URL valid
     a few minutes and the upload's id. PUT the file with the returned content type, then call
     CompleteFocusUpload. 'edit' on invoices.
@@ -71,7 +70,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateFocusUploadResult]
+        Response[ApiError | CreateFocusUploadResult]
     """
 
     kwargs = _get_kwargs(
@@ -87,9 +86,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFocusUploadInput,
-) -> Optional[CreateFocusUploadResult]:
+) -> ApiError | CreateFocusUploadResult | None:
     """[Buyer] Start a FOCUS file upload (.csv or .csv.gz, up to 500 MB): returns a presigned PUT URL valid
     a few minutes and the upload's id. PUT the file with the returned content type, then call
     CompleteFocusUpload. 'edit' on invoices.
@@ -102,7 +101,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateFocusUploadResult
+        ApiError | CreateFocusUploadResult
     """
 
     return sync_detailed(
@@ -113,9 +112,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFocusUploadInput,
-) -> Response[CreateFocusUploadResult]:
+) -> Response[ApiError | CreateFocusUploadResult]:
     """[Buyer] Start a FOCUS file upload (.csv or .csv.gz, up to 500 MB): returns a presigned PUT URL valid
     a few minutes and the upload's id. PUT the file with the returned content type, then call
     CompleteFocusUpload. 'edit' on invoices.
@@ -128,7 +127,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateFocusUploadResult]
+        Response[ApiError | CreateFocusUploadResult]
     """
 
     kwargs = _get_kwargs(
@@ -142,9 +141,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFocusUploadInput,
-) -> Optional[CreateFocusUploadResult]:
+) -> ApiError | CreateFocusUploadResult | None:
     """[Buyer] Start a FOCUS file upload (.csv or .csv.gz, up to 500 MB): returns a presigned PUT URL valid
     a few minutes and the upload's id. PUT the file with the returned content type, then call
     CompleteFocusUpload. 'edit' on invoices.
@@ -157,7 +156,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateFocusUploadResult
+        ApiError | CreateFocusUploadResult
     """
 
     return (

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiLimitCredentialInvoicer = Literal["anthropic", "aws", "azure", "gcp", "openai"]
 
-AI_LIMIT_CREDENTIAL_INVOICER_VALUES: Set[AiLimitCredentialInvoicer] = {
+AI_LIMIT_CREDENTIAL_INVOICER_VALUES: set[AiLimitCredentialInvoicer] = {
     "anthropic",
     "aws",
     "azure",

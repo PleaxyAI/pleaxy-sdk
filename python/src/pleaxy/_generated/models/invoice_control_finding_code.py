@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceControlFindingCode = Literal[
     "ai_batch_discount_missing",
@@ -47,7 +47,7 @@ InvoiceControlFindingCode = Literal[
     "usage_rate_above_contract",
 ]
 
-INVOICE_CONTROL_FINDING_CODE_VALUES: Set[InvoiceControlFindingCode] = {
+INVOICE_CONTROL_FINDING_CODE_VALUES: set[InvoiceControlFindingCode] = {
     "ai_batch_discount_missing",
     "ai_cache_discount_missing",
     "ai_capacity_underused",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalRoutingBudgetPeriodKind = Literal["month", "quarter", "year"]
 
-APPROVAL_ROUTING_BUDGET_PERIOD_KIND_VALUES: Set[ApprovalRoutingBudgetPeriodKind] = {
+APPROVAL_ROUTING_BUDGET_PERIOD_KIND_VALUES: set[ApprovalRoutingBudgetPeriodKind] = {
     "month",
     "quarter",
     "year",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderChangeSummaryOutcome = Literal["approved", "draft", "reapproval"]
 
-PURCHASE_ORDER_CHANGE_SUMMARY_OUTCOME_VALUES: Set[PurchaseOrderChangeSummaryOutcome] = {
+PURCHASE_ORDER_CHANGE_SUMMARY_OUTCOME_VALUES: set[PurchaseOrderChangeSummaryOutcome] = {
     "approved",
     "draft",
     "reapproval",

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHoldEnding = Literal[
     "debit_note", "export_first", "none", "payment_in_progress", "release"
 ]
 
-CREDIT_REQUEST_HOLD_ENDING_VALUES: Set[CreditRequestHoldEnding] = {
+CREDIT_REQUEST_HOLD_ENDING_VALUES: set[CreditRequestHoldEnding] = {
     "debit_note",
     "export_first",
     "none",

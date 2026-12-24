@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BankCheckMethod = Literal[
     "bank_letter", "call", "email", "none", "other", "supplier_portal"
 ]
 
-BANK_CHECK_METHOD_VALUES: Set[BankCheckMethod] = {
+BANK_CHECK_METHOD_VALUES: set[BankCheckMethod] = {
     "bank_letter",
     "call",
     "email",

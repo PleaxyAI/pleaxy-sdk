@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.billing_summary_pending_module_removal_modules_item import (
     BillingSummaryPendingModuleRemovalModulesItem,
@@ -16,16 +20,16 @@ T = TypeVar("T", bound="BillingSummaryPendingModuleRemoval")
 class BillingSummaryPendingModuleRemoval:
     """
     Attributes:
-        modules (Union[Unset, List[BillingSummaryPendingModuleRemovalModulesItem]]):
-        at (Union[Unset, str]):
+        modules (list[BillingSummaryPendingModuleRemovalModulesItem] | Unset):
+        at (str | Unset):
     """
 
-    modules: Union[Unset, List[BillingSummaryPendingModuleRemovalModulesItem]] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    modules: list[BillingSummaryPendingModuleRemovalModulesItem] | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        modules: Union[Unset, List[str]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        modules: list[str] | Unset = UNSET
         if not isinstance(self.modules, Unset):
             modules = []
             for modules_item_data in self.modules:
@@ -34,7 +38,7 @@ class BillingSummaryPendingModuleRemoval:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if modules is not UNSET:
@@ -45,16 +49,20 @@ class BillingSummaryPendingModuleRemoval:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        modules = []
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _modules = d.pop("modules", UNSET)
-        for modules_item_data in _modules or []:
-            modules_item = check_billing_summary_pending_module_removal_modules_item(
-                modules_item_data
-            )
+        modules: list[BillingSummaryPendingModuleRemovalModulesItem] | Unset = UNSET
+        if _modules is not UNSET:
+            modules = []
+            for modules_item_data in _modules:
+                modules_item = (
+                    check_billing_summary_pending_module_removal_modules_item(
+                        modules_item_data
+                    )
+                )
 
-            modules.append(modules_item)
+                modules.append(modules_item)
 
         at = d.pop("at", UNSET)
 
@@ -67,7 +75,7 @@ class BillingSummaryPendingModuleRemoval:
         return billing_summary_pending_module_removal
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

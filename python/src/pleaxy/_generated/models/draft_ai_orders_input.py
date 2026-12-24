@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.draft_ai_orders_input_scope import (
     DraftAiOrdersInputScope,
@@ -16,29 +20,28 @@ T = TypeVar("T", bound="DraftAiOrdersInput")
 class DraftAiOrdersInput:
     """
     Attributes:
-        invoicer_ids (List[str]): The invoicers (cloud accounts or AI provider connections) to draft an order for: the
+        invoicer_ids (list[str]): The invoicers (cloud accounts or AI provider connections) to draft an order for: the
             ones recommendations lists under uncovered.
-        period (Union[Unset, str]): The month the orders cover, YYYY-MM. Default this month.
-        scope (Union[Unset, DraftAiOrdersInputScope]): ai (default): lines per model and meter for the AI usage.
-            account: one amount line for everything the cloud account bills, for a cloud account recommendations lists under
-            accounts.
+        period (str | Unset): The month the orders cover, YYYY-MM. Default this month.
+        scope (DraftAiOrdersInputScope | Unset): ai (default): lines per model and meter for the AI usage. account: one
+            amount line for everything the cloud account bills, for a cloud account recommendations lists under accounts.
     """
 
-    invoicer_ids: List[str]
-    period: Union[Unset, str] = UNSET
-    scope: Union[Unset, DraftAiOrdersInputScope] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_ids: list[str]
+    period: str | Unset = UNSET
+    scope: DraftAiOrdersInputScope | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_ids = self.invoicer_ids
 
         period = self.period
 
-        scope: Union[Unset, str] = UNSET
+        scope: str | Unset = UNSET
         if not isinstance(self.scope, Unset):
             scope = self.scope
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -53,14 +56,14 @@ class DraftAiOrdersInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        invoicer_ids = cast(List[str], d.pop("invoicerIds"))
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        invoicer_ids = cast(list[str], d.pop("invoicerIds"))
 
         period = d.pop("period", UNSET)
 
         _scope = d.pop("scope", UNSET)
-        scope: Union[Unset, DraftAiOrdersInputScope]
+        scope: DraftAiOrdersInputScope | Unset
         if isinstance(_scope, Unset):
             scope = UNSET
         else:
@@ -76,7 +79,7 @@ class DraftAiOrdersInput:
         return draft_ai_orders_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

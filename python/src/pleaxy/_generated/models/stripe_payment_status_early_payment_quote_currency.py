@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StripePaymentStatusEarlyPaymentQuoteCurrency = Literal["USD"]
 
-STRIPE_PAYMENT_STATUS_EARLY_PAYMENT_QUOTE_CURRENCY_VALUES: Set[
+STRIPE_PAYMENT_STATUS_EARLY_PAYMENT_QUOTE_CURRENCY_VALUES: set[
     StripePaymentStatusEarlyPaymentQuoteCurrency
 ] = {
     "USD",

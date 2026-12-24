@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingSummaryAvailablePlansItemPlan = Literal["autonomous", "managed", "supplier-plus"]
 
-BILLING_SUMMARY_AVAILABLE_PLANS_ITEM_PLAN_VALUES: Set[
+BILLING_SUMMARY_AVAILABLE_PLANS_ITEM_PLAN_VALUES: set[
     BillingSummaryAvailablePlansItemPlan
 ] = {
     "autonomous",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,24 +17,24 @@ class ReceiptLineInput:
     """
     Attributes:
         line_no (float): The PO line received on.
-        qty (Union[Unset, float]): For a line ordered by quantity: how many, in the line's unit.
-        amount (Union[Unset, float]): For a line ordered by amount (not to exceed): the amount received, before tax, in
-            the order's currency.
+        qty (float | Unset): For a line ordered by quantity: how many, in the line's unit.
+        amount (float | Unset): For a line ordered by amount (not to exceed): the amount received, before tax, in the
+            order's currency.
     """
 
     line_no: float
-    qty: Union[Unset, float] = UNSET
-    amount: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    qty: float | Unset = UNSET
+    amount: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         line_no = self.line_no
 
         qty = self.qty
 
         amount = self.amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -45,8 +49,8 @@ class ReceiptLineInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         line_no = d.pop("lineNo")
 
         qty = d.pop("qty", UNSET)
@@ -63,7 +67,7 @@ class ReceiptLineInput:
         return receipt_line_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

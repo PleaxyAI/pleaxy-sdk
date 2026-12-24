@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.screen_subject_role import ScreenSubjectRole, check_screen_subject_role
 from ..types import UNSET, Unset
@@ -13,22 +17,22 @@ T = TypeVar("T", bound="ScreenSubject")
 class ScreenSubject:
     """
     Attributes:
-        role (Union[Unset, ScreenSubjectRole]):
-        name (Union[Unset, str]):
+        role (ScreenSubjectRole | Unset):
+        name (str | Unset):
     """
 
-    role: Union[Unset, ScreenSubjectRole] = UNSET
-    name: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    role: ScreenSubjectRole | Unset = UNSET
+    name: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        role: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        role: str | Unset = UNSET
         if not isinstance(self.role, Unset):
             role = self.role
 
         name = self.name
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if role is not UNSET:
@@ -39,10 +43,10 @@ class ScreenSubject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _role = d.pop("role", UNSET)
-        role: Union[Unset, ScreenSubjectRole]
+        role: ScreenSubjectRole | Unset
         if isinstance(_role, Unset):
             role = UNSET
         else:
@@ -59,7 +63,7 @@ class ScreenSubject:
         return screen_subject
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

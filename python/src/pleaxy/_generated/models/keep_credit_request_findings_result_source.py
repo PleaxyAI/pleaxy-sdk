@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 KeepCreditRequestFindingsResultSource = Literal["audit", "invoice"]
 
-KEEP_CREDIT_REQUEST_FINDINGS_RESULT_SOURCE_VALUES: Set[
+KEEP_CREDIT_REQUEST_FINDINGS_RESULT_SOURCE_VALUES: set[
     KeepCreditRequestFindingsResultSource
 ] = {
     "audit",

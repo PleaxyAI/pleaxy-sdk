@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingRoundFeedback = Literal["gap", "none", "rank"]
 
-SOURCING_ROUND_FEEDBACK_VALUES: Set[SourcingRoundFeedback] = {
+SOURCING_ROUND_FEEDBACK_VALUES: set[SourcingRoundFeedback] = {
     "gap",
     "none",
     "rank",

@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.convert_purchase_request_input import ConvertPurchaseRequestInput
 from ...models.convert_purchase_request_result import ConvertPurchaseRequestResult
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     request_id: str,
     *,
     body: ConvertPurchaseRequestInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/purchase-requests/{request_id}/convert".format(
-            request_id=request_id,
+            request_id=quote(str(request_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ConvertPurchaseRequestResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ConvertPurchaseRequestResult:
     if response.status_code == 201:
         response_201 = ConvertPurchaseRequestResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ConvertPurchaseRequestResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ConvertPurchaseRequestResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ConvertPurchaseRequestInput,
-) -> Response[ConvertPurchaseRequestResult]:
+) -> Response[ApiError | ConvertPurchaseRequestResult]:
     """[Buyer] Order an approved request: a purchase order from its lines, supplier, cost center, GL
     account and quote, each overridable. Within what was approved it keeps the request's approval.
 
@@ -75,7 +75,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ConvertPurchaseRequestResult]
+        Response[ApiError | ConvertPurchaseRequestResult]
     """
 
     kwargs = _get_kwargs(
@@ -93,9 +93,9 @@ def sync_detailed(
 def sync(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ConvertPurchaseRequestInput,
-) -> Optional[ConvertPurchaseRequestResult]:
+) -> ApiError | ConvertPurchaseRequestResult | None:
     """[Buyer] Order an approved request: a purchase order from its lines, supplier, cost center, GL
     account and quote, each overridable. Within what was approved it keeps the request's approval.
 
@@ -108,7 +108,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ConvertPurchaseRequestResult
+        ApiError | ConvertPurchaseRequestResult
     """
 
     return sync_detailed(
@@ -121,9 +121,9 @@ def sync(
 async def asyncio_detailed(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ConvertPurchaseRequestInput,
-) -> Response[ConvertPurchaseRequestResult]:
+) -> Response[ApiError | ConvertPurchaseRequestResult]:
     """[Buyer] Order an approved request: a purchase order from its lines, supplier, cost center, GL
     account and quote, each overridable. Within what was approved it keeps the request's approval.
 
@@ -136,7 +136,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ConvertPurchaseRequestResult]
+        Response[ApiError | ConvertPurchaseRequestResult]
     """
 
     kwargs = _get_kwargs(
@@ -152,9 +152,9 @@ async def asyncio_detailed(
 async def asyncio(
     request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ConvertPurchaseRequestInput,
-) -> Optional[ConvertPurchaseRequestResult]:
+) -> ApiError | ConvertPurchaseRequestResult | None:
     """[Buyer] Order an approved request: a purchase order from its lines, supplier, cost center, GL
     account and quote, each overridable. Within what was approved it keeps the request's approval.
 
@@ -167,7 +167,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ConvertPurchaseRequestResult
+        ApiError | ConvertPurchaseRequestResult
     """
 
     return (

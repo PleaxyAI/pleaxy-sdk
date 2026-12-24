@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractClausesRereadStatus = Literal["done", "failed", "reading"]
 
-CONTRACT_CLAUSES_REREAD_STATUS_VALUES: Set[ContractClausesRereadStatus] = {
+CONTRACT_CLAUSES_REREAD_STATUS_VALUES: set[ContractClausesRereadStatus] = {
     "done",
     "failed",
     "reading",

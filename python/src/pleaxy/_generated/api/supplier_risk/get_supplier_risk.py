@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.supplier_risk import SupplierRisk
 from ...types import Response
 
 
 def _get_kwargs(
     connection_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/supplier-risk/{connection_id}".format(
-            connection_id=connection_id,
+            connection_id=quote(str(connection_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SupplierRisk]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SupplierRisk:
     if response.status_code == 200:
         response_200 = SupplierRisk.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SupplierRisk]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SupplierRisk]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[SupplierRisk]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | SupplierRisk]:
     """[Buyer] One supplier's risk, by its connection id: as ListSupplierRisk, with bank.status
     none|approved|waiting|changing and the screening's status and checkedAt.
 
@@ -62,7 +64,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierRisk]
+        Response[ApiError | SupplierRisk]
     """
 
     kwargs = _get_kwargs(
@@ -79,8 +81,8 @@ def sync_detailed(
 def sync(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[SupplierRisk]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | SupplierRisk | None:
     """[Buyer] One supplier's risk, by its connection id: as ListSupplierRisk, with bank.status
     none|approved|waiting|changing and the screening's status and checkedAt.
 
@@ -92,7 +94,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierRisk
+        ApiError | SupplierRisk
     """
 
     return sync_detailed(
@@ -104,8 +106,8 @@ def sync(
 async def asyncio_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[SupplierRisk]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | SupplierRisk]:
     """[Buyer] One supplier's risk, by its connection id: as ListSupplierRisk, with bank.status
     none|approved|waiting|changing and the screening's status and checkedAt.
 
@@ -117,7 +119,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierRisk]
+        Response[ApiError | SupplierRisk]
     """
 
     kwargs = _get_kwargs(
@@ -132,8 +134,8 @@ async def asyncio_detailed(
 async def asyncio(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[SupplierRisk]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | SupplierRisk | None:
     """[Buyer] One supplier's risk, by its connection id: as ListSupplierRisk, with bank.status
     none|approved|waiting|changing and the screening's status and checkedAt.
 
@@ -145,7 +147,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierRisk
+        ApiError | SupplierRisk
     """
 
     return (

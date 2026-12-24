@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemSupplierInvoiceSubmittedFormat = Literal[
     "cii", "cxml", "facturae", "fatturapa", "json", "nfe", "nfse", "ubl"
 ]
 
-LIST_INVOICES_ITEM_SUPPLIER_INVOICE_SUBMITTED_FORMAT_VALUES: Set[
+LIST_INVOICES_ITEM_SUPPLIER_INVOICE_SUBMITTED_FORMAT_VALUES: set[
     ListInvoicesItemSupplierInvoiceSubmittedFormat
 ] = {
     "cii",

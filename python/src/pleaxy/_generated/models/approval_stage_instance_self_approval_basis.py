@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalStageInstanceSelfApprovalBasis = Literal["sole_eligible_approver"]
 
-APPROVAL_STAGE_INSTANCE_SELF_APPROVAL_BASIS_VALUES: Set[
+APPROVAL_STAGE_INSTANCE_SELF_APPROVAL_BASIS_VALUES: set[
     ApprovalStageInstanceSelfApprovalBasis
 ] = {
     "sole_eligible_approver",

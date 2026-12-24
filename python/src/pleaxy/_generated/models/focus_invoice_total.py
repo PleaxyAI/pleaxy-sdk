@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,27 +21,27 @@ T = TypeVar("T", bound="FocusInvoiceTotal")
 class FocusInvoiceTotal:
     """
     Attributes:
-        issuer (Union[Unset, str]):
-        billing_account_id (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        total (Union[Unset, float]):
-        by_category (Union[Unset, FocusInvoiceTotalByCategory]):
-        by_service (Union[Unset, FocusInvoiceTotalByService]):
-        corrections (Union[Unset, float]):
+        issuer (str | Unset):
+        billing_account_id (str | Unset):
+        invoice_id (str | Unset):
+        currency (str | Unset):
+        total (float | Unset):
+        by_category (FocusInvoiceTotalByCategory | Unset):
+        by_service (FocusInvoiceTotalByService | Unset):
+        corrections (float | Unset):
     """
 
-    issuer: Union[Unset, str] = UNSET
-    billing_account_id: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    total: Union[Unset, float] = UNSET
-    by_category: Union[Unset, "FocusInvoiceTotalByCategory"] = UNSET
-    by_service: Union[Unset, "FocusInvoiceTotalByService"] = UNSET
-    corrections: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    issuer: str | Unset = UNSET
+    billing_account_id: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    total: float | Unset = UNSET
+    by_category: FocusInvoiceTotalByCategory | Unset = UNSET
+    by_service: FocusInvoiceTotalByService | Unset = UNSET
+    corrections: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         issuer = self.issuer
 
         billing_account_id = self.billing_account_id
@@ -48,17 +52,17 @@ class FocusInvoiceTotal:
 
         total = self.total
 
-        by_category: Union[Unset, Dict[str, Any]] = UNSET
+        by_category: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by_category, Unset):
             by_category = self.by_category.to_dict()
 
-        by_service: Union[Unset, Dict[str, Any]] = UNSET
+        by_service: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by_service, Unset):
             by_service = self.by_service.to_dict()
 
         corrections = self.corrections
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if issuer is not UNSET:
@@ -81,11 +85,11 @@ class FocusInvoiceTotal:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_invoice_total_by_category import FocusInvoiceTotalByCategory
         from ..models.focus_invoice_total_by_service import FocusInvoiceTotalByService
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         issuer = d.pop("issuer", UNSET)
 
         billing_account_id = d.pop("billingAccountId", UNSET)
@@ -97,14 +101,14 @@ class FocusInvoiceTotal:
         total = d.pop("total", UNSET)
 
         _by_category = d.pop("byCategory", UNSET)
-        by_category: Union[Unset, FocusInvoiceTotalByCategory]
+        by_category: FocusInvoiceTotalByCategory | Unset
         if isinstance(_by_category, Unset):
             by_category = UNSET
         else:
             by_category = FocusInvoiceTotalByCategory.from_dict(_by_category)
 
         _by_service = d.pop("byService", UNSET)
-        by_service: Union[Unset, FocusInvoiceTotalByService]
+        by_service: FocusInvoiceTotalByService | Unset
         if isinstance(_by_service, Unset):
             by_service = UNSET
         else:
@@ -127,7 +131,7 @@ class FocusInvoiceTotal:
         return focus_invoice_total
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

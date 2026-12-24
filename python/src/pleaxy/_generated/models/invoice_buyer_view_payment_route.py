@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceBuyerViewPaymentRoute = Literal["erp", "pleaxy"]
 
-INVOICE_BUYER_VIEW_PAYMENT_ROUTE_VALUES: Set[InvoiceBuyerViewPaymentRoute] = {
+INVOICE_BUYER_VIEW_PAYMENT_ROUTE_VALUES: set[InvoiceBuyerViewPaymentRoute] = {
     "erp",
     "pleaxy",
 }

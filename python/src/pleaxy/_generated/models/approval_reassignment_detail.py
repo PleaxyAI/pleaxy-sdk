@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_reassignment_detail_by_policy import (
     ApprovalReassignmentDetailByPolicy,
@@ -20,25 +24,25 @@ T = TypeVar("T", bound="ApprovalReassignmentDetail")
 class ApprovalReassignmentDetail:
     """
     Attributes:
-        from_employee_key (Union[Unset, str]):
-        from_name (Union[Unset, str]):
-        to_employee_key (Union[Unset, str]):
-        to_name (Union[Unset, str]):
-        reason (Union[Unset, str]):
-        on_rebuild (Union[Unset, ApprovalReassignmentDetailOnRebuild]):
-        by_policy (Union[Unset, ApprovalReassignmentDetailByPolicy]):
+        from_employee_key (str | Unset):
+        from_name (str | Unset):
+        to_employee_key (str | Unset):
+        to_name (str | Unset):
+        reason (str | Unset):
+        on_rebuild (ApprovalReassignmentDetailOnRebuild | Unset):
+        by_policy (ApprovalReassignmentDetailByPolicy | Unset):
     """
 
-    from_employee_key: Union[Unset, str] = UNSET
-    from_name: Union[Unset, str] = UNSET
-    to_employee_key: Union[Unset, str] = UNSET
-    to_name: Union[Unset, str] = UNSET
-    reason: Union[Unset, str] = UNSET
-    on_rebuild: Union[Unset, ApprovalReassignmentDetailOnRebuild] = UNSET
-    by_policy: Union[Unset, ApprovalReassignmentDetailByPolicy] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_employee_key: str | Unset = UNSET
+    from_name: str | Unset = UNSET
+    to_employee_key: str | Unset = UNSET
+    to_name: str | Unset = UNSET
+    reason: str | Unset = UNSET
+    on_rebuild: ApprovalReassignmentDetailOnRebuild | Unset = UNSET
+    by_policy: ApprovalReassignmentDetailByPolicy | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_employee_key = self.from_employee_key
 
         from_name = self.from_name
@@ -49,15 +53,15 @@ class ApprovalReassignmentDetail:
 
         reason = self.reason
 
-        on_rebuild: Union[Unset, str] = UNSET
+        on_rebuild: str | Unset = UNSET
         if not isinstance(self.on_rebuild, Unset):
             on_rebuild = self.on_rebuild
 
-        by_policy: Union[Unset, str] = UNSET
+        by_policy: str | Unset = UNSET
         if not isinstance(self.by_policy, Unset):
             by_policy = self.by_policy
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_employee_key is not UNSET:
@@ -78,8 +82,8 @@ class ApprovalReassignmentDetail:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         from_employee_key = d.pop("fromEmployeeKey", UNSET)
 
         from_name = d.pop("fromName", UNSET)
@@ -91,14 +95,14 @@ class ApprovalReassignmentDetail:
         reason = d.pop("reason", UNSET)
 
         _on_rebuild = d.pop("onRebuild", UNSET)
-        on_rebuild: Union[Unset, ApprovalReassignmentDetailOnRebuild]
+        on_rebuild: ApprovalReassignmentDetailOnRebuild | Unset
         if isinstance(_on_rebuild, Unset):
             on_rebuild = UNSET
         else:
             on_rebuild = check_approval_reassignment_detail_on_rebuild(_on_rebuild)
 
         _by_policy = d.pop("byPolicy", UNSET)
-        by_policy: Union[Unset, ApprovalReassignmentDetailByPolicy]
+        by_policy: ApprovalReassignmentDetailByPolicy | Unset
         if isinstance(_by_policy, Unset):
             by_policy = UNSET
         else:
@@ -118,7 +122,7 @@ class ApprovalReassignmentDetail:
         return approval_reassignment_detail
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

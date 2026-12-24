@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingComparisonResponderOnboarding = Literal[
     "approved", "in_progress", "invited", "pending_invite", "rejected", "submitted"
 ]
 
-SOURCING_COMPARISON_RESPONDER_ONBOARDING_VALUES: Set[
+SOURCING_COMPARISON_RESPONDER_ONBOARDING_VALUES: set[
     SourcingComparisonResponderOnboarding
 ] = {
     "approved",

@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.supplier_credit_note_view import SupplierCreditNoteView
 from ...types import Response
 
 
 def _get_kwargs(
     credit_note_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/credit-notes/{credit_note_id}/void".format(
-            credit_note_id=credit_note_id,
+            credit_note_id=quote(str(credit_note_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SupplierCreditNoteView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SupplierCreditNoteView:
     if response.status_code == 201:
         response_201 = SupplierCreditNoteView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SupplierCreditNoteView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SupplierCreditNoteView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[SupplierCreditNoteView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | SupplierCreditNoteView]:
     """[Supplier] Void a credit note the buyer hasn't decided on yet. Its number stays used.
 
     Args:
@@ -61,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierCreditNoteView]
+        Response[ApiError | SupplierCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -78,8 +80,8 @@ def sync_detailed(
 def sync(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[SupplierCreditNoteView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | SupplierCreditNoteView | None:
     """[Supplier] Void a credit note the buyer hasn't decided on yet. Its number stays used.
 
     Args:
@@ -90,7 +92,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierCreditNoteView
+        ApiError | SupplierCreditNoteView
     """
 
     return sync_detailed(
@@ -102,8 +104,8 @@ def sync(
 async def asyncio_detailed(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[SupplierCreditNoteView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | SupplierCreditNoteView]:
     """[Supplier] Void a credit note the buyer hasn't decided on yet. Its number stays used.
 
     Args:
@@ -114,7 +116,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierCreditNoteView]
+        Response[ApiError | SupplierCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -129,8 +131,8 @@ async def asyncio_detailed(
 async def asyncio(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[SupplierCreditNoteView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | SupplierCreditNoteView | None:
     """[Supplier] Void a credit note the buyer hasn't decided on yet. Its number stays used.
 
     Args:
@@ -141,7 +143,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierCreditNoteView
+        ApiError | SupplierCreditNoteView
     """
 
     return (

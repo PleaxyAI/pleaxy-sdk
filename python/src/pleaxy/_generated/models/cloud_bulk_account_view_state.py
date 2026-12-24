@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudBulkAccountViewState = Literal["failed", "verifying"]
 
-CLOUD_BULK_ACCOUNT_VIEW_STATE_VALUES: Set[CloudBulkAccountViewState] = {
+CLOUD_BULK_ACCOUNT_VIEW_STATE_VALUES: set[CloudBulkAccountViewState] = {
     "failed",
     "verifying",
 }

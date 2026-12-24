@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_manual_invoice_input_document_type import (
     CreateManualInvoiceInputDocumentType,
@@ -33,89 +37,86 @@ class CreateManualInvoiceInput:
     Attributes:
         invoice_number (str): Unique per supplier within the buyer's workspace, case-insensitively
         invoice_date (str): YYYY-MM-DD - not in the future, not more than 365 days back
-        line_items (List['CreateManualInvoiceLineItemInput']):
-        connection_id (Union[Unset, str]): The SupplierConnection to invoice - see GET .../invoices/counterparties. A
-            debit note may leave it out: it takes its original invoice's.
-        document_type (Union[Unset, CreateManualInvoiceInputDocumentType]): "debit_note" for an amendment that raises
-            what an invoice asked for (credit notes spec §18): it names the invoice it amends and takes its buyer, supplier,
+        line_items (list[CreateManualInvoiceLineItemInput]):
+        connection_id (str | Unset): The SupplierConnection to invoice - see GET .../invoices/counterparties. A debit
+            note may leave it out: it takes its original invoice's.
+        document_type (CreateManualInvoiceInputDocumentType | Unset): "debit_note" for an amendment that raises what an
+            invoice asked for (credit notes spec §18): it names the invoice it amends and takes its buyer, supplier,
             currency and PO. "invoice" or absent: an invoice.
-        amends_invoice_id (Union[Unset, str]): Debit note: the Pleaxy id of the invoice it amends (or
-            amendsInvoiceNumber).
-        amends_invoice_number (Union[Unset, str]): Debit note: the supplier's number of the invoice it amends, when the
-            Pleaxy id isn't known (the feed's way).
-        replaces_invoice_ids (Union[Unset, List[str]]): A replacement invoice (credit and rebill, credit notes spec
-            §20): the Pleaxy ids of the invoices and debit notes it replaces, 1–20, all from this supplier. Or
-            replacesInvoiceNumbers.
-        replaces_invoice_numbers (Union[Unset, List[str]]): A replacement invoice: the supplier's numbers of the
-            invoices it replaces, when the Pleaxy ids aren't known (the feed's way). 1–20.
-        po_id (Union[Unset, str]): An open PO between exactly this buyer and supplier
-        due_in_days (Union[Unset, float]): 0–365, default 30
-        po_line_no (Union[Unset, float]): The purchase order line this invoice bills (its lineNo), when it is against a
-            PO. An invoice bills one PO line, stated here and never on its lines, and all of its lines are held to it. Lines
-            are never matched by description. Against a one-line PO, an invoice without one bills that line. Against a
-            multi-line PO, an invoice naming no line makes it a discrepancy a person must resolve. A lineNo the PO doesn't
-            have is refused. Not with billsNoPoLine.
-        bills_no_po_line (Union[Unset, bool]): true when the invoice bills none of the PO's lines (an unordered extra, a
-            one-off fee). It draws on the PO's balance only, and the invoice always needs a person's approval. Not with
+        amends_invoice_id (str | Unset): Debit note: the Pleaxy id of the invoice it amends (or amendsInvoiceNumber).
+        amends_invoice_number (str | Unset): Debit note: the supplier's number of the invoice it amends, when the Pleaxy
+            id isn't known (the feed's way).
+        replaces_invoice_ids (list[str] | Unset): A replacement invoice (credit and rebill, credit notes spec §20): the
+            Pleaxy ids of the invoices and debit notes it replaces, 1–20, all from this supplier. Or replacesInvoiceNumbers.
+        replaces_invoice_numbers (list[str] | Unset): A replacement invoice: the supplier's numbers of the invoices it
+            replaces, when the Pleaxy ids aren't known (the feed's way). 1–20.
+        po_id (str | Unset): An open PO between exactly this buyer and supplier
+        due_in_days (float | Unset): 0–365, default 30
+        po_line_no (float | Unset): The purchase order line this invoice bills (its lineNo), when it is against a PO. An
+            invoice bills one PO line, stated here and never on its lines, and all of its lines are held to it. Lines are
+            never matched by description. Against a one-line PO, an invoice without one bills that line. Against a multi-
+            line PO, an invoice naming no line makes it a discrepancy a person must resolve. A lineNo the PO doesn't have is
+            refused. Not with billsNoPoLine.
+        bills_no_po_line (bool | Unset): true when the invoice bills none of the PO's lines (an unordered extra, a one-
+            off fee). It draws on the PO's balance only, and the invoice always needs a person's approval. Not with
             poLineNo. Shipping and handling usually belong in adjustments instead.
-        adjustments (Union[Unset, List['InvoiceAdjustmentInput']]): Invoice-level discounts and charges, before tax. At
-            most 20.
-        source_import_id (Union[Unset, str]): Buyer only: the invoice import (POST .../invoice-imports) this invoice was
+        adjustments (list[InvoiceAdjustmentInput] | Unset): Invoice-level discounts and charges, before tax. At most 20.
+        source_import_id (str | Unset): Buyer only: the invoice import (POST .../invoice-imports) this invoice was
             recorded from. Its document is kept with the invoice when it is a PDF under 8 MB, and the import records the
             invoice.
-        tax_amount (Union[Unset, float]): Total tax on the invoice, as stated by the supplier. It is included in the
-            invoice total. Pleaxy doesn't calculate tax.
-        tax_breakdown (Union[Unset, List['BreakdownEntryInput']]): Tax by type in the invoice's currency, e.g. IVA 21%
-            and a percepción. Must sum to taxAmount, which is then required. At most 20.
-        withholdings (Union[Unset, List['BreakdownEntryInput']]): Amounts the invoice withholds from its total, in the
-            invoice's currency, e.g. ISR retenido 10%. Positive; they reduce what's owed, never the total. Less than the
-            total in all. At most 20.
-        invoice_kind (Union[Unset, CreateManualInvoiceInputInvoiceKind]): "prepayment" for an invoice that bills a
-            deposit (UBL InvoiceTypeCode 386). Its payment can later be deducted from the final invoice.
-        deductions (Union[Unset, List['InvoiceDeductionInput']]): What was already paid towards the invoice after tax:
-            deposits and advances the buyer paid, and credits the seller applied. They reduce what's owed, never the total
-            or its tax. With the withholdings, less than the total. At most 20.
-        payment_currency_amount (Union[Unset, CurrencyAmountInput]):
-        tax_currency_amount (Union[Unset, CurrencyAmountInput]):
-        currency (Union[Unset, str]): ISO 4217, case-insensitive. Optional; absent means the buyer region's currency.
-            For a connected supplier the buyer region's currency is always the one stored, and any other is refused. For an
-            off-platform supplier (no Pleaxy account) it is the currency the invoice is in.
-        remittance_instructions (Union[Unset, RemittanceInstructionsInput]):
-        pdf_base_64 (Union[Unset, str]): Base64-encoded PDF of the invoice
-        issued_in_billing_software (Union[Unset, bool]): The supplier says it issued this document in its own billing
+        tax_amount (float | Unset): Total tax on the invoice, as stated by the supplier. It is included in the invoice
+            total. Pleaxy doesn't calculate tax.
+        tax_breakdown (list[BreakdownEntryInput] | Unset): Tax by type in the invoice's currency, e.g. IVA 21% and a
+            percepción. Must sum to taxAmount, which is then required. At most 20.
+        withholdings (list[BreakdownEntryInput] | Unset): Amounts the invoice withholds from its total, in the invoice's
+            currency, e.g. ISR retenido 10%. Positive; they reduce what's owed, never the total. Less than the total in all.
+            At most 20.
+        invoice_kind (CreateManualInvoiceInputInvoiceKind | Unset): "prepayment" for an invoice that bills a deposit
+            (UBL InvoiceTypeCode 386). Its payment can later be deducted from the final invoice.
+        deductions (list[InvoiceDeductionInput] | Unset): What was already paid towards the invoice after tax: deposits
+            and advances the buyer paid, and credits the seller applied. They reduce what's owed, never the total or its
+            tax. With the withholdings, less than the total. At most 20.
+        payment_currency_amount (CurrencyAmountInput | Unset):
+        tax_currency_amount (CurrencyAmountInput | Unset):
+        currency (str | Unset): ISO 4217, case-insensitive. Optional; absent means the buyer region's currency. For a
+            connected supplier the buyer region's currency is always the one stored, and any other is refused. For an off-
+            platform supplier (no Pleaxy account) it is the currency the invoice is in.
+        remittance_instructions (RemittanceInstructionsInput | Unset):
+        pdf_base_64 (str | Unset): Base64-encoded PDF of the invoice
+        issued_in_billing_software (bool | Unset): The supplier says it issued this document in its own billing
             software, and attaches that software's PDF. Required of a supplier in Spain from 2027-01-01 (Veri*factu): Pleaxy
             records its invoices, it doesn't issue them (400 VERI_FACTU_RECORD_ONLY otherwise).
     """
 
     invoice_number: str
     invoice_date: str
-    line_items: List["CreateManualInvoiceLineItemInput"]
-    connection_id: Union[Unset, str] = UNSET
-    document_type: Union[Unset, CreateManualInvoiceInputDocumentType] = UNSET
-    amends_invoice_id: Union[Unset, str] = UNSET
-    amends_invoice_number: Union[Unset, str] = UNSET
-    replaces_invoice_ids: Union[Unset, List[str]] = UNSET
-    replaces_invoice_numbers: Union[Unset, List[str]] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    due_in_days: Union[Unset, float] = UNSET
-    po_line_no: Union[Unset, float] = UNSET
-    bills_no_po_line: Union[Unset, bool] = UNSET
-    adjustments: Union[Unset, List["InvoiceAdjustmentInput"]] = UNSET
-    source_import_id: Union[Unset, str] = UNSET
-    tax_amount: Union[Unset, float] = UNSET
-    tax_breakdown: Union[Unset, List["BreakdownEntryInput"]] = UNSET
-    withholdings: Union[Unset, List["BreakdownEntryInput"]] = UNSET
-    invoice_kind: Union[Unset, CreateManualInvoiceInputInvoiceKind] = UNSET
-    deductions: Union[Unset, List["InvoiceDeductionInput"]] = UNSET
-    payment_currency_amount: Union[Unset, "CurrencyAmountInput"] = UNSET
-    tax_currency_amount: Union[Unset, "CurrencyAmountInput"] = UNSET
-    currency: Union[Unset, str] = UNSET
-    remittance_instructions: Union[Unset, "RemittanceInstructionsInput"] = UNSET
-    pdf_base_64: Union[Unset, str] = UNSET
-    issued_in_billing_software: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_items: list[CreateManualInvoiceLineItemInput]
+    connection_id: str | Unset = UNSET
+    document_type: CreateManualInvoiceInputDocumentType | Unset = UNSET
+    amends_invoice_id: str | Unset = UNSET
+    amends_invoice_number: str | Unset = UNSET
+    replaces_invoice_ids: list[str] | Unset = UNSET
+    replaces_invoice_numbers: list[str] | Unset = UNSET
+    po_id: str | Unset = UNSET
+    due_in_days: float | Unset = UNSET
+    po_line_no: float | Unset = UNSET
+    bills_no_po_line: bool | Unset = UNSET
+    adjustments: list[InvoiceAdjustmentInput] | Unset = UNSET
+    source_import_id: str | Unset = UNSET
+    tax_amount: float | Unset = UNSET
+    tax_breakdown: list[BreakdownEntryInput] | Unset = UNSET
+    withholdings: list[BreakdownEntryInput] | Unset = UNSET
+    invoice_kind: CreateManualInvoiceInputInvoiceKind | Unset = UNSET
+    deductions: list[InvoiceDeductionInput] | Unset = UNSET
+    payment_currency_amount: CurrencyAmountInput | Unset = UNSET
+    tax_currency_amount: CurrencyAmountInput | Unset = UNSET
+    currency: str | Unset = UNSET
+    remittance_instructions: RemittanceInstructionsInput | Unset = UNSET
+    pdf_base_64: str | Unset = UNSET
+    issued_in_billing_software: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_number = self.invoice_number
 
         invoice_date = self.invoice_date
@@ -127,7 +128,7 @@ class CreateManualInvoiceInput:
 
         connection_id = self.connection_id
 
-        document_type: Union[Unset, str] = UNSET
+        document_type: str | Unset = UNSET
         if not isinstance(self.document_type, Unset):
             document_type = self.document_type
 
@@ -135,11 +136,11 @@ class CreateManualInvoiceInput:
 
         amends_invoice_number = self.amends_invoice_number
 
-        replaces_invoice_ids: Union[Unset, List[str]] = UNSET
+        replaces_invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.replaces_invoice_ids, Unset):
             replaces_invoice_ids = self.replaces_invoice_ids
 
-        replaces_invoice_numbers: Union[Unset, List[str]] = UNSET
+        replaces_invoice_numbers: list[str] | Unset = UNSET
         if not isinstance(self.replaces_invoice_numbers, Unset):
             replaces_invoice_numbers = self.replaces_invoice_numbers
 
@@ -151,7 +152,7 @@ class CreateManualInvoiceInput:
 
         bills_no_po_line = self.bills_no_po_line
 
-        adjustments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        adjustments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.adjustments, Unset):
             adjustments = []
             for adjustments_item_data in self.adjustments:
@@ -162,42 +163,42 @@ class CreateManualInvoiceInput:
 
         tax_amount = self.tax_amount
 
-        tax_breakdown: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tax_breakdown: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tax_breakdown, Unset):
             tax_breakdown = []
             for tax_breakdown_item_data in self.tax_breakdown:
                 tax_breakdown_item = tax_breakdown_item_data.to_dict()
                 tax_breakdown.append(tax_breakdown_item)
 
-        withholdings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        withholdings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withholdings, Unset):
             withholdings = []
             for withholdings_item_data in self.withholdings:
                 withholdings_item = withholdings_item_data.to_dict()
                 withholdings.append(withholdings_item)
 
-        invoice_kind: Union[Unset, str] = UNSET
+        invoice_kind: str | Unset = UNSET
         if not isinstance(self.invoice_kind, Unset):
             invoice_kind = self.invoice_kind
 
-        deductions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        deductions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.deductions, Unset):
             deductions = []
             for deductions_item_data in self.deductions:
                 deductions_item = deductions_item_data.to_dict()
                 deductions.append(deductions_item)
 
-        payment_currency_amount: Union[Unset, Dict[str, Any]] = UNSET
+        payment_currency_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_currency_amount, Unset):
             payment_currency_amount = self.payment_currency_amount.to_dict()
 
-        tax_currency_amount: Union[Unset, Dict[str, Any]] = UNSET
+        tax_currency_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tax_currency_amount, Unset):
             tax_currency_amount = self.tax_currency_amount.to_dict()
 
         currency = self.currency
 
-        remittance_instructions: Union[Unset, Dict[str, Any]] = UNSET
+        remittance_instructions: dict[str, Any] | Unset = UNSET
         if not isinstance(self.remittance_instructions, Unset):
             remittance_instructions = self.remittance_instructions.to_dict()
 
@@ -205,7 +206,7 @@ class CreateManualInvoiceInput:
 
         issued_in_billing_software = self.issued_in_billing_software
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -264,7 +265,7 @@ class CreateManualInvoiceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.breakdown_entry_input import BreakdownEntryInput
         from ..models.create_manual_invoice_line_item_input import (
             CreateManualInvoiceLineItemInput,
@@ -274,7 +275,7 @@ class CreateManualInvoiceInput:
         from ..models.invoice_deduction_input import InvoiceDeductionInput
         from ..models.remittance_instructions_input import RemittanceInstructionsInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoice_number = d.pop("invoiceNumber")
 
         invoice_date = d.pop("invoiceDate")
@@ -291,7 +292,7 @@ class CreateManualInvoiceInput:
         connection_id = d.pop("connectionId", UNSET)
 
         _document_type = d.pop("documentType", UNSET)
-        document_type: Union[Unset, CreateManualInvoiceInputDocumentType]
+        document_type: CreateManualInvoiceInputDocumentType | Unset
         if isinstance(_document_type, Unset):
             document_type = UNSET
         else:
@@ -303,10 +304,10 @@ class CreateManualInvoiceInput:
 
         amends_invoice_number = d.pop("amendsInvoiceNumber", UNSET)
 
-        replaces_invoice_ids = cast(List[str], d.pop("replacesInvoiceIds", UNSET))
+        replaces_invoice_ids = cast(list[str], d.pop("replacesInvoiceIds", UNSET))
 
         replaces_invoice_numbers = cast(
-            List[str], d.pop("replacesInvoiceNumbers", UNSET)
+            list[str], d.pop("replacesInvoiceNumbers", UNSET)
         )
 
         po_id = d.pop("poId", UNSET)
@@ -317,47 +318,61 @@ class CreateManualInvoiceInput:
 
         bills_no_po_line = d.pop("billsNoPoLine", UNSET)
 
-        adjustments = []
         _adjustments = d.pop("adjustments", UNSET)
-        for adjustments_item_data in _adjustments or []:
-            adjustments_item = InvoiceAdjustmentInput.from_dict(adjustments_item_data)
+        adjustments: list[InvoiceAdjustmentInput] | Unset = UNSET
+        if _adjustments is not UNSET:
+            adjustments = []
+            for adjustments_item_data in _adjustments:
+                adjustments_item = InvoiceAdjustmentInput.from_dict(
+                    adjustments_item_data
+                )
 
-            adjustments.append(adjustments_item)
+                adjustments.append(adjustments_item)
 
         source_import_id = d.pop("sourceImportId", UNSET)
 
         tax_amount = d.pop("taxAmount", UNSET)
 
-        tax_breakdown = []
         _tax_breakdown = d.pop("taxBreakdown", UNSET)
-        for tax_breakdown_item_data in _tax_breakdown or []:
-            tax_breakdown_item = BreakdownEntryInput.from_dict(tax_breakdown_item_data)
+        tax_breakdown: list[BreakdownEntryInput] | Unset = UNSET
+        if _tax_breakdown is not UNSET:
+            tax_breakdown = []
+            for tax_breakdown_item_data in _tax_breakdown:
+                tax_breakdown_item = BreakdownEntryInput.from_dict(
+                    tax_breakdown_item_data
+                )
 
-            tax_breakdown.append(tax_breakdown_item)
+                tax_breakdown.append(tax_breakdown_item)
 
-        withholdings = []
         _withholdings = d.pop("withholdings", UNSET)
-        for withholdings_item_data in _withholdings or []:
-            withholdings_item = BreakdownEntryInput.from_dict(withholdings_item_data)
+        withholdings: list[BreakdownEntryInput] | Unset = UNSET
+        if _withholdings is not UNSET:
+            withholdings = []
+            for withholdings_item_data in _withholdings:
+                withholdings_item = BreakdownEntryInput.from_dict(
+                    withholdings_item_data
+                )
 
-            withholdings.append(withholdings_item)
+                withholdings.append(withholdings_item)
 
         _invoice_kind = d.pop("invoiceKind", UNSET)
-        invoice_kind: Union[Unset, CreateManualInvoiceInputInvoiceKind]
+        invoice_kind: CreateManualInvoiceInputInvoiceKind | Unset
         if isinstance(_invoice_kind, Unset):
             invoice_kind = UNSET
         else:
             invoice_kind = check_create_manual_invoice_input_invoice_kind(_invoice_kind)
 
-        deductions = []
         _deductions = d.pop("deductions", UNSET)
-        for deductions_item_data in _deductions or []:
-            deductions_item = InvoiceDeductionInput.from_dict(deductions_item_data)
+        deductions: list[InvoiceDeductionInput] | Unset = UNSET
+        if _deductions is not UNSET:
+            deductions = []
+            for deductions_item_data in _deductions:
+                deductions_item = InvoiceDeductionInput.from_dict(deductions_item_data)
 
-            deductions.append(deductions_item)
+                deductions.append(deductions_item)
 
         _payment_currency_amount = d.pop("paymentCurrencyAmount", UNSET)
-        payment_currency_amount: Union[Unset, CurrencyAmountInput]
+        payment_currency_amount: CurrencyAmountInput | Unset
         if isinstance(_payment_currency_amount, Unset):
             payment_currency_amount = UNSET
         else:
@@ -366,7 +381,7 @@ class CreateManualInvoiceInput:
             )
 
         _tax_currency_amount = d.pop("taxCurrencyAmount", UNSET)
-        tax_currency_amount: Union[Unset, CurrencyAmountInput]
+        tax_currency_amount: CurrencyAmountInput | Unset
         if isinstance(_tax_currency_amount, Unset):
             tax_currency_amount = UNSET
         else:
@@ -375,7 +390,7 @@ class CreateManualInvoiceInput:
         currency = d.pop("currency", UNSET)
 
         _remittance_instructions = d.pop("remittanceInstructions", UNSET)
-        remittance_instructions: Union[Unset, RemittanceInstructionsInput]
+        remittance_instructions: RemittanceInstructionsInput | Unset
         if isinstance(_remittance_instructions, Unset):
             remittance_instructions = UNSET
         else:
@@ -420,7 +435,7 @@ class CreateManualInvoiceInput:
         return create_manual_invoice_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BudgetControlSettingsPeriod = Literal["month", "quarter", "year"]
 
-BUDGET_CONTROL_SETTINGS_PERIOD_VALUES: Set[BudgetControlSettingsPeriod] = {
+BUDGET_CONTROL_SETTINGS_PERIOD_VALUES: set[BudgetControlSettingsPeriod] = {
     "month",
     "quarter",
     "year",

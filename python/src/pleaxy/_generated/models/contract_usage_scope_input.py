@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -14,18 +18,18 @@ class ContractUsageScopeInput:
     Attributes:
         sku (str): The SKU as the supplier's bill names it (AWS's usage type, a FOCUS SKU meter or id); * stands for any
             run of characters.
-        service (Union[Unset, str]): Only for this service, as the bill names it (FOCUS ServiceName).
-        region (Union[Unset, str]): Only for this region (FOCUS RegionId).
-        unit (Union[Unset, str]): The unit the rate is per, for the reader (e.g. Hours, GB).
+        service (str | Unset): Only for this service, as the bill names it (FOCUS ServiceName).
+        region (str | Unset): Only for this region (FOCUS RegionId).
+        unit (str | Unset): The unit the rate is per, for the reader (e.g. Hours, GB).
     """
 
     sku: str
-    service: Union[Unset, str] = UNSET
-    region: Union[Unset, str] = UNSET
-    unit: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    service: str | Unset = UNSET
+    region: str | Unset = UNSET
+    unit: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         sku = self.sku
 
         service = self.service
@@ -34,7 +38,7 @@ class ContractUsageScopeInput:
 
         unit = self.unit
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -51,8 +55,8 @@ class ContractUsageScopeInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         sku = d.pop("sku")
 
         service = d.pop("service", UNSET)
@@ -72,7 +76,7 @@ class ContractUsageScopeInput:
         return contract_usage_scope_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="SourcingAuctionBoardBidsItem")
 class SourcingAuctionBoardBidsItem:
     """
     Attributes:
-        at (Union[Unset, str]):
-        supplier_key (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        total (Union[Unset, float]):
+        at (str | Unset):
+        supplier_key (str | Unset):
+        supplier_name (str | Unset):
+        total (float | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    total: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    supplier_key: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    total: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
         supplier_key = self.supplier_key
@@ -33,7 +37,7 @@ class SourcingAuctionBoardBidsItem:
 
         total = self.total
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -48,8 +52,8 @@ class SourcingAuctionBoardBidsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         supplier_key = d.pop("supplierKey", UNSET)
@@ -69,7 +73,7 @@ class SourcingAuctionBoardBidsItem:
         return sourcing_auction_board_bids_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

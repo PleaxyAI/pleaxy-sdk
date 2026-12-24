@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateFocusExportInputInclude = Literal["all", "non_cloud"]
 
-CREATE_FOCUS_EXPORT_INPUT_INCLUDE_VALUES: Set[CreateFocusExportInputInclude] = {
+CREATE_FOCUS_EXPORT_INPUT_INCLUDE_VALUES: set[CreateFocusExportInputInclude] = {
     "all",
     "non_cloud",
 }

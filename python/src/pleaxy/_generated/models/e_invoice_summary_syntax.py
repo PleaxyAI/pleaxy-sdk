@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EInvoiceSummarySyntax = Literal["cii", "facturae", "fatturapa", "nfe", "nfse", "ubl"]
 
-E_INVOICE_SUMMARY_SYNTAX_VALUES: Set[EInvoiceSummarySyntax] = {
+E_INVOICE_SUMMARY_SYNTAX_VALUES: set[EInvoiceSummarySyntax] = {
     "cii",
     "facturae",
     "fatturapa",

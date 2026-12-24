@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EInvoiceSummaryProfile = Literal[
     "en16931",
@@ -16,7 +16,7 @@ EInvoiceSummaryProfile = Literal[
     "xrechnung-extension",
 ]
 
-E_INVOICE_SUMMARY_PROFILE_VALUES: Set[EInvoiceSummaryProfile] = {
+E_INVOICE_SUMMARY_PROFILE_VALUES: set[EInvoiceSummaryProfile] = {
     "en16931",
     "factur-x-basic",
     "factur-x-basic-wl",

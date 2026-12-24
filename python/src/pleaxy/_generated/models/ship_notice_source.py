@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ShipNoticeSource = Literal["api", "cxml", "email", "portal"]
 
-SHIP_NOTICE_SOURCE_VALUES: Set[ShipNoticeSource] = {
+SHIP_NOTICE_SOURCE_VALUES: set[ShipNoticeSource] = {
     "api",
     "cxml",
     "email",

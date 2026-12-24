@@ -20,12 +20,13 @@ class ActivityResource:
         invoice_id: str,
         *,
         body: CreateCommentInput,
-        buyer: Union[Unset, str] = UNSET,
-        idempotency_key: Union[Unset, str] = UNSET,
+        buyer: str | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
     ) -> DocumentCommentView:
         """[Both] Comment on an invoice - internal to your team, or shared with the other side. A Supplier's comments are always shared. `mentions` notifies people in your own workspace. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.activity.add_invoice_comment",
+            statuses=(201,),
             invoice_id=invoice_id,
             body=body,
             buyer=buyer,
@@ -37,12 +38,13 @@ class ActivityResource:
         po_id: str,
         *,
         body: CreateCommentInput,
-        buyer: Union[Unset, str] = UNSET,
-        idempotency_key: Union[Unset, str] = UNSET,
+        buyer: str | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
     ) -> DocumentCommentView:
         """[Both] Comment on a purchase order - as AddInvoiceComment. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.activity.add_purchase_order_comment",
+            statuses=(201,),
             po_id=po_id,
             body=body,
             buyer=buyer,
@@ -50,53 +52,58 @@ class ActivityResource:
         )
 
     def delete_invoice_comment(
-        self, invoice_id: str, comment_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, comment_id: str, *, buyer: str | Unset = UNSET
     ) -> DocumentCommentView:
         """[Both] Take back your own comment on an invoice: its text is removed, the thread keeps that a comment was made. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.activity.delete_invoice_comment",
+            statuses=(200,),
             invoice_id=invoice_id,
             comment_id=comment_id,
             buyer=buyer,
         )
 
     def delete_purchase_order_comment(
-        self, po_id: str, comment_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, comment_id: str, *, buyer: str | Unset = UNSET
     ) -> DocumentCommentView:
         """[Both] Take back your own comment on a purchase order. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.activity.delete_purchase_order_comment",
+            statuses=(200,),
             po_id=po_id,
             comment_id=comment_id,
             buyer=buyer,
         )
 
     def get_invoice_activity(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> GetInvoiceActivityResult:
         """[Both] An invoice's activity, oldest first: its arrival, checks, matches, approval steps, rejection, payments, reminders and comments. Each entry has a `kind` and structured `data`, never prose. A Supplier caller gets its arrival, outcome, recorded payments, reminders and shared comments only. Takes GetInvoice's ?buyer=."""
         return self._transport.call(
             "pleaxy._generated.api.activity.get_invoice_activity",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
 
     def list_invoice_comments(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> ListInvoiceCommentsResult:
         """[Both] Comments on an invoice, oldest first: your side's internal ones and every shared one. Takes GetInvoice's ?buyer=."""
         return self._transport.call(
             "pleaxy._generated.api.activity.list_invoice_comments",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
 
     def list_purchase_order_comments(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, *, buyer: str | Unset = UNSET
     ) -> ListPurchaseOrderCommentsResult:
         """[Both] Comments on a purchase order, oldest first: your side's internal ones and every shared one. Takes GetPurchaseOrder's ?buyer=."""
         return self._transport.call(
             "pleaxy._generated.api.activity.list_purchase_order_comments",
+            statuses=(200,),
             po_id=po_id,
             buyer=buyer,
         )
@@ -110,37 +117,44 @@ class AiProvidersResource:
         """[Buyer] Add an AI invoicer (openai, anthropic, mistral, cohere, xai, openrouter, snowflake, databricks, coreweave, lambda, nebius, crusoe, cursor, github, microsoft, slack, zoom) to the suppliers list without connecting: its pre-created supplier row, pending invite. Idempotent; connecting later links to the same row. 409 SUPPLIER_ALREADY_LISTED when a supplier of that name already has a relationship under way. 'create' on suppliers."""
         return self._transport.call(
             "pleaxy._generated.api.ai_providers.add_ai_provider_supplier",
+            statuses=(201,),
             provider=provider,
         )
 
     def create_ai_provider(self, *, body: CreateAiProviderInput) -> AiProvider:
         """[Buyer] Connect a direct AI provider whose connector is switched on. OpenAI, Anthropic and Mistral take a read-only admin key, checked with one read before anything is saved and then stored KMS-encrypted; Snowflake gets a key pair Pleaxy generates, returned pending with its public key to assign to the service user (sync then finishes connecting). Seat tools read only the month's active users for the seat check: Cursor (an Admin API key), Slack (a workspace admin's xoxp- user token with the admin scope) and Zoom (a Server-to-Server OAuth app: `zoom.accountId` and `zoom.clientId`, the client secret as key). Usage-billed suppliers read only the month's billed total, for the invoice check: Datadog (`datadog.site` and `datadog.apiKey`, a service account's application key scoped to usage_read and billing_read as key), Twilio (`twilio.accountSid` and `twilio.keySid`, a restricted key's secret with Usage Records read as key), MongoDB Atlas (`mongodb.orgId` and `mongodb.clientId`, an Organization Billing Viewer service account's client secret as key), Confluent Cloud (`confluent.keyId`, a BillingAdmin service account's Cloud API key secret as key) and Vercel (`vercel.teamId`, a team-scoped token as key). Confluent and Vercel offer no read-only billing credential: theirs can also change billing settings, and Pleaxy only reads with it. Seats the provider's pre-created supplier row. Counts toward the plan's provider limit. 'create' on suppliers."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_providers.create_ai_provider", body=body
+            "pleaxy._generated.api.ai_providers.create_ai_provider",
+            statuses=(201,),
+            body=body,
         )
 
     def delete_ai_provider(self, id: str) -> DeleteAiProviderResult:
         """[Buyer] Disconnect a direct AI provider: the connection and its encrypted key are deleted; its AI lines stay as history. Revoke the key at the provider too. Logged-in users only, 'edit' on suppliers."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_providers.delete_ai_provider", id=id
+            "pleaxy._generated.api.ai_providers.delete_ai_provider",
+            statuses=(200,),
+            id=id,
         )
 
-    def list_ai_invoicers(self) -> List["ListAiInvoicersItem"]:
+    def list_ai_invoicers(self) -> list[ListAiInvoicersItem]:
         """[Buyer] The AI invoicers Pleaxy pre-creates as suppliers: names, the legal entities they invoice from by region, billing currencies, billing kinds, invoice sender domains, and whether each can be connected. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_providers.list_ai_invoicers"
+            "pleaxy._generated.api.ai_providers.list_ai_invoicers", statuses=(200,)
         )
 
-    def list_ai_providers(self) -> List["AiProvider"]:
+    def list_ai_providers(self) -> list[AiProvider]:
         """[Buyer] The workspace's direct AI provider connections (OpenAI, Anthropic, Mistral, Snowflake): status, last sync, and the key's last four characters - never the key. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_providers.list_ai_providers"
+            "pleaxy._generated.api.ai_providers.list_ai_providers", statuses=(200,)
         )
 
     def sync_ai_provider(self, id: str) -> AiProvider:
         """[Buyer] Read a direct AI provider's cost and usage reports now (at most every 15 minutes); a pending Snowflake key pair is verified first. 'create' on suppliers or 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_providers.sync_ai_provider", id=id
+            "pleaxy._generated.api.ai_providers.sync_ai_provider",
+            statuses=(201,),
+            id=id,
         )
 
 
@@ -151,106 +165,115 @@ class AiSpendResource:
     def check_ai_spend(self, *, body: CheckAiSpendInput) -> AiSpendCheckResponse:
         """[Buyer] Whether the period's AI forecast for an invoicer, a purchase order or a cost center fits what its open purchase order lines (and the cost center's budget) have left: fits, over, no_po or no_budget. Nothing is saved and nothing blocks. Name at least one of invoicerId, costCenter and poId. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.check_ai_spend", body=body
+            "pleaxy._generated.api.ai_spend.check_ai_spend", statuses=(200,), body=body
         )
 
     def draft_ai_orders(self, *, body: DraftAiOrdersInput) -> AiDraftOrdersResult:
         """[Buyer] Drafts an order for each invoicer named, for the period (default this month): one line per model and meter of last month's usage at the contract rate (else the list price), each quantity the forecast from this month so far, scaled to the gap when open orders already cover part of it. With scope account, a cloud account from accounts gets one amount line instead (everything the account bills, up to the gap, to the month's end). Returns the drafts and, for an invoicer with nothing to base an order on or no supplier on the list, why it was skipped. Drafts go through the usual approval when submitted. 'create' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.draft_ai_orders", body=body
+            "pleaxy._generated.api.ai_spend.draft_ai_orders", statuses=(200,), body=body
         )
 
     def get_ai_attribution(
-        self, *, period: Union[Unset, str] = UNSET
+        self, *, period: str | Unset = UNSET
     ) -> AiAttributionResponse:
         """[Buyer] The attribution rules that map a provider dimension (tag, label, project, workspace, api_key, inference_profile, resource_group, compartment, cluster) to a cost center, in order - first match wins - with what each matched in the period, what no rule matched and the dimension values behind it. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.get_ai_attribution", period=period
+            "pleaxy._generated.api.ai_spend.get_ai_attribution",
+            statuses=(200,),
+            period=period,
         )
 
     def get_ai_recommendations(
-        self, *, period: Union[Unset, str] = UNSET
+        self, *, period: str | Unset = UNSET
     ) -> AiRecommendations:
         """[Buyer] Recommendations: the AI spend no open order covers in a period (default this month) - an invoicer with no order raised to it (no_po), or a forecast past what its orders have left (over_po), with the gap a new order needs and any draft (draftPoIds) or order waiting on approval (pendingPoIds) already raised for it; accounts, the same for whole cloud accounts (all their spend, from the provider's current estimate, this month only; an account's AI spend is part of it, so never add the two) - and cheaper ways to buy last month's usage: batch (the most moving interactive tokens to the batch rate would save), cache (what each further 10% of input read from the cache saves) and reserve (GPU-hours used at a steady floor most days, with the GPUs that floor keeps busy; no price, the contract decides it). Amounts in each invoicer's currency. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.get_ai_recommendations", period=period
+            "pleaxy._generated.api.ai_spend.get_ai_recommendations",
+            statuses=(200,),
+            period=period,
         )
 
     def get_ai_renewal_rule(self) -> AiRenewalRule:
         """[Buyer] The renewal automation rule: whether next month's AI orders are drafted from the forecast, from which day of the month, whether this month's uncovered spend is drafted too, and their last runs. 'view' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.get_ai_renewal_rule"
+            "pleaxy._generated.api.ai_spend.get_ai_renewal_rule", statuses=(200,)
         )
 
     def get_ai_spend(
-        self, *, period: Union[Unset, str] = UNSET, group_by: Union[Unset, str] = UNSET
+        self, *, period: str | Unset = UNSET, group_by: str | Unset = UNSET
     ) -> AiSpendResponse:
         """[Buyer] AI spend for a period (YYYY-MM, default this month), grouped by invoicer (default), vendor, model or costCenter: month to date, forecast, last month and the change, usage by meter, and beside each invoicer the open purchase order lines raised to it with what is left. Amounts stay in each invoicer's billing currency; totals are one entry per currency. 'view' on suppliers or on invoices."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.get_ai_spend",
+            statuses=(200,),
             period=period,
             group_by=group_by,
         )
 
-    def list_ai_commitments(self) -> List["AiCommitmentView"]:
+    def list_ai_commitments(self) -> list[AiCommitmentView]:
         """[Buyer] The Commitments tab: each active contract term with a committed spend or reserved capacity, with what the synced AI usage has used of it, what's left and (for spend) the pace to the term's end; and each prepaid credit purchase order line with what its invoices have drawn. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.list_ai_commitments"
+            "pleaxy._generated.api.ai_spend.list_ai_commitments", statuses=(200,)
         )
 
     def list_ai_cost_centers(
-        self, *, period: Union[Unset, str] = UNSET
+        self, *, period: str | Unset = UNSET
     ) -> AiCostCentersResponse:
         """[Buyer] Each cost center's budget, committed and actual (budget control's figures) with the month's attributed AI usage as accruing and its forecast, in the budget's currency, the percent with the forecast, and the alert threshold sent; plus what is unattributed. 'view' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.list_ai_cost_centers", period=period
+            "pleaxy._generated.api.ai_spend.list_ai_cost_centers",
+            statuses=(200,),
+            period=period,
         )
 
     def list_ai_rate_cards(
         self,
         *,
-        invoicer: Union[Unset, str] = UNSET,
-        vendor: Union[Unset, str] = UNSET,
-        model: Union[Unset, str] = UNSET,
-        on: Union[Unset, str] = UNSET,
-    ) -> List["AiRateCardEntry"]:
+        invoicer: str | Unset = UNSET,
+        vendor: str | Unset = UNSET,
+        model: str | Unset = UNSET,
+        on: str | Unset = UNSET,
+    ) -> list[AiRateCardEntry]:
         """[Buyer] The public list prices Pleaxy keeps for AI models, by invoicer, vendor, model, meter and region, with effective dates and the pricing page each was taken from. With on (YYYY-MM-DD), only the entry in force that day. A price change is a new entry, never an edit. 'view' on suppliers or on invoices."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.list_ai_rate_cards",
+            statuses=(200,),
             invoicer=invoicer,
             vendor=vendor,
             model=model,
             on=on,
         )
 
-    def list_ai_seat_counts(
-        self, *, period: Union[Unset, str] = UNSET
-    ) -> List["AiSeatCount"]:
+    def list_ai_seat_counts(self, *, period: str | Unset = UNSET) -> list[AiSeatCount]:
         """[Buyer] The seat products' active users recorded for a month (default this month): what seat invoice lines and seat commitments are held to. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.list_ai_seat_counts", period=period
+            "pleaxy._generated.api.ai_spend.list_ai_seat_counts",
+            statuses=(200,),
+            period=period,
         )
 
     def list_ai_spend_limits(self) -> ListAiSpendLimitsResult:
         """[Buyer] The limits credentials (one per invoicer, never the key) and each order line's ceiling at its provider (amount, month, state, what reading it back gave, every write), and for each connected AWS account the values the limits template asks for: Pleaxy's account ID and the connection's External ID. 'view' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.list_ai_spend_limits"
+            "pleaxy._generated.api.ai_spend.list_ai_spend_limits", statuses=(200,)
         )
 
     def list_ai_usage_lines(
         self,
         *,
-        period: Union[Unset, str] = UNSET,
-        invoicer_id: Union[Unset, str] = UNSET,
-        vendor: Union[Unset, str] = UNSET,
-        model: Union[Unset, str] = UNSET,
-        cost_center: Union[Unset, str] = UNSET,
-        limit: Union[Unset, str] = UNSET,
-        cursor: Union[Unset, str] = UNSET,
+        period: str | Unset = UNSET,
+        invoicer_id: str | Unset = UNSET,
+        vendor: str | Unset = UNSET,
+        model: str | Unset = UNSET,
+        cost_center: str | Unset = UNSET,
+        limit: str | Unset = UNSET,
+        cursor: str | Unset = UNSET,
     ) -> AiUsageLinesPage:
         """[Buyer] The normalised AI usage lines behind the figures, newest day first, one page at a time (limit 1-500, default 100; pass nextCursor back as cursor). Filter by invoicerId, vendor, model or costCenter. Unmapped usage types keep their raw names with vendor unknown. 'view' on suppliers or on invoices."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.list_ai_usage_lines",
+            statuses=(200,),
             period=period,
             invoicer_id=invoicer_id,
             vendor=vendor,
@@ -263,7 +286,9 @@ class AiSpendResource:
     def raise_next_ai_period(self, po_id: str) -> PurchaseOrder:
         """[Buyer] Drafts the same order for the month after its lines': each AI line's quantity is the forecast from this month's usage so far (its own quantity when there is none yet), every other line as it is. Returns the draft purchase order; submitting it goes through the usual approval. 'create' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.raise_next_ai_period", po_id=po_id
+            "pleaxy._generated.api.ai_spend.raise_next_ai_period",
+            statuses=(201,),
+            po_id=po_id,
         )
 
     def remove_ai_limit_credential(
@@ -272,6 +297,7 @@ class AiSpendResource:
         """[Buyer] Removes an invoicer's limits credential: Pleaxy sets no more ceilings there; the read-only connection stays as it was. Remove the role or key at the provider too. Logged-in users only, 'edit' on suppliers."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.remove_ai_limit_credential",
+            statuses=(200,),
             invoicer_id=invoicer_id,
         )
 
@@ -279,6 +305,7 @@ class AiSpendResource:
         """[Buyer] Removes the ceiling Pleaxy set for an order line (only one Pleaxy named) and records it. 'edit' on purchase orders."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.remove_ai_spend_limit",
+            statuses=(200,),
             po_id=po_id,
             line_no=line_no,
         )
@@ -288,7 +315,9 @@ class AiSpendResource:
     ) -> AiAttributionResponse:
         """[Buyer] Replaces every attribution rule, in order, from the version read (409 when someone saved since). A tag or label rule needs its key; the cost center must be one of the workspace's. An AWS tag or Google Cloud label rule makes the next sync split that account's AI lines by it. 'edit' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.set_ai_attribution", body=body
+            "pleaxy._generated.api.ai_spend.set_ai_attribution",
+            statuses=(200,),
+            body=body,
         )
 
     def set_ai_limit_credential(
@@ -297,6 +326,7 @@ class AiSpendResource:
         """[Buyer] The separate write credential for one invoicer's ceilings - an AWS limits role, a Google Cloud limits service account, an Azure limits app, or an OpenAI or Anthropic admin key - checked with one read before it is saved. Never the read-only connection's. Logged-in users only, 'edit' on suppliers."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.set_ai_limit_credential",
+            statuses=(200,),
             invoicer_id=invoicer_id,
             body=body,
         )
@@ -304,13 +334,17 @@ class AiSpendResource:
     def set_ai_renewal_rule(self, *, body: SetAiRenewalRuleInput) -> AiRenewalRule:
         """[Buyer] Switches the renewal automation rule on or off: on or after dayOfMonth (1-28, default 25), once a month, Pleaxy drafts next month's order for each open order with AI lines, at the forecast, as the person who switched it on. With draftUncovered, it also drafts an order for this month's spend no order covers, once per provider or account a month, from the 3rd, and tells that person the drafts are ready. Drafts are never submitted: a person reviews them and they go through the usual approval. Logged-in users only, 'create' on purchase orders."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.set_ai_renewal_rule", body=body
+            "pleaxy._generated.api.ai_spend.set_ai_renewal_rule",
+            statuses=(200,),
+            body=body,
         )
 
     def set_ai_seat_count(self, *, body: SetAiSeatCountInput) -> AiSeatCount:
         """[Buyer] Records a seat product's active users for a month, as the identity provider (Okta, Entra, Google Workspace, ...) or the provider's admin console reports them - from a person, a script or an agent - replacing that month's count. A connected GitHub, Cursor, Slack or Zoom account records its own count from the admin console each month (source provider_console), but never over one recorded here. Okta, connected under seat usage, is read per linked SaaS app and doesn't write these counts. An invoice billing more seats than that is a finding. 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.ai_spend.set_ai_seat_count", body=body
+            "pleaxy._generated.api.ai_spend.set_ai_seat_count",
+            statuses=(200,),
+            body=body,
         )
 
     def set_ai_spend_limit(
@@ -319,20 +353,19 @@ class AiSpendResource:
         """[Buyer] Sets an approved order line's amount as its invoicer's spending ceiling for the month (AWS Budgets, an OpenAI project limit, an Anthropic workspace limit, a Google Cloud budget or spend cap, an Azure budget), reads it back and records the write. Refused below the month to date, with the figures. Raising the line raises it; closing the order removes it. An agent's call is a request the person confirms. 'edit' on purchase orders."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.set_ai_spend_limit",
+            statuses=(200,),
             po_id=po_id,
             line_no=line_no,
             body=body,
         )
 
     def suggest_ai_po_lines(
-        self,
-        *,
-        invoicer_id: Union[Unset, str] = UNSET,
-        period: Union[Unset, str] = UNSET,
+        self, *, invoicer_id: str | Unset = UNSET, period: str | Unset = UNSET
     ) -> AiPoLineSuggestions:
         """[Buyer] Purchase order lines for one invoicer's AI usage in a period (default the last closed month): one per model and meter, last month's volume rounded up, priced at the active contract term's rate (or its discount off list), else the list price today, else what the month was billed at - with priceSource saying which. Nothing is saved: the order form or the Assistant raises the PO. 'view' on purchase orders."""
         return self._transport.call(
             "pleaxy._generated.api.ai_spend.suggest_ai_po_lines",
+            statuses=(200,),
             invoicer_id=invoicer_id,
             period=period,
         )
@@ -345,17 +378,21 @@ class ApiKeysResource:
     def create_api_key(self, *, body: CreateApiKeyInput) -> CreateApiKeyResult:
         """[Both, admin] Create an API key"""
         return self._transport.call(
-            "pleaxy._generated.api.api_keys.create_api_key", body=body
+            "pleaxy._generated.api.api_keys.create_api_key", statuses=(201,), body=body
         )
 
-    def list_api_keys(self) -> List["ApiKeySummary"]:
+    def list_api_keys(self) -> list[ApiKeySummary]:
         """[Both, admin] List API keys"""
-        return self._transport.call("pleaxy._generated.api.api_keys.list_api_keys")
+        return self._transport.call(
+            "pleaxy._generated.api.api_keys.list_api_keys", statuses=(200,)
+        )
 
     def revoke_api_key(self, key_id: str) -> None:
         """[Both, admin] Revoke an API key"""
         return self._transport.call(
-            "pleaxy._generated.api.api_keys.revoke_api_key", key_id=key_id
+            "pleaxy._generated.api.api_keys.revoke_api_key",
+            statuses=(201,),
+            key_id=key_id,
         )
 
 
@@ -367,6 +404,7 @@ class ApprovalSettingsResource:
         """[Buyer] Get the configured approval chain for a process"""
         return self._transport.call(
             "pleaxy._generated.api.approval_settings.get_approval_chain_settings",
+            statuses=(200,),
             process=process,
         )
 
@@ -376,6 +414,7 @@ class ApprovalSettingsResource:
         """[Buyer] Configure the approval chain for a process - its stages, a link to another process's chain, or `useDefault: true` for the region-administrator default. Needs a signed-in session."""
         return self._transport.call(
             "pleaxy._generated.api.approval_settings.update_approval_chain_settings",
+            statuses=(200,),
             process=process,
             body=body,
         )
@@ -387,7 +426,9 @@ class ApprovalsResource:
 
     def list_approvals(self) -> ApprovalQueue:
         """[Buyer] List every purchase order and invoice in this region currently at a stage this employee can act on, plus the ones this employee has already approved or rejected"""
-        return self._transport.call("pleaxy._generated.api.approvals.list_approvals")
+        return self._transport.call(
+            "pleaxy._generated.api.approvals.list_approvals", statuses=(200,)
+        )
 
 
 class AutomationRulesResource:
@@ -398,6 +439,7 @@ class AutomationRulesResource:
         """[Buyer] Get the configured automation rules for a process, and whether the plan lets auto-approve rules run"""
         return self._transport.call(
             "pleaxy._generated.api.automation_rules.get_automation_rules",
+            statuses=(200,),
             process=process,
         )
 
@@ -407,6 +449,7 @@ class AutomationRulesResource:
         """[Buyer] Replace the automation rules for a process, in priority order. Needs a signed-in session; auto-approve rules need the Autonomous plan."""
         return self._transport.call(
             "pleaxy._generated.api.automation_rules.update_automation_rules",
+            statuses=(200,),
             process=process,
             body=body,
         )
@@ -416,18 +459,18 @@ class BankAccountsResource:
     def __init__(self, transport: Transport) -> None:
         self._transport = transport
 
-    def list_bank_accounts_to_approve(self) -> List["BankAccountView"]:
+    def list_bank_accounts_to_approve(self) -> list[BankAccountView]:
         """[Buyer] Suppliers' bank accounts waiting for approval: a billing lane's first account (status unverified) or a change (status changing, with pendingChange). Invoices paid to them wait until they are approved. Numbers masked to the last four."""
         return self._transport.call(
-            "pleaxy._generated.api.bank_accounts.list_bank_accounts_to_approve"
+            "pleaxy._generated.api.bank_accounts.list_bank_accounts_to_approve",
+            statuses=(200,),
         )
 
-    def list_supplier_bank_accounts(
-        self, connection_id: str
-    ) -> List["BankAccountView"]:
+    def list_supplier_bank_accounts(self, connection_id: str) -> list[BankAccountView]:
         """[Buyer] A supplier's bank accounts on file, one per billing lane (payee and currency): details masked to the last four, status unverified|verified|changing, how each was approved (approval.verification: supplier_confirmed|buyer_approved|paid_before, approval.check.method) and the last 10 events."""
         return self._transport.call(
             "pleaxy._generated.api.bank_accounts.list_supplier_bank_accounts",
+            statuses=(200,),
             connection_id=connection_id,
         )
 
@@ -438,7 +481,9 @@ class BillingResource:
 
     def get_billing(self) -> BillingSummary:
         """[Buyer] Current plan, subscription state, and purchasable plans"""
-        return self._transport.call("pleaxy._generated.api.billing.get_billing")
+        return self._transport.call(
+            "pleaxy._generated.api.billing.get_billing", statuses=(200,)
+        )
 
 
 class BudgetControlResource:
@@ -448,21 +493,24 @@ class BudgetControlResource:
     def check_budget(self, *, body: BudgetCheckInput) -> BudgetCheck:
         """[Buyer] Preview the budget check for an amount on a cost center, against its budget in the amount's currency: within, over, no_budget or off. Writes nothing."""
         return self._transport.call(
-            "pleaxy._generated.api.budget_control.check_budget", body=body
+            "pleaxy._generated.api.budget_control.check_budget",
+            statuses=(200,),
+            body=body,
         )
 
     def get_budget_control(self) -> BudgetControlSettings:
         """[Buyer] Whether budgets are checked (off, warn or block) and over what period (month, quarter or year)"""
         return self._transport.call(
-            "pleaxy._generated.api.budget_control.get_budget_control"
+            "pleaxy._generated.api.budget_control.get_budget_control", statuses=(200,)
         )
 
     def get_budget_status(
-        self, *, cost_center: Union[Unset, str] = UNSET, date: Union[Unset, str] = UNSET
+        self, *, cost_center: str | Unset = UNSET, date: str | Unset = UNSET
     ) -> GetBudgetStatusResult:
         """[Buyer] Budget, committed (approved orders not yet invoiced), actual (approved invoices) and remaining per cost center for the current period"""
         return self._transport.call(
             "pleaxy._generated.api.budget_control.get_budget_status",
+            statuses=(200,),
             cost_center=cost_center,
             date=date,
         )
@@ -472,7 +520,9 @@ class BudgetControlResource:
     ) -> BudgetControlSettings:
         """[Buyer] Change budget control. Applies to orders and requests submitted or approved from now on. Needs a signed-in session."""
         return self._transport.call(
-            "pleaxy._generated.api.budget_control.update_budget_control", body=body
+            "pleaxy._generated.api.budget_control.update_budget_control",
+            statuses=(200,),
+            body=body,
         )
 
 
@@ -486,6 +536,7 @@ class CloudConnectionsResource:
         """[Buyer] Add a cloud provider (aws, gcp, azure, oci) to the suppliers list without connecting an account - nothing is read from the provider, so nothing is billed in the buyer's cloud account. Idempotent: returns the provider's existing supplier row when there is one. Connecting later links to the same row. 409 SUPPLIER_ALREADY_LISTED when a supplier with that name already has an onboarding under way or approved."""
         return self._transport.call(
             "pleaxy._generated.api.cloud_connections.add_cloud_provider_as_supplier",
+            statuses=(201,),
             provider=provider,
         )
 
@@ -494,41 +545,49 @@ class CloudConnectionsResource:
     ) -> CloudConnection:
         """[Buyer] Connect a cloud provider account ('create' on suppliers)"""
         return self._transport.call(
-            "pleaxy._generated.api.cloud_connections.create_cloud_connection", body=body
+            "pleaxy._generated.api.cloud_connections.create_cloud_connection",
+            statuses=(201,),
+            body=body,
         )
 
     def disconnect_cloud_connection(self, id: str) -> CloudConnectionDisconnected:
         """[Buyer] Disconnect a cloud account (logged-in users only, 'edit' on suppliers). Deletes the connection with everything Pleaxy stored for it (for Oracle Cloud, its encrypted API key) and records who disconnected it; for Oracle Cloud the response names the key fingerprint to delete from user pleaxy-billing. A setup still in progress can only be cancelled by the person who started it (403 otherwise)."""
         return self._transport.call(
-            "pleaxy._generated.api.cloud_connections.disconnect_cloud_connection", id=id
+            "pleaxy._generated.api.cloud_connections.disconnect_cloud_connection",
+            statuses=(200,),
+            id=id,
         )
 
     def discover_azure_billing_scopes(self, *, body: DiscoverAzureScopesInput) -> Any:
         """[Buyer] Azure, when its connector is on: prove the tenant ID and app (client) ID the setup script printed, with an app-only token for this connection's own federated-credential audience, and read the given Microsoft Customer Agreement billing account and billing profile with it (the account list is empty for an app that holds only Billing profile reader). Only the person who started the setup may call it, and it counts against the same attempt limit and cooldown as verify. 404 while Azure is demo-only. 'create' on suppliers."""
         return self._transport.call(
             "pleaxy._generated.api.cloud_connections.discover_azure_billing_scopes",
+            statuses=(201,),
             body=body,
         )
 
     def init_aws_cloud_connection(self) -> AwsCloudConnectionInit:
         """[Buyer] Start connecting an AWS account - returns the values to paste into the setup script, reusing the caller's own unfinished draft (and its external ID) if one exists. 'create' on suppliers."""
         return self._transport.call(
-            "pleaxy._generated.api.cloud_connections.init_aws_cloud_connection"
+            "pleaxy._generated.api.cloud_connections.init_aws_cloud_connection",
+            statuses=(201,),
         )
 
     def init_cloud_connection(self, provider: str) -> Any:
         """[Buyer] Start connecting a provider whose real connector is switched on (gcp, azure, oci) - returns the per-connection values its setup script pins, reusing the caller's own unfinished draft if one exists. 404 while the provider is demo-only. 'create' on suppliers."""
         return self._transport.call(
             "pleaxy._generated.api.cloud_connections.init_cloud_connection",
+            statuses=(201,),
             provider=provider,
         )
 
     def list_cloud_connections(
-        self, *, limit: Union[Unset, str] = UNSET, cursor: Union[Unset, str] = UNSET
-    ) -> Union["CloudConnectionPage", List["CloudConnection"]]:
+        self, *, limit: str | Unset = UNSET, cursor: str | Unset = UNSET
+    ) -> CloudConnectionPage | list[CloudConnection]:
         """[Buyer] List cloud provider connections. With `limit` (1–200): one page, `{ items, nextCursor? }`, oldest first - pass `cursor` back for the next page. Without it: every connection, as before (unbounded; a workspace with thousands of bulk-connected accounts should page). 'view' on suppliers or on invoices."""
         return self._transport.call(
             "pleaxy._generated.api.cloud_connections.list_cloud_connections",
+            statuses=(200,),
             limit=limit,
             cursor=cursor,
         )
@@ -536,7 +595,9 @@ class CloudConnectionsResource:
     def sync_cloud_connection(self, id: str) -> CloudConnection:
         """[Buyer] Manually sync one connected cloud account's billing data now (rate-limited). 'create' on suppliers or 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.cloud_connections.sync_cloud_connection", id=id
+            "pleaxy._generated.api.cloud_connections.sync_cloud_connection",
+            statuses=(201,),
+            id=id,
         )
 
 
@@ -550,6 +611,7 @@ class ContractsResource:
         """[Supplier] Acknowledge the current version of a contract's terms. Only the version the contract shows as `acknowledgement.version` can be answered - an older one is a 409, as the terms changed. An answer can be changed. On a contract with `requireSupplierAcceptance`, acknowledging is accepting: the version applies from then on."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.acknowledge_contract",
+            statuses=(201,),
             contract_id=contract_id,
             body=body,
         )
@@ -560,6 +622,7 @@ class ContractsResource:
         """[Buyer] Add a clause by hand - a discount, credit, minimum commitment, tiered pricing, an early-payment discount (`percent` off when paid by `payBy`), a cap on price increases (`capPercent` a year, or an `index` such as US CPI-U with `plusPercent`, `floorPercent`, `capPercent` and `reviewMonth`), a renewal's notice (`noticeDays`, `autoRenews`), payment terms by milestone (`milestones`, `milestonesNeedConfirmation`) or a termination clause (`noticeDays`, `convenienceWindows`) - to a contract that wasn't read from a document, or for a term its documents don't state. Takes the kind, a line saying what it is, and the kind's figures. A change of terms: it adds a version and asks the supplier's answer, and on a contract that requires the supplier's acceptance the clause takes effect only once accepted. Returns the contract."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.add_contract_clause",
+            statuses=(201,),
             contract_id=contract_id,
             body=body,
         )
@@ -568,6 +631,7 @@ class ContractsResource:
         """[Supplier] Ask the buyer to check this contract's invoices again - a notification; the buyer decides. Only while one of the supplier's invoices breaks the contract (400 otherwise), once a day per contract (429 past that)."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.ask_contract_recheck",
+            statuses=(201,),
             contract_id=contract_id,
         )
 
@@ -577,16 +641,18 @@ class ContractsResource:
         """[Buyer] Confirm a milestone of the contract's payment terms was delivered (`milestoneId` from its clause's `milestones`). Where the clause asks for confirmation, an invoice billing the milestone is held until it is; the contract's held invoices are checked again. Not a change of terms. Returns the contract."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.confirm_contract_milestone",
+            statuses=(201,),
             contract_id=contract_id,
             milestone_id=milestone_id,
         )
 
     def create_contract(
-        self, *, body: CreateContractInput, idempotency_key: Union[Unset, str] = UNSET
+        self, *, body: CreateContractInput, idempotency_key: str | Unset = UNSET
     ) -> Contract:
         """[Buyer] Create a contract"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.create_contract",
+            statuses=(201,),
             body=body,
             idempotency_key=idempotency_key,
         )
@@ -597,6 +663,7 @@ class ContractsResource:
         """[Supplier] Dispute the current version of a contract's terms, with a reason the buyer sees. Same version rule as acknowledge."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.dispute_contract",
+            statuses=(201,),
             contract_id=contract_id,
             body=body,
         )
@@ -607,23 +674,25 @@ class ContractsResource:
         """[Buyer] Enter a clause's figures by hand (tiers, a discount's percentage and exclusions, a fixed amount, a commitment's amount and period) - for one the reader missed, e.g. in a schedule or an image. `index` is the clause's place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). Replaces the clause's figures; reading the documents again keeps them. A change of terms: it adds a version and asks the supplier's answer; where the supplier must accept, the figures it agreed to stay in force until it does."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.edit_contract_clause",
+            statuses=(200,),
             contract_id=contract_id,
             index=index,
             body=body,
         )
 
-    def get_contract(
-        self, contract_id: str
-    ) -> Union["Contract", "ContractSupplierView"]:
+    def get_contract(self, contract_id: str) -> Contract | ContractSupplierView:
         """[Both] Get a single contract. A Supplier caller gets a reduced view - no internal notes."""
         return self._transport.call(
-            "pleaxy._generated.api.contracts.get_contract", contract_id=contract_id
+            "pleaxy._generated.api.contracts.get_contract",
+            statuses=(200,),
+            contract_id=contract_id,
         )
 
     def get_contract_activity(self, contract_id: str) -> ContractActivity:
         """[Buyer] The POs priced from this contract, the invoices under it, and spend against its cap"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.get_contract_activity",
+            statuses=(200,),
             contract_id=contract_id,
         )
 
@@ -631,39 +700,44 @@ class ContractsResource:
         """[Buyer] What to know before renewing, renegotiating or giving notice on a contract: the last day to give notice and whether it renews by itself, spend against the cap and month by month for the last twelve months, minimum commitments, rates raised past the contract's yearly cap, invoices whose checks found something, money saved on its invoices per currency, seats paid for and unused, and clauses Pleaxy records but doesn't check. Facts Pleaxy computed, no AI."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.get_contract_renewal_brief",
+            statuses=(200,),
             contract_id=contract_id,
         )
 
     def get_contract_settings(self) -> ContractSettingsView:
         """[Buyer] What a new contract starts with: its price tolerance, and whether a supplier on Pleaxy must accept it"""
         return self._transport.call(
-            "pleaxy._generated.api.contracts.get_contract_settings"
+            "pleaxy._generated.api.contracts.get_contract_settings", statuses=(200,)
         )
 
     def list_contract_compliance(
         self, contract_id: str
-    ) -> List["ContractComplianceCheck"]:
+    ) -> list[ContractComplianceCheck]:
         """[Both] List the compliance checks run against this contract's invoices. A Supplier caller gets only the checks of invoices it issued."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.list_contract_compliance",
+            statuses=(200,),
             contract_id=contract_id,
         )
 
-    def list_contract_versions(self, contract_id: str) -> List["ContractVersion"]:
+    def list_contract_versions(self, contract_id: str) -> list[ContractVersion]:
         """[Buyer] Every version of this contract's commercial terms, oldest first, each with the date it applies from"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.list_contract_versions",
+            statuses=(200,),
             contract_id=contract_id,
         )
 
-    def list_contracts(self) -> List[Union["Contract", "ContractSupplierView"]]:
+    def list_contracts(self) -> list[Contract | ContractSupplierView]:
         """[Both] List contracts - a buyer's own, or a supplier's issued to them. A Supplier caller gets a reduced view (see get)."""
-        return self._transport.call("pleaxy._generated.api.contracts.list_contracts")
+        return self._transport.call(
+            "pleaxy._generated.api.contracts.list_contracts", statuses=(200,)
+        )
 
     def list_price_indexes(self) -> ListPriceIndexesResult:
         """[Buyer] The price indexes contracts can follow (us_cpi_u, eu_hicp, uk_cpi), each with the monthly values the workspace entered and the series fetched from its publisher (BLS, Eurostat, ONS), oldest first"""
         return self._transport.call(
-            "pleaxy._generated.api.contracts.list_price_indexes"
+            "pleaxy._generated.api.contracts.list_price_indexes", statuses=(200,)
         )
 
     def recheck_contract_invoice(
@@ -672,6 +746,7 @@ class ContractsResource:
         """[Buyer] Manually re-run the compliance check for one invoice"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.recheck_contract_invoice",
+            statuses=(201,),
             contract_id=contract_id,
             invoice_id=invoice_id,
         )
@@ -682,6 +757,7 @@ class ContractsResource:
         """[Buyer] Check again every invoice checked against this contract that nobody approved, rejected or paid, against the terms as they now stand - releasing one held only for what no longer breaks. Returns the compliance history and how many invoices were checked again or couldn't be."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.recheck_contract_invoices",
+            statuses=(201,),
             contract_id=contract_id,
         )
 
@@ -691,6 +767,7 @@ class ContractsResource:
         """[Buyer] Remove a clause that was added by hand. `index` is its place in the contract's `clauses`; `summary` must match it (409 if the clauses changed). A clause read from a document can't be removed (400): it records what the document says. A change of terms, like adding one: where the supplier must accept, a clause it had agreed to stays in force (`removedInVersion`) until it accepts the removal."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.remove_contract_clause",
+            statuses=(200,),
             contract_id=contract_id,
             index=index,
             body=body,
@@ -700,6 +777,7 @@ class ContractsResource:
         """[Buyer] Read a contract's documents again for its clauses (discounts, commitments, credits, tiers...) with the current reader. Starts the reading; GET the contract until `clausesReread.status` is `done` or `failed`. Only the clauses change."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.reread_contract_clauses",
+            statuses=(201,),
             contract_id=contract_id,
         )
 
@@ -707,6 +785,7 @@ class ContractsResource:
         """[Buyer] Send an active contract's current terms to its supplier for an answer - for one never put to the supplier (from before acknowledgements, or linked when an invited supplier joined). While the answer is pending, reminds the supplier instead. A contract without a supplier account, or not active, is a 400; terms already answered are a 409 (amend the contract to put new ones)."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.send_contract_to_supplier",
+            statuses=(201,),
             contract_id=contract_id,
         )
 
@@ -714,6 +793,7 @@ class ContractsResource:
         """[Buyer] Terminate a contract"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.terminate_contract",
+            statuses=(201,),
             contract_id=contract_id,
         )
 
@@ -723,6 +803,7 @@ class ContractsResource:
         """[Buyer] Take back a milestone's confirmation. Invoices billing it after this are held again where the clause asks for confirmation. Returns the contract."""
         return self._transport.call(
             "pleaxy._generated.api.contracts.unconfirm_contract_milestone",
+            statuses=(200,),
             contract_id=contract_id,
             milestone_id=milestone_id,
         )
@@ -733,6 +814,7 @@ class ContractsResource:
         """[Buyer] Update a contract's terms/dates/cap/status"""
         return self._transport.call(
             "pleaxy._generated.api.contracts.update_contract",
+            statuses=(200,),
             contract_id=contract_id,
             body=body,
         )
@@ -746,6 +828,7 @@ class CreditNotesResource:
         """[Buyer] Accept a credit note. A correction gives PO balance back; when Pleaxy settles credits, it's applied to the unpaid invoice it corrects."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.accept_credit_note",
+            statuses=(201,),
             credit_note_id=credit_note_id,
         )
 
@@ -754,32 +837,35 @@ class CreditNotesResource:
         invoice_id: str,
         *,
         body: ApplyCreditsInput,
-        idempotency_key: Union[Unset, str] = UNSET,
-    ) -> Union["InvoiceBuyerView", "InvoiceSupplierView"]:
+        idempotency_key: str | Unset = UNSET,
+    ) -> InvoiceBuyerView | InvoiceSupplierView:
         """[Buyer] Apply accepted credit notes to an invoice, all or none, up to what it owes; an approved invoice covered in full is marked paid by credit. 409 when credits are settled in your accounting system."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.apply_credits",
+            statuses=(201,),
             invoice_id=invoice_id,
             body=body,
             idempotency_key=idempotency_key,
         )
 
     def create_credit_note(
-        self, *, body: CreateCreditNoteInput, idempotency_key: Union[Unset, str] = UNSET
-    ) -> Union["BuyerCreditNoteView", "SupplierCreditNoteView"]:
+        self, *, body: CreateCreditNoteInput, idempotency_key: str | Unset = UNSET
+    ) -> BuyerCreditNoteView | SupplierCreditNoteView:
         """[Both] Issue a credit note against the invoice it corrects (invoiceId) or a counterparty (connectionId); a buyer records one it received the same way, optionally from a document Pleaxy read (sourceImportId). Its total is computed from its lines and tax. One that corrects an invoice and isn't for more than it is accepted at once; otherwise the buyer accepts or rejects it."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.create_credit_note",
+            statuses=(201,),
             body=body,
             idempotency_key=idempotency_key,
         )
 
     def get_credit_note(
         self, credit_note_id: str
-    ) -> Union["BuyerCreditNoteView", "SupplierCreditNoteView"]:
+    ) -> BuyerCreditNoteView | SupplierCreditNoteView:
         """[Both] One credit note, with what it corrects, the PO balance it gave back, where its money went and what's left of it."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.get_credit_note",
+            statuses=(200,),
             credit_note_id=credit_note_id,
         )
 
@@ -794,20 +880,21 @@ class CreditNotesResource:
     def get_credit_settlement(self) -> GetCreditSettlementResult:
         """[Buyer] Who settles accepted credits: pleaxy (applied to invoices here) or accounting_system (exported for your ERP to clear). chosen: false when it's the default."""
         return self._transport.call(
-            "pleaxy._generated.api.credit_notes.get_credit_settlement"
+            "pleaxy._generated.api.credit_notes.get_credit_settlement", statuses=(200,)
         )
 
     def list_available_credits(self, invoice_id: str) -> ListAvailableCreditsResult:
         """[Buyer] Accepted credits from the invoice's supplier in its currency, oldest first, each with a suggested amount; pending ones to accept; and whether the invoice can take credits."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.list_available_credits",
+            statuses=(200,),
             invoice_id=invoice_id,
         )
 
     def list_credit_notes(self) -> ListCreditNotesResult:
         """[Both] List credit notes: a Buyer caller gets the ones it received, a Supplier caller the ones it issued, each with what's left to apply (remaining)."""
         return self._transport.call(
-            "pleaxy._generated.api.credit_notes.list_credit_notes"
+            "pleaxy._generated.api.credit_notes.list_credit_notes", statuses=(200,)
         )
 
     def reject_credit_note(
@@ -816,16 +903,18 @@ class CreditNotesResource:
         """[Buyer] Reject a credit note waiting for acceptance, with a reason the supplier reads."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.reject_credit_note",
+            statuses=(201,),
             credit_note_id=credit_note_id,
             body=body,
         )
 
     def remove_credit_application(
         self, invoice_id: str, application_id: str
-    ) -> Union["InvoiceBuyerView", "InvoiceSupplierView"]:
+    ) -> InvoiceBuyerView | InvoiceSupplierView:
         """[Buyer] Take a credit back off an invoice that isn't exported or paid. It goes back to its credit note."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.remove_credit_application",
+            statuses=(200,),
             invoice_id=invoice_id,
             application_id=application_id,
         )
@@ -835,13 +924,16 @@ class CreditNotesResource:
     ) -> SetCreditSettlementResult:
         """[Buyer] Choose who settles accepted credits. 409 CREDITS_APPLIED_TO_UNPAID when moving to accounting_system while credits sit on unpaid invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.credit_notes.set_credit_settlement", body=body
+            "pleaxy._generated.api.credit_notes.set_credit_settlement",
+            statuses=(200,),
+            body=body,
         )
 
     def void_credit_note(self, credit_note_id: str) -> SupplierCreditNoteView:
         """[Supplier] Void a credit note the buyer hasn't decided on yet. Its number stays used."""
         return self._transport.call(
             "pleaxy._generated.api.credit_notes.void_credit_note",
+            statuses=(201,),
             credit_note_id=credit_note_id,
         )
 
@@ -856,19 +948,18 @@ class CreditRequestsResource:
         """[Buyer] Close a sent request as credited (needs a linked credit note; partly_credited when they cover less), declined (with the reason) or withdrawn. Closing one that stands for an amount held back releases what is still held: owed again on an unpaid invoice, or, for an invoice already paid without it, paid on the debit note named in debitNoteId or by the second payment recorded in payment."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.close_credit_request",
+            statuses=(201,),
             credit_request_id=credit_request_id,
             body=body,
         )
 
     def create_credit_request(
-        self,
-        *,
-        body: CreateCreditRequestInput,
-        idempotency_key: Union[Unset, str] = UNSET,
+        self, *, body: CreateCreditRequestInput, idempotency_key: str | Unset = UNSET
     ) -> CreateCreditRequestResult:
         """[Buyer] Draft a credit request to one supplier from a saved billing audit: its listed findings to recover, not already in another request, with the contract clauses behind them. 409 when there are none."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.create_credit_request",
+            statuses=(201,),
             body=body,
             idempotency_key=idempotency_key,
         )
@@ -877,15 +968,17 @@ class CreditRequestsResource:
         """[Buyer] Delete a draft. A sent request is closed instead."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.delete_credit_request",
+            statuses=(204,),
             credit_request_id=credit_request_id,
         )
 
     def discard_invoice_claim_draft(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> None:
         """[Supplier] Discard the suggested answer waiting on this invoice's credit request. Nothing is sent."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.discard_invoice_claim_draft",
+            statuses=(204,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
@@ -894,15 +987,17 @@ class CreditRequestsResource:
         """[Buyer] One credit request, with the credit notes that could answer it while it waits for the supplier. For one that stands for an amount held back on an invoice: `hold`, what is still held back and what closing the request would take; and while it is a draft, `filing`, how Pleaxy could send it (SendCreditRequest)."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.get_credit_request",
+            statuses=(200,),
             credit_request_id=credit_request_id,
         )
 
     def get_invoice_claim(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> GetInvoiceClaimResult:
         """[Supplier] The buyer's credit request that names this invoice, once it was sent: for the amount it holds back on it, or from an audit of several invoices. Each charge billed above what was agreed, the amount asked for with its tax, the day to answer by, and where it stands. `claim` is absent while there is none to see. Takes the same ?buyer= qualifier as GetInvoice."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.get_invoice_claim",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
@@ -913,6 +1008,7 @@ class CreditRequestsResource:
         """[Buyer] A draft keeps only the findings named (findingKeys), at least one."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.keep_credit_request_findings",
+            statuses=(200,),
             credit_request_id=credit_request_id,
             body=body,
         )
@@ -923,6 +1019,7 @@ class CreditRequestsResource:
         """[Buyer] Link a credit note the supplier sent in answer. A credit note answers one request. On a request that stands for an amount held back, the credit note must be accepted, and it takes the place of that amount on the invoice."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.link_credit_request_credit_note",
+            statuses=(201,),
             credit_request_id=credit_request_id,
             body=body,
         )
@@ -930,7 +1027,8 @@ class CreditRequestsResource:
     def list_credit_requests(self) -> ListCreditRequestsResult:
         """[Buyer] Credit requests, oldest first: what each asks for, its state, and what the linked credit notes credited."""
         return self._transport.call(
-            "pleaxy._generated.api.credit_requests.list_credit_requests"
+            "pleaxy._generated.api.credit_requests.list_credit_requests",
+            statuses=(200,),
         )
 
     def mark_credit_request_sent(
@@ -939,6 +1037,7 @@ class CreditRequestsResource:
         """[Buyer] Record that you sent a draft to the supplier, on requestedOn (today when left out)."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.mark_credit_request_sent",
+            statuses=(201,),
             credit_request_id=credit_request_id,
             body=body,
         )
@@ -949,6 +1048,7 @@ class CreditRequestsResource:
         """[Buyer] Pay what is still held back for a sent request after all, and keep the request open: the invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on, the amount is owed again with the rest. On one already paid without it, send the second payment you made in payment. 409 while the invoice is in a payment export or a payment through Pleaxy is under way."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.pay_credit_request_under_protest",
+            statuses=(200,),
             credit_request_id=credit_request_id,
             body=body,
         )
@@ -959,19 +1059,17 @@ class CreditRequestsResource:
         """[Buyer] Reopen a closed request: back to waiting for the supplier."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.reopen_credit_request",
+            statuses=(201,),
             credit_request_id=credit_request_id,
         )
 
     def save_invoice_claim_draft(
-        self,
-        invoice_id: str,
-        *,
-        body: AnswerClaimInput,
-        buyer: Union[Unset, str] = UNSET,
+        self, invoice_id: str, *, body: AnswerClaimInput, buyer: str | Unset = UNSET
     ) -> SaveInvoiceClaimDraftResult:
         """[Supplier] Suggest an answer to the buyer's credit request on this invoice, for a person to send: { kind: accepted } or { kind: contested, reason }. It answers nothing and the buyer never sees it; it waits on the invoice until a signed-in person sends it (AnswerInvoiceClaim) or discards it. Replaces an earlier draft. Agents and API keys may write it. 404 when there is no request, 409 when it was answered or is closed."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.save_invoice_claim_draft",
+            statuses=(200,),
             invoice_id=invoice_id,
             body=body,
             buyer=buyer,
@@ -981,6 +1079,7 @@ class CreditRequestsResource:
         """[Buyer] Have Pleaxy send a draft: to the supplier's workspace on Pleaxy, to the contact email on its record, or both (filing on GetCreditRequest says which). The supplier sees each charge and answers; Pleaxy reminds it twice, then tells you. 400 when Pleaxy has no way to reach the supplier."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.send_credit_request",
+            statuses=(200,),
             credit_request_id=credit_request_id,
         )
 
@@ -990,6 +1089,7 @@ class CreditRequestsResource:
         """[Buyer] Take a linked credit note off the request."""
         return self._transport.call(
             "pleaxy._generated.api.credit_requests.unlink_credit_request_credit_note",
+            statuses=(200,),
             credit_request_id=credit_request_id,
             credit_note_id=credit_note_id,
         )
@@ -1002,21 +1102,25 @@ class DocumentSyncResource:
     def create_webhook(self, *, body: CreateWebhookInput) -> CreateWebhookResult:
         """[Both, admin] Add an endpoint: { url, description?, events? }. Every event of those types (all of your side's when events is left out) is POSTed to it as JSON - ListSyncEvents' event plus workspaceId and documentPath - signed in the Pleaxy-Signature header (t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">) with the secret returned here, once. A 2xx within 10 seconds is delivered; anything else is retried after 1 min, 5 min, 30 min, 2 h, 6 h, 12 h and 24 h, then given up. Up to 5 per side. Signed-in administrators only."""
         return self._transport.call(
-            "pleaxy._generated.api.document_sync.create_webhook", body=body
+            "pleaxy._generated.api.document_sync.create_webhook",
+            statuses=(201,),
+            body=body,
         )
 
     def delete_webhook(self, webhook_id: str) -> None:
         """[Both, admin] Remove an endpoint. Deliveries still waiting for it are given up."""
         return self._transport.call(
-            "pleaxy._generated.api.document_sync.delete_webhook", webhook_id=webhook_id
+            "pleaxy._generated.api.document_sync.delete_webhook",
+            statuses=(204,),
+            webhook_id=webhook_id,
         )
 
     def get_invoice_document(
         self,
         invoice_id: str,
         *,
-        format_: Union[Unset, GetInvoiceDocumentFormat] = UNSET,
-        buyer: Union[Unset, str] = UNSET,
+        format_: GetInvoiceDocumentFormat | Unset = UNSET,
+        buyer: str | Unset = UNSET,
     ) -> bytes:
         """[Both] An invoice as a UBL 2.1 Invoice (?format=ubl, the default and only format), for the buyer's ERP to book or the supplier's archive: the lines, document-level discounts and charges, tax and withholdings, prepayments, the supplier's payment instructions, the PO and contract it bills. The supplier's view whoever asks: no matching, findings or approvals. Takes the same ?buyer= as GetInvoice."""
         return self._transport.call(
@@ -1028,11 +1132,12 @@ class DocumentSyncResource:
         )
 
     def get_invoice_remittance(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> RemittanceView:
         """[Both] The payment signal for an invoice, for the supplier's cash application: status unpaid|recorded|processing|paid_through_pleaxy|withdrawn, or failed with failedAt (a buyer caller only: its latest payment through Pleaxy failed), and once paid the method (ach, wire, check, card, other; credit or nothing_due when Pleaxy closed it; stripe), paymentDate, reference, adviceVersion, an early-payment discount the buyer took (earlyPaymentDiscount), what was withheld, netPaid after both, a payment in another currency, and the remittances the buyer sent (notes, proofs of payment: download one with GetRemittanceFile). The same as cXML or UBL: GetInvoiceRemittanceDocument. Never who at the buyer recorded it. Takes the same ?buyer= as GetInvoice."""
         return self._transport.call(
             "pleaxy._generated.api.document_sync.get_invoice_remittance",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
@@ -1041,8 +1146,8 @@ class DocumentSyncResource:
         self,
         invoice_id: str,
         *,
-        format_: Union[Unset, GetInvoiceRemittanceDocumentFormat] = UNSET,
-        buyer: Union[Unset, str] = UNSET,
+        format_: GetInvoiceRemittanceDocumentFormat | Unset = UNSET,
+        buyer: str | Unset = UNSET,
     ) -> bytes:
         """[Both] GetInvoiceRemittance as a document: ?format=cxml (the default: a cXML PaymentRemittanceRequest) or ?format=ubl (a UBL 2.1 RemittanceAdvice). 409 NO_PAYMENT until a payment is recorded or has gone through. Takes the same ?buyer= as GetInvoice."""
         return self._transport.call(
@@ -1054,11 +1159,12 @@ class DocumentSyncResource:
         )
 
     def get_invoice_status(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> InvoiceStatusView:
         """[Both] Where an invoice stands, for the system that sent it or the one that pays it: status received|in_process|under_query|approved|payment_in_progress|paid|rejected|duplicate, with responseCode (UNCL4343: AB, IP, UQ, AP, RE, PD), cxmlStatus, queryReason, the rejection's reason, amountDue and dueDate. The same as cXML or UBL: GetInvoiceStatusDocument. The supplier's view whoever asks. Takes the same ?buyer= as GetInvoice."""
         return self._transport.call(
             "pleaxy._generated.api.document_sync.get_invoice_status",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
@@ -1067,8 +1173,8 @@ class DocumentSyncResource:
         self,
         invoice_id: str,
         *,
-        format_: Union[Unset, GetInvoiceStatusDocumentFormat] = UNSET,
-        buyer: Union[Unset, str] = UNSET,
+        format_: GetInvoiceStatusDocumentFormat | Unset = UNSET,
+        buyer: str | Unset = UNSET,
     ) -> bytes:
         """[Both] GetInvoiceStatus as a document: ?format=cxml (the default: a cXML StatusUpdateRequest with an InvoiceStatus) or ?format=ubl (a UBL 2.1 ApplicationResponse with the Peppol Invoice Response codes). Takes the same ?buyer= as GetInvoice."""
         return self._transport.call(
@@ -1083,8 +1189,8 @@ class DocumentSyncResource:
         self,
         po_id: str,
         *,
-        format_: Union[Unset, GetPurchaseOrderDocumentFormat] = UNSET,
-        buyer: Union[Unset, str] = UNSET,
+        format_: GetPurchaseOrderDocumentFormat | Unset = UNSET,
+        buyer: str | Unset = UNSET,
     ) -> bytes:
         """[Both] An issued purchase order as a document another system takes in: ?format=cxml (the default: a cXML OrderRequest, type new, update from version 2, delete once canceled) or ?format=ubl (a UBL 2.1 Order, or an OrderCancellation once canceled). The supplier's copy whoever asks, as GetPurchaseOrderPdf. Takes the same ?buyer= as GetPurchaseOrder. 409 ORDER_NOT_ISSUED for a draft, an order in approval or a rejected one."""
         return self._transport.call(
@@ -1096,11 +1202,12 @@ class DocumentSyncResource:
         )
 
     def list_sync_events(
-        self, *, after: Union[Unset, str] = UNSET, limit: Union[Unset, str] = UNSET
+        self, *, after: str | Unset = UNSET, limit: str | Unset = UNSET
     ) -> SyncEventPage:
         """[Both] What changed, oldest first, to keep another system in step: { events: [{ id, at, type, documentType, documentId, buyerWorkspaceId? }], nextCursor, hasMore }. A supplier gets purchase_order.issued|changed|canceled|rejected, invoice.received|approved|rejected|paid|payment_withdrawn|remittance_sent|credit_applied, invoice.updated (the buyer holds the invoice for review, or the hold is over: GetInvoiceStatus says which) and credit_note.accepted|rejected; a buyer gets invoice.received and credit_note.received (a supplier sent one), invoice.updated (an approval step approved it, including an automatic approval, it was rejected, or its supplier confirmed bank details or reported it), invoice.payment (a payment was recorded or withdrawn, credit or a zero amount settled it, or a payment through Pleaxy succeeded, failed or was released: read GetInvoiceRemittance), purchase_order.updated (approved, rejected or canceled), and purchase_order.confirmed / purchase_order.shipped (the supplier confirmed or shipped against it: read GetPurchaseOrderFulfillment). An event names the document only: read it with GetPurchaseOrder, GetPurchaseOrderDocument, GetInvoiceStatus or GetInvoiceRemittance (pass buyerWorkspaceId as ?buyer=). Pass nextCursor back as ?after= on the next call; call again at once while hasMore is true. ?limit= 1-500 (default 100). Events are kept 30 days and delivered at least once; the newest 5 seconds wait for the next call. A buyer sees only the document types its procurement role can view."""
         return self._transport.call(
             "pleaxy._generated.api.document_sync.list_sync_events",
+            statuses=(200,),
             after=after,
             limit=limit,
         )
@@ -1109,24 +1216,30 @@ class DocumentSyncResource:
         """[Both, admin] An endpoint's last 50 deliveries, newest first: { deliveries: [{ eventId, type, status: pending|delivered|failed, attempts, createdAt, nextAttemptAt, lastAttemptAt, lastStatus, lastErrorCode, deliveredAt }] }. Kept 30 days."""
         return self._transport.call(
             "pleaxy._generated.api.document_sync.list_webhook_deliveries",
+            statuses=(200,),
             webhook_id=webhook_id,
         )
 
     def list_webhooks(self) -> ListWebhooksResult:
         """[Both, admin] Your side's webhook endpoints and the event types they can take: { endpoints: [{ id, url, description, events, enabled, secretHint, lastAttemptAt, lastStatus, lastErrorCode, lastSuccessAt, failedDeliveries }], eventTypes }. Never the signing secret."""
-        return self._transport.call("pleaxy._generated.api.document_sync.list_webhooks")
+        return self._transport.call(
+            "pleaxy._generated.api.document_sync.list_webhooks", statuses=(200,)
+        )
 
     def rotate_webhook_secret(self, webhook_id: str) -> RotateWebhookSecretResult:
         """[Both, admin] A new signing secret for an endpoint, returned this once; the old one stops signing at once."""
         return self._transport.call(
             "pleaxy._generated.api.document_sync.rotate_webhook_secret",
+            statuses=(200,),
             webhook_id=webhook_id,
         )
 
     def test_webhook(self, webhook_id: str) -> TestWebhookResult:
         """[Both, admin] Send the endpoint a signed ping now, once: { ok, status?, errorCode?, durationMs }."""
         return self._transport.call(
-            "pleaxy._generated.api.document_sync.test_webhook", webhook_id=webhook_id
+            "pleaxy._generated.api.document_sync.test_webhook",
+            statuses=(200,),
+            webhook_id=webhook_id,
         )
 
     def update_webhook(
@@ -1135,6 +1248,7 @@ class DocumentSyncResource:
         """[Both, admin] Change an endpoint's url, description or events, or pause and resume it with enabled. Resuming clears its count of failed deliveries."""
         return self._transport.call(
             "pleaxy._generated.api.document_sync.update_webhook",
+            statuses=(200,),
             webhook_id=webhook_id,
             body=body,
         )
@@ -1144,10 +1258,10 @@ class EmployeesResource:
     def __init__(self, transport: Transport) -> None:
         self._transport = transport
 
-    def list_employees(self, *, role: ListEmployeesRole) -> List["EmployeeSummary"]:
+    def list_employees(self, *, role: ListEmployeesRole) -> list[EmployeeSummary]:
         """[Both] List employees in this workspace - e.g. for the approval-chain approver picker"""
         return self._transport.call(
-            "pleaxy._generated.api.employees.list_employees", role=role
+            "pleaxy._generated.api.employees.list_employees", statuses=(200,), role=role
         )
 
 
@@ -1155,24 +1269,25 @@ class ExchangeRatesResource:
     def __init__(self, transport: Transport) -> None:
         self._transport = transport
 
-    def get_exchange_rates(
-        self, *, currency: Union[Unset, str] = UNSET
-    ) -> ExchangeRatesView:
+    def get_exchange_rates(self, *, currency: str | Unset = UNSET) -> ExchangeRatesView:
         """[Buyer] The currencies this workspace's orders, invoices and suppliers use, each with today's reference rate into your currency. `?currency=` adds one more currency's row. Used only for approval and spend checks; amounts are never converted. Signed-in session only: the rate provider's terms don't allow programmatic access to its rates. Rates by Exchange Rate API."""
         return self._transport.call(
-            "pleaxy._generated.api.exchange_rates.get_exchange_rates", currency=currency
+            "pleaxy._generated.api.exchange_rates.get_exchange_rates",
+            statuses=(200,),
+            currency=currency,
         )
 
     def get_reference_rate(
         self,
         *,
-        date: Union[Unset, str] = UNSET,
-        from_: Union[Unset, str] = UNSET,
-        to: Union[Unset, str] = UNSET,
+        date: str | Unset = UNSET,
+        from_: str | Unset = UNSET,
+        to: str | Unset = UNSET,
     ) -> GetReferenceRateResult:
         """[Buyer, Supplier] The reference rate for 1 `from` in `to` on `date` (YYYY-MM-DD, default today), or the latest of the 3 days before it. Returns `{ reference }`, absent when there's no rate. A suggestion for the New invoice form only; the invoice records whatever rate is submitted. Signed-in session only. Rates By Exchange Rate API."""
         return self._transport.call(
             "pleaxy._generated.api.exchange_rates.get_reference_rate",
+            statuses=(200,),
             date=date,
             from_=from_,
             to=to,
@@ -1183,7 +1298,9 @@ class ExchangeRatesResource:
     ) -> SetExchangeRateWarningResult:
         """[Buyer] Set how far (percent, 0–100) an invoice's stated rate may be from the reference rate before the invoice is flagged. Default 5. Administrators only, signed-in session only."""
         return self._transport.call(
-            "pleaxy._generated.api.exchange_rates.set_exchange_rate_warning", body=body
+            "pleaxy._generated.api.exchange_rates.set_exchange_rate_warning",
+            statuses=(200,),
+            body=body,
         )
 
 
@@ -1194,19 +1311,25 @@ class FocusResource:
     def complete_focus_upload(self, upload_id: str) -> FocusSourceView:
         """[Buyer] The upload is in place: Pleaxy reads it in the background; the uploads source's last run shows the result. 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.complete_focus_upload", upload_id=upload_id
+            "pleaxy._generated.api.focus.complete_focus_upload",
+            statuses=(202,),
+            upload_id=upload_id,
         )
 
     def create_focus_export(self, *, body: CreateFocusExportInput) -> FocusExport:
         """[Buyer] Export the workspace's invoices, debit notes and accepted credit notes for billing periods from..to (YYYY-MM, at most 36 months) as a FOCUS Cost and Usage dataset in CSV (version 1.2 by default, or 1.4 or 1.5), with a metadata file. A 1.5 file states each AI line's model, token direction and cache action in SkuPriceDetails. One row per line, tax entry and adjustment; credit notes negative; amounts in each document's currency. include=non_cloud leaves out cloud and AI providers' invoices. Returns download links valid 15 minutes; the files are kept 7 days. 'view' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.create_focus_export", body=body
+            "pleaxy._generated.api.focus.create_focus_export",
+            statuses=(201,),
+            body=body,
         )
 
     def create_focus_source(self, *, body: CreateFocusSourceInput) -> FocusSourceView:
         """[Buyer] Add a FOCUS source: kind aws_s3 (with connectionId of an AWS connection and aws: bucket, prefix, region), azure_blob, gcp_bigquery, oci or s3_compatible. A cloud's source becomes its connection's AI lines source, replacing the connector's own AI read. Pleaxy reads it daily, and now with SyncFocusSource. 'edit' on invoices; a signed-in person only."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.create_focus_source", body=body
+            "pleaxy._generated.api.focus.create_focus_source",
+            statuses=(201,),
+            body=body,
         )
 
     def create_focus_upload(
@@ -1214,25 +1337,33 @@ class FocusResource:
     ) -> CreateFocusUploadResult:
         """[Buyer] Start a FOCUS file upload (.csv or .csv.gz, up to 500 MB): returns a presigned PUT URL valid a few minutes and the upload's id. PUT the file with the returned content type, then call CompleteFocusUpload. 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.create_focus_upload", body=body
+            "pleaxy._generated.api.focus.create_focus_upload",
+            statuses=(201,),
+            body=body,
         )
 
     def delete_focus_source(self, source_id: str) -> DeleteFocusSourceResult:
         """[Buyer] Remove a FOCUS source with the months and AI lines it stored; its connection's own AI read resumes. 'edit' on invoices; a signed-in person only."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.delete_focus_source", source_id=source_id
+            "pleaxy._generated.api.focus.delete_focus_source",
+            statuses=(200,),
+            source_id=source_id,
         )
 
     def get_focus_export(self, export_id: str) -> FocusExport:
         """[Buyer] One FOCUS export of the last 7 days, with fresh download links for its CSV and metadata (valid 15 minutes). 'view' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.get_focus_export", export_id=export_id
+            "pleaxy._generated.api.focus.get_focus_export",
+            statuses=(200,),
+            export_id=export_id,
         )
 
     def get_focus_source(self, source_id: str) -> FocusSourceView:
         """[Buyer] One FOCUS source with its last run. 'view' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.get_focus_source", source_id=source_id
+            "pleaxy._generated.api.focus.get_focus_source",
+            statuses=(200,),
+            source_id=source_id,
         )
 
     def get_focus_source_period(
@@ -1241,34 +1372,46 @@ class FocusResource:
         """[Buyer] One stored month of a FOCUS source: totals by currency, each invoice by number (by category and service), spend by cost center (from the tag attribution rules) and by issuer. 'view' on invoices."""
         return self._transport.call(
             "pleaxy._generated.api.focus.get_focus_source_period",
+            statuses=(200,),
             source_id=source_id,
             period=period,
         )
 
     def list_focus_exports(self) -> FocusExportList:
         """[Buyer] Whether FOCUS export is on for the workspace, and its exports of the last 7 days, newest first (at most 20): range, FOCUS version, rows and documents. 'view' on invoices."""
-        return self._transport.call("pleaxy._generated.api.focus.list_focus_exports")
+        return self._transport.call(
+            "pleaxy._generated.api.focus.list_focus_exports", statuses=(200,)
+        )
 
-    def list_focus_issuers(self) -> List["FocusIssuerView"]:
+    def list_focus_issuers(self) -> list[FocusIssuerView]:
         """[Buyer] Every invoice issuer in the stored FOCUS months (the last three per source) with its billed totals by currency and the supplier it maps to - by a person, or by its well-known name (AWS, Microsoft, Google, Oracle) - or none. 'view' on invoices."""
-        return self._transport.call("pleaxy._generated.api.focus.list_focus_issuers")
+        return self._transport.call(
+            "pleaxy._generated.api.focus.list_focus_issuers", statuses=(200,)
+        )
 
     def list_focus_sources(self) -> ListFocusSourcesResult:
         """[Buyer] Whether FOCUS import is on, and the workspace's FOCUS sources - uploads, an AWS Data Exports FOCUS export, an Azure Cost Management FOCUS export, Google Cloud's FOCUS table, Oracle Cloud's FOCUS reports or an S3-compatible bucket - each with its last run (months read, rows, skipped rows by reason, or why it failed), the months stored and the most common tag keys. 'view' on invoices."""
-        return self._transport.call("pleaxy._generated.api.focus.list_focus_sources")
+        return self._transport.call(
+            "pleaxy._generated.api.focus.list_focus_sources", statuses=(200,)
+        )
 
     def map_focus_issuer(
         self, issuer: str, *, body: MapFocusIssuerInput
-    ) -> List["FocusIssuerView"]:
+    ) -> list[FocusIssuerView]:
         """[Buyer] Map a FOCUS invoice issuer to one of the workspace's suppliers (supplierConnectionId), or forget the mapping (null). 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.map_focus_issuer", issuer=issuer, body=body
+            "pleaxy._generated.api.focus.map_focus_issuer",
+            statuses=(200,),
+            issuer=issuer,
+            body=body,
         )
 
     def sync_focus_source(self, source_id: str) -> FocusSourceView:
         """[Buyer] Read a FOCUS source now, in the background, re-reading the months it holds. 'edit' on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.focus.sync_focus_source", source_id=source_id
+            "pleaxy._generated.api.focus.sync_focus_source",
+            statuses=(202,),
+            source_id=source_id,
         )
 
 
@@ -1282,6 +1425,7 @@ class FulfillmentResource:
         """[Buyer] Take the new quantities and unit prices in the supplier's latest confirmation (outcome changed) into the order: { purchaseOrder, confirmation }. An ordinary line edit, as UpdatePurchaseOrder: the order gets a new version, goes back to approval when its rules say so, and the supplier hears po_changed. 409 CONFIRMATION_SUPERSEDED when the supplier confirmed again since, CONFIRMATION_DECIDED when it was already applied or declined, NO_CHANGES, or ORDER_NOT_OPEN."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.apply_confirmation_changes",
+            statuses=(201,),
             po_id=po_id,
             confirmation_id=confirmation_id,
         )
@@ -1291,11 +1435,12 @@ class FulfillmentResource:
         po_id: str,
         *,
         body: CreateOrderConfirmationInput,
-        buyer: Union[Unset, str] = UNSET,
+        buyer: str | Unset = UNSET,
     ) -> OrderConfirmation:
         """[Supplier] Confirm an order, as a cXML ConfirmationRequest would: { type: accept|backordered|detail|reject, confirmId?, deliveryDate?, note?, lines?: [{ lineNo, status: accept|backordered|change|reject, qty?, unitPrice?, substitute?: { supplierPartId, name }, shipmentDate?, deliveryDate?, reason? }] }. accept, backordered and reject speak for the whole order; detail names its lines, and a line it leaves out is accepted as ordered. A change offers another quantity (qty, the new total for the line), unit price (in the order's currency) or item (substitute: a part number in your published catalog makes it that catalog item) on a line ordered by quantity; one that matches the order is an acceptance. Answers the stored confirmation with its outcome: accepted, backordered, changed (for the buyer to apply with ApplyConfirmationChanges or decline), partial (some lines refused) or rejected. The buyer's requester and receiver are told when the outcome changes, and the buyer's sync feed gets purchase_order.confirmed. The order itself doesn't change: a refused order is the buyer's to cancel. Only an order still awaiting fulfillment, not one already billed in full; 409 ORDER_NOT_OPEN otherwise. Takes the same ?buyer= as GetPurchaseOrder. An API key needs the orders:fulfill scope."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.confirm_purchase_order",
+            statuses=(201,),
             po_id=po_id,
             body=body,
             buyer=buyer,
@@ -1307,63 +1452,65 @@ class FulfillmentResource:
         """[Buyer] Keep the order as it is instead of the supplier's new quantities and prices: { reason? } (500 characters, shown to the supplier). Answers the confirmation with its decision; the supplier is told (po_changes_declined). The same 409s as ApplyConfirmationChanges."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.decline_confirmation_changes",
+            statuses=(200,),
             po_id=po_id,
             confirmation_id=confirmation_id,
             body=body,
         )
 
     def dismiss_purchase_order_email(
-        self, po_id: str, email_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, email_id: str, *, buyer: str | Unset = UNSET
     ) -> InboundEmail:
         """[Both] Leave the order as it is instead of recording what an email asks. Answers the email with its decision. 409 EMAIL_DECIDED once recorded or dismissed."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.dismiss_purchase_order_email",
+            statuses=(200,),
             po_id=po_id,
             email_id=email_id,
             buyer=buyer,
         )
 
     def get_purchase_order_fulfillment(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, *, buyer: str | Unset = UNSET
     ) -> PurchaseOrderFulfillment:
         """[Both] What the supplier said about an order: { confirmation?, confirmations, shipNotices, shippedByLine, expectedDeliveryDate? }. confirmation is the latest (outcome accepted|backordered|changed|partial|rejected, lines with status accept|backordered|change|reject, qty, unitPrice, dates and reason, and the buyer's decision on a changed one: applied or declined); shipNotices are the shipments (status planned|shipped|canceled, carrier, trackingNumber, trackingUrl, lines); shippedByLine adds up what shipped, canceled and planned shipments left out. A ship notice is never a receipt: what arrives is confirmed with a goods receipt. Takes the same ?buyer= as GetPurchaseOrder."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.get_purchase_order_fulfillment",
+            statuses=(200,),
             po_id=po_id,
             buyer=buyer,
         )
 
     def list_purchase_order_emails(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, *, buyer: str | Unset = UNSET
     ) -> PurchaseOrderEmails:
         """[Both] The order's own email address and the emails that reached it, newest first: { address?, emails: [{ id, from, subject, receivedAt, trust: verified|unverified, kind: cxml|text, outcome: applied|draft|held|noAction|test|failed|ignored, reasonCode?, reason?, summary?, text?, attachments, draft?, result?, decision? }] }. A supplier replying to the order email, or its system sending a cXML ConfirmationRequest or ShipNoticeRequest, reaches this address. A verified sender's cXML document is recorded at once (applied); a plain email is read by the Pleaxy Assistant into a draft confirmation or ship notice, and an unverified sender's cXML document is held, both for someone to record with RecordPurchaseOrderEmail. address is absent until the order is issued, or when email-in is off. Takes the same ?buyer= as GetPurchaseOrder."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.list_purchase_order_emails",
+            statuses=(200,),
             po_id=po_id,
             buyer=buyer,
         )
 
     def record_purchase_order_email(
-        self, po_id: str, email_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, email_id: str, *, buyer: str | Unset = UNSET
     ) -> InboundEmail:
         """[Both] Record an email's draft (outcome draft or held) as the supplier's order confirmation or ship notice, from email, with the same checks as ConfirmPurchaseOrder and SendShipNotice. Answers the email with its decision. 409 EMAIL_DECIDED once recorded or dismissed, NOTHING_TO_RECORD for any other outcome; the fulfillment refusals (ORDER_NOT_OPEN, an unknown line) as those routes give them."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.record_purchase_order_email",
+            statuses=(200,),
             po_id=po_id,
             email_id=email_id,
             buyer=buyer,
         )
 
     def send_ship_notice(
-        self,
-        po_id: str,
-        *,
-        body: CreateShipNoticeInput,
-        buyer: Union[Unset, str] = UNSET,
+        self, po_id: str, *, body: CreateShipNoticeInput, buyer: str | Unset = UNSET
     ) -> ShipNotice:
         """[Supplier] Tell the buyer a shipment is on its way (an advance ship notice, as a cXML ShipNoticeRequest would): { shipmentId, status?: shipped|planned|canceled, shipmentDate?, deliveryDate?, carrier?, trackingNumber?, trackingUrl? (https), note?, lines: [{ lineNo, qty }] }. Only goods lines (lineType goods) ordered by quantity ship; a service line is confirmed with a service entry sheet. Sending a shipmentId again replaces that shipment; status canceled withdraws it (404 SHIPMENT_NOT_FOUND if there is none) and needs no lines. The buyer's requester and receiver are told of a new shipment or a new status, and the buyer's sync feed gets purchase_order.shipped. Never a receipt: the buyer still confirms what arrives. Only an open order (awaiting_fulfillment or invoiced), except to withdraw; 409 ORDER_NOT_OPEN otherwise. Takes the same ?buyer= as GetPurchaseOrder. An API key needs the orders:fulfill scope."""
         return self._transport.call(
             "pleaxy._generated.api.fulfillment.send_ship_notice",
+            statuses=(201,),
             po_id=po_id,
             body=body,
             buyer=buyer,
@@ -1380,6 +1527,7 @@ class InvoicesResource:
         """[Buyer] Name the invoices this invoice replaces (credit and rebill, credit notes spec §20), when that wasn't known as it was entered: { invoiceIds }, 1–20 invoices or debit notes from the same supplier. Each original then lists it in replacedByInvoiceIds; links already there are kept. 404 REPLACES_NOT_FOUND, 400 REPLACES_INVALID, 409 REPLACEMENT_CHANGED."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.add_invoice_replacement_links",
+            statuses=(200,),
             invoice_id=invoice_id,
             body=body,
         )
@@ -1387,28 +1535,30 @@ class InvoicesResource:
     def approve_invoice(self, invoice_id: str) -> InvoiceBuyerView:
         """[Buyer] Approve an invoice - only the current stage's assigned approver may call this"""
         return self._transport.call(
-            "pleaxy._generated.api.invoices.approve_invoice", invoice_id=invoice_id
+            "pleaxy._generated.api.invoices.approve_invoice",
+            statuses=(201,),
+            invoice_id=invoice_id,
         )
 
     def create_invoice(
-        self,
-        *,
-        body: CreateManualInvoiceInput,
-        idempotency_key: Union[Unset, str] = UNSET,
-    ) -> Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]:
+        self, *, body: CreateManualInvoiceInput, idempotency_key: str | Unset = UNSET
+    ) -> (
+        CreateInvoiceResultBuyerCreditNote
+        | CreateInvoiceResultBuyerInvoice
+        | CreateInvoiceResultSupplierCreditNote
+        | CreateInvoiceResultSupplierInvoice
+    ):
         """[Both] Record an invoice - or, with "documentType": "credit_note" and the body of CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a buyer for one of its suppliers, including an off-platform cloud provider from GET .../invoices/counterparties; a supplier for one of its buyers, signed-in session only). The server computes the total from the line items, stores it in the buyer's workspace, and whoever entered it can't approve, resolve, export or record payment for it unless a signed-in person is the only one in the workspace who could; paying it through Stripe always takes someone else. cXML or UBL (buyer only): a supplier's document as received. JSON with supplier and amount and no connectionId (buyer only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.create_invoice",
+            statuses=(201,),
             body=body,
             idempotency_key=idempotency_key,
         )
 
-    def export_invoices_for_payment(self, *, body: PaymentExportInput) -> bytes:
+    def export_invoices_for_payment(
+        self, *, body: PaymentExportInput | Unset = UNSET
+    ) -> bytes:
         """[Buyer] Export approved, unpaid invoices as CSV for your own payment run, due date first, up to 1,000. Send { invoiceIds: [...] } to export only those (a row's Export for payment); without it, every eligible invoice. A replaced invoice its credit notes don't cover in full is left out of a full export, and is 409 REPLACED_UNCREDITED when named until you send confirmReplaced: true (credit and rebill). Each exported invoice is locked until its payment is recorded or the export is withdrawn. Send paymentDate (YYYY-MM-DD, today or later: the day your run pays) to take early-payment discounts: an invoice whose deadline is on or after that date is exported at its amount due less the discount when takeEarlyPaymentDiscounts is true (default: the workspace's setting), and the file adds payment_date, early_payment_discount, early_payment_deadline and remittance_info (a line for the payment's reference); a run dated after the deadline pays the full amount. 400 PAYMENT_RUN_DATE_INVALID for a date in the past or over a year ahead. Headers: X-Pleaxy-Export-Id, X-Pleaxy-Export-Count, X-Pleaxy-Export-Truncated, X-Pleaxy-Export-Discounted (how many take a discount). 422 NOTHING_TO_EXPORT when none are eligible. No bank details. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.export_invoices_for_payment",
@@ -1417,36 +1567,39 @@ class InvoicesResource:
         )
 
     def get_invoice(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
-    ) -> Union[
-        "GetInvoiceResultBuyerCreditNote",
-        "GetInvoiceResultBuyerInvoice",
-        "GetInvoiceResultSupplierCreditNote",
-        "GetInvoiceResultSupplierInvoice",
-    ]:
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
+    ) -> (
+        GetInvoiceResultBuyerCreditNote
+        | GetInvoiceResultBuyerInvoice
+        | GetInvoiceResultSupplierCreditNote
+        | GetInvoiceResultSupplierInvoice
+    ):
         """[Both] Get a single invoice, or with a credit note's id (CN-…) that credit note; documentType says which. A Supplier caller gets a reduced view - no approval workflow detail (requester/stages/history/autonomy, collapsed to a bare status), no usageAmount/tolerancePct (the buyer's matching internals), no submittedBy. A Supplier whose id two buyers both issued gets 409 INVOICE_ID_AMBIGUOUS and picks one with ?buyer=<buyer Workspace ID>. A Buyer caller also gets, on a replaced invoice, replacement (whether its credit notes cover it in full), and on a replacement, uncreditedOriginals (credit and rebill)."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.get_invoice",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
 
     def get_invoice_bank_account(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> GetInvoiceBankAccountResult:
         """[Both] Whether this invoice's payment waits on its supplier's bank account (supplier risk): hold is first_payment (the billing lane's account isn't approved yet) or differs_from_file (the invoice names other details than the approved account); absent when it can be paid. A Buyer caller also gets the lane's account on file (numbers masked) and supplierKey. Exporting it for payment waits; recording a payment made elsewhere and paying through Pleaxy don't. Takes the same ?buyer= as GetInvoice."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.get_invoice_bank_account",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
 
     def get_invoice_reconciliation(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> GetInvoiceReconciliationResult:
         """[Both] An invoice's match result as the UCP vendor capability ai.pleaxy.procurement.reconciliation returns it (https://pleaxy.ai/docs/mcp#ucp): the order, contract and usage records it was checked against, each check group's result, every failure by check name with Pleaxy's code and figures, and the first failure in a fixed order. Read-only: it changes nothing. Codes and figures only, no plain-language text. Pleaxy stores failures, not passes, so a group says no_failures_recorded where its check runs only when its data is there. A Supplier caller gets only the failures that cite records it already holds (its invoice, the purchase order, receipts against it, its own contract, public price lists): no usage group or record, no tolerances, no approval detail, a receipt group only when one of its failures is shown, and a status worked out from what it is shown. Takes the same ?buyer= qualifier as GetInvoice."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.get_invoice_reconciliation",
+            statuses=(200,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
@@ -1460,7 +1613,7 @@ class InvoicesResource:
         )
 
     def get_remittance_advice(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> bytes:
         """[Both] The remittance advice for a recorded payment, as a PDF: marked as recorded by the buyer and not made through Pleaxy. Marked Revised after a re-record, Withdrawn after a withdrawal. 404 NO_PAYMENT_RECORD when none was recorded. Takes the same ?buyer= qualifier as GetInvoice. Send `Accept: application/pdf`."""
         return self._transport.call(
@@ -1471,11 +1624,12 @@ class InvoicesResource:
         )
 
     def get_remittance_file(
-        self, invoice_id: str, remittance_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, remittance_id: str, *, buyer: str | Unset = UNSET
     ) -> GetRemittanceFileResult:
         """[Both] A link, valid for 5 minutes, to the proof of payment a remittance carries: { url, fileName, contentType }. 404 REMITTANCE_NOT_FOUND when the remittance has no file. Takes the same ?buyer= qualifier as GetInvoice."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.get_remittance_file",
+            statuses=(200,),
             invoice_id=invoice_id,
             remittance_id=remittance_id,
             buyer=buyer,
@@ -1484,35 +1638,37 @@ class InvoicesResource:
     def get_stripe_payment(self, invoice_id: str) -> StripePaymentStatus:
         """[Buyer] Whether this invoice can be paid through Pleaxy with Stripe: { available, reason?, state?, paymentMethodType?, quote? }. `quote` is { amount, fee, total, currency } in dollars: the buyer covers Stripe's bank-transfer fee (0.8%, capped at $5) so the supplier receives the full invoice amount. `reason` explains why not (not_configured, not_approved, payment_locked, supplier_not_on_pleaxy, supplier_not_connected, unsupported_currency, amount_too_small). `state` is the current Stripe payment: checkout_open, processing (a bank transfer clearing) or succeeded. `earlyPayment` is { percent, amount, deadline, quote } while a payment started today still earns the invoice's early-payment discount (quote: what the buyer pays taking it), or { ..., taken: true } on a payment that took it."""
         return self._transport.call(
-            "pleaxy._generated.api.invoices.get_stripe_payment", invoice_id=invoice_id
+            "pleaxy._generated.api.invoices.get_stripe_payment",
+            statuses=(200,),
+            invoice_id=invoice_id,
         )
 
     def list_invoice_counterparties(
-        self, *, per_connection: Union[Unset, str] = UNSET
+        self, *, per_connection: str | Unset = UNSET
     ) -> ListInvoiceCounterpartiesResult:
         """[Both] Active counterparties the caller can invoice through POST .../invoices with a connectionId - connection id, display name, the buyer's currency, and the open POs between exactly that pair; a Supplier caller also gets the buyer's regionName. One row per counterparty; a Buyer caller can pass ?perConnection=true to list every approved connection instead, each with approvedAt, feedReadiness and the feed's figures (feedAcceptedCount, feedLastAcceptedAt, feedValidCount, feedLastValidAt) and, when a supplier has several, multipleConnections. Without ?perConnection a Buyer caller also gets its off-platform suppliers: any supplier in its list with no Pleaxy account yet, invited or not (offPlatform: true, cloudProvider for a cloud provider; its open POs are the provider's own, or for any other supplier the ones that name its entry). For those, currency is only the default: the invoice takes its own currency. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.list_invoice_counterparties",
+            statuses=(200,),
             per_connection=per_connection,
         )
 
     def list_invoices(
         self,
         *,
-        from_: Union[Unset, str] = UNSET,
-        to: Union[Unset, str] = UNSET,
-        document_type: Union[Unset, str] = UNSET,
-    ) -> List[
-        Union[
-            "ListInvoicesItemBuyerCreditNote",
-            "ListInvoicesItemBuyerInvoice",
-            "ListInvoicesItemSupplierCreditNote",
-            "ListInvoicesItemSupplierInvoice",
-        ]
+        from_: str | Unset = UNSET,
+        to: str | Unset = UNSET,
+        document_type: str | Unset = UNSET,
+    ) -> list[
+        ListInvoicesItemBuyerCreditNote
+        | ListInvoicesItemBuyerInvoice
+        | ListInvoicesItemSupplierCreditNote
+        | ListInvoicesItemSupplierInvoice
     ]:
         """[Both] List invoices - optionally scoped to a createdAt range via ?from=&to=. ?documentType=credit_note lists credit notes instead, ?documentType=all both, newest first; every item carries documentType (default invoice). A Buyer caller gets the invoices it received; a Supplier caller gets the invoices it issued to its buyers, in a reduced view (see GetInvoice)."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.list_invoices",
+            statuses=(200,),
             from_=from_,
             to=to,
             document_type=document_type,
@@ -1524,6 +1680,7 @@ class InvoicesResource:
         """[Buyer, administrator] Reassign one pending approval step of this invoice to a different named employee. An approval step is actionable only by the employee it names, so this is the only way to move a step whose approver is gone or unassigned."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.reassign_invoice_approval_stage",
+            statuses=(201,),
             invoice_id=invoice_id,
             body=body,
         )
@@ -1534,6 +1691,7 @@ class InvoicesResource:
         """[Buyer] Record a payment the buyer already made outside Pleaxy, in full: { method: ach|wire|check|card|other, paymentDate: YYYY-MM-DD, reference }, optionally with a remittance for the supplier: { remittance: { note?, file?: { fileId, fileName } } } (see SendRemittance). Pleaxy moves no money and doesn't check the payment happened; the supplier is notified and gets a remittance advice marked as recorded by the buyer. The date can't be later than today in the workspace's time zone or before the invoice date. An amount is refused (400). Repeating the same details returns 200 with alreadyRecorded: true; different details are 409 PAYMENT_ALREADY_RECORDED. A replaced invoice its credit notes don't cover in full is 409 REPLACED_UNCREDITED until you send confirmReplaced: true: paying it as well as its replacement pays twice. Human session only: an API key gets 403 HUMAN_SESSION_REQUIRED."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.record_payment",
+            statuses=(201,),
             invoice_id=invoice_id,
             body=body,
         )
@@ -1543,7 +1701,7 @@ class InvoicesResource:
     ) -> RecordPaymentsResult:
         """[Buyer] Record payments your ERP or bank feed already made outside Pleaxy - wires, checks, ACH, card - so each supplier gets its payment notice, remittance advice and sync event without anyone retyping it: { payments: [{ invoiceId, method, paymentDate, reference, note?, ...RecordPayment's currency and withholding fields }] }, 1-50 per call. Each payment follows RecordPayment's rules and is answered on its own: { results: [{ invoiceId, outcome: recorded|already_recorded|refused, status, code?, message?, messageId?, params? }], recorded, alreadyRecorded, refused }, always 200 once the body is valid. Repeating a payment is safe (already_recorded). An invoice approved by an API key is still refused. Up to 500 payments per key per UTC day; past that each payment is refused with 429 RATE_LIMITED. Every call that records a payment raises a payments_recorded_by_key notification in the workspace naming the key and the invoices, so a payment nobody made is seen and withdrawn. API key with the payments:record scope only, minted with a procurementRole that can edit invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.invoices.record_payments", body=body
+            "pleaxy._generated.api.invoices.record_payments", statuses=(200,), body=body
         )
 
     def reject_invoice(
@@ -1552,16 +1710,18 @@ class InvoicesResource:
         """[Buyer] Reject an invoice with a reason the supplier sees - only the current stage's assigned approver may call this, or, for an unverified/discrepancy invoice with no approval chain yet, any buyer with invoices:edit. Human session only: an API key gets 403 HUMAN_APPROVAL_REQUIRED. Rejecting a PO-backed invoice reopens its purchase order for a corrected invoice."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.reject_invoice",
+            statuses=(201,),
             invoice_id=invoice_id,
             body=body,
         )
 
     def remind_invoice(
-        self, invoice_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, invoice_id: str, *, buyer: str | Unset = UNSET
     ) -> InvoiceSupplierView:
         """[Supplier] Send a reminder for an invoice waiting on approval, or a payment reminder for an approved, unpaid one. At most one a day per invoice. When two buyers issued the same invoice id, add ?buyer=<buyer Workspace ID> (409 INVOICE_ID_AMBIGUOUS otherwise)."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.remind_invoice",
+            statuses=(201,),
             invoice_id=invoice_id,
             buyer=buyer,
         )
@@ -1572,6 +1732,7 @@ class InvoicesResource:
         """[Buyer] Undo a replacement link entered wrongly (credit notes spec §20), on both invoices. The rejected invoice an invoice corrects on its purchase order stays linked."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.remove_invoice_replacement_link",
+            statuses=(200,),
             invoice_id=invoice_id,
             original_id=original_id,
         )
@@ -1582,6 +1743,7 @@ class InvoicesResource:
         """[Buyer] A presigned URL to upload a proof of payment (a bank's transfer receipt) for an approved or paid invoice: { contentType: application/pdf|image/png|image/jpeg }. PUT the file to uploadUrl with that Content-Type within 5 minutes, up to maxBytes (10 MB), then send its fileId with SendRemittance or RecordPayment's remittance. An upload nothing attaches is deleted after a couple of days. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.request_remittance_upload",
+            statuses=(200,),
             invoice_id=invoice_id,
             body=body,
         )
@@ -1590,13 +1752,16 @@ class InvoicesResource:
         """[Buyer] Resolve a matching discrepancy - an unverified invoice needs a signed-in person, not an API key"""
         return self._transport.call(
             "pleaxy._generated.api.invoices.resolve_invoice_discrepancy",
+            statuses=(201,),
             invoice_id=invoice_id,
         )
 
     def run_invoice_match(self, invoice_id: str) -> InvoiceBuyerView:
         """[Buyer] Match an invoice: against the provider's usage for a cloud provider's order (Pleaxy runs that match itself as the invoice arrives; call this when it couldn't, e.g. no figure was in yet); otherwise against its PO and contract (2-way) and, on a 3-way order, what was received. On an invoice held as a discrepancy against its PO or contract (discrepancyReason: controls), checks it again against the PO and contract as they stand now: still over, its controlFindings are brought up to date; within them, it goes back to the match it would have been created with. Only against an approved PO."""
         return self._transport.call(
-            "pleaxy._generated.api.invoices.run_invoice_match", invoice_id=invoice_id
+            "pleaxy._generated.api.invoices.run_invoice_match",
+            statuses=(201,),
+            invoice_id=invoice_id,
         )
 
     def send_remittance(
@@ -1605,6 +1770,7 @@ class InvoicesResource:
         """[Buyer] Send the supplier a remittance for a paid invoice: { note?, file?: { fileId, fileName } }, at least one. The note (up to 1,000 characters) goes in the supplier's notification, which its Slack or Teams channel also gets when routed there; the file is a proof of payment uploaded with RequestRemittanceUpload. Up to 20 per invoice. 409 REMITTANCE_NEEDS_PAYMENT before a payment is recorded. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.send_remittance",
+            statuses=(201,),
             invoice_id=invoice_id,
             body=body,
         )
@@ -1613,12 +1779,13 @@ class InvoicesResource:
         self,
         invoice_id: str,
         *,
-        confirm_replaced: Union[Unset, str] = UNSET,
-        early_payment_discount: Union[Unset, str] = UNSET,
+        confirm_replaced: str | Unset = UNSET,
+        early_payment_discount: str | Unset = UNSET,
     ) -> StartStripePaymentResult:
         """[Buyer] Pay this approved invoice in full through Pleaxy with Stripe: { url } of a Stripe Checkout page (US bank transfer only), on the supplier's own Stripe account. The buyer pays the invoice plus Stripe's fee, so the supplier receives the full invoice amount; Pleaxy charges nothing and never holds the money. The invoice is locked while Checkout is open (up to an hour) and marked paid when Stripe confirms it. Send ?earlyPaymentDiscount=true to take the invoice's early-payment discount: allowed when today (the workspace's date the payment is initiated, not the day the bank transfer settles) is on or before its deadline, else 400 EARLY_PAYMENT_DEADLINE_PASSED or NO_EARLY_PAYMENT_DISCOUNT; the charge is then the amount due less the discount, plus Stripe's fee on that. Resumes an open Checkout (one opened with the other discount choice is expired and replaced); a replaced invoice its credit notes don't cover is 409 REPLACED_UNCREDITED unless ?confirmReplaced=true; answers { state } with no url when a payment is already processing or done. 422 STRIPE_* when this invoice can't be paid this way. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.start_stripe_payment",
+            statuses=(201,),
             invoice_id=invoice_id,
             confirm_replaced=confirm_replaced,
             early_payment_discount=early_payment_discount,
@@ -1626,20 +1793,22 @@ class InvoicesResource:
 
     def submit_feed_invoice(
         self, connection_id: str, *, body: CreateFeedInvoiceInput
-    ) -> Union["InvoiceSupplierView", "SupplierCreditNoteView"]:
+    ) -> InvoiceSupplierView | SupplierCreditNoteView:
         """[Supplier] Submit an invoice - or a credit note: UBL <CreditNote>, a cXML credit memo, or JSON with documentType "credit_note" - to one connected buyer from an automated feed (JSON, UBL 2.1 or cXML). API key with the invoices:feed scope only; the buyer must turn on automated invoices for the connection."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.submit_feed_invoice",
+            statuses=(201,),
             connection_id=connection_id,
             body=body,
         )
 
     def validate_feed_invoice(
         self, connection_id: str, *, body: CreateFeedInvoiceInput
-    ) -> Union["FeedValidationResult", "ValidateFeedInvoiceResultCreditNote"]:
+    ) -> FeedValidationResult | ValidateFeedInvoiceResultCreditNote:
         """[Supplier] Check an invoice document against one connected buyer exactly as SubmitFeedInvoice would, writing nothing: no invoice, no number reservation, no notification. Same key, scope, formats and refusals; the buyer's switch is reported (feedEnabled) instead of enforced; 200 test calls per connection per day. findings and matchStatusOnSubmit cover only what both sides share (the PO, what was received against it, the contract and public price lists), with receipts compared exactly (no buyer tolerance or small-invoice exemption); findings from the buyer's own connections stay the buyer's."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.validate_feed_invoice",
+            statuses=(200,),
             connection_id=connection_id,
             body=body,
         )
@@ -1648,6 +1817,7 @@ class InvoicesResource:
         """[Buyer] Withdraw an invoice's export: { confirmNotPaid: true }. It goes back to Approved but can't be exported or recorded again until the next business day, and the next export marks it previously_exported_at. Pleaxy can't see or cancel anything in your own payment tool. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.withdraw_payment_export",
+            statuses=(200,),
             invoice_id=invoice_id,
         )
 
@@ -1655,6 +1825,7 @@ class InvoicesResource:
         """[Buyer] Withdraw a payment record: { confirm: true }. The invoice reads as unpaid again, the supplier is told, and any later remittance advice is marked Revised or Withdrawn. It doesn't cancel or reverse any payment. 409 NO_PAYMENT_RECORD when there is none. Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.invoices.withdraw_payment_record",
+            statuses=(200,),
             invoice_id=invoice_id,
         )
 
@@ -1666,41 +1837,42 @@ class NotificationsResource:
     def get_reminder_settings(self) -> ReminderSettings:
         """[Supplier] Get reminder settings"""
         return self._transport.call(
-            "pleaxy._generated.api.notifications.get_reminder_settings"
+            "pleaxy._generated.api.notifications.get_reminder_settings", statuses=(200,)
         )
 
     def list_notifications(
         self, *, audience: ListNotificationsAudience
-    ) -> List["Notification"]:
+    ) -> list[Notification]:
         """[Both] List notifications (the 50 most recent)"""
         return self._transport.call(
-            "pleaxy._generated.api.notifications.list_notifications", audience=audience
+            "pleaxy._generated.api.notifications.list_notifications",
+            statuses=(200,),
+            audience=audience,
         )
 
     def list_notifications_page(
         self,
         *,
         audience: ListNotificationsPageAudience,
-        cursor: Union[Unset, str] = UNSET,
-        limit: Union[Unset, float] = 20.0,
+        cursor: str | Unset = UNSET,
+        limit: float | Unset = 20.0,
     ) -> NotificationPage:
         """[Both] List notifications a page at a time, newest first"""
         return self._transport.call(
             "pleaxy._generated.api.notifications.list_notifications_page",
+            statuses=(200,),
             audience=audience,
             cursor=cursor,
             limit=limit,
         )
 
     def mark_all_notifications_read(
-        self,
-        *,
-        audience: MarkAllNotificationsReadAudience,
-        cursor: Union[Unset, str] = UNSET,
+        self, *, audience: MarkAllNotificationsReadAudience, cursor: str | Unset = UNSET
     ) -> MarkAllNotificationsReadResult:
         """[Both] Mark all notifications as read"""
         return self._transport.call(
             "pleaxy._generated.api.notifications.mark_all_notifications_read",
+            statuses=(201,),
             audience=audience,
             cursor=cursor,
         )
@@ -1709,6 +1881,7 @@ class NotificationsResource:
         """[Both] Mark a notification as read"""
         return self._transport.call(
             "pleaxy._generated.api.notifications.mark_notification_read",
+            statuses=(201,),
             notification_id=notification_id,
         )
 
@@ -1717,7 +1890,9 @@ class NotificationsResource:
     ) -> ReminderSettings:
         """[Supplier] Update reminder settings"""
         return self._transport.call(
-            "pleaxy._generated.api.notifications.update_reminder_settings", body=body
+            "pleaxy._generated.api.notifications.update_reminder_settings",
+            statuses=(200,),
+            body=body,
         )
 
 
@@ -1728,13 +1903,15 @@ class OrgProfilesResource:
     def get_org_profile(self) -> GetOrgProfileResult:
         """[Both] Get your organization's profile"""
         return self._transport.call(
-            "pleaxy._generated.api.org_profiles.get_org_profile"
+            "pleaxy._generated.api.org_profiles.get_org_profile", statuses=(200,)
         )
 
     def update_org_profile(self, *, body: UpdateOrgProfileInput) -> OrgProfile:
         """[Both] Update your organization's profile (administrators only)"""
         return self._transport.call(
-            "pleaxy._generated.api.org_profiles.update_org_profile", body=body
+            "pleaxy._generated.api.org_profiles.update_org_profile",
+            statuses=(200,),
+            body=body,
         )
 
 
@@ -1745,7 +1922,9 @@ class PurchaseOrdersResource:
     def approve_purchase_order(self, po_id: str) -> PurchaseOrder:
         """[Buyer] Approve a purchase order - only the current stage's assigned approver may call this"""
         return self._transport.call(
-            "pleaxy._generated.api.purchase_orders.approve_purchase_order", po_id=po_id
+            "pleaxy._generated.api.purchase_orders.approve_purchase_order",
+            statuses=(201,),
+            po_id=po_id,
         )
 
     def cancel_purchase_order(
@@ -1754,6 +1933,7 @@ class PurchaseOrdersResource:
         """[Buyer] Cancel a purchase order"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.cancel_purchase_order",
+            statuses=(201,),
             po_id=po_id,
             body=body,
         )
@@ -1764,6 +1944,7 @@ class PurchaseOrdersResource:
         """[Buyer, administrator] Rebook a closed, paid or canceled purchase order to another cost center, with a reason. Only the cost center changes; the change is kept on the order (`costCenterChanges`). An open order changes its cost center with PATCH instead."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.change_finished_purchase_order_cost_center",
+            statuses=(201,),
             po_id=po_id,
             body=body,
         )
@@ -1771,44 +1952,46 @@ class PurchaseOrdersResource:
     def close_purchase_order(self, po_id: str) -> PurchaseOrder:
         """[Buyer] Manually close out a purchase order"""
         return self._transport.call(
-            "pleaxy._generated.api.purchase_orders.close_purchase_order", po_id=po_id
+            "pleaxy._generated.api.purchase_orders.close_purchase_order",
+            statuses=(201,),
+            po_id=po_id,
         )
 
     def create_purchase_order(
-        self,
-        *,
-        body: CreatePurchaseOrderInput,
-        idempotency_key: Union[Unset, str] = UNSET,
+        self, *, body: CreatePurchaseOrderInput, idempotency_key: str | Unset = UNSET
     ) -> PurchaseOrder:
         """[Buyer] Create a purchase order"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.create_purchase_order",
+            statuses=(201,),
             body=body,
             idempotency_key=idempotency_key,
         )
 
     def flip_purchase_order_to_invoice(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, *, buyer: str | Unset = UNSET
     ) -> PurchaseOrderSupplierView:
         """[Supplier] Convert an approved purchase order into an invoice. When two buyers issued the same PO id, add ?buyer=<buyer Workspace ID> (409 PO_ID_AMBIGUOUS otherwise)."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.flip_purchase_order_to_invoice",
+            statuses=(201,),
             po_id=po_id,
             buyer=buyer,
         )
 
     def get_purchase_order(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
-    ) -> Union["PurchaseOrder", "PurchaseOrderSupplierView"]:
+        self, po_id: str, *, buyer: str | Unset = UNSET
+    ) -> PurchaseOrder | PurchaseOrderSupplierView:
         """[Both] Get a single purchase order. A Supplier caller gets a reduced view - no costCenter/budgetOwner/buyerName/notes, no AWS sync state, and approval collapsed to a bare status. A Supplier whose id two buyers both issued gets 409 PO_ID_AMBIGUOUS and picks one with ?buyer=<buyer Workspace ID>."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.get_purchase_order",
+            statuses=(200,),
             po_id=po_id,
             buyer=buyer,
         )
 
     def get_purchase_order_pdf(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, *, buyer: str | Unset = UNSET
     ) -> bytes:
         """[Both] Get the purchase order as a PDF - the supplier's copy whoever asks (no cost center, budget owner, notes or approvals), to download, print or forward. Takes the same ?buyer= qualifier as GetPurchaseOrder. Send `Accept: application/pdf`, or the deployed API returns the body base64-encoded."""
         return self._transport.call(
@@ -1819,11 +2002,12 @@ class PurchaseOrdersResource:
         )
 
     def list_purchase_orders(
-        self, *, from_: Union[Unset, str] = UNSET, to: Union[Unset, str] = UNSET
-    ) -> List[Union["PurchaseOrder", "PurchaseOrderSupplierView"]]:
+        self, *, from_: str | Unset = UNSET, to: str | Unset = UNSET
+    ) -> list[PurchaseOrder | PurchaseOrderSupplierView]:
         """[Both] List purchase orders - optionally scoped to a createdAt range via ?from=&to=. A Supplier caller gets a reduced view (see GetPurchaseOrder)."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.list_purchase_orders",
+            statuses=(200,),
             from_=from_,
             to=to,
         )
@@ -1834,6 +2018,7 @@ class PurchaseOrdersResource:
         """[Buyer, administrator] Reassign one pending approval step of this order to a different named employee. An approval step is actionable only by the employee it names, so this is the only way to move a step whose approver is gone or unassigned."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.reassign_purchase_order_approval_stage",
+            statuses=(201,),
             po_id=po_id,
             body=body,
         )
@@ -1841,13 +2026,16 @@ class PurchaseOrdersResource:
     def reject_purchase_order(self, po_id: str) -> PurchaseOrder:
         """[Buyer] Reject a purchase order - only the current stage's assigned approver may call this"""
         return self._transport.call(
-            "pleaxy._generated.api.purchase_orders.reject_purchase_order", po_id=po_id
+            "pleaxy._generated.api.purchase_orders.reject_purchase_order",
+            statuses=(201,),
+            po_id=po_id,
         )
 
     def submit_purchase_order_draft(self, po_id: str) -> PurchaseOrder:
         """[Buyer] Submit a draft purchase order for approval"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.submit_purchase_order_draft",
+            statuses=(201,),
             po_id=po_id,
         )
 
@@ -1857,6 +2045,7 @@ class PurchaseOrdersResource:
         """[Buyer] Update a purchase order's bookkeeping metadata - not available once it's closed/canceled/paid"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_orders.update_purchase_order",
+            statuses=(200,),
             po_id=po_id,
             body=body,
         )
@@ -1872,6 +2061,7 @@ class PurchaseRequestsResource:
         """[Buyer] Approve a purchase request - only the current step's approver, signed in"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.approve_purchase_request",
+            statuses=(200,),
             request_id=request_id,
             body=body,
         )
@@ -1880,6 +2070,7 @@ class PurchaseRequestsResource:
         """[Buyer] The requester, or an administrator, withdraws a request until it is ordered"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.cancel_purchase_request",
+            statuses=(200,),
             request_id=request_id,
         )
 
@@ -1889,6 +2080,7 @@ class PurchaseRequestsResource:
         """[Buyer] Order an approved request: a purchase order from its lines, supplier, cost center, GL account and quote, each overridable. Within what was approved it keeps the request's approval."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.convert_purchase_request",
+            statuses=(201,),
             request_id=request_id,
             body=body,
         )
@@ -1898,13 +2090,16 @@ class PurchaseRequestsResource:
     ) -> PurchaseRequest:
         """[Buyer] Ask for something: saved as a draft, or submitted for approval with `submit: true`. Any workspace member."""
         return self._transport.call(
-            "pleaxy._generated.api.purchase_requests.create_purchase_request", body=body
+            "pleaxy._generated.api.purchase_requests.create_purchase_request",
+            statuses=(201,),
+            body=body,
         )
 
     def get_purchase_request(self, request_id: str) -> PurchaseRequest:
         """[Buyer] One purchase request, with its approval chain, budget check and the order it became"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.get_purchase_request",
+            statuses=(200,),
             request_id=request_id,
         )
 
@@ -1914,6 +2109,7 @@ class PurchaseRequestsResource:
         """[Buyer] A short-lived link to a file answering one of the request's questions, for whoever may see the request"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.get_purchase_request_file",
+            statuses=(200,),
             request_id=request_id,
             file_id=file_id,
         )
@@ -1921,13 +2117,14 @@ class PurchaseRequestsResource:
     def list_purchase_requests(
         self,
         *,
-        status: Union[Unset, ListPurchaseRequestsStatus] = UNSET,
-        mine: Union[Unset, bool] = UNSET,
-        awaiting_me: Union[Unset, bool] = UNSET,
-    ) -> List["PurchaseRequest"]:
+        status: ListPurchaseRequestsStatus | Unset = UNSET,
+        mine: bool | Unset = UNSET,
+        awaiting_me: bool | Unset = UNSET,
+    ) -> list[PurchaseRequest]:
         """[Buyer] Purchase requests the caller can see, newest first: their own, everyone's with purchase order access, and any waiting on them"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.list_purchase_requests",
+            statuses=(200,),
             status=status,
             mine=mine,
             awaiting_me=awaiting_me,
@@ -1939,6 +2136,7 @@ class PurchaseRequestsResource:
         """[Buyer] Reject a purchase request with a reason - only the current step's approver"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.reject_purchase_request",
+            statuses=(200,),
             request_id=request_id,
             body=body,
         )
@@ -1949,6 +2147,7 @@ class PurchaseRequestsResource:
         """[Buyer] A presigned URL to upload the answer to a request form's 'file' question (PDF, image, Word, Excel, CSV or text, up to 25 MB). PUT the file there, then save the answer with the returned fileId. Any workspace member, before or after the request exists."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.request_purchase_request_file_upload",
+            statuses=(200,),
             body=body,
         )
 
@@ -1956,6 +2155,7 @@ class PurchaseRequestsResource:
         """[Buyer] The requester submits a draft for approval. Refused (409) over budget when budgets are enforced."""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.submit_purchase_request",
+            statuses=(200,),
             request_id=request_id,
         )
 
@@ -1965,6 +2165,7 @@ class PurchaseRequestsResource:
         """[Buyer] The requester changes a draft, or a request waiting for approval (which sends it back through approval)"""
         return self._transport.call(
             "pleaxy._generated.api.purchase_requests.update_purchase_request",
+            statuses=(200,),
             request_id=request_id,
             body=body,
         )
@@ -1979,12 +2180,13 @@ class ReceiptsResource:
         po_id: str,
         *,
         body: CreateReceiptInput,
-        buyer: Union[Unset, str] = UNSET,
-        idempotency_key: Union[Unset, str] = UNSET,
-    ) -> Union["CreateReceiptResultType0", "CreateReceiptResultType1"]:
+        buyer: str | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
+    ) -> CreateReceiptResultType0 | CreateReceiptResultType1:
         """[Both] Confirm what was received on the order: a goods receipt for goods lines, a service entry sheet for service lines (one kind per receipt). Each line says how much: qty on a line ordered by quantity, amount on one ordered by amount. A Buyer caller: the order's receiver, whoever raised it, or someone who can edit purchase orders; a goods receipt, or a sheet the receiver enters, is approved as it is saved, any other sheet waits for the receiver. A Supplier caller sends a service entry sheet (service lines only), which waits for the buyer's approval unless the buyer auto-approves sheets that small; ?buyer= as for GetPurchaseOrder. Returns the receipt and the order's received totals."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.create_receipt",
+            statuses=(201,),
             po_id=po_id,
             body=body,
             buyer=buyer,
@@ -1992,7 +2194,7 @@ class ReceiptsResource:
         )
 
     def get_receipt_acceptance_record(
-        self, po_id: str, receipt_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, receipt_id: str, *, buyer: str | Unset = UNSET
     ) -> bytes:
         """[Both] The acceptance record of an approved goods receipt or service entry sheet, as a PDF: what was received or accepted, for which period, by whom and when (a kenshusho). A Supplier caller qualifies the order with ?buyer=. Send `Accept: application/pdf`, or the deployed API returns the body base64-encoded."""
         return self._transport.call(
@@ -2004,11 +2206,12 @@ class ReceiptsResource:
         )
 
     def get_receipt_attachment(
-        self, po_id: str, receipt_id: str, *, buyer: Union[Unset, str] = UNSET
+        self, po_id: str, receipt_id: str, *, buyer: str | Unset = UNSET
     ) -> GetReceiptAttachmentResult:
         """[Both] A short-lived link to a receipt's attachment, opened in the browser. A Supplier caller qualifies the order with ?buyer= as for ListReceipts."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.get_receipt_attachment",
+            statuses=(200,),
             po_id=po_id,
             receipt_id=receipt_id,
             buyer=buyer,
@@ -2018,16 +2221,20 @@ class ReceiptsResource:
         """[Buyer] A delivery note's reading: its status and, once ready, what the document says was delivered (every value with the page and words it came from), the order line each delivered line fills, the suggested receipt lines (never more than is left to receive) and warnings for the person to check."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.get_receipt_reading",
+            statuses=(200,),
             po_id=po_id,
             file_id=file_id,
         )
 
     def list_receipts(
-        self, po_id: str, *, buyer: Union[Unset, str] = UNSET
-    ) -> List[Union["Receipt", "SupplierReceiptView"]]:
+        self, po_id: str, *, buyer: str | Unset = UNSET
+    ) -> list[Receipt | SupplierReceiptView]:
         """[Both] The order's goods receipts and service entry sheets, newest first, reversed and rejected ones included. A Supplier caller sees what was confirmed and when, not who; it qualifies an id two buyers issued with ?buyer=<buyer Workspace ID>."""
         return self._transport.call(
-            "pleaxy._generated.api.receipts.list_receipts", po_id=po_id, buyer=buyer
+            "pleaxy._generated.api.receipts.list_receipts",
+            statuses=(200,),
+            po_id=po_id,
+            buyer=buyer,
         )
 
     def record_receipt_return(
@@ -2036,21 +2243,19 @@ class ReceiptsResource:
         """[Buyer] Record goods sent back to the supplier from a goods receipt: what goes back per line, when, why and what you ask for (a replacement, a credit note, or nothing). It stops counting as received, invoices for it are checked again, and the supplier is told. As for CreateReceipt, who may."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.record_receipt_return",
+            statuses=(201,),
             po_id=po_id,
             receipt_id=receipt_id,
             body=body,
         )
 
     def request_receipt_upload(
-        self,
-        po_id: str,
-        *,
-        body: RequestReceiptUploadInput,
-        buyer: Union[Unset, str] = UNSET,
+        self, po_id: str, *, body: RequestReceiptUploadInput, buyer: str | Unset = UNSET
     ) -> RequestReceiptUploadResult:
         """[Both] A presigned upload URL for a receipt's attachment - a delivery note or a signed timesheet (PDF, PNG or JPEG, up to 10 MB). PUT the file to uploadUrl with the same Content-Type, then name its fileId in CreateReceipt's attachment. An upload no receipt names is deleted after a couple of days. Who may: as for CreateReceipt."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.request_receipt_upload",
+            statuses=(201,),
             po_id=po_id,
             body=body,
             buyer=buyer,
@@ -2062,6 +2267,7 @@ class ReceiptsResource:
         """[Buyer] Reverse an approved receipt, with a reason: it stays on the order, marked reversed, and stops counting as received. Refused while approved or paid invoices already billed more on a line than would be left."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.reverse_receipt",
+            statuses=(201,),
             po_id=po_id,
             receipt_id=receipt_id,
             body=body,
@@ -2073,6 +2279,7 @@ class ReceiptsResource:
         """[Buyer] Have Pleaxy read a delivery note, packing slip or signed timesheet uploaded through RequestReceiptUpload, against the order's lines. Poll GetReceiptReading until it is `ready` or `failed`. It suggests lines and a date for the receipt; nothing is received until a person saves one with CreateReceipt. One reading per file: a finished one is returned again, a failed one is read again. Who may: as for CreateReceipt."""
         return self._transport.call(
             "pleaxy._generated.api.receipts.start_receipt_reading",
+            statuses=(201,),
             po_id=po_id,
             file_id=file_id,
             body=body,
@@ -2086,15 +2293,18 @@ class RequestTypesResource:
     def get_request_type(self, type_id: str) -> RequestType:
         """[Buyer] One request type, active or not, with its intake form"""
         return self._transport.call(
-            "pleaxy._generated.api.request_types.get_request_type", type_id=type_id
+            "pleaxy._generated.api.request_types.get_request_type",
+            statuses=(200,),
+            type_id=type_id,
         )
 
     def list_request_types(
-        self, *, include_inactive: Union[Unset, bool] = UNSET
-    ) -> List["RequestType"]:
+        self, *, include_inactive: bool | Unset = UNSET
+    ) -> list[RequestType]:
         """[Buyer] The workspace's request types in picker order, each with its intake form; active ones unless includeInactive=true"""
         return self._transport.call(
             "pleaxy._generated.api.request_types.list_request_types",
+            statuses=(200,),
             include_inactive=include_inactive,
         )
 
@@ -2107,13 +2317,14 @@ class ScreeningResource:
         """[Buyer] A supplier's sanctions screening: { enabled, screening? } with status clear|possible_match|confirmed_match, the names screened (subjects: its name, an earlier name, its bank accounts' payees), the list versions, and matches - each the listed entry it resembles (list, names, countries, programmes), the score, and its state open|dismissed|confirmed|closed with who decided and why."""
         return self._transport.call(
             "pleaxy._generated.api.screening.get_supplier_screening",
+            statuses=(200,),
             connection_id=connection_id,
         )
 
-    def list_screening_matches(self) -> List["SupplierScreening"]:
+    def list_screening_matches(self) -> list[SupplierScreening]:
         """[Buyer] Suppliers whose sanctions screening has a possible match to review (status possible_match) or a confirmed one (confirmed_match). Payments to them wait; a supplier with a confirmed match takes no new orders or buyer-entered invoices. Empty while screening is off."""
         return self._transport.call(
-            "pleaxy._generated.api.screening.list_screening_matches"
+            "pleaxy._generated.api.screening.list_screening_matches", statuses=(200,)
         )
 
 
@@ -2124,7 +2335,7 @@ class SettlementResource:
     def get_autonomy_settings(self) -> AutonomySettings:
         """[Buyer] Get autonomous-settlement settings"""
         return self._transport.call(
-            "pleaxy._generated.api.settlement.get_autonomy_settings"
+            "pleaxy._generated.api.settlement.get_autonomy_settings", statuses=(200,)
         )
 
     def update_autonomy_settings(
@@ -2132,7 +2343,9 @@ class SettlementResource:
     ) -> AutonomySettings:
         """[Buyer] Update autonomous-settlement settings"""
         return self._transport.call(
-            "pleaxy._generated.api.settlement.update_autonomy_settings", body=body
+            "pleaxy._generated.api.settlement.update_autonomy_settings",
+            statuses=(200,),
+            body=body,
         )
 
 
@@ -2141,34 +2354,34 @@ class SourcingResource:
         self._transport = transport
 
     def create_sourcing_event(
-        self,
-        *,
-        body: CreateSourcingEventInput,
-        idempotency_key: Union[Unset, str] = UNSET,
+        self, *, body: CreateSourcingEventInput, idempotency_key: str | Unset = UNSET
     ) -> BuyerSourcingEventView:
         """[Buyer] Start an RFQ as a draft: blank, or `{ fromRequestId }` from an approved request with no order, whose lines, cost center, GL account, needed-by and files are copied (the request moves to `sourcing`)"""
         return self._transport.call(
             "pleaxy._generated.api.sourcing.create_sourcing_event",
+            statuses=(201,),
             body=body,
             idempotency_key=idempotency_key,
         )
 
     def get_sourcing_auction(
-        self, rfq_id: str, *, round_: Union[Unset, float] = UNSET
+        self, rfq_id: str, *, round_: float | Unset = UNSET
     ) -> SourcingAuctionBoard:
         """[Buyer] The board of a round run as a reverse auction: the bidders by rank with their opening and standing totals, what the bidding took off the lowest opening total, when it ends (a late bid moves the end) and every bid in order. `?round=n` shows an earlier auction (default the latest). An auction whose end passed is closed by this read"""
         return self._transport.call(
             "pleaxy._generated.api.sourcing.get_sourcing_auction",
+            statuses=(200,),
             rfq_id=rfq_id,
             round_=round_,
         )
 
     def get_sourcing_comparison(
-        self, rfq_id: str, *, round_: Union[Unset, float] = UNSET
+        self, rfq_id: str, *, round_: float | Unset = UNSET
     ) -> SourcingComparison:
         """[Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows an earlier round (default the latest). Refused while the current round is sealed"""
         return self._transport.call(
             "pleaxy._generated.api.sourcing.get_sourcing_comparison",
+            statuses=(200,),
             rfq_id=rfq_id,
             round_=round_,
         )
@@ -2176,15 +2389,19 @@ class SourcingResource:
     def get_sourcing_event(self, rfq_id: str) -> BuyerSourcingEventView:
         """[Buyer] One RFQ. While open and sealed: each invitee's state and when it answered, never prices or files"""
         return self._transport.call(
-            "pleaxy._generated.api.sourcing.get_sourcing_event", rfq_id=rfq_id
+            "pleaxy._generated.api.sourcing.get_sourcing_event",
+            statuses=(200,),
+            rfq_id=rfq_id,
         )
 
     def list_sourcing_events(
-        self, *, status: Union[Unset, ListSourcingEventsStatus] = UNSET
-    ) -> List["BuyerSourcingEventSummary"]:
+        self, *, status: ListSourcingEventsStatus | Unset = UNSET
+    ) -> list[BuyerSourcingEventSummary]:
         """[Buyer] The workspace's RFQs, newest first, with answer counts and (unless sealed) the lowest total"""
         return self._transport.call(
-            "pleaxy._generated.api.sourcing.list_sourcing_events", status=status
+            "pleaxy._generated.api.sourcing.list_sourcing_events",
+            statuses=(200,),
+            status=status,
         )
 
 
@@ -2195,16 +2412,17 @@ class SupplierConnectionsResource:
     def browse_supplier_directory(
         self,
         *,
-        offset: Union[Unset, str] = UNSET,
-        verified: Union[Unset, str] = UNSET,
-        country: Union[Unset, str] = UNSET,
-        segment: Union[Unset, str] = UNSET,
-        category: Union[Unset, str] = UNSET,
-        q: Union[Unset, str] = UNSET,
+        offset: str | Unset = UNSET,
+        verified: str | Unset = UNSET,
+        country: str | Unset = UNSET,
+        segment: str | Unset = UNSET,
+        category: str | Unset = UNSET,
+        q: str | Unset = UNSET,
     ) -> SupplierDirectoryPage:
         """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet: all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part of a name or of what it sells (name matches first), by `country` (an ISO code one of its listed regions covers) and with `verified=true` only those Pleaxy confirmed. Each has its listed regions with the `directoryId` it is invited by in Pleaxy, the `countries` they cover, what it says it sells, `verified` when Pleaxy confirmed who it is, `sponsored` when it pays to be shown first, and `connectionId` when it is already one of your suppliers. Up to 3 sponsored suppliers that match come first, then A to Z; 60 companies a page, the next from `nextOffset`; `total` counts every match. Never a contact email. Everything a supplier lists is its own claim unless `verified`"""
         return self._transport.call(
             "pleaxy._generated.api.supplier_connections.browse_supplier_directory",
+            statuses=(200,),
             offset=offset,
             verified=verified,
             country=country,
@@ -2214,31 +2432,34 @@ class SupplierConnectionsResource:
         )
 
     def list_feed_attempts(
-        self, connection_id: str, *, before: Union[Unset, str] = UNSET
+        self, connection_id: str, *, before: str | Unset = UNSET
     ) -> FeedAttemptsPage:
         """[Both] The feed attempt log for one of your connections: every call to its automated-invoice route or its validate twin that reached the connection, newest first, 50 a page (`?before=` the last row's cursor for the next). Both sides see the same rows. 404 when the connection isn't yours"""
         return self._transport.call(
             "pleaxy._generated.api.supplier_connections.list_feed_attempts",
+            statuses=(200,),
             connection_id=connection_id,
             before=before,
         )
 
     def set_invoice_feed(
         self, connection_id: str, *, body: SetInvoiceFeedInput
-    ) -> Union["SetInvoiceFeedResultType0", "SetInvoiceFeedResultType1"]:
+    ) -> SetInvoiceFeedResultType0 | SetInvoiceFeedResultType1:
         """[Buyer] Turn this supplier's automated invoices on or off - whether it may send invoices to you with an invoices:feed API key (POST .../invoices/connections/:connectionId). On from the moment you approve the supplier; turning it off refuses the very next one, and invoices already received stay. Approved connections only (400 COUNTERPARTY_NOT_ACTIVE). Human session only."""
         return self._transport.call(
             "pleaxy._generated.api.supplier_connections.set_invoice_feed",
+            statuses=(200,),
             connection_id=connection_id,
             body=body,
         )
 
     def set_supplier_currencies(
         self, connection_id: str, *, body: SetConnectionCurrenciesInput
-    ) -> Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]:
+    ) -> SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1:
         """[Buyer] Set "Bills in" (billingCurrency, a supplier with no Pleaxy account only) and "Pay in" (paymentCurrency) for this supplier: the defaults for its new orders and invoices. Absent leaves a field, null removes it. Existing documents keep their currencies. 400 BILLING_CURRENCY_SUPPLIER_OWNED for a supplier with an account; 400 PAYMENT_CURRENCY_NOT_ACCEPTED when it doesn't accept that currency. The supplier never sees either."""
         return self._transport.call(
             "pleaxy._generated.api.supplier_connections.set_supplier_currencies",
+            statuses=(200,),
             connection_id=connection_id,
             body=body,
         )
@@ -2252,13 +2473,14 @@ class SupplierRiskResource:
         """[Buyer] One supplier's risk, by its connection id: as ListSupplierRisk, with bank.status none|approved|waiting|changing and the screening's status and checkedAt."""
         return self._transport.call(
             "pleaxy._generated.api.supplier_risk.get_supplier_risk",
+            statuses=(200,),
             connection_id=connection_id,
         )
 
-    def list_supplier_risk(self) -> List["SupplierRisk"]:
+    def list_supplier_risk(self) -> list[SupplierRisk]:
         """[Buyer] Each supplier's risk: level ok|attention|blocked (blocked = a confirmed sanctions match; never a score), and its rows - bank (accounts waiting for approval), screening (status), flaggedAnswers (count) and missingDocuments (the questions' labels), each with a state ok|attention|blocked|none. A screening that isn't flagged shows as none here; read one supplier for its full screening and bank status."""
         return self._transport.call(
-            "pleaxy._generated.api.supplier_risk.list_supplier_risk"
+            "pleaxy._generated.api.supplier_risk.list_supplier_risk", statuses=(200,)
         )
 
 
@@ -2272,6 +2494,7 @@ class SupplierStatementsResource:
         """[Buyer] Upload a supplier's statement of account as CSV and hold it against Pleaxy's invoices, credit notes and payments from that supplier. Returns the statement with a finding per line (matched, paid here, amount differs, not in Pleaxy, …) and per open document the statement leaves out. Changes no invoice."""
         return self._transport.call(
             "pleaxy._generated.api.supplier_statements.create_supplier_statement",
+            statuses=(201,),
             body=body,
         )
 
@@ -2279,6 +2502,7 @@ class SupplierStatementsResource:
         """[Buyer] Delete an uploaded supplier statement, with its document. Invoices are untouched."""
         return self._transport.call(
             "pleaxy._generated.api.supplier_statements.delete_supplier_statement",
+            statuses=(204,),
             statement_id=statement_id,
         )
 
@@ -2286,13 +2510,15 @@ class SupplierStatementsResource:
         """[Buyer] One supplier statement, held against Pleaxy's records as they are now: a finding per line and per open document it leaves out, the two balances and how much of their difference the findings explain. One uploaded as a document says where its reading stands (`status`), with no lines until it is `ready`."""
         return self._transport.call(
             "pleaxy._generated.api.supplier_statements.get_supplier_statement",
+            statuses=(200,),
             statement_id=statement_id,
         )
 
     def list_supplier_statements(self) -> ListSupplierStatementsResult:
         """[Buyer] The supplier statements uploaded here, newest first: whose, as of when, the balance it states, Pleaxy's balance, and how many lines differed when it was last read."""
         return self._transport.call(
-            "pleaxy._generated.api.supplier_statements.list_supplier_statements"
+            "pleaxy._generated.api.supplier_statements.list_supplier_statements",
+            statuses=(200,),
         )
 
 
@@ -2303,7 +2529,7 @@ class UsageAlertsResource:
     def get_usage_alerts(self) -> UsageAlertsResponse:
         """[Buyer] Usage anomaly alerts: the workspace's setting and what the rules find right now - an AI model, AI invoicer, cloud account or service above its own trend, or the month's projection breaking a contract's cap, tier or commitment - each with its figures, its text (titleMessageId/bodyMessageId and params) and sentAt when this month's notification went out. Writes nothing. 'view' on suppliers or on invoices."""
         return self._transport.call(
-            "pleaxy._generated.api.usage_alerts.get_usage_alerts"
+            "pleaxy._generated.api.usage_alerts.get_usage_alerts", statuses=(200,)
         )
 
     def update_usage_alert_settings(
@@ -2311,7 +2537,9 @@ class UsageAlertsResource:
     ) -> UsageAlertSettings:
         """[Buyer] Turn usage anomaly alerts on or off, set their sensitivity (low, medium, high), or set the minimum a finding must reach in a currency. The workspace administrator only, signed in."""
         return self._transport.call(
-            "pleaxy._generated.api.usage_alerts.update_usage_alert_settings", body=body
+            "pleaxy._generated.api.usage_alerts.update_usage_alert_settings",
+            statuses=(200,),
+            body=body,
         )
 
 
@@ -2322,13 +2550,14 @@ class WorkspacesResource:
     def get_buyer_workspace(
         self,
         *,
-        from_: Union[Unset, str] = UNSET,
-        to: Union[Unset, str] = UNSET,
-        lists: Union[Unset, str] = UNSET,
+        from_: str | Unset = UNSET,
+        to: str | Unset = UNSET,
+        lists: str | Unset = UNSET,
     ) -> GetBuyerWorkspaceResult:
         """[Buyer] Get the buyer workspace snapshot - optionally scoped to a createdAt range via ?from=&to=. ?lists=none returns purchaseOrders and invoices empty, without reading them (page them with ListPurchaseOrdersPage and ListInvoicesPage), and the rest as usual. ?lists=active returns only the ones still in play - not canceled, closed, rejected or paid POs; unpaid invoices, and ones rejected in the last 30 days and not yet replaced - with recentPurchaseOrders and recentInvoices, the newest 10 of each."""
         return self._transport.call(
             "pleaxy._generated.api.workspaces.get_buyer_workspace",
+            statuses=(200,),
             from_=from_,
             to=to,
             lists=lists,
@@ -2337,13 +2566,14 @@ class WorkspacesResource:
     def get_supplier_workspace(
         self,
         *,
-        from_: Union[Unset, str] = UNSET,
-        to: Union[Unset, str] = UNSET,
-        lists: Union[Unset, str] = UNSET,
+        from_: str | Unset = UNSET,
+        to: str | Unset = UNSET,
+        lists: str | Unset = UNSET,
     ) -> GetSupplierWorkspaceResult:
         """[Supplier] Get the supplier workspace snapshot - optionally scoped to a createdAt range via ?from=&to=. ?lists=none returns incomingPOs and supplierInvoices empty, without reading them (page them with ListPurchaseOrdersPage and ListInvoicesPage). ?lists=active returns only the ones still in play (as GetBuyerWorkspace), with recentIncomingPOs and recentSupplierInvoices, the newest 10 of each."""
         return self._transport.call(
             "pleaxy._generated.api.workspaces.get_supplier_workspace",
+            statuses=(200,),
             from_=from_,
             to=to,
             lists=lists,

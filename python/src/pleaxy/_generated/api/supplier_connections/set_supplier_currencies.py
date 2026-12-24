@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.set_connection_currencies_input import SetConnectionCurrenciesInput
 from ...models.set_supplier_currencies_result_type_0 import (
     SetSupplierCurrenciesResultType0,
@@ -19,19 +20,18 @@ def _get_kwargs(
     connection_id: str,
     *,
     body: SetConnectionCurrenciesInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/supplier-connections/{connection_id}/currencies".format(
-            connection_id=connection_id,
+            connection_id=quote(str(connection_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -39,17 +39,13 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[
-    Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]
-]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1:
     if response.status_code == 200:
 
         def _parse_response_200(
             data: object,
-        ) -> Union[
-            "SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"
-        ]:
+        ) -> SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -58,7 +54,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_set_supplier_currencies_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -71,16 +67,16 @@ def _parse_response(
         response_200 = _parse_response_200(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]
+    ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -93,10 +89,10 @@ def _build_response(
 def sync_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetConnectionCurrenciesInput,
 ) -> Response[
-    Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]
+    ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1
 ]:
     r"""[Buyer] Set \"Bills in\" (billingCurrency, a supplier with no Pleaxy account only) and \"Pay in\"
     (paymentCurrency) for this supplier: the defaults for its new orders and invoices. Absent leaves a
@@ -113,7 +109,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['SetSupplierCurrenciesResultType0', 'SetSupplierCurrenciesResultType1']]
+        Response[ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1]
     """
 
     kwargs = _get_kwargs(
@@ -131,11 +127,14 @@ def sync_detailed(
 def sync(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetConnectionCurrenciesInput,
-) -> Optional[
-    Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]
-]:
+) -> (
+    ApiError
+    | SetSupplierCurrenciesResultType0
+    | SetSupplierCurrenciesResultType1
+    | None
+):
     r"""[Buyer] Set \"Bills in\" (billingCurrency, a supplier with no Pleaxy account only) and \"Pay in\"
     (paymentCurrency) for this supplier: the defaults for its new orders and invoices. Absent leaves a
     field, null removes it. Existing documents keep their currencies. 400
@@ -151,7 +150,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['SetSupplierCurrenciesResultType0', 'SetSupplierCurrenciesResultType1']
+        ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1
     """
 
     return sync_detailed(
@@ -164,10 +163,10 @@ def sync(
 async def asyncio_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetConnectionCurrenciesInput,
 ) -> Response[
-    Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]
+    ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1
 ]:
     r"""[Buyer] Set \"Bills in\" (billingCurrency, a supplier with no Pleaxy account only) and \"Pay in\"
     (paymentCurrency) for this supplier: the defaults for its new orders and invoices. Absent leaves a
@@ -184,7 +183,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['SetSupplierCurrenciesResultType0', 'SetSupplierCurrenciesResultType1']]
+        Response[ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1]
     """
 
     kwargs = _get_kwargs(
@@ -200,11 +199,14 @@ async def asyncio_detailed(
 async def asyncio(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetConnectionCurrenciesInput,
-) -> Optional[
-    Union["SetSupplierCurrenciesResultType0", "SetSupplierCurrenciesResultType1"]
-]:
+) -> (
+    ApiError
+    | SetSupplierCurrenciesResultType0
+    | SetSupplierCurrenciesResultType1
+    | None
+):
     r"""[Buyer] Set \"Bills in\" (billingCurrency, a supplier with no Pleaxy account only) and \"Pay in\"
     (paymentCurrency) for this supplier: the defaults for its new orders and invoices. Absent leaves a
     field, null removes it. Existing documents keep their currencies. 400
@@ -220,7 +222,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['SetSupplierCurrenciesResultType0', 'SetSupplierCurrenciesResultType1']
+        ApiError | SetSupplierCurrenciesResultType0 | SetSupplierCurrenciesResultType1
     """
 
     return (

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.statement_reach_blocked_by import (
     StatementReachBlockedBy,
@@ -20,36 +24,36 @@ T = TypeVar("T", bound="StatementReach")
 class StatementReach:
     """
     Attributes:
-        on_pleaxy (Union[Unset, bool]):
-        email (Union[Unset, str]):
-        can_send (Union[Unset, bool]):
-        blocked_by (Union[Unset, StatementReachBlockedBy]):
-        sendable (Union[Unset, StatementReachSendable]):
+        on_pleaxy (bool | Unset):
+        email (str | Unset):
+        can_send (bool | Unset):
+        blocked_by (StatementReachBlockedBy | Unset):
+        sendable (StatementReachSendable | Unset):
     """
 
-    on_pleaxy: Union[Unset, bool] = UNSET
-    email: Union[Unset, str] = UNSET
-    can_send: Union[Unset, bool] = UNSET
-    blocked_by: Union[Unset, StatementReachBlockedBy] = UNSET
-    sendable: Union[Unset, "StatementReachSendable"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    on_pleaxy: bool | Unset = UNSET
+    email: str | Unset = UNSET
+    can_send: bool | Unset = UNSET
+    blocked_by: StatementReachBlockedBy | Unset = UNSET
+    sendable: StatementReachSendable | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         on_pleaxy = self.on_pleaxy
 
         email = self.email
 
         can_send = self.can_send
 
-        blocked_by: Union[Unset, str] = UNSET
+        blocked_by: str | Unset = UNSET
         if not isinstance(self.blocked_by, Unset):
             blocked_by = self.blocked_by
 
-        sendable: Union[Unset, Dict[str, Any]] = UNSET
+        sendable: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sendable, Unset):
             sendable = self.sendable.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if on_pleaxy is not UNSET:
@@ -66,10 +70,10 @@ class StatementReach:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.statement_reach_sendable import StatementReachSendable
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         on_pleaxy = d.pop("onPleaxy", UNSET)
 
         email = d.pop("email", UNSET)
@@ -77,14 +81,14 @@ class StatementReach:
         can_send = d.pop("canSend", UNSET)
 
         _blocked_by = d.pop("blockedBy", UNSET)
-        blocked_by: Union[Unset, StatementReachBlockedBy]
+        blocked_by: StatementReachBlockedBy | Unset
         if isinstance(_blocked_by, Unset):
             blocked_by = UNSET
         else:
             blocked_by = check_statement_reach_blocked_by(_blocked_by)
 
         _sendable = d.pop("sendable", UNSET)
-        sendable: Union[Unset, StatementReachSendable]
+        sendable: StatementReachSendable | Unset
         if isinstance(_sendable, Unset):
             sendable = UNSET
         else:
@@ -102,7 +106,7 @@ class StatementReach:
         return statement_reach
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

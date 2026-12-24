@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,29 +22,29 @@ T = TypeVar("T", bound="PublishedPriceIndexView")
 class PublishedPriceIndexView:
     """
     Attributes:
-        source (Union[Unset, str]):
-        fetched_at (Union[Unset, str]):
-        values (Union[Unset, List['PublishedPriceIndexViewValuesItem']]):
+        source (str | Unset):
+        fetched_at (str | Unset):
+        values (list[PublishedPriceIndexViewValuesItem] | Unset):
     """
 
-    source: Union[Unset, str] = UNSET
-    fetched_at: Union[Unset, str] = UNSET
-    values: Union[Unset, List["PublishedPriceIndexViewValuesItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source: str | Unset = UNSET
+    fetched_at: str | Unset = UNSET
+    values: list[PublishedPriceIndexViewValuesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         source = self.source
 
         fetched_at = self.fetched_at
 
-        values: Union[Unset, List[Dict[str, Any]]] = UNSET
+        values: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.values, Unset):
             values = []
             for values_item_data in self.values:
                 values_item = values_item_data.to_dict()
                 values.append(values_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if source is not UNSET:
@@ -53,22 +57,26 @@ class PublishedPriceIndexView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.published_price_index_view_values_item import (
             PublishedPriceIndexViewValuesItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         source = d.pop("source", UNSET)
 
         fetched_at = d.pop("fetchedAt", UNSET)
 
-        values = []
         _values = d.pop("values", UNSET)
-        for values_item_data in _values or []:
-            values_item = PublishedPriceIndexViewValuesItem.from_dict(values_item_data)
+        values: list[PublishedPriceIndexViewValuesItem] | Unset = UNSET
+        if _values is not UNSET:
+            values = []
+            for values_item_data in _values:
+                values_item = PublishedPriceIndexViewValuesItem.from_dict(
+                    values_item_data
+                )
 
-            values.append(values_item)
+                values.append(values_item)
 
         published_price_index_view = cls(
             source=source,
@@ -80,7 +88,7 @@ class PublishedPriceIndexView:
         return published_price_index_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

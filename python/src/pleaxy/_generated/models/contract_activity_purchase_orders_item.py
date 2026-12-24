@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_activity_purchase_orders_item_status import (
     ContractActivityPurchaseOrdersItemStatus,
@@ -17,24 +21,24 @@ class ContractActivityPurchaseOrdersItem:
     """
     Attributes:
         id (str):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        invoiced_amount (Union[Unset, float]):
-        status (Union[Unset, ContractActivityPurchaseOrdersItemStatus]):
-        created_at (Union[Unset, str]):
-        label (Union[Unset, str]):
+        amount (float | Unset):
+        currency (str | Unset):
+        invoiced_amount (float | Unset):
+        status (ContractActivityPurchaseOrdersItemStatus | Unset):
+        created_at (str | Unset):
+        label (str | Unset):
     """
 
     id: str
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    invoiced_amount: Union[Unset, float] = UNSET
-    status: Union[Unset, ContractActivityPurchaseOrdersItemStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    label: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    invoiced_amount: float | Unset = UNSET
+    status: ContractActivityPurchaseOrdersItemStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    label: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         amount = self.amount
@@ -43,7 +47,7 @@ class ContractActivityPurchaseOrdersItem:
 
         invoiced_amount = self.invoiced_amount
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -51,7 +55,7 @@ class ContractActivityPurchaseOrdersItem:
 
         label = self.label
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -74,8 +78,8 @@ class ContractActivityPurchaseOrdersItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         amount = d.pop("amount", UNSET)
@@ -85,7 +89,7 @@ class ContractActivityPurchaseOrdersItem:
         invoiced_amount = d.pop("invoicedAmount", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ContractActivityPurchaseOrdersItemStatus]
+        status: ContractActivityPurchaseOrdersItemStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -109,7 +113,7 @@ class ContractActivityPurchaseOrdersItem:
         return contract_activity_purchase_orders_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

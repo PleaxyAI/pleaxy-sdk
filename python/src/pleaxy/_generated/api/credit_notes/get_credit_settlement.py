@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_credit_settlement_result import GetCreditSettlementResult
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/credit-notes/settings",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetCreditSettlementResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetCreditSettlementResult:
     if response.status_code == 200:
         response_200 = GetCreditSettlementResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetCreditSettlementResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetCreditSettlementResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetCreditSettlementResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetCreditSettlementResult]:
     """[Buyer] Who settles accepted credits: pleaxy (applied to invoices here) or accounting_system
     (exported for your ERP to clear). chosen: false when it's the default.
 
@@ -54,7 +55,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetCreditSettlementResult]
+        Response[ApiError | GetCreditSettlementResult]
     """
 
     kwargs = _get_kwargs()
@@ -68,8 +69,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetCreditSettlementResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetCreditSettlementResult | None:
     """[Buyer] Who settles accepted credits: pleaxy (applied to invoices here) or accounting_system
     (exported for your ERP to clear). chosen: false when it's the default.
 
@@ -78,7 +79,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetCreditSettlementResult
+        ApiError | GetCreditSettlementResult
     """
 
     return sync_detailed(
@@ -88,8 +89,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetCreditSettlementResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetCreditSettlementResult]:
     """[Buyer] Who settles accepted credits: pleaxy (applied to invoices here) or accounting_system
     (exported for your ERP to clear). chosen: false when it's the default.
 
@@ -98,7 +99,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetCreditSettlementResult]
+        Response[ApiError | GetCreditSettlementResult]
     """
 
     kwargs = _get_kwargs()
@@ -110,8 +111,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetCreditSettlementResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetCreditSettlementResult | None:
     """[Buyer] Who settles accepted credits: pleaxy (applied to invoices here) or accounting_system
     (exported for your ERP to clear). chosen: false when it's the default.
 
@@ -120,7 +121,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetCreditSettlementResult
+        ApiError | GetCreditSettlementResult
     """
 
     return (

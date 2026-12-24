@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,25 +20,25 @@ T = TypeVar("T", bound="AssistantReadSentence")
 class AssistantReadSentence:
     """
     Attributes:
-        text (Union[Unset, str]):
-        cites (Union[Unset, List['AssistantReadCite']]):
+        text (str | Unset):
+        cites (list[AssistantReadCite] | Unset):
     """
 
-    text: Union[Unset, str] = UNSET
-    cites: Union[Unset, List["AssistantReadCite"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    text: str | Unset = UNSET
+    cites: list[AssistantReadCite] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         text = self.text
 
-        cites: Union[Unset, List[Dict[str, Any]]] = UNSET
+        cites: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.cites, Unset):
             cites = []
             for cites_item_data in self.cites:
                 cites_item = cites_item_data.to_dict()
                 cites.append(cites_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if text is not UNSET:
@@ -45,18 +49,20 @@ class AssistantReadSentence:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.assistant_read_cite import AssistantReadCite
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         text = d.pop("text", UNSET)
 
-        cites = []
         _cites = d.pop("cites", UNSET)
-        for cites_item_data in _cites or []:
-            cites_item = AssistantReadCite.from_dict(cites_item_data)
+        cites: list[AssistantReadCite] | Unset = UNSET
+        if _cites is not UNSET:
+            cites = []
+            for cites_item_data in _cites:
+                cites_item = AssistantReadCite.from_dict(cites_item_data)
 
-            cites.append(cites_item)
+                cites.append(cites_item)
 
         assistant_read_sentence = cls(
             text=text,
@@ -67,7 +73,7 @@ class AssistantReadSentence:
         return assistant_read_sentence
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

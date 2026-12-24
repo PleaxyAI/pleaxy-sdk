@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_receipt_view_kind import (
     SupplierReceiptViewKind,
@@ -35,51 +39,51 @@ class SupplierReceiptView:
     """
     Attributes:
         id (str):
-        status (Union[Unset, SupplierReceiptViewStatus]):
-        created_at (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        source (Union[Unset, SupplierReceiptViewSource]):
-        kind (Union[Unset, SupplierReceiptViewKind]):
-        note (Union[Unset, str]):
-        po_id (Union[Unset, str]):
-        received_at (Union[Unset, str]):
-        period_from (Union[Unset, str]):
-        period_to (Union[Unset, str]):
-        lines (Union[Unset, List['ReceiptLine']]):
-        shipment_id (Union[Unset, str]):
-        attachment (Union[Unset, ReceiptAttachment]):
-        approved_at (Union[Unset, str]):
-        reversal (Union[Unset, SupplierReceiptViewReversal]):
-        rejection (Union[Unset, SupplierReceiptViewRejection]):
-        returns (Union[Unset, List['SupplierReceiptViewReturnsItem']]):
+        status (SupplierReceiptViewStatus | Unset):
+        created_at (str | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        source (SupplierReceiptViewSource | Unset):
+        kind (SupplierReceiptViewKind | Unset):
+        note (str | Unset):
+        po_id (str | Unset):
+        received_at (str | Unset):
+        period_from (str | Unset):
+        period_to (str | Unset):
+        lines (list[ReceiptLine] | Unset):
+        shipment_id (str | Unset):
+        attachment (ReceiptAttachment | Unset):
+        approved_at (str | Unset):
+        reversal (SupplierReceiptViewReversal | Unset):
+        rejection (SupplierReceiptViewRejection | Unset):
+        returns (list[SupplierReceiptViewReturnsItem] | Unset):
     """
 
     id: str
-    status: Union[Unset, SupplierReceiptViewStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    source: Union[Unset, SupplierReceiptViewSource] = UNSET
-    kind: Union[Unset, SupplierReceiptViewKind] = UNSET
-    note: Union[Unset, str] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    received_at: Union[Unset, str] = UNSET
-    period_from: Union[Unset, str] = UNSET
-    period_to: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["ReceiptLine"]] = UNSET
-    shipment_id: Union[Unset, str] = UNSET
-    attachment: Union[Unset, "ReceiptAttachment"] = UNSET
-    approved_at: Union[Unset, str] = UNSET
-    reversal: Union[Unset, "SupplierReceiptViewReversal"] = UNSET
-    rejection: Union[Unset, "SupplierReceiptViewRejection"] = UNSET
-    returns: Union[Unset, List["SupplierReceiptViewReturnsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: SupplierReceiptViewStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    source: SupplierReceiptViewSource | Unset = UNSET
+    kind: SupplierReceiptViewKind | Unset = UNSET
+    note: str | Unset = UNSET
+    po_id: str | Unset = UNSET
+    received_at: str | Unset = UNSET
+    period_from: str | Unset = UNSET
+    period_to: str | Unset = UNSET
+    lines: list[ReceiptLine] | Unset = UNSET
+    shipment_id: str | Unset = UNSET
+    attachment: ReceiptAttachment | Unset = UNSET
+    approved_at: str | Unset = UNSET
+    reversal: SupplierReceiptViewReversal | Unset = UNSET
+    rejection: SupplierReceiptViewRejection | Unset = UNSET
+    returns: list[SupplierReceiptViewReturnsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -89,11 +93,11 @@ class SupplierReceiptView:
 
         currency = self.currency
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -107,7 +111,7 @@ class SupplierReceiptView:
 
         period_to = self.period_to
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -116,28 +120,28 @@ class SupplierReceiptView:
 
         shipment_id = self.shipment_id
 
-        attachment: Union[Unset, Dict[str, Any]] = UNSET
+        attachment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_dict()
 
         approved_at = self.approved_at
 
-        reversal: Union[Unset, Dict[str, Any]] = UNSET
+        reversal: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reversal, Unset):
             reversal = self.reversal.to_dict()
 
-        rejection: Union[Unset, Dict[str, Any]] = UNSET
+        rejection: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rejection, Unset):
             rejection = self.rejection.to_dict()
 
-        returns: Union[Unset, List[Dict[str, Any]]] = UNSET
+        returns: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.returns, Unset):
             returns = []
             for returns_item_data in self.returns:
                 returns_item = returns_item_data.to_dict()
                 returns.append(returns_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -184,7 +188,7 @@ class SupplierReceiptView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.receipt_attachment import ReceiptAttachment
         from ..models.receipt_line import ReceiptLine
         from ..models.supplier_receipt_view_rejection import (
@@ -195,11 +199,11 @@ class SupplierReceiptView:
         )
         from ..models.supplier_receipt_view_reversal import SupplierReceiptViewReversal
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SupplierReceiptViewStatus]
+        status: SupplierReceiptViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -212,14 +216,14 @@ class SupplierReceiptView:
         currency = d.pop("currency", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, SupplierReceiptViewSource]
+        source: SupplierReceiptViewSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
             source = check_supplier_receipt_view_source(_source)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, SupplierReceiptViewKind]
+        kind: SupplierReceiptViewKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -235,17 +239,19 @@ class SupplierReceiptView:
 
         period_to = d.pop("periodTo", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = ReceiptLine.from_dict(lines_item_data)
+        lines: list[ReceiptLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ReceiptLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         shipment_id = d.pop("shipmentId", UNSET)
 
         _attachment = d.pop("attachment", UNSET)
-        attachment: Union[Unset, ReceiptAttachment]
+        attachment: ReceiptAttachment | Unset
         if isinstance(_attachment, Unset):
             attachment = UNSET
         else:
@@ -254,25 +260,29 @@ class SupplierReceiptView:
         approved_at = d.pop("approvedAt", UNSET)
 
         _reversal = d.pop("reversal", UNSET)
-        reversal: Union[Unset, SupplierReceiptViewReversal]
+        reversal: SupplierReceiptViewReversal | Unset
         if isinstance(_reversal, Unset):
             reversal = UNSET
         else:
             reversal = SupplierReceiptViewReversal.from_dict(_reversal)
 
         _rejection = d.pop("rejection", UNSET)
-        rejection: Union[Unset, SupplierReceiptViewRejection]
+        rejection: SupplierReceiptViewRejection | Unset
         if isinstance(_rejection, Unset):
             rejection = UNSET
         else:
             rejection = SupplierReceiptViewRejection.from_dict(_rejection)
 
-        returns = []
         _returns = d.pop("returns", UNSET)
-        for returns_item_data in _returns or []:
-            returns_item = SupplierReceiptViewReturnsItem.from_dict(returns_item_data)
+        returns: list[SupplierReceiptViewReturnsItem] | Unset = UNSET
+        if _returns is not UNSET:
+            returns = []
+            for returns_item_data in _returns:
+                returns_item = SupplierReceiptViewReturnsItem.from_dict(
+                    returns_item_data
+                )
 
-            returns.append(returns_item)
+                returns.append(returns_item)
 
         supplier_receipt_view = cls(
             id=id,
@@ -300,7 +310,7 @@ class SupplierReceiptView:
         return supplier_receipt_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

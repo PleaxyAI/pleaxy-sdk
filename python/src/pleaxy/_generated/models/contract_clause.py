@@ -1,16 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-    cast,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_clause_index import (
     ContractClauseIndex,
@@ -41,76 +36,76 @@ T = TypeVar("T", bound="ContractClause")
 class ContractClause:
     """
     Attributes:
-        kind (Union[Unset, ContractClauseKind]):
-        summary (Union[Unset, str]):
-        percent (Union[Unset, float]):
-        excludes (Union[Unset, List[str]]):
-        applies_to (Union[Unset, List[str]]):
-        amount (Union[Unset, float]):
-        per (Union[Unset, ContractClausePer]):
-        pay_by (Union['ContractClausePayByType0', 'ContractClausePayByType1', 'ContractClausePayByType2', Unset]):
-        cap_percent (Union[Unset, float]):
-        notice_days (Union[Unset, float]):
-        auto_renews (Union[Unset, bool]):
-        index (Union[Unset, ContractClauseIndex]):
-        plus_percent (Union[Unset, float]):
-        floor_percent (Union[Unset, float]):
-        review_month (Union[Unset, float]):
-        milestones (Union[Unset, List['ContractMilestone']]):
-        milestones_need_confirmation (Union[Unset, bool]):
-        convenience_windows (Union[Unset, List['TerminationWindow']]):
-        page (Union[Unset, float]):
-        quote (Union[Unset, str]):
-        import_id (Union[Unset, str]):
-        version (Union[Unset, float]):
-        removed_in_version (Union[Unset, float]):
-        edited (Union[Unset, ContractClauseEdited]):
-        tiers (Union[Unset, List['PriceTier']]):
-        tier_basis (Union[Unset, ContractClauseTierBasis]):
-        tier_unit (Union[Unset, str]):
-        graduated (Union[Unset, bool]):
+        kind (ContractClauseKind | Unset):
+        summary (str | Unset):
+        percent (float | Unset):
+        excludes (list[str] | Unset):
+        applies_to (list[str] | Unset):
+        amount (float | Unset):
+        per (ContractClausePer | Unset):
+        pay_by (ContractClausePayByType0 | ContractClausePayByType1 | ContractClausePayByType2 | Unset):
+        cap_percent (float | Unset):
+        notice_days (float | Unset):
+        auto_renews (bool | Unset):
+        index (ContractClauseIndex | Unset):
+        plus_percent (float | Unset):
+        floor_percent (float | Unset):
+        review_month (float | Unset):
+        milestones (list[ContractMilestone] | Unset):
+        milestones_need_confirmation (bool | Unset):
+        convenience_windows (list[TerminationWindow] | Unset):
+        page (float | Unset):
+        quote (str | Unset):
+        import_id (str | Unset):
+        version (float | Unset):
+        removed_in_version (float | Unset):
+        edited (ContractClauseEdited | Unset):
+        tiers (list[PriceTier] | Unset):
+        tier_basis (ContractClauseTierBasis | Unset):
+        tier_unit (str | Unset):
+        graduated (bool | Unset):
     """
 
-    kind: Union[Unset, ContractClauseKind] = UNSET
-    summary: Union[Unset, str] = UNSET
-    percent: Union[Unset, float] = UNSET
-    excludes: Union[Unset, List[str]] = UNSET
-    applies_to: Union[Unset, List[str]] = UNSET
-    amount: Union[Unset, float] = UNSET
-    per: Union[Unset, ContractClausePer] = UNSET
-    pay_by: Union[
-        "ContractClausePayByType0",
-        "ContractClausePayByType1",
-        "ContractClausePayByType2",
-        Unset,
-    ] = UNSET
-    cap_percent: Union[Unset, float] = UNSET
-    notice_days: Union[Unset, float] = UNSET
-    auto_renews: Union[Unset, bool] = UNSET
-    index: Union[Unset, ContractClauseIndex] = UNSET
-    plus_percent: Union[Unset, float] = UNSET
-    floor_percent: Union[Unset, float] = UNSET
-    review_month: Union[Unset, float] = UNSET
-    milestones: Union[Unset, List["ContractMilestone"]] = UNSET
-    milestones_need_confirmation: Union[Unset, bool] = UNSET
-    convenience_windows: Union[Unset, List["TerminationWindow"]] = UNSET
-    page: Union[Unset, float] = UNSET
-    quote: Union[Unset, str] = UNSET
-    import_id: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    removed_in_version: Union[Unset, float] = UNSET
-    edited: Union[Unset, "ContractClauseEdited"] = UNSET
-    tiers: Union[Unset, List["PriceTier"]] = UNSET
-    tier_basis: Union[Unset, ContractClauseTierBasis] = UNSET
-    tier_unit: Union[Unset, str] = UNSET
-    graduated: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: ContractClauseKind | Unset = UNSET
+    summary: str | Unset = UNSET
+    percent: float | Unset = UNSET
+    excludes: list[str] | Unset = UNSET
+    applies_to: list[str] | Unset = UNSET
+    amount: float | Unset = UNSET
+    per: ContractClausePer | Unset = UNSET
+    pay_by: (
+        ContractClausePayByType0
+        | ContractClausePayByType1
+        | ContractClausePayByType2
+        | Unset
+    ) = UNSET
+    cap_percent: float | Unset = UNSET
+    notice_days: float | Unset = UNSET
+    auto_renews: bool | Unset = UNSET
+    index: ContractClauseIndex | Unset = UNSET
+    plus_percent: float | Unset = UNSET
+    floor_percent: float | Unset = UNSET
+    review_month: float | Unset = UNSET
+    milestones: list[ContractMilestone] | Unset = UNSET
+    milestones_need_confirmation: bool | Unset = UNSET
+    convenience_windows: list[TerminationWindow] | Unset = UNSET
+    page: float | Unset = UNSET
+    quote: str | Unset = UNSET
+    import_id: str | Unset = UNSET
+    version: float | Unset = UNSET
+    removed_in_version: float | Unset = UNSET
+    edited: ContractClauseEdited | Unset = UNSET
+    tiers: list[PriceTier] | Unset = UNSET
+    tier_basis: ContractClauseTierBasis | Unset = UNSET
+    tier_unit: str | Unset = UNSET
+    graduated: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.contract_clause_pay_by_type_0 import ContractClausePayByType0
         from ..models.contract_clause_pay_by_type_1 import ContractClausePayByType1
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -118,26 +113,26 @@ class ContractClause:
 
         percent = self.percent
 
-        excludes: Union[Unset, List[str]] = UNSET
+        excludes: list[str] | Unset = UNSET
         if not isinstance(self.excludes, Unset):
             excludes = self.excludes
 
-        applies_to: Union[Unset, List[str]] = UNSET
+        applies_to: list[str] | Unset = UNSET
         if not isinstance(self.applies_to, Unset):
             applies_to = self.applies_to
 
         amount = self.amount
 
-        per: Union[Unset, str] = UNSET
+        per: str | Unset = UNSET
         if not isinstance(self.per, Unset):
             per = self.per
 
-        pay_by: Union[Dict[str, Any], Unset]
+        pay_by: dict[str, Any] | Unset
         if isinstance(self.pay_by, Unset):
             pay_by = UNSET
-        elif isinstance(self.pay_by, ContractClausePayByType0):
-            pay_by = self.pay_by.to_dict()
-        elif isinstance(self.pay_by, ContractClausePayByType1):
+        elif isinstance(self.pay_by, ContractClausePayByType0) or isinstance(
+            self.pay_by, ContractClausePayByType1
+        ):
             pay_by = self.pay_by.to_dict()
         else:
             pay_by = self.pay_by.to_dict()
@@ -148,7 +143,7 @@ class ContractClause:
 
         auto_renews = self.auto_renews
 
-        index: Union[Unset, str] = UNSET
+        index: str | Unset = UNSET
         if not isinstance(self.index, Unset):
             index = self.index
 
@@ -158,7 +153,7 @@ class ContractClause:
 
         review_month = self.review_month
 
-        milestones: Union[Unset, List[Dict[str, Any]]] = UNSET
+        milestones: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.milestones, Unset):
             milestones = []
             for milestones_item_data in self.milestones:
@@ -167,7 +162,7 @@ class ContractClause:
 
         milestones_need_confirmation = self.milestones_need_confirmation
 
-        convenience_windows: Union[Unset, List[Dict[str, Any]]] = UNSET
+        convenience_windows: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.convenience_windows, Unset):
             convenience_windows = []
             for convenience_windows_item_data in self.convenience_windows:
@@ -184,18 +179,18 @@ class ContractClause:
 
         removed_in_version = self.removed_in_version
 
-        edited: Union[Unset, Dict[str, Any]] = UNSET
+        edited: dict[str, Any] | Unset = UNSET
         if not isinstance(self.edited, Unset):
             edited = self.edited.to_dict()
 
-        tiers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tiers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tiers, Unset):
             tiers = []
             for tiers_item_data in self.tiers:
                 tiers_item = tiers_item_data.to_dict()
                 tiers.append(tiers_item)
 
-        tier_basis: Union[Unset, str] = UNSET
+        tier_basis: str | Unset = UNSET
         if not isinstance(self.tier_basis, Unset):
             tier_basis = self.tier_basis
 
@@ -203,7 +198,7 @@ class ContractClause:
 
         graduated = self.graduated
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -266,7 +261,7 @@ class ContractClause:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_clause_edited import ContractClauseEdited
         from ..models.contract_clause_pay_by_type_0 import ContractClausePayByType0
         from ..models.contract_clause_pay_by_type_1 import ContractClausePayByType1
@@ -275,9 +270,9 @@ class ContractClause:
         from ..models.price_tier import PriceTier
         from ..models.termination_window import TerminationWindow
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, ContractClauseKind]
+        kind: ContractClauseKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -287,14 +282,14 @@ class ContractClause:
 
         percent = d.pop("percent", UNSET)
 
-        excludes = cast(List[str], d.pop("excludes", UNSET))
+        excludes = cast(list[str], d.pop("excludes", UNSET))
 
-        applies_to = cast(List[str], d.pop("appliesTo", UNSET))
+        applies_to = cast(list[str], d.pop("appliesTo", UNSET))
 
         amount = d.pop("amount", UNSET)
 
         _per = d.pop("per", UNSET)
-        per: Union[Unset, ContractClausePer]
+        per: ContractClausePer | Unset
         if isinstance(_per, Unset):
             per = UNSET
         else:
@@ -302,12 +297,12 @@ class ContractClause:
 
         def _parse_pay_by(
             data: object,
-        ) -> Union[
-            "ContractClausePayByType0",
-            "ContractClausePayByType1",
-            "ContractClausePayByType2",
-            Unset,
-        ]:
+        ) -> (
+            ContractClausePayByType0
+            | ContractClausePayByType1
+            | ContractClausePayByType2
+            | Unset
+        ):
             if isinstance(data, Unset):
                 return data
             try:
@@ -316,7 +311,7 @@ class ContractClause:
                 pay_by_type_0 = ContractClausePayByType0.from_dict(data)
 
                 return pay_by_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -324,7 +319,7 @@ class ContractClause:
                 pay_by_type_1 = ContractClausePayByType1.from_dict(data)
 
                 return pay_by_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -341,7 +336,7 @@ class ContractClause:
         auto_renews = d.pop("autoRenews", UNSET)
 
         _index = d.pop("index", UNSET)
-        index: Union[Unset, ContractClauseIndex]
+        index: ContractClauseIndex | Unset
         if isinstance(_index, Unset):
             index = UNSET
         else:
@@ -353,23 +348,27 @@ class ContractClause:
 
         review_month = d.pop("reviewMonth", UNSET)
 
-        milestones = []
         _milestones = d.pop("milestones", UNSET)
-        for milestones_item_data in _milestones or []:
-            milestones_item = ContractMilestone.from_dict(milestones_item_data)
+        milestones: list[ContractMilestone] | Unset = UNSET
+        if _milestones is not UNSET:
+            milestones = []
+            for milestones_item_data in _milestones:
+                milestones_item = ContractMilestone.from_dict(milestones_item_data)
 
-            milestones.append(milestones_item)
+                milestones.append(milestones_item)
 
         milestones_need_confirmation = d.pop("milestonesNeedConfirmation", UNSET)
 
-        convenience_windows = []
         _convenience_windows = d.pop("convenienceWindows", UNSET)
-        for convenience_windows_item_data in _convenience_windows or []:
-            convenience_windows_item = TerminationWindow.from_dict(
-                convenience_windows_item_data
-            )
+        convenience_windows: list[TerminationWindow] | Unset = UNSET
+        if _convenience_windows is not UNSET:
+            convenience_windows = []
+            for convenience_windows_item_data in _convenience_windows:
+                convenience_windows_item = TerminationWindow.from_dict(
+                    convenience_windows_item_data
+                )
 
-            convenience_windows.append(convenience_windows_item)
+                convenience_windows.append(convenience_windows_item)
 
         page = d.pop("page", UNSET)
 
@@ -382,21 +381,23 @@ class ContractClause:
         removed_in_version = d.pop("removedInVersion", UNSET)
 
         _edited = d.pop("edited", UNSET)
-        edited: Union[Unset, ContractClauseEdited]
+        edited: ContractClauseEdited | Unset
         if isinstance(_edited, Unset):
             edited = UNSET
         else:
             edited = ContractClauseEdited.from_dict(_edited)
 
-        tiers = []
         _tiers = d.pop("tiers", UNSET)
-        for tiers_item_data in _tiers or []:
-            tiers_item = PriceTier.from_dict(tiers_item_data)
+        tiers: list[PriceTier] | Unset = UNSET
+        if _tiers is not UNSET:
+            tiers = []
+            for tiers_item_data in _tiers:
+                tiers_item = PriceTier.from_dict(tiers_item_data)
 
-            tiers.append(tiers_item)
+                tiers.append(tiers_item)
 
         _tier_basis = d.pop("tierBasis", UNSET)
-        tier_basis: Union[Unset, ContractClauseTierBasis]
+        tier_basis: ContractClauseTierBasis | Unset
         if isinstance(_tier_basis, Unset):
             tier_basis = UNSET
         else:
@@ -441,7 +442,7 @@ class ContractClause:
         return contract_clause
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

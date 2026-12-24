@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceHeldBackState = Literal["answered", "carried", "open", "paid", "released"]
 
-INVOICE_HELD_BACK_STATE_VALUES: Set[InvoiceHeldBackState] = {
+INVOICE_HELD_BACK_STATE_VALUES: set[InvoiceHeldBackState] = {
     "answered",
     "carried",
     "open",

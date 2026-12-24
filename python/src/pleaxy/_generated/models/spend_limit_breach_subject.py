@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SpendLimitBreachSubject = Literal["actor", "requester"]
 
-SPEND_LIMIT_BREACH_SUBJECT_VALUES: Set[SpendLimitBreachSubject] = {
+SPEND_LIMIT_BREACH_SUBJECT_VALUES: set[SpendLimitBreachSubject] = {
     "actor",
     "requester",
 }

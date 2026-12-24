@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ship_notice_source import ShipNoticeSource, check_ship_notice_source
 from ..models.ship_notice_status import ShipNoticeStatus, check_ship_notice_status
@@ -19,44 +23,44 @@ T = TypeVar("T", bound="ShipNotice")
 class ShipNotice:
     """
     Attributes:
-        shipment_id (Union[Unset, str]):
-        po_id (Union[Unset, str]):
-        status (Union[Unset, ShipNoticeStatus]):
-        shipment_date (Union[Unset, str]):
-        delivery_date (Union[Unset, str]):
-        carrier (Union[Unset, str]):
-        tracking_number (Union[Unset, str]):
-        tracking_url (Union[Unset, str]):
-        lines (Union[Unset, List['ShipNoticeLine']]):
-        note (Union[Unset, str]):
-        source (Union[Unset, ShipNoticeSource]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        receipts (Union[Unset, List['ShipNoticeReceiptsItem']]):
+        shipment_id (str | Unset):
+        po_id (str | Unset):
+        status (ShipNoticeStatus | Unset):
+        shipment_date (str | Unset):
+        delivery_date (str | Unset):
+        carrier (str | Unset):
+        tracking_number (str | Unset):
+        tracking_url (str | Unset):
+        lines (list[ShipNoticeLine] | Unset):
+        note (str | Unset):
+        source (ShipNoticeSource | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
+        receipts (list[ShipNoticeReceiptsItem] | Unset):
     """
 
-    shipment_id: Union[Unset, str] = UNSET
-    po_id: Union[Unset, str] = UNSET
-    status: Union[Unset, ShipNoticeStatus] = UNSET
-    shipment_date: Union[Unset, str] = UNSET
-    delivery_date: Union[Unset, str] = UNSET
-    carrier: Union[Unset, str] = UNSET
-    tracking_number: Union[Unset, str] = UNSET
-    tracking_url: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["ShipNoticeLine"]] = UNSET
-    note: Union[Unset, str] = UNSET
-    source: Union[Unset, ShipNoticeSource] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    receipts: Union[Unset, List["ShipNoticeReceiptsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    shipment_id: str | Unset = UNSET
+    po_id: str | Unset = UNSET
+    status: ShipNoticeStatus | Unset = UNSET
+    shipment_date: str | Unset = UNSET
+    delivery_date: str | Unset = UNSET
+    carrier: str | Unset = UNSET
+    tracking_number: str | Unset = UNSET
+    tracking_url: str | Unset = UNSET
+    lines: list[ShipNoticeLine] | Unset = UNSET
+    note: str | Unset = UNSET
+    source: ShipNoticeSource | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    receipts: list[ShipNoticeReceiptsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         shipment_id = self.shipment_id
 
         po_id = self.po_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -70,7 +74,7 @@ class ShipNotice:
 
         tracking_url = self.tracking_url
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -79,7 +83,7 @@ class ShipNotice:
 
         note = self.note
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -87,14 +91,14 @@ class ShipNotice:
 
         updated_at = self.updated_at
 
-        receipts: Union[Unset, List[Dict[str, Any]]] = UNSET
+        receipts: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.receipts, Unset):
             receipts = []
             for receipts_item_data in self.receipts:
                 receipts_item = receipts_item_data.to_dict()
                 receipts.append(receipts_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if shipment_id is not UNSET:
@@ -129,17 +133,17 @@ class ShipNotice:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ship_notice_line import ShipNoticeLine
         from ..models.ship_notice_receipts_item import ShipNoticeReceiptsItem
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         shipment_id = d.pop("shipmentId", UNSET)
 
         po_id = d.pop("poId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ShipNoticeStatus]
+        status: ShipNoticeStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -155,17 +159,19 @@ class ShipNotice:
 
         tracking_url = d.pop("trackingUrl", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = ShipNoticeLine.from_dict(lines_item_data)
+        lines: list[ShipNoticeLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ShipNoticeLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         note = d.pop("note", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, ShipNoticeSource]
+        source: ShipNoticeSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -175,12 +181,14 @@ class ShipNotice:
 
         updated_at = d.pop("updatedAt", UNSET)
 
-        receipts = []
         _receipts = d.pop("receipts", UNSET)
-        for receipts_item_data in _receipts or []:
-            receipts_item = ShipNoticeReceiptsItem.from_dict(receipts_item_data)
+        receipts: list[ShipNoticeReceiptsItem] | Unset = UNSET
+        if _receipts is not UNSET:
+            receipts = []
+            for receipts_item_data in _receipts:
+                receipts_item = ShipNoticeReceiptsItem.from_dict(receipts_item_data)
 
-            receipts.append(receipts_item)
+                receipts.append(receipts_item)
 
         ship_notice = cls(
             shipment_id=shipment_id,
@@ -203,7 +211,7 @@ class ShipNotice:
         return ship_notice
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

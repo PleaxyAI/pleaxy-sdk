@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultInvoiceKind = Literal["prepayment"]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_INVOICE_KIND_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_INVOICE_KIND_VALUES: set[
     RemoveInvoiceReplacementLinkResultInvoiceKind
 ] = {
     "prepayment",

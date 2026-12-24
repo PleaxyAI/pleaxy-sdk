@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListWebhooksResultEventTypesItem = Literal[
     "credit_note.accepted",
@@ -22,7 +22,7 @@ ListWebhooksResultEventTypesItem = Literal[
     "purchase_order.updated",
 ]
 
-LIST_WEBHOOKS_RESULT_EVENT_TYPES_ITEM_VALUES: Set[ListWebhooksResultEventTypesItem] = {
+LIST_WEBHOOKS_RESULT_EVENT_TYPES_ITEM_VALUES: set[ListWebhooksResultEventTypesItem] = {
     "credit_note.accepted",
     "credit_note.received",
     "credit_note.rejected",

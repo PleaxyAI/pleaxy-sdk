@@ -1,15 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_supplier_view_status import (
     ContractSupplierViewStatus,
@@ -47,77 +43,75 @@ class ContractSupplierView:
     """
     Attributes:
         id (str):
-        buyer_org_id (Union[Unset, str]):
-        buyer_name (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        status (Union[Unset, ContractSupplierViewStatus]):
-        created_at (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        buyer_region_name (Union[Unset, str]):
-        supplier_region_name (Union[Unset, str]):
-        version (Union[Unset, float]):
-        tolerance_pct (Union[Unset, float]):
-        title (Union[Unset, str]):
-        start_date (Union[Unset, str]):
-        end_date (Union[Unset, str]):
-        total_cap_amount (Union[Unset, float]):
-        terms (Union[Unset, List['ContractTerm']]):
-        default_payment_terms_days (Union[Unset, float]):
-        payment_terms_rule (Union['ContractSupplierViewPaymentTermsRuleType0',
-            'ContractSupplierViewPaymentTermsRuleType1', Unset]):
-        resale (Union[Unset, ContractResale]):
-        clauses (Union[Unset, List['ContractClause']]):
-        clauses_rev (Union[Unset, float]):
-        milestone_confirmations (Union[Unset, ContractSupplierViewMilestoneConfirmations]):
-        clauses_reread (Union[Unset, ContractSupplierViewClausesReread]):
-        acknowledgement (Union[Unset, ContractVersionAcknowledgement]):
-        require_supplier_acceptance (Union[Unset, bool]):
-        require_supplier_acceptance_on_join (Union[Unset, bool]):
-        accepted_version (Union[Unset, float]):
-        source_event_id (Union[Unset, str]):
-        source_quote (Union[Unset, ContractSupplierViewSourceQuote]):
+        buyer_org_id (str | Unset):
+        buyer_name (str | Unset):
+        supplier_org_id (str | Unset):
+        supplier_name (str | Unset):
+        status (ContractSupplierViewStatus | Unset):
+        created_at (str | Unset):
+        currency (str | Unset):
+        buyer_region_name (str | Unset):
+        supplier_region_name (str | Unset):
+        version (float | Unset):
+        tolerance_pct (float | Unset):
+        title (str | Unset):
+        start_date (str | Unset):
+        end_date (str | Unset):
+        total_cap_amount (float | Unset):
+        terms (list[ContractTerm] | Unset):
+        default_payment_terms_days (float | Unset):
+        payment_terms_rule (ContractSupplierViewPaymentTermsRuleType0 | ContractSupplierViewPaymentTermsRuleType1 |
+            Unset):
+        resale (ContractResale | Unset):
+        clauses (list[ContractClause] | Unset):
+        clauses_rev (float | Unset):
+        milestone_confirmations (ContractSupplierViewMilestoneConfirmations | Unset):
+        clauses_reread (ContractSupplierViewClausesReread | Unset):
+        acknowledgement (ContractVersionAcknowledgement | Unset):
+        require_supplier_acceptance (bool | Unset):
+        require_supplier_acceptance_on_join (bool | Unset):
+        accepted_version (float | Unset):
+        source_event_id (str | Unset):
+        source_quote (ContractSupplierViewSourceQuote | Unset):
     """
 
     id: str
-    buyer_org_id: Union[Unset, str] = UNSET
-    buyer_name: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    status: Union[Unset, ContractSupplierViewStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    buyer_region_name: Union[Unset, str] = UNSET
-    supplier_region_name: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    title: Union[Unset, str] = UNSET
-    start_date: Union[Unset, str] = UNSET
-    end_date: Union[Unset, str] = UNSET
-    total_cap_amount: Union[Unset, float] = UNSET
-    terms: Union[Unset, List["ContractTerm"]] = UNSET
-    default_payment_terms_days: Union[Unset, float] = UNSET
-    payment_terms_rule: Union[
-        "ContractSupplierViewPaymentTermsRuleType0",
-        "ContractSupplierViewPaymentTermsRuleType1",
-        Unset,
-    ] = UNSET
-    resale: Union[Unset, "ContractResale"] = UNSET
-    clauses: Union[Unset, List["ContractClause"]] = UNSET
-    clauses_rev: Union[Unset, float] = UNSET
-    milestone_confirmations: Union[
-        Unset, "ContractSupplierViewMilestoneConfirmations"
-    ] = UNSET
-    clauses_reread: Union[Unset, "ContractSupplierViewClausesReread"] = UNSET
-    acknowledgement: Union[Unset, "ContractVersionAcknowledgement"] = UNSET
-    require_supplier_acceptance: Union[Unset, bool] = UNSET
-    require_supplier_acceptance_on_join: Union[Unset, bool] = UNSET
-    accepted_version: Union[Unset, float] = UNSET
-    source_event_id: Union[Unset, str] = UNSET
-    source_quote: Union[Unset, "ContractSupplierViewSourceQuote"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    buyer_org_id: str | Unset = UNSET
+    buyer_name: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    status: ContractSupplierViewStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    buyer_region_name: str | Unset = UNSET
+    supplier_region_name: str | Unset = UNSET
+    version: float | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    title: str | Unset = UNSET
+    start_date: str | Unset = UNSET
+    end_date: str | Unset = UNSET
+    total_cap_amount: float | Unset = UNSET
+    terms: list[ContractTerm] | Unset = UNSET
+    default_payment_terms_days: float | Unset = UNSET
+    payment_terms_rule: (
+        ContractSupplierViewPaymentTermsRuleType0
+        | ContractSupplierViewPaymentTermsRuleType1
+        | Unset
+    ) = UNSET
+    resale: ContractResale | Unset = UNSET
+    clauses: list[ContractClause] | Unset = UNSET
+    clauses_rev: float | Unset = UNSET
+    milestone_confirmations: ContractSupplierViewMilestoneConfirmations | Unset = UNSET
+    clauses_reread: ContractSupplierViewClausesReread | Unset = UNSET
+    acknowledgement: ContractVersionAcknowledgement | Unset = UNSET
+    require_supplier_acceptance: bool | Unset = UNSET
+    require_supplier_acceptance_on_join: bool | Unset = UNSET
+    accepted_version: float | Unset = UNSET
+    source_event_id: str | Unset = UNSET
+    source_quote: ContractSupplierViewSourceQuote | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.contract_supplier_view_payment_terms_rule_type_0 import (
             ContractSupplierViewPaymentTermsRuleType0,
         )
@@ -132,7 +126,7 @@ class ContractSupplierView:
 
         supplier_name = self.supplier_name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -156,7 +150,7 @@ class ContractSupplierView:
 
         total_cap_amount = self.total_cap_amount
 
-        terms: Union[Unset, List[Dict[str, Any]]] = UNSET
+        terms: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.terms, Unset):
             terms = []
             for terms_item_data in self.terms:
@@ -165,7 +159,7 @@ class ContractSupplierView:
 
         default_payment_terms_days = self.default_payment_terms_days
 
-        payment_terms_rule: Union[Dict[str, Any], Unset]
+        payment_terms_rule: dict[str, Any] | Unset
         if isinstance(self.payment_terms_rule, Unset):
             payment_terms_rule = UNSET
         elif isinstance(
@@ -175,11 +169,11 @@ class ContractSupplierView:
         else:
             payment_terms_rule = self.payment_terms_rule.to_dict()
 
-        resale: Union[Unset, Dict[str, Any]] = UNSET
+        resale: dict[str, Any] | Unset = UNSET
         if not isinstance(self.resale, Unset):
             resale = self.resale.to_dict()
 
-        clauses: Union[Unset, List[Dict[str, Any]]] = UNSET
+        clauses: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.clauses, Unset):
             clauses = []
             for clauses_item_data in self.clauses:
@@ -188,15 +182,15 @@ class ContractSupplierView:
 
         clauses_rev = self.clauses_rev
 
-        milestone_confirmations: Union[Unset, Dict[str, Any]] = UNSET
+        milestone_confirmations: dict[str, Any] | Unset = UNSET
         if not isinstance(self.milestone_confirmations, Unset):
             milestone_confirmations = self.milestone_confirmations.to_dict()
 
-        clauses_reread: Union[Unset, Dict[str, Any]] = UNSET
+        clauses_reread: dict[str, Any] | Unset = UNSET
         if not isinstance(self.clauses_reread, Unset):
             clauses_reread = self.clauses_reread.to_dict()
 
-        acknowledgement: Union[Unset, Dict[str, Any]] = UNSET
+        acknowledgement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.acknowledgement, Unset):
             acknowledgement = self.acknowledgement.to_dict()
 
@@ -208,11 +202,11 @@ class ContractSupplierView:
 
         source_event_id = self.source_event_id
 
-        source_quote: Union[Unset, Dict[str, Any]] = UNSET
+        source_quote: dict[str, Any] | Unset = UNSET
         if not isinstance(self.source_quote, Unset):
             source_quote = self.source_quote.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -283,7 +277,7 @@ class ContractSupplierView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_clause import ContractClause
         from ..models.contract_resale import ContractResale
         from ..models.contract_supplier_view_clauses_reread import (
@@ -306,7 +300,7 @@ class ContractSupplierView:
             ContractVersionAcknowledgement,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         buyer_org_id = d.pop("buyerOrgId", UNSET)
@@ -318,7 +312,7 @@ class ContractSupplierView:
         supplier_name = d.pop("supplierName", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ContractSupplierViewStatus]
+        status: ContractSupplierViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -344,22 +338,24 @@ class ContractSupplierView:
 
         total_cap_amount = d.pop("totalCapAmount", UNSET)
 
-        terms = []
         _terms = d.pop("terms", UNSET)
-        for terms_item_data in _terms or []:
-            terms_item = ContractTerm.from_dict(terms_item_data)
+        terms: list[ContractTerm] | Unset = UNSET
+        if _terms is not UNSET:
+            terms = []
+            for terms_item_data in _terms:
+                terms_item = ContractTerm.from_dict(terms_item_data)
 
-            terms.append(terms_item)
+                terms.append(terms_item)
 
         default_payment_terms_days = d.pop("defaultPaymentTermsDays", UNSET)
 
         def _parse_payment_terms_rule(
             data: object,
-        ) -> Union[
-            "ContractSupplierViewPaymentTermsRuleType0",
-            "ContractSupplierViewPaymentTermsRuleType1",
-            Unset,
-        ]:
+        ) -> (
+            ContractSupplierViewPaymentTermsRuleType0
+            | ContractSupplierViewPaymentTermsRuleType1
+            | Unset
+        ):
             if isinstance(data, Unset):
                 return data
             try:
@@ -370,7 +366,7 @@ class ContractSupplierView:
                 )
 
                 return payment_terms_rule_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -383,25 +379,25 @@ class ContractSupplierView:
         payment_terms_rule = _parse_payment_terms_rule(d.pop("paymentTermsRule", UNSET))
 
         _resale = d.pop("resale", UNSET)
-        resale: Union[Unset, ContractResale]
+        resale: ContractResale | Unset
         if isinstance(_resale, Unset):
             resale = UNSET
         else:
             resale = ContractResale.from_dict(_resale)
 
-        clauses = []
         _clauses = d.pop("clauses", UNSET)
-        for clauses_item_data in _clauses or []:
-            clauses_item = ContractClause.from_dict(clauses_item_data)
+        clauses: list[ContractClause] | Unset = UNSET
+        if _clauses is not UNSET:
+            clauses = []
+            for clauses_item_data in _clauses:
+                clauses_item = ContractClause.from_dict(clauses_item_data)
 
-            clauses.append(clauses_item)
+                clauses.append(clauses_item)
 
         clauses_rev = d.pop("clausesRev", UNSET)
 
         _milestone_confirmations = d.pop("milestoneConfirmations", UNSET)
-        milestone_confirmations: Union[
-            Unset, ContractSupplierViewMilestoneConfirmations
-        ]
+        milestone_confirmations: ContractSupplierViewMilestoneConfirmations | Unset
         if isinstance(_milestone_confirmations, Unset):
             milestone_confirmations = UNSET
         else:
@@ -412,7 +408,7 @@ class ContractSupplierView:
             )
 
         _clauses_reread = d.pop("clausesReread", UNSET)
-        clauses_reread: Union[Unset, ContractSupplierViewClausesReread]
+        clauses_reread: ContractSupplierViewClausesReread | Unset
         if isinstance(_clauses_reread, Unset):
             clauses_reread = UNSET
         else:
@@ -421,7 +417,7 @@ class ContractSupplierView:
             )
 
         _acknowledgement = d.pop("acknowledgement", UNSET)
-        acknowledgement: Union[Unset, ContractVersionAcknowledgement]
+        acknowledgement: ContractVersionAcknowledgement | Unset
         if isinstance(_acknowledgement, Unset):
             acknowledgement = UNSET
         else:
@@ -438,7 +434,7 @@ class ContractSupplierView:
         source_event_id = d.pop("sourceEventId", UNSET)
 
         _source_quote = d.pop("sourceQuote", UNSET)
-        source_quote: Union[Unset, ContractSupplierViewSourceQuote]
+        source_quote: ContractSupplierViewSourceQuote | Unset
         if isinstance(_source_quote, Unset):
             source_quote = UNSET
         else:
@@ -481,7 +477,7 @@ class ContractSupplierView:
         return contract_supplier_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

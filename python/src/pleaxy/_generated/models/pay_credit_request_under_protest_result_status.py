@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PayCreditRequestUnderProtestResultStatus = Literal["closed", "draft", "requested"]
 
-PAY_CREDIT_REQUEST_UNDER_PROTEST_RESULT_STATUS_VALUES: Set[
+PAY_CREDIT_REQUEST_UNDER_PROTEST_RESULT_STATUS_VALUES: set[
     PayCreditRequestUnderProtestResultStatus
 ] = {
     "closed",

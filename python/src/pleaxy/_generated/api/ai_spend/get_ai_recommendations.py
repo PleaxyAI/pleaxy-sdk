@@ -1,25 +1,26 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_recommendations import AiRecommendations
+from ...models.api_error import ApiError
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    period: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    period: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["period"] = period
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/recommendations",
         "params": params,
@@ -29,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiRecommendations]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiRecommendations | ApiError:
     if response.status_code == 200:
         response_200 = AiRecommendations.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiRecommendations]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiRecommendations | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Response[AiRecommendations]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> Response[AiRecommendations | ApiError]:
     """[Buyer] Recommendations: the AI spend no open order covers in a period (default this month) - an
     invoicer with no order raised to it (no_po), or a forecast past what its orders have left (over_po),
     with the gap a new order needs and any draft (draftPoIds) or order waiting on approval
@@ -68,14 +69,14 @@ def sync_detailed(
     the contract decides it). Amounts in each invoicer's currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiRecommendations]
+        Response[AiRecommendations | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -91,9 +92,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Optional[AiRecommendations]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> AiRecommendations | ApiError | None:
     """[Buyer] Recommendations: the AI spend no open order covers in a period (default this month) - an
     invoicer with no order raised to it (no_po), or a forecast past what its orders have left (over_po),
     with the gap a new order needs and any draft (draftPoIds) or order waiting on approval
@@ -105,14 +106,14 @@ def sync(
     the contract decides it). Amounts in each invoicer's currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiRecommendations
+        AiRecommendations | ApiError
     """
 
     return sync_detailed(
@@ -123,9 +124,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Response[AiRecommendations]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> Response[AiRecommendations | ApiError]:
     """[Buyer] Recommendations: the AI spend no open order covers in a period (default this month) - an
     invoicer with no order raised to it (no_po), or a forecast past what its orders have left (over_po),
     with the gap a new order needs and any draft (draftPoIds) or order waiting on approval
@@ -137,14 +138,14 @@ async def asyncio_detailed(
     the contract decides it). Amounts in each invoicer's currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiRecommendations]
+        Response[AiRecommendations | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -158,9 +159,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-) -> Optional[AiRecommendations]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+) -> AiRecommendations | ApiError | None:
     """[Buyer] Recommendations: the AI spend no open order covers in a period (default this month) - an
     invoicer with no order raised to it (no_po), or a forecast past what its orders have left (over_po),
     with the gap a new order needs and any draft (draftPoIds) or order waiting on approval
@@ -172,14 +173,14 @@ async def asyncio(
     the contract decides it). Amounts in each invoicer's currency. 'view' on suppliers or on invoices.
 
     Args:
-        period (Union[Unset, str]):
+        period (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiRecommendations
+        AiRecommendations | ApiError
     """
 
     return (

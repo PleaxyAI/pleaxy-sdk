@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,26 +23,25 @@ class CreateReceiptInput:
     Attributes:
         received_at (str): The day the goods arrived or the work was done up to (YYYY-MM-DD), in the workspace's time
             zone. Not in the future.
-        lines (List['ReceiptLineInput']): What was received, per PO line. Goods and service lines go on separate
-            receipts.
-        period_from (Union[Unset, str]): For work: the period it covers, from (YYYY-MM-DD).
-        period_to (Union[Unset, str]): For work: the period it covers, to (YYYY-MM-DD).
-        note (Union[Unset, str]): A note, e.g. what the timesheet covers.
-        shipment_id (Union[Unset, str]): Goods receipts only: the supplier's shipment this receipt is for (a ship notice
-            on the order).
-        attachment (Union[Unset, ReceiptAttachmentInput]):
+        lines (list[ReceiptLineInput]): What was received, per PO line. Goods and service lines go on separate receipts.
+        period_from (str | Unset): For work: the period it covers, from (YYYY-MM-DD).
+        period_to (str | Unset): For work: the period it covers, to (YYYY-MM-DD).
+        note (str | Unset): A note, e.g. what the timesheet covers.
+        shipment_id (str | Unset): Goods receipts only: the supplier's shipment this receipt is for (a ship notice on
+            the order).
+        attachment (ReceiptAttachmentInput | Unset):
     """
 
     received_at: str
-    lines: List["ReceiptLineInput"]
-    period_from: Union[Unset, str] = UNSET
-    period_to: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    shipment_id: Union[Unset, str] = UNSET
-    attachment: Union[Unset, "ReceiptAttachmentInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    lines: list[ReceiptLineInput]
+    period_from: str | Unset = UNSET
+    period_to: str | Unset = UNSET
+    note: str | Unset = UNSET
+    shipment_id: str | Unset = UNSET
+    attachment: ReceiptAttachmentInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         received_at = self.received_at
 
         lines = []
@@ -54,11 +57,11 @@ class CreateReceiptInput:
 
         shipment_id = self.shipment_id
 
-        attachment: Union[Unset, Dict[str, Any]] = UNSET
+        attachment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attachment, Unset):
             attachment = self.attachment.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -80,11 +83,11 @@ class CreateReceiptInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.receipt_attachment_input import ReceiptAttachmentInput
         from ..models.receipt_line_input import ReceiptLineInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         received_at = d.pop("receivedAt")
 
         lines = []
@@ -103,7 +106,7 @@ class CreateReceiptInput:
         shipment_id = d.pop("shipmentId", UNSET)
 
         _attachment = d.pop("attachment", UNSET)
-        attachment: Union[Unset, ReceiptAttachmentInput]
+        attachment: ReceiptAttachmentInput | Unset
         if isinstance(_attachment, Unset):
             attachment = UNSET
         else:
@@ -123,7 +126,7 @@ class CreateReceiptInput:
         return create_receipt_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

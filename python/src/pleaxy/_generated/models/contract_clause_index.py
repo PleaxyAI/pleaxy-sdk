@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractClauseIndex = Literal["eu_hicp", "uk_cpi", "us_cpi_u"]
 
-CONTRACT_CLAUSE_INDEX_VALUES: Set[ContractClauseIndex] = {
+CONTRACT_CLAUSE_INDEX_VALUES: set[ContractClauseIndex] = {
     "eu_hicp",
     "uk_cpi",
     "us_cpi_u",

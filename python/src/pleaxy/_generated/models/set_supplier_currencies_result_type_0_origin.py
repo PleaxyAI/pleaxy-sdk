@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetSupplierCurrenciesResultType0Origin = Literal["rfq"]
 
-SET_SUPPLIER_CURRENCIES_RESULT_TYPE_0_ORIGIN_VALUES: Set[
+SET_SUPPLIER_CURRENCIES_RESULT_TYPE_0_ORIGIN_VALUES: set[
     SetSupplierCurrenciesResultType0Origin
 ] = {
     "rfq",

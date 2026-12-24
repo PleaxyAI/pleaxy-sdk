@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BuyerSourcingInviteeViewState = Literal["declined", "invited", "responded", "viewed"]
 
-BUYER_SOURCING_INVITEE_VIEW_STATE_VALUES: Set[BuyerSourcingInviteeViewState] = {
+BUYER_SOURCING_INVITEE_VIEW_STATE_VALUES: set[BuyerSourcingInviteeViewState] = {
     "declined",
     "invited",
     "responded",

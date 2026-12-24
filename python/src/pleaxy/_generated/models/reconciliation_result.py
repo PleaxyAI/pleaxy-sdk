@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.reconciliation_result_match_type import (
     ReconciliationResultMatchType,
@@ -36,48 +40,48 @@ T = TypeVar("T", bound="ReconciliationResult")
 class ReconciliationResult:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        amount (Union[Unset, str]):
-        status (Union[Unset, ReconciliationResultStatus]):
-        unverified_reason (Union[Unset, str]):
-        resolved_by_person (Union[Unset, bool]):
-        approval_status (Union[Unset, str]):
-        paid (Union[Unset, bool]):
-        match_type (Union[Unset, ReconciliationResultMatchType]):
-        records (Union[Unset, ReconciliationResultRecords]):
-        tolerance (Union[Unset, ReconciliationResultTolerance]):
-        checked (Union[Unset, List['ReconciliationResultCheckedItem']]):
-        failures (Union[Unset, List['ReconciliationFailure']]):
-        primary_failure (Union[Unset, ReconciliationResultPrimaryFailure]):
-        insights (Union[Unset, List['ReconciliationResultInsightsItem']]):
+        invoice_id (str | Unset):
+        currency (str | Unset):
+        amount (str | Unset):
+        status (ReconciliationResultStatus | Unset):
+        unverified_reason (str | Unset):
+        resolved_by_person (bool | Unset):
+        approval_status (str | Unset):
+        paid (bool | Unset):
+        match_type (ReconciliationResultMatchType | Unset):
+        records (ReconciliationResultRecords | Unset):
+        tolerance (ReconciliationResultTolerance | Unset):
+        checked (list[ReconciliationResultCheckedItem] | Unset):
+        failures (list[ReconciliationFailure] | Unset):
+        primary_failure (ReconciliationResultPrimaryFailure | Unset):
+        insights (list[ReconciliationResultInsightsItem] | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    amount: Union[Unset, str] = UNSET
-    status: Union[Unset, ReconciliationResultStatus] = UNSET
-    unverified_reason: Union[Unset, str] = UNSET
-    resolved_by_person: Union[Unset, bool] = UNSET
-    approval_status: Union[Unset, str] = UNSET
-    paid: Union[Unset, bool] = UNSET
-    match_type: Union[Unset, ReconciliationResultMatchType] = UNSET
-    records: Union[Unset, "ReconciliationResultRecords"] = UNSET
-    tolerance: Union[Unset, "ReconciliationResultTolerance"] = UNSET
-    checked: Union[Unset, List["ReconciliationResultCheckedItem"]] = UNSET
-    failures: Union[Unset, List["ReconciliationFailure"]] = UNSET
-    primary_failure: Union[Unset, ReconciliationResultPrimaryFailure] = UNSET
-    insights: Union[Unset, List["ReconciliationResultInsightsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    amount: str | Unset = UNSET
+    status: ReconciliationResultStatus | Unset = UNSET
+    unverified_reason: str | Unset = UNSET
+    resolved_by_person: bool | Unset = UNSET
+    approval_status: str | Unset = UNSET
+    paid: bool | Unset = UNSET
+    match_type: ReconciliationResultMatchType | Unset = UNSET
+    records: ReconciliationResultRecords | Unset = UNSET
+    tolerance: ReconciliationResultTolerance | Unset = UNSET
+    checked: list[ReconciliationResultCheckedItem] | Unset = UNSET
+    failures: list[ReconciliationFailure] | Unset = UNSET
+    primary_failure: ReconciliationResultPrimaryFailure | Unset = UNSET
+    insights: list[ReconciliationResultInsightsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         currency = self.currency
 
         amount = self.amount
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -89,44 +93,44 @@ class ReconciliationResult:
 
         paid = self.paid
 
-        match_type: Union[Unset, str] = UNSET
+        match_type: str | Unset = UNSET
         if not isinstance(self.match_type, Unset):
             match_type = self.match_type
 
-        records: Union[Unset, Dict[str, Any]] = UNSET
+        records: dict[str, Any] | Unset = UNSET
         if not isinstance(self.records, Unset):
             records = self.records.to_dict()
 
-        tolerance: Union[Unset, Dict[str, Any]] = UNSET
+        tolerance: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tolerance, Unset):
             tolerance = self.tolerance.to_dict()
 
-        checked: Union[Unset, List[Dict[str, Any]]] = UNSET
+        checked: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.checked, Unset):
             checked = []
             for checked_item_data in self.checked:
                 checked_item = checked_item_data.to_dict()
                 checked.append(checked_item)
 
-        failures: Union[Unset, List[Dict[str, Any]]] = UNSET
+        failures: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.failures, Unset):
             failures = []
             for failures_item_data in self.failures:
                 failures_item = failures_item_data.to_dict()
                 failures.append(failures_item)
 
-        primary_failure: Union[Unset, str] = UNSET
+        primary_failure: str | Unset = UNSET
         if not isinstance(self.primary_failure, Unset):
             primary_failure = self.primary_failure
 
-        insights: Union[Unset, List[Dict[str, Any]]] = UNSET
+        insights: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.insights, Unset):
             insights = []
             for insights_item_data in self.insights:
                 insights_item = insights_item_data.to_dict()
                 insights.append(insights_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -163,7 +167,7 @@ class ReconciliationResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.reconciliation_failure import ReconciliationFailure
         from ..models.reconciliation_result_checked_item import (
             ReconciliationResultCheckedItem,
@@ -176,7 +180,7 @@ class ReconciliationResult:
             ReconciliationResultTolerance,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoice_id = d.pop("invoice_id", UNSET)
 
         currency = d.pop("currency", UNSET)
@@ -184,7 +188,7 @@ class ReconciliationResult:
         amount = d.pop("amount", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ReconciliationResultStatus]
+        status: ReconciliationResultStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -199,42 +203,48 @@ class ReconciliationResult:
         paid = d.pop("paid", UNSET)
 
         _match_type = d.pop("match_type", UNSET)
-        match_type: Union[Unset, ReconciliationResultMatchType]
+        match_type: ReconciliationResultMatchType | Unset
         if isinstance(_match_type, Unset):
             match_type = UNSET
         else:
             match_type = check_reconciliation_result_match_type(_match_type)
 
         _records = d.pop("records", UNSET)
-        records: Union[Unset, ReconciliationResultRecords]
+        records: ReconciliationResultRecords | Unset
         if isinstance(_records, Unset):
             records = UNSET
         else:
             records = ReconciliationResultRecords.from_dict(_records)
 
         _tolerance = d.pop("tolerance", UNSET)
-        tolerance: Union[Unset, ReconciliationResultTolerance]
+        tolerance: ReconciliationResultTolerance | Unset
         if isinstance(_tolerance, Unset):
             tolerance = UNSET
         else:
             tolerance = ReconciliationResultTolerance.from_dict(_tolerance)
 
-        checked = []
         _checked = d.pop("checked", UNSET)
-        for checked_item_data in _checked or []:
-            checked_item = ReconciliationResultCheckedItem.from_dict(checked_item_data)
+        checked: list[ReconciliationResultCheckedItem] | Unset = UNSET
+        if _checked is not UNSET:
+            checked = []
+            for checked_item_data in _checked:
+                checked_item = ReconciliationResultCheckedItem.from_dict(
+                    checked_item_data
+                )
 
-            checked.append(checked_item)
+                checked.append(checked_item)
 
-        failures = []
         _failures = d.pop("failures", UNSET)
-        for failures_item_data in _failures or []:
-            failures_item = ReconciliationFailure.from_dict(failures_item_data)
+        failures: list[ReconciliationFailure] | Unset = UNSET
+        if _failures is not UNSET:
+            failures = []
+            for failures_item_data in _failures:
+                failures_item = ReconciliationFailure.from_dict(failures_item_data)
 
-            failures.append(failures_item)
+                failures.append(failures_item)
 
         _primary_failure = d.pop("primary_failure", UNSET)
-        primary_failure: Union[Unset, ReconciliationResultPrimaryFailure]
+        primary_failure: ReconciliationResultPrimaryFailure | Unset
         if isinstance(_primary_failure, Unset):
             primary_failure = UNSET
         else:
@@ -242,14 +252,16 @@ class ReconciliationResult:
                 _primary_failure
             )
 
-        insights = []
         _insights = d.pop("insights", UNSET)
-        for insights_item_data in _insights or []:
-            insights_item = ReconciliationResultInsightsItem.from_dict(
-                insights_item_data
-            )
+        insights: list[ReconciliationResultInsightsItem] | Unset = UNSET
+        if _insights is not UNSET:
+            insights = []
+            for insights_item_data in _insights:
+                insights_item = ReconciliationResultInsightsItem.from_dict(
+                    insights_item_data
+                )
 
-            insights.append(insights_item)
+                insights.append(insights_item)
 
         reconciliation_result = cls(
             invoice_id=invoice_id,
@@ -273,7 +285,7 @@ class ReconciliationResult:
         return reconciliation_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,24 +16,24 @@ T = TypeVar("T", bound="ContractSupplierViewSourceQuote")
 class ContractSupplierViewSourceQuote:
     """
     Attributes:
-        quote_import_id (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        added_at (Union[Unset, str]):
+        quote_import_id (str | Unset):
+        file_name (str | Unset):
+        added_at (str | Unset):
     """
 
-    quote_import_id: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    added_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    quote_import_id: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    added_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         quote_import_id = self.quote_import_id
 
         file_name = self.file_name
 
         added_at = self.added_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if quote_import_id is not UNSET:
@@ -42,8 +46,8 @@ class ContractSupplierViewSourceQuote:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         quote_import_id = d.pop("quoteImportId", UNSET)
 
         file_name = d.pop("fileName", UNSET)
@@ -60,7 +64,7 @@ class ContractSupplierViewSourceQuote:
         return contract_supplier_view_source_quote
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

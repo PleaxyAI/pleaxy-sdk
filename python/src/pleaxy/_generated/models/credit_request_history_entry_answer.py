@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHistoryEntryAnswer = Literal["accepted", "contested"]
 
-CREDIT_REQUEST_HISTORY_ENTRY_ANSWER_VALUES: Set[CreditRequestHistoryEntryAnswer] = {
+CREDIT_REQUEST_HISTORY_ENTRY_ANSWER_VALUES: set[CreditRequestHistoryEntryAnswer] = {
     "accepted",
     "contested",
 }

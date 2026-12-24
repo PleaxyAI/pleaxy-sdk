@@ -1,20 +1,22 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...types import Response
 
 
 def _get_kwargs(
     credit_note_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/credit-notes/{credit_note_id}/pdf".format(
-            credit_note_id=credit_note_id,
+            credit_note_id=quote(str(credit_note_id), safe=""),
         ),
     }
 
@@ -22,17 +24,16 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Any]:
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError:
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Any]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 def sync_detailed(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError]:
     """[Both] The credit note's own PDF, as attached when it was issued or the document it was recorded
     from. 404 CREDIT_NOTE_NO_PDF when it has none (hasPdf is false). Send `Accept: application/pdf`, or
     the deployed API returns the body base64-encoded.
@@ -58,7 +59,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -72,11 +73,11 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     credit_note_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | None:
     """[Both] The credit note's own PDF, as attached when it was issued or the document it was recorded
     from. 404 CREDIT_NOTE_NO_PDF when it has none (hasPdf is false). Send `Accept: application/pdf`, or
     the deployed API returns the body base64-encoded.
@@ -89,7 +90,33 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        ApiError
+    """
+
+    return sync_detailed(
+        credit_note_id=credit_note_id,
+        client=client,
+    ).parsed
+
+
+async def asyncio_detailed(
+    credit_note_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError]:
+    """[Both] The credit note's own PDF, as attached when it was issued or the document it was recorded
+    from. 404 CREDIT_NOTE_NO_PDF when it has none (hasPdf is false). Send `Accept: application/pdf`, or
+    the deployed API returns the body base64-encoded.
+
+    Args:
+        credit_note_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -99,3 +126,31 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    credit_note_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> ApiError | None:
+    """[Both] The credit note's own PDF, as attached when it was issued or the document it was recorded
+    from. 404 CREDIT_NOTE_NO_PDF when it has none (hasPdf is false). Send `Accept: application/pdf`, or
+    the deployed API returns the body base64-encoded.
+
+    Args:
+        credit_note_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ApiError
+    """
+
+    return (
+        await asyncio_detailed(
+            credit_note_id=credit_note_id,
+            client=client,
+        )
+    ).parsed

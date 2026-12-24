@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.pace_finding_subject_type_0_invoicer import (
     PaceFindingSubjectType0Invoicer,
@@ -20,24 +24,24 @@ T = TypeVar("T", bound="PaceFindingSubjectType0")
 class PaceFindingSubjectType0:
     """
     Attributes:
-        kind (Union[Unset, PaceFindingSubjectType0Kind]):
-        key (Union[Unset, str]):
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, PaceFindingSubjectType0Invoicer]):
-        account (Union[Unset, str]):
-        currency (Union[Unset, str]):
+        kind (PaceFindingSubjectType0Kind | Unset):
+        key (str | Unset):
+        invoicer_id (str | Unset):
+        invoicer (PaceFindingSubjectType0Invoicer | Unset):
+        account (str | Unset):
+        currency (str | Unset):
     """
 
-    kind: Union[Unset, PaceFindingSubjectType0Kind] = UNSET
-    key: Union[Unset, str] = UNSET
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, PaceFindingSubjectType0Invoicer] = UNSET
-    account: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: PaceFindingSubjectType0Kind | Unset = UNSET
+    key: str | Unset = UNSET
+    invoicer_id: str | Unset = UNSET
+    invoicer: PaceFindingSubjectType0Invoicer | Unset = UNSET
+    account: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -45,7 +49,7 @@ class PaceFindingSubjectType0:
 
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
@@ -53,7 +57,7 @@ class PaceFindingSubjectType0:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -72,10 +76,10 @@ class PaceFindingSubjectType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, PaceFindingSubjectType0Kind]
+        kind: PaceFindingSubjectType0Kind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -86,7 +90,7 @@ class PaceFindingSubjectType0:
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, PaceFindingSubjectType0Invoicer]
+        invoicer: PaceFindingSubjectType0Invoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
@@ -109,7 +113,7 @@ class PaceFindingSubjectType0:
         return pace_finding_subject_type_0
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

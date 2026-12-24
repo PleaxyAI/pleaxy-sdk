@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultBuyerCreditNotePoEffectType0Kind = Literal["release"]
 
-GET_INVOICE_RESULT_BUYER_CREDIT_NOTE_PO_EFFECT_TYPE_0_KIND_VALUES: Set[
+GET_INVOICE_RESULT_BUYER_CREDIT_NOTE_PO_EFFECT_TYPE_0_KIND_VALUES: set[
     GetInvoiceResultBuyerCreditNotePoEffectType0Kind
 ] = {
     "release",

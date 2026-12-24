@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -24,30 +28,30 @@ T = TypeVar("T", bound="ReconciliationResultRecords")
 class ReconciliationResultRecords:
     """
     Attributes:
-        order (Union[Unset, ReconciliationResultRecordsOrder]):
-        price_agreement (Union[Unset, ReconciliationResultRecordsPriceAgreement]):
-        usage (Union[Unset, ReconciliationResultRecordsUsage]):
+        order (ReconciliationResultRecordsOrder | Unset):
+        price_agreement (ReconciliationResultRecordsPriceAgreement | Unset):
+        usage (ReconciliationResultRecordsUsage | Unset):
     """
 
-    order: Union[Unset, "ReconciliationResultRecordsOrder"] = UNSET
-    price_agreement: Union[Unset, "ReconciliationResultRecordsPriceAgreement"] = UNSET
-    usage: Union[Unset, "ReconciliationResultRecordsUsage"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    order: ReconciliationResultRecordsOrder | Unset = UNSET
+    price_agreement: ReconciliationResultRecordsPriceAgreement | Unset = UNSET
+    usage: ReconciliationResultRecordsUsage | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        order: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        order: dict[str, Any] | Unset = UNSET
         if not isinstance(self.order, Unset):
             order = self.order.to_dict()
 
-        price_agreement: Union[Unset, Dict[str, Any]] = UNSET
+        price_agreement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.price_agreement, Unset):
             price_agreement = self.price_agreement.to_dict()
 
-        usage: Union[Unset, Dict[str, Any]] = UNSET
+        usage: dict[str, Any] | Unset = UNSET
         if not isinstance(self.usage, Unset):
             usage = self.usage.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if order is not UNSET:
@@ -60,7 +64,7 @@ class ReconciliationResultRecords:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.reconciliation_result_records_order import (
             ReconciliationResultRecordsOrder,
         )
@@ -71,16 +75,16 @@ class ReconciliationResultRecords:
             ReconciliationResultRecordsUsage,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _order = d.pop("order", UNSET)
-        order: Union[Unset, ReconciliationResultRecordsOrder]
+        order: ReconciliationResultRecordsOrder | Unset
         if isinstance(_order, Unset):
             order = UNSET
         else:
             order = ReconciliationResultRecordsOrder.from_dict(_order)
 
         _price_agreement = d.pop("price_agreement", UNSET)
-        price_agreement: Union[Unset, ReconciliationResultRecordsPriceAgreement]
+        price_agreement: ReconciliationResultRecordsPriceAgreement | Unset
         if isinstance(_price_agreement, Unset):
             price_agreement = UNSET
         else:
@@ -89,7 +93,7 @@ class ReconciliationResultRecords:
             )
 
         _usage = d.pop("usage", UNSET)
-        usage: Union[Unset, ReconciliationResultRecordsUsage]
+        usage: ReconciliationResultRecordsUsage | Unset
         if isinstance(_usage, Unset):
             usage = UNSET
         else:
@@ -105,7 +109,7 @@ class ReconciliationResultRecords:
         return reconciliation_result_records
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

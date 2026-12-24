@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.update_usage_alert_settings_input_sensitivity import (
     UpdateUsageAlertSettingsInputSensitivity,
@@ -22,34 +26,34 @@ T = TypeVar("T", bound="UpdateUsageAlertSettingsInput")
 class UpdateUsageAlertSettingsInput:
     """
     Attributes:
-        enabled (Union[Unset, bool]): Whether usage anomaly alerts are sent. Off: nothing is sent; the spend page still
-            shows what the rules find.
-        sensitivity (Union[Unset, UpdateUsageAlertSettingsInputSensitivity]): high: 25% above the trend, 20% above last
-            month, from 100 a month. medium (default): 50%, 30%, from 500. low: 100%, 50%, from 2,000. The minimum is in
-            each subject's own currency, scaled for currencies like JPY (medium: JPY 75,000) unless the workspace set its
-            own for that currency (minimums).
-        minimums (Union[Unset, UpdateUsageAlertSettingsInputMinimums]): The least a finding must add (or miss by) over a
+        enabled (bool | Unset): Whether usage anomaly alerts are sent. Off: nothing is sent; the spend page still shows
+            what the rules find.
+        sensitivity (UpdateUsageAlertSettingsInputSensitivity | Unset): high: 25% above the trend, 20% above last month,
+            from 100 a month. medium (default): 50%, 30%, from 500. low: 100%, 50%, from 2,000. The minimum is in each
+            subject's own currency, scaled for currencies like JPY (medium: JPY 75,000) unless the workspace set its own for
+            that currency (minimums).
+        minimums (UpdateUsageAlertSettingsInputMinimums | Unset): The least a finding must add (or miss by) over a
             month, per currency the workspace is billed in (ISO 4217): used as set, whatever the sensitivity. Merged into
             what is stored; null for a currency goes back to its default. Example: {'USD': 1000, 'JPY': 100000}.
     """
 
-    enabled: Union[Unset, bool] = UNSET
-    sensitivity: Union[Unset, UpdateUsageAlertSettingsInputSensitivity] = UNSET
-    minimums: Union[Unset, "UpdateUsageAlertSettingsInputMinimums"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    enabled: bool | Unset = UNSET
+    sensitivity: UpdateUsageAlertSettingsInputSensitivity | Unset = UNSET
+    minimums: UpdateUsageAlertSettingsInputMinimums | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
-        sensitivity: Union[Unset, str] = UNSET
+        sensitivity: str | Unset = UNSET
         if not isinstance(self.sensitivity, Unset):
             sensitivity = self.sensitivity
 
-        minimums: Union[Unset, Dict[str, Any]] = UNSET
+        minimums: dict[str, Any] | Unset = UNSET
         if not isinstance(self.minimums, Unset):
             minimums = self.minimums.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enabled is not UNSET:
@@ -62,16 +66,16 @@ class UpdateUsageAlertSettingsInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.update_usage_alert_settings_input_minimums import (
             UpdateUsageAlertSettingsInputMinimums,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
         _sensitivity = d.pop("sensitivity", UNSET)
-        sensitivity: Union[Unset, UpdateUsageAlertSettingsInputSensitivity]
+        sensitivity: UpdateUsageAlertSettingsInputSensitivity | Unset
         if isinstance(_sensitivity, Unset):
             sensitivity = UNSET
         else:
@@ -80,7 +84,7 @@ class UpdateUsageAlertSettingsInput:
             )
 
         _minimums = d.pop("minimums", UNSET)
-        minimums: Union[Unset, UpdateUsageAlertSettingsInputMinimums]
+        minimums: UpdateUsageAlertSettingsInputMinimums | Unset
         if isinstance(_minimums, Unset):
             minimums = UNSET
         else:
@@ -96,7 +100,7 @@ class UpdateUsageAlertSettingsInput:
         return update_usage_alert_settings_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

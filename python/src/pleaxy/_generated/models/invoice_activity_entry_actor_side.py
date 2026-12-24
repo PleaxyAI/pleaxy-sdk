@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceActivityEntryActorSide = Literal["buyer", "supplier", "system"]
 
-INVOICE_ACTIVITY_ENTRY_ACTOR_SIDE_VALUES: Set[InvoiceActivityEntryActorSide] = {
+INVOICE_ACTIVITY_ENTRY_ACTOR_SIDE_VALUES: set[InvoiceActivityEntryActorSide] = {
     "buyer",
     "supplier",
     "system",

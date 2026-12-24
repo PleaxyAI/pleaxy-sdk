@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.autonomy_settings import AutonomySettings
 from ...models.update_autonomy_settings_input import UpdateAutonomySettingsInput
 from ...types import Response
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: UpdateAutonomySettingsInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/settlement/autonomy",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AutonomySettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | AutonomySettings:
     if response.status_code == 200:
         response_200 = AutonomySettings.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AutonomySettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | AutonomySettings]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateAutonomySettingsInput,
-) -> Response[AutonomySettings]:
+) -> Response[ApiError | AutonomySettings]:
     """[Buyer] Update autonomous-settlement settings
 
     Args:
@@ -69,7 +68,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AutonomySettings]
+        Response[ApiError | AutonomySettings]
     """
 
     kwargs = _get_kwargs(
@@ -85,9 +84,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateAutonomySettingsInput,
-) -> Optional[AutonomySettings]:
+) -> ApiError | AutonomySettings | None:
     """[Buyer] Update autonomous-settlement settings
 
     Args:
@@ -98,7 +97,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AutonomySettings
+        ApiError | AutonomySettings
     """
 
     return sync_detailed(
@@ -109,9 +108,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateAutonomySettingsInput,
-) -> Response[AutonomySettings]:
+) -> Response[ApiError | AutonomySettings]:
     """[Buyer] Update autonomous-settlement settings
 
     Args:
@@ -122,7 +121,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AutonomySettings]
+        Response[ApiError | AutonomySettings]
     """
 
     kwargs = _get_kwargs(
@@ -136,9 +135,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateAutonomySettingsInput,
-) -> Optional[AutonomySettings]:
+) -> ApiError | AutonomySettings | None:
     """[Buyer] Update autonomous-settlement settings
 
     Args:
@@ -149,7 +148,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AutonomySettings
+        ApiError | AutonomySettings
     """
 
     return (

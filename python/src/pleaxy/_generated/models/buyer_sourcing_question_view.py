@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,24 +17,24 @@ class BuyerSourcingQuestionView:
     """
     Attributes:
         id (str):
-        supplier_key (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        text (Union[Unset, str]):
-        asked_at (Union[Unset, str]):
-        answer (Union[Unset, str]):
-        answered_at (Union[Unset, str]):
+        supplier_key (str | Unset):
+        supplier_name (str | Unset):
+        text (str | Unset):
+        asked_at (str | Unset):
+        answer (str | Unset):
+        answered_at (str | Unset):
     """
 
     id: str
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    text: Union[Unset, str] = UNSET
-    asked_at: Union[Unset, str] = UNSET
-    answer: Union[Unset, str] = UNSET
-    answered_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    text: str | Unset = UNSET
+    asked_at: str | Unset = UNSET
+    answer: str | Unset = UNSET
+    answered_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         supplier_key = self.supplier_key
@@ -45,7 +49,7 @@ class BuyerSourcingQuestionView:
 
         answered_at = self.answered_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -68,8 +72,8 @@ class BuyerSourcingQuestionView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         supplier_key = d.pop("supplierKey", UNSET)
@@ -98,7 +102,7 @@ class BuyerSourcingQuestionView:
         return buyer_sourcing_question_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrgProfileRole = Literal["buyer", "supplier"]
 
-ORG_PROFILE_ROLE_VALUES: Set[OrgProfileRole] = {
+ORG_PROFILE_ROLE_VALUES: set[OrgProfileRole] = {
     "buyer",
     "supplier",
 }

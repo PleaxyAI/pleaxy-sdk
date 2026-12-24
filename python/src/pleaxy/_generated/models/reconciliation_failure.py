@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.reconciliation_failure_check import (
     ReconciliationFailureCheck,
@@ -16,28 +20,28 @@ T = TypeVar("T", bound="ReconciliationFailure")
 class ReconciliationFailure:
     """
     Attributes:
-        check (Union[Unset, ReconciliationFailureCheck]):
-        code (Union[Unset, str]):
-        invoice_line (Union[Unset, float]):
-        order_line (Union[Unset, float]):
-        agreement_id (Union[Unset, str]):
-        agreement_version (Union[Unset, float]):
-        allowed (Union[Unset, str]):
-        billed (Union[Unset, str]):
+        check (ReconciliationFailureCheck | Unset):
+        code (str | Unset):
+        invoice_line (float | Unset):
+        order_line (float | Unset):
+        agreement_id (str | Unset):
+        agreement_version (float | Unset):
+        allowed (str | Unset):
+        billed (str | Unset):
     """
 
-    check: Union[Unset, ReconciliationFailureCheck] = UNSET
-    code: Union[Unset, str] = UNSET
-    invoice_line: Union[Unset, float] = UNSET
-    order_line: Union[Unset, float] = UNSET
-    agreement_id: Union[Unset, str] = UNSET
-    agreement_version: Union[Unset, float] = UNSET
-    allowed: Union[Unset, str] = UNSET
-    billed: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    check: ReconciliationFailureCheck | Unset = UNSET
+    code: str | Unset = UNSET
+    invoice_line: float | Unset = UNSET
+    order_line: float | Unset = UNSET
+    agreement_id: str | Unset = UNSET
+    agreement_version: float | Unset = UNSET
+    allowed: str | Unset = UNSET
+    billed: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        check: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        check: str | Unset = UNSET
         if not isinstance(self.check, Unset):
             check = self.check
 
@@ -55,7 +59,7 @@ class ReconciliationFailure:
 
         billed = self.billed
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if check is not UNSET:
@@ -78,10 +82,10 @@ class ReconciliationFailure:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _check = d.pop("check", UNSET)
-        check: Union[Unset, ReconciliationFailureCheck]
+        check: ReconciliationFailureCheck | Unset
         if isinstance(_check, Unset):
             check = UNSET
         else:
@@ -116,7 +120,7 @@ class ReconciliationFailure:
         return reconciliation_failure
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.create_invoice_result_buyer_credit_note import (
     CreateInvoiceResultBuyerCreditNote,
 )
@@ -24,20 +24,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: CreateManualInvoiceInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    idempotency_key: str | Unset = UNSET,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
     if not isinstance(idempotency_key, Unset):
         headers["Idempotency-Key"] = idempotency_key
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -45,25 +44,24 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[
-    Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]
-]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> (
+    ApiError
+    | CreateInvoiceResultBuyerCreditNote
+    | CreateInvoiceResultBuyerInvoice
+    | CreateInvoiceResultSupplierCreditNote
+    | CreateInvoiceResultSupplierInvoice
+):
     if response.status_code == 201:
 
         def _parse_response_201(
             data: object,
-        ) -> Union[
-            "CreateInvoiceResultBuyerCreditNote",
-            "CreateInvoiceResultBuyerInvoice",
-            "CreateInvoiceResultSupplierCreditNote",
-            "CreateInvoiceResultSupplierInvoice",
-        ]:
+        ) -> (
+            CreateInvoiceResultBuyerCreditNote
+            | CreateInvoiceResultBuyerInvoice
+            | CreateInvoiceResultSupplierCreditNote
+            | CreateInvoiceResultSupplierInvoice
+        ):
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -72,7 +70,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_create_invoice_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -82,7 +80,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_create_invoice_result_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -92,7 +90,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_create_invoice_result_type_2
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -105,21 +103,20 @@ def _parse_response(
         response_201 = _parse_response_201(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]
+    ApiError
+    | CreateInvoiceResultBuyerCreditNote
+    | CreateInvoiceResultBuyerInvoice
+    | CreateInvoiceResultSupplierCreditNote
+    | CreateInvoiceResultSupplierInvoice
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -131,16 +128,15 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateManualInvoiceInput,
-    idempotency_key: Union[Unset, str] = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Response[
-    Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]
+    ApiError
+    | CreateInvoiceResultBuyerCreditNote
+    | CreateInvoiceResultBuyerInvoice
+    | CreateInvoiceResultSupplierCreditNote
+    | CreateInvoiceResultSupplierInvoice
 ]:
     r"""[Both] Record an invoice - or, with \"documentType\": \"credit_note\" and the body of
     CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a
@@ -153,7 +149,7 @@ def sync_detailed(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -161,7 +157,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['CreateInvoiceResultBuyerCreditNote', 'CreateInvoiceResultBuyerInvoice', 'CreateInvoiceResultSupplierCreditNote', 'CreateInvoiceResultSupplierInvoice']]
+        Response[ApiError | CreateInvoiceResultBuyerCreditNote | CreateInvoiceResultBuyerInvoice | CreateInvoiceResultSupplierCreditNote | CreateInvoiceResultSupplierInvoice]
     """
 
     kwargs = _get_kwargs(
@@ -178,17 +174,17 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateManualInvoiceInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[
-    Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]
-]:
+    idempotency_key: str | Unset = UNSET,
+) -> (
+    ApiError
+    | CreateInvoiceResultBuyerCreditNote
+    | CreateInvoiceResultBuyerInvoice
+    | CreateInvoiceResultSupplierCreditNote
+    | CreateInvoiceResultSupplierInvoice
+    | None
+):
     r"""[Both] Record an invoice - or, with \"documentType\": \"credit_note\" and the body of
     CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a
     buyer for one of its suppliers, including an off-platform cloud provider from GET
@@ -200,7 +196,7 @@ def sync(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -208,7 +204,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['CreateInvoiceResultBuyerCreditNote', 'CreateInvoiceResultBuyerInvoice', 'CreateInvoiceResultSupplierCreditNote', 'CreateInvoiceResultSupplierInvoice']
+        ApiError | CreateInvoiceResultBuyerCreditNote | CreateInvoiceResultBuyerInvoice | CreateInvoiceResultSupplierCreditNote | CreateInvoiceResultSupplierInvoice
     """
 
     return sync_detailed(
@@ -220,16 +216,15 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateManualInvoiceInput,
-    idempotency_key: Union[Unset, str] = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Response[
-    Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]
+    ApiError
+    | CreateInvoiceResultBuyerCreditNote
+    | CreateInvoiceResultBuyerInvoice
+    | CreateInvoiceResultSupplierCreditNote
+    | CreateInvoiceResultSupplierInvoice
 ]:
     r"""[Both] Record an invoice - or, with \"documentType\": \"credit_note\" and the body of
     CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a
@@ -242,7 +237,7 @@ async def asyncio_detailed(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -250,7 +245,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['CreateInvoiceResultBuyerCreditNote', 'CreateInvoiceResultBuyerInvoice', 'CreateInvoiceResultSupplierCreditNote', 'CreateInvoiceResultSupplierInvoice']]
+        Response[ApiError | CreateInvoiceResultBuyerCreditNote | CreateInvoiceResultBuyerInvoice | CreateInvoiceResultSupplierCreditNote | CreateInvoiceResultSupplierInvoice]
     """
 
     kwargs = _get_kwargs(
@@ -265,17 +260,17 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateManualInvoiceInput,
-    idempotency_key: Union[Unset, str] = UNSET,
-) -> Optional[
-    Union[
-        "CreateInvoiceResultBuyerCreditNote",
-        "CreateInvoiceResultBuyerInvoice",
-        "CreateInvoiceResultSupplierCreditNote",
-        "CreateInvoiceResultSupplierInvoice",
-    ]
-]:
+    idempotency_key: str | Unset = UNSET,
+) -> (
+    ApiError
+    | CreateInvoiceResultBuyerCreditNote
+    | CreateInvoiceResultBuyerInvoice
+    | CreateInvoiceResultSupplierCreditNote
+    | CreateInvoiceResultSupplierInvoice
+    | None
+):
     r"""[Both] Record an invoice - or, with \"documentType\": \"credit_note\" and the body of
     CreateCreditNote, a credit note. JSON with connectionId: an invoice for one active counterparty (a
     buyer for one of its suppliers, including an off-platform cloud provider from GET
@@ -287,7 +282,7 @@ async def asyncio(
     only): deprecated, accepted until v2. A Supplier API key gets 400 SUPPLIER_DIRECT_INVOICE_RETIRED.
 
     Args:
-        idempotency_key (Union[Unset, str]):
+        idempotency_key (str | Unset):
         body (CreateManualInvoiceInput):
 
     Raises:
@@ -295,7 +290,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['CreateInvoiceResultBuyerCreditNote', 'CreateInvoiceResultBuyerInvoice', 'CreateInvoiceResultSupplierCreditNote', 'CreateInvoiceResultSupplierInvoice']
+        ApiError | CreateInvoiceResultBuyerCreditNote | CreateInvoiceResultBuyerInvoice | CreateInvoiceResultSupplierCreditNote | CreateInvoiceResultSupplierInvoice
     """
 
     return (

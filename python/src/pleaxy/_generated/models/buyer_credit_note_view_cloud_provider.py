@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BuyerCreditNoteViewCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-BUYER_CREDIT_NOTE_VIEW_CLOUD_PROVIDER_VALUES: Set[BuyerCreditNoteViewCloudProvider] = {
+BUYER_CREDIT_NOTE_VIEW_CLOUD_PROVIDER_VALUES: set[BuyerCreditNoteViewCloudProvider] = {
     "aws",
     "azure",
     "gcp",

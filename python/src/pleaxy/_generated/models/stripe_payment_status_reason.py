@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StripePaymentStatusReason = Literal[
     "amount_too_small",
@@ -12,7 +12,7 @@ StripePaymentStatusReason = Literal[
     "unsupported_currency",
 ]
 
-STRIPE_PAYMENT_STATUS_REASON_VALUES: Set[StripePaymentStatusReason] = {
+STRIPE_PAYMENT_STATUS_REASON_VALUES: set[StripePaymentStatusReason] = {
     "amount_too_small",
     "bank_details_held",
     "not_approved",

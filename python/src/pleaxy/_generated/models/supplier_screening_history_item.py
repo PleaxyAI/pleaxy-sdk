@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_screening_history_item_event import (
     SupplierScreeningHistoryItemEvent,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SupplierScreeningHistoryItem")
 class SupplierScreeningHistoryItem:
     """
     Attributes:
-        at (Union[Unset, str]):
-        event (Union[Unset, SupplierScreeningHistoryItemEvent]):
-        match_id (Union[Unset, str]):
-        by (Union[Unset, str]):
+        at (str | Unset):
+        event (SupplierScreeningHistoryItemEvent | Unset):
+        match_id (str | Unset):
+        by (str | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    event: Union[Unset, SupplierScreeningHistoryItemEvent] = UNSET
-    match_id: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    event: SupplierScreeningHistoryItemEvent | Unset = UNSET
+    match_id: str | Unset = UNSET
+    by: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        event: Union[Unset, str] = UNSET
+        event: str | Unset = UNSET
         if not isinstance(self.event, Unset):
             event = self.event
 
@@ -39,7 +43,7 @@ class SupplierScreeningHistoryItem:
 
         by = self.by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -54,12 +58,12 @@ class SupplierScreeningHistoryItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _event = d.pop("event", UNSET)
-        event: Union[Unset, SupplierScreeningHistoryItemEvent]
+        event: SupplierScreeningHistoryItemEvent | Unset
         if isinstance(_event, Unset):
             event = UNSET
         else:
@@ -80,7 +84,7 @@ class SupplierScreeningHistoryItem:
         return supplier_screening_history_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

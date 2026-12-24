@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="RenewalBriefSavingsItem")
 class RenewalBriefSavingsItem:
     """
     Attributes:
-        currency (Union[Unset, str]):
-        stopped (Union[Unset, float]):
-        recovered (Union[Unset, float]):
-        early_payment (Union[Unset, float]):
-        saved (Union[Unset, float]):
+        currency (str | Unset):
+        stopped (float | Unset):
+        recovered (float | Unset):
+        early_payment (float | Unset):
+        saved (float | Unset):
     """
 
-    currency: Union[Unset, str] = UNSET
-    stopped: Union[Unset, float] = UNSET
-    recovered: Union[Unset, float] = UNSET
-    early_payment: Union[Unset, float] = UNSET
-    saved: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    currency: str | Unset = UNSET
+    stopped: float | Unset = UNSET
+    recovered: float | Unset = UNSET
+    early_payment: float | Unset = UNSET
+    saved: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         currency = self.currency
 
         stopped = self.stopped
@@ -37,7 +41,7 @@ class RenewalBriefSavingsItem:
 
         saved = self.saved
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if currency is not UNSET:
@@ -54,8 +58,8 @@ class RenewalBriefSavingsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         currency = d.pop("currency", UNSET)
 
         stopped = d.pop("stopped", UNSET)
@@ -78,7 +82,7 @@ class RenewalBriefSavingsItem:
         return renewal_brief_savings_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

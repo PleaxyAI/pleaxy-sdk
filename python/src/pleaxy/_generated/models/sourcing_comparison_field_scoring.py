@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingComparisonFieldScoring = Literal["choice", "manual"]
 
-SOURCING_COMPARISON_FIELD_SCORING_VALUES: Set[SourcingComparisonFieldScoring] = {
+SOURCING_COMPARISON_FIELD_SCORING_VALUES: set[SourcingComparisonFieldScoring] = {
     "choice",
     "manual",
 }

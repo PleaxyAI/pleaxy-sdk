@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultUnverifiedReason = Literal[
     "debit_note",
@@ -9,7 +9,7 @@ RecordPaymentResultUnverifiedReason = Literal[
     "payer_account_unclear",
 ]
 
-RECORD_PAYMENT_RESULT_UNVERIFIED_REASON_VALUES: Set[
+RECORD_PAYMENT_RESULT_UNVERIFIED_REASON_VALUES: set[
     RecordPaymentResultUnverifiedReason
 ] = {
     "debit_note",

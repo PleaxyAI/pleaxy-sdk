@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 T = TypeVar("T", bound="KeepFindingsInput")
 
@@ -10,17 +14,17 @@ T = TypeVar("T", bound="KeepFindingsInput")
 class KeepFindingsInput:
     """
     Attributes:
-        keep (List[str]): The findings to keep, by key (invoiceId|code|invoiceLine|contractId, as findingKeys on the
+        keep (list[str]): The findings to keep, by key (invoiceId|code|invoiceLine|contractId, as findingKeys on the
             request). At least one.
     """
 
-    keep: List[str]
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    keep: list[str]
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         keep = self.keep
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -31,9 +35,9 @@ class KeepFindingsInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        keep = cast(List[str], d.pop("keep"))
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        keep = cast(list[str], d.pop("keep"))
 
         keep_findings_input = cls(
             keep=keep,
@@ -43,7 +47,7 @@ class KeepFindingsInput:
         return keep_findings_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

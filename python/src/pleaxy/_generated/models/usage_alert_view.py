@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -23,38 +27,38 @@ T = TypeVar("T", bound="UsageAlertView")
 class UsageAlertView:
     """
     Attributes:
-        key (Union[Unset, str]):
-        finding (Union['AiCommitmentFinding', 'CapFinding', 'CommitmentFinding', 'PaceFinding', 'SpikeFinding',
-            'TierFinding', Unset]):
-        title (Union[Unset, str]):
-        title_message_id (Union[Unset, str]):
-        title_params (Union[Unset, UsageAlertViewTitleParams]):
-        body (Union[Unset, str]):
-        body_message_id (Union[Unset, str]):
-        body_params (Union[Unset, UsageAlertViewBodyParams]):
-        sent_at (Union[Unset, str]):
+        key (str | Unset):
+        finding (AiCommitmentFinding | CapFinding | CommitmentFinding | PaceFinding | SpikeFinding | TierFinding |
+            Unset):
+        title (str | Unset):
+        title_message_id (str | Unset):
+        title_params (UsageAlertViewTitleParams | Unset):
+        body (str | Unset):
+        body_message_id (str | Unset):
+        body_params (UsageAlertViewBodyParams | Unset):
+        sent_at (str | Unset):
     """
 
-    key: Union[Unset, str] = UNSET
-    finding: Union[
-        "AiCommitmentFinding",
-        "CapFinding",
-        "CommitmentFinding",
-        "PaceFinding",
-        "SpikeFinding",
-        "TierFinding",
-        Unset,
-    ] = UNSET
-    title: Union[Unset, str] = UNSET
-    title_message_id: Union[Unset, str] = UNSET
-    title_params: Union[Unset, "UsageAlertViewTitleParams"] = UNSET
-    body: Union[Unset, str] = UNSET
-    body_message_id: Union[Unset, str] = UNSET
-    body_params: Union[Unset, "UsageAlertViewBodyParams"] = UNSET
-    sent_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key: str | Unset = UNSET
+    finding: (
+        AiCommitmentFinding
+        | CapFinding
+        | CommitmentFinding
+        | PaceFinding
+        | SpikeFinding
+        | TierFinding
+        | Unset
+    ) = UNSET
+    title: str | Unset = UNSET
+    title_message_id: str | Unset = UNSET
+    title_params: UsageAlertViewTitleParams | Unset = UNSET
+    body: str | Unset = UNSET
+    body_message_id: str | Unset = UNSET
+    body_params: UsageAlertViewBodyParams | Unset = UNSET
+    sent_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.cap_finding import CapFinding
         from ..models.commitment_finding import CommitmentFinding
         from ..models.pace_finding import PaceFinding
@@ -63,18 +67,16 @@ class UsageAlertView:
 
         key = self.key
 
-        finding: Union[Dict[str, Any], Unset]
+        finding: dict[str, Any] | Unset
         if isinstance(self.finding, Unset):
             finding = UNSET
-        elif isinstance(self.finding, SpikeFinding):
-            finding = self.finding.to_dict()
-        elif isinstance(self.finding, PaceFinding):
-            finding = self.finding.to_dict()
-        elif isinstance(self.finding, CapFinding):
-            finding = self.finding.to_dict()
-        elif isinstance(self.finding, TierFinding):
-            finding = self.finding.to_dict()
-        elif isinstance(self.finding, CommitmentFinding):
+        elif (
+            isinstance(self.finding, SpikeFinding)
+            or isinstance(self.finding, PaceFinding)
+            or isinstance(self.finding, CapFinding)
+            or isinstance(self.finding, TierFinding)
+            or isinstance(self.finding, CommitmentFinding)
+        ):
             finding = self.finding.to_dict()
         else:
             finding = self.finding.to_dict()
@@ -83,7 +85,7 @@ class UsageAlertView:
 
         title_message_id = self.title_message_id
 
-        title_params: Union[Unset, Dict[str, Any]] = UNSET
+        title_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.title_params, Unset):
             title_params = self.title_params.to_dict()
 
@@ -91,13 +93,13 @@ class UsageAlertView:
 
         body_message_id = self.body_message_id
 
-        body_params: Union[Unset, Dict[str, Any]] = UNSET
+        body_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.body_params, Unset):
             body_params = self.body_params.to_dict()
 
         sent_at = self.sent_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if key is not UNSET:
@@ -122,7 +124,7 @@ class UsageAlertView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_commitment_finding import AiCommitmentFinding
         from ..models.cap_finding import CapFinding
         from ..models.commitment_finding import CommitmentFinding
@@ -132,20 +134,20 @@ class UsageAlertView:
         from ..models.usage_alert_view_body_params import UsageAlertViewBodyParams
         from ..models.usage_alert_view_title_params import UsageAlertViewTitleParams
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         key = d.pop("key", UNSET)
 
         def _parse_finding(
             data: object,
-        ) -> Union[
-            "AiCommitmentFinding",
-            "CapFinding",
-            "CommitmentFinding",
-            "PaceFinding",
-            "SpikeFinding",
-            "TierFinding",
-            Unset,
-        ]:
+        ) -> (
+            AiCommitmentFinding
+            | CapFinding
+            | CommitmentFinding
+            | PaceFinding
+            | SpikeFinding
+            | TierFinding
+            | Unset
+        ):
             if isinstance(data, Unset):
                 return data
             try:
@@ -154,7 +156,7 @@ class UsageAlertView:
                 finding_type_0 = SpikeFinding.from_dict(data)
 
                 return finding_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -162,7 +164,7 @@ class UsageAlertView:
                 finding_type_1 = PaceFinding.from_dict(data)
 
                 return finding_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -170,7 +172,7 @@ class UsageAlertView:
                 finding_type_2 = CapFinding.from_dict(data)
 
                 return finding_type_2
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -178,7 +180,7 @@ class UsageAlertView:
                 finding_type_3 = TierFinding.from_dict(data)
 
                 return finding_type_3
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -186,7 +188,7 @@ class UsageAlertView:
                 finding_type_4 = CommitmentFinding.from_dict(data)
 
                 return finding_type_4
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -201,7 +203,7 @@ class UsageAlertView:
         title_message_id = d.pop("titleMessageId", UNSET)
 
         _title_params = d.pop("titleParams", UNSET)
-        title_params: Union[Unset, UsageAlertViewTitleParams]
+        title_params: UsageAlertViewTitleParams | Unset
         if isinstance(_title_params, Unset):
             title_params = UNSET
         else:
@@ -212,7 +214,7 @@ class UsageAlertView:
         body_message_id = d.pop("bodyMessageId", UNSET)
 
         _body_params = d.pop("bodyParams", UNSET)
-        body_params: Union[Unset, UsageAlertViewBodyParams]
+        body_params: UsageAlertViewBodyParams | Unset
         if isinstance(_body_params, Unset):
             body_params = UNSET
         else:
@@ -236,7 +238,7 @@ class UsageAlertView:
         return usage_alert_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

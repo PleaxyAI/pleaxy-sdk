@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionLastSyncErrorCode = Literal[
     "access_revoked", "data_not_enabled", "platform_config", "throttled", "unknown"
 ]
 
-CLOUD_CONNECTION_LAST_SYNC_ERROR_CODE_VALUES: Set[CloudConnectionLastSyncErrorCode] = {
+CLOUD_CONNECTION_LAST_SYNC_ERROR_CODE_VALUES: set[CloudConnectionLastSyncErrorCode] = {
     "access_revoked",
     "data_not_enabled",
     "platform_config",

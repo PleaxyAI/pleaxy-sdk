@@ -1,25 +1,26 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_usage_lines_page import AiUsageLinesPage
+from ...models.api_error import ApiError
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    period: Union[Unset, str] = UNSET,
-    invoicer_id: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    cost_center: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    period: str | Unset = UNSET,
+    invoicer_id: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    cost_center: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["period"] = period
 
@@ -37,7 +38,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/lines",
         "params": params,
@@ -47,21 +48,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiUsageLinesPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiUsageLinesPage | ApiError:
     if response.status_code == 200:
         response_200 = AiUsageLinesPage.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiUsageLinesPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiUsageLinesPage | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,35 +73,35 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    invoicer_id: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    cost_center: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Response[AiUsageLinesPage]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    invoicer_id: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    cost_center: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Response[AiUsageLinesPage | ApiError]:
     """[Buyer] The normalised AI usage lines behind the figures, newest day first, one page at a time
     (limit 1-500, default 100; pass nextCursor back as cursor). Filter by invoicerId, vendor, model or
     costCenter. Unmapped usage types keep their raw names with vendor unknown. 'view' on suppliers or on
     invoices.
 
     Args:
-        period (Union[Unset, str]):
-        invoicer_id (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        period (str | Unset):
+        invoicer_id (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        cost_center (str | Unset):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiUsageLinesPage]
+        Response[AiUsageLinesPage | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -122,35 +123,35 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    invoicer_id: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    cost_center: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Optional[AiUsageLinesPage]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    invoicer_id: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    cost_center: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> AiUsageLinesPage | ApiError | None:
     """[Buyer] The normalised AI usage lines behind the figures, newest day first, one page at a time
     (limit 1-500, default 100; pass nextCursor back as cursor). Filter by invoicerId, vendor, model or
     costCenter. Unmapped usage types keep their raw names with vendor unknown. 'view' on suppliers or on
     invoices.
 
     Args:
-        period (Union[Unset, str]):
-        invoicer_id (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        period (str | Unset):
+        invoicer_id (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        cost_center (str | Unset):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiUsageLinesPage
+        AiUsageLinesPage | ApiError
     """
 
     return sync_detailed(
@@ -167,35 +168,35 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    invoicer_id: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    cost_center: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Response[AiUsageLinesPage]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    invoicer_id: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    cost_center: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Response[AiUsageLinesPage | ApiError]:
     """[Buyer] The normalised AI usage lines behind the figures, newest day first, one page at a time
     (limit 1-500, default 100; pass nextCursor back as cursor). Filter by invoicerId, vendor, model or
     costCenter. Unmapped usage types keep their raw names with vendor unknown. 'view' on suppliers or on
     invoices.
 
     Args:
-        period (Union[Unset, str]):
-        invoicer_id (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        period (str | Unset):
+        invoicer_id (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        cost_center (str | Unset):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiUsageLinesPage]
+        Response[AiUsageLinesPage | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -215,35 +216,35 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    period: Union[Unset, str] = UNSET,
-    invoicer_id: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    cost_center: Union[Unset, str] = UNSET,
-    limit: Union[Unset, str] = UNSET,
-    cursor: Union[Unset, str] = UNSET,
-) -> Optional[AiUsageLinesPage]:
+    client: AuthenticatedClient | Client,
+    period: str | Unset = UNSET,
+    invoicer_id: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    cost_center: str | Unset = UNSET,
+    limit: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> AiUsageLinesPage | ApiError | None:
     """[Buyer] The normalised AI usage lines behind the figures, newest day first, one page at a time
     (limit 1-500, default 100; pass nextCursor back as cursor). Filter by invoicerId, vendor, model or
     costCenter. Unmapped usage types keep their raw names with vendor unknown. 'view' on suppliers or on
     invoices.
 
     Args:
-        period (Union[Unset, str]):
-        invoicer_id (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        model (Union[Unset, str]):
-        cost_center (Union[Unset, str]):
-        limit (Union[Unset, str]):
-        cursor (Union[Unset, str]):
+        period (str | Unset):
+        invoicer_id (str | Unset):
+        vendor (str | Unset):
+        model (str | Unset):
+        cost_center (str | Unset):
+        limit (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiUsageLinesPage
+        AiUsageLinesPage | ApiError
     """
 
     return (

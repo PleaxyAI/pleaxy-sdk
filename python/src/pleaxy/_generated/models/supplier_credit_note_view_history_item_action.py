@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierCreditNoteViewHistoryItemAction = Literal[
     "accepted",
@@ -11,7 +11,7 @@ SupplierCreditNoteViewHistoryItemAction = Literal[
     "voided",
 ]
 
-SUPPLIER_CREDIT_NOTE_VIEW_HISTORY_ITEM_ACTION_VALUES: Set[
+SUPPLIER_CREDIT_NOTE_VIEW_HISTORY_ITEM_ACTION_VALUES: set[
     SupplierCreditNoteViewHistoryItemAction
 ] = {
     "accepted",

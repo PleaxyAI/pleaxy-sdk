@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultSubmittedFormat = Literal[
     "cii", "cxml", "facturae", "fatturapa", "json", "nfe", "nfse", "ubl"
 ]
 
-RECORD_PAYMENT_RESULT_SUBMITTED_FORMAT_VALUES: Set[
+RECORD_PAYMENT_RESULT_SUBMITTED_FORMAT_VALUES: set[
     RecordPaymentResultSubmittedFormat
 ] = {
     "cii",

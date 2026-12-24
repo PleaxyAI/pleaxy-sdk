@@ -1,15 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -34,39 +30,37 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
     """
     Attributes:
         id (str):
-        amount (Union[Unset, float]):
-        created_at (Union[Unset, str]):
-        label (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        invoiced_amount (Union[Unset, float]):
-        lines (Union[Unset, List['InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem']]):
-        default_due_in_days (Union[Unset, float]):
-        default_due_rule (Union['InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0',
-            'InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType1', Unset]):
-        bill_to_company_name (Union[Unset, str]):
-        paid_deposits (Union[Unset, List['OpenPurchaseOrderDeposit']]):
+        amount (float | Unset):
+        created_at (str | Unset):
+        label (str | Unset):
+        currency (str | Unset):
+        invoiced_amount (float | Unset):
+        lines (list[InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem] | Unset):
+        default_due_in_days (float | Unset):
+        default_due_rule (InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0 |
+            InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType1 | Unset):
+        bill_to_company_name (str | Unset):
+        paid_deposits (list[OpenPurchaseOrderDeposit] | Unset):
     """
 
     id: str
-    amount: Union[Unset, float] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    label: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    invoiced_amount: Union[Unset, float] = UNSET
-    lines: Union[Unset, List["InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem"]] = (
-        UNSET
-    )
-    default_due_in_days: Union[Unset, float] = UNSET
-    default_due_rule: Union[
-        "InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0",
-        "InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType1",
-        Unset,
-    ] = UNSET
-    bill_to_company_name: Union[Unset, str] = UNSET
-    paid_deposits: Union[Unset, List["OpenPurchaseOrderDeposit"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    amount: float | Unset = UNSET
+    created_at: str | Unset = UNSET
+    label: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    invoiced_amount: float | Unset = UNSET
+    lines: list[InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem] | Unset = UNSET
+    default_due_in_days: float | Unset = UNSET
+    default_due_rule: (
+        InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0
+        | InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType1
+        | Unset
+    ) = UNSET
+    bill_to_company_name: str | Unset = UNSET
+    paid_deposits: list[OpenPurchaseOrderDeposit] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.invoice_counterparty_open_purchase_orders_item_default_due_rule_type_0 import (
             InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0,
         )
@@ -83,7 +77,7 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
 
         invoiced_amount = self.invoiced_amount
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -92,7 +86,7 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
 
         default_due_in_days = self.default_due_in_days
 
-        default_due_rule: Union[Dict[str, Any], Unset]
+        default_due_rule: dict[str, Any] | Unset
         if isinstance(self.default_due_rule, Unset):
             default_due_rule = UNSET
         elif isinstance(
@@ -105,14 +99,14 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
 
         bill_to_company_name = self.bill_to_company_name
 
-        paid_deposits: Union[Unset, List[Dict[str, Any]]] = UNSET
+        paid_deposits: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.paid_deposits, Unset):
             paid_deposits = []
             for paid_deposits_item_data in self.paid_deposits:
                 paid_deposits_item = paid_deposits_item_data.to_dict()
                 paid_deposits.append(paid_deposits_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -143,7 +137,7 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_counterparty_open_purchase_orders_item_default_due_rule_type_0 import (
             InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0,
         )
@@ -155,7 +149,7 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
         )
         from ..models.open_purchase_order_deposit import OpenPurchaseOrderDeposit
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         amount = d.pop("amount", UNSET)
@@ -168,24 +162,28 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
 
         invoiced_amount = d.pop("invoicedAmount", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem.from_dict(
-                lines_item_data
-            )
+        lines: list[InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = (
+                    InvoiceCounterpartyOpenPurchaseOrdersItemLinesItem.from_dict(
+                        lines_item_data
+                    )
+                )
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         default_due_in_days = d.pop("defaultDueInDays", UNSET)
 
         def _parse_default_due_rule(
             data: object,
-        ) -> Union[
-            "InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0",
-            "InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType1",
-            Unset,
-        ]:
+        ) -> (
+            InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType0
+            | InvoiceCounterpartyOpenPurchaseOrdersItemDefaultDueRuleType1
+            | Unset
+        ):
             if isinstance(data, Unset):
                 return data
             try:
@@ -196,7 +194,7 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
                 )
 
                 return default_due_rule_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -212,14 +210,16 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
 
         bill_to_company_name = d.pop("billToCompanyName", UNSET)
 
-        paid_deposits = []
         _paid_deposits = d.pop("paidDeposits", UNSET)
-        for paid_deposits_item_data in _paid_deposits or []:
-            paid_deposits_item = OpenPurchaseOrderDeposit.from_dict(
-                paid_deposits_item_data
-            )
+        paid_deposits: list[OpenPurchaseOrderDeposit] | Unset = UNSET
+        if _paid_deposits is not UNSET:
+            paid_deposits = []
+            for paid_deposits_item_data in _paid_deposits:
+                paid_deposits_item = OpenPurchaseOrderDeposit.from_dict(
+                    paid_deposits_item_data
+                )
 
-            paid_deposits.append(paid_deposits_item)
+                paid_deposits.append(paid_deposits_item)
 
         invoice_counterparty_open_purchase_orders_item = cls(
             id=id,
@@ -239,7 +239,7 @@ class InvoiceCounterpartyOpenPurchaseOrdersItem:
         return invoice_counterparty_open_purchase_orders_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -83,3 +83,12 @@ def test_requires_a_workspace_and_a_credential():
         pleaxy.Client(api_key="k", workspace_id="")
     with pytest.raises(ValueError, match="api_key or an access_token"):
         pleaxy.Client(workspace_id="w")
+
+
+def test_an_unlisted_success_status_is_not_read_as_an_error():
+    # GetPurchaseOrder lists 200 only. The generated code reads any other status as an error body; the client must not
+    # hand that back for a response that succeeded.
+    empty = client_with(lambda request: httpx.Response(204)).purchase_orders.get_purchase_order("PO-1")
+    assert empty is None
+    with_body = client_with(lambda request: httpx.Response(202, json={"message": "queued"})).purchase_orders.get_purchase_order("PO-1")
+    assert with_body is None

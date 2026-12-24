@@ -1,15 +1,11 @@
-from typing import (
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-    cast,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -21,22 +17,21 @@ class ApiError:
     """
     Attributes:
         status_code (int): The HTTP status, repeated.
-        message (Union[List[str], str]): What went wrong, for a person; one entry per problem when the body failed
-            validation.
-        code (Union[Unset, str]): A stable, machine-readable reason, when the API names one - e.g. PO_ID_AMBIGUOUS.
-        error (Union[Unset, str]): The status text, e.g. Bad Request.
+        message (list[str] | str): What went wrong, for a person; one entry per problem when the body failed validation.
+        code (str | Unset): A stable, machine-readable reason, when the API names one - e.g. PO_ID_AMBIGUOUS.
+        error (str | Unset): The status text, e.g. Bad Request.
     """
 
     status_code: int
-    message: Union[List[str], str]
-    code: Union[Unset, str] = UNSET
-    error: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    message: list[str] | str
+    code: str | Unset = UNSET
+    error: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         status_code = self.status_code
 
-        message: Union[List[str], str]
+        message: list[str] | str
         if isinstance(self.message, list):
             message = self.message
 
@@ -47,7 +42,7 @@ class ApiError:
 
         error = self.error
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -63,20 +58,20 @@ class ApiError:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         status_code = d.pop("statusCode")
 
-        def _parse_message(data: object) -> Union[List[str], str]:
+        def _parse_message(data: object) -> list[str] | str:
             try:
                 if not isinstance(data, list):
                     raise TypeError()
-                message_type_1 = cast(List[str], data)
+                message_type_1 = cast(list[str], data)
 
                 return message_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[List[str], str], data)
+            return cast(list[str] | str, data)
 
         message = _parse_message(d.pop("message"))
 
@@ -95,7 +90,7 @@ class ApiError:
         return api_error
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

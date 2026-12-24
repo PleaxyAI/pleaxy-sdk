@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,29 +22,29 @@ T = TypeVar("T", bound="AiRenewalRuleLastUncoveredRun")
 class AiRenewalRuleLastUncoveredRun:
     """
     Attributes:
-        at (Union[Unset, str]):
-        period (Union[Unset, str]):
-        drafts (Union[Unset, List['AiRenewalRuleLastUncoveredRunDraftsItem']]):
+        at (str | Unset):
+        period (str | Unset):
+        drafts (list[AiRenewalRuleLastUncoveredRunDraftsItem] | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    period: Union[Unset, str] = UNSET
-    drafts: Union[Unset, List["AiRenewalRuleLastUncoveredRunDraftsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    period: str | Unset = UNSET
+    drafts: list[AiRenewalRuleLastUncoveredRunDraftsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
         period = self.period
 
-        drafts: Union[Unset, List[Dict[str, Any]]] = UNSET
+        drafts: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.drafts, Unset):
             drafts = []
             for drafts_item_data in self.drafts:
                 drafts_item = drafts_item_data.to_dict()
                 drafts.append(drafts_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -53,24 +57,26 @@ class AiRenewalRuleLastUncoveredRun:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_renewal_rule_last_uncovered_run_drafts_item import (
             AiRenewalRuleLastUncoveredRunDraftsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         period = d.pop("period", UNSET)
 
-        drafts = []
         _drafts = d.pop("drafts", UNSET)
-        for drafts_item_data in _drafts or []:
-            drafts_item = AiRenewalRuleLastUncoveredRunDraftsItem.from_dict(
-                drafts_item_data
-            )
+        drafts: list[AiRenewalRuleLastUncoveredRunDraftsItem] | Unset = UNSET
+        if _drafts is not UNSET:
+            drafts = []
+            for drafts_item_data in _drafts:
+                drafts_item = AiRenewalRuleLastUncoveredRunDraftsItem.from_dict(
+                    drafts_item_data
+                )
 
-            drafts.append(drafts_item)
+                drafts.append(drafts_item)
 
         ai_renewal_rule_last_uncovered_run = cls(
             at=at,
@@ -82,7 +88,7 @@ class AiRenewalRuleLastUncoveredRun:
         return ai_renewal_rule_last_uncovered_run
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

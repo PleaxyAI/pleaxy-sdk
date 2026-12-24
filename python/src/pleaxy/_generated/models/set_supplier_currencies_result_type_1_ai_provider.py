@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetSupplierCurrenciesResultType1AiProvider = Literal[
     "anthropic",
@@ -25,7 +25,7 @@ SetSupplierCurrenciesResultType1AiProvider = Literal[
     "zoom",
 ]
 
-SET_SUPPLIER_CURRENCIES_RESULT_TYPE_1_AI_PROVIDER_VALUES: Set[
+SET_SUPPLIER_CURRENCIES_RESULT_TYPE_1_AI_PROVIDER_VALUES: set[
     SetSupplierCurrenciesResultType1AiProvider
 ] = {
     "anthropic",

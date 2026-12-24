@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_activity_invoices_item_match_status import (
     ContractActivityInvoicesItemMatchStatus,
@@ -17,30 +21,30 @@ class ContractActivityInvoicesItem:
     """
     Attributes:
         id (str):
-        po (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        invoice_date (Union[Unset, str]):
-        match_status (Union[Unset, ContractActivityInvoicesItemMatchStatus]):
-        paid (Union[Unset, bool]):
-        rejected (Union[Unset, bool]):
-        linked (Union[Unset, bool]):
-        finding_count (Union[Unset, float]):
+        po (str | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        invoice_date (str | Unset):
+        match_status (ContractActivityInvoicesItemMatchStatus | Unset):
+        paid (bool | Unset):
+        rejected (bool | Unset):
+        linked (bool | Unset):
+        finding_count (float | Unset):
     """
 
     id: str
-    po: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    invoice_date: Union[Unset, str] = UNSET
-    match_status: Union[Unset, ContractActivityInvoicesItemMatchStatus] = UNSET
-    paid: Union[Unset, bool] = UNSET
-    rejected: Union[Unset, bool] = UNSET
-    linked: Union[Unset, bool] = UNSET
-    finding_count: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    invoice_date: str | Unset = UNSET
+    match_status: ContractActivityInvoicesItemMatchStatus | Unset = UNSET
+    paid: bool | Unset = UNSET
+    rejected: bool | Unset = UNSET
+    linked: bool | Unset = UNSET
+    finding_count: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         po = self.po
@@ -51,7 +55,7 @@ class ContractActivityInvoicesItem:
 
         invoice_date = self.invoice_date
 
-        match_status: Union[Unset, str] = UNSET
+        match_status: str | Unset = UNSET
         if not isinstance(self.match_status, Unset):
             match_status = self.match_status
 
@@ -63,7 +67,7 @@ class ContractActivityInvoicesItem:
 
         finding_count = self.finding_count
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -92,8 +96,8 @@ class ContractActivityInvoicesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         po = d.pop("po", UNSET)
@@ -105,7 +109,7 @@ class ContractActivityInvoicesItem:
         invoice_date = d.pop("invoiceDate", UNSET)
 
         _match_status = d.pop("matchStatus", UNSET)
-        match_status: Union[Unset, ContractActivityInvoicesItemMatchStatus]
+        match_status: ContractActivityInvoicesItemMatchStatus | Unset
         if isinstance(_match_status, Unset):
             match_status = UNSET
         else:
@@ -138,7 +142,7 @@ class ContractActivityInvoicesItem:
         return contract_activity_invoices_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

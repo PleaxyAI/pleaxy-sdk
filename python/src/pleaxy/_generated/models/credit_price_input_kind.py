@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditPriceInputKind = Literal["capacity", "commit", "on_demand"]
 
-CREDIT_PRICE_INPUT_KIND_VALUES: Set[CreditPriceInputKind] = {
+CREDIT_PRICE_INPUT_KIND_VALUES: set[CreditPriceInputKind] = {
     "capacity",
     "commit",
     "on_demand",

@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_commitment_view import AiCommitmentView
+from ...models.api_error import ApiError
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/ai-spend/commitments",
     }
@@ -19,8 +20,8 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["AiCommitmentView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[AiCommitmentView]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -30,15 +31,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["AiCommitmentView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[AiCommitmentView]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +50,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["AiCommitmentView"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[AiCommitmentView]]:
     """[Buyer] The Commitments tab: each active contract term with a committed spend or reserved capacity,
     with what the synced AI usage has used of it, what's left and (for spend) the pace to the term's
     end; and each prepaid credit purchase order line with what its invoices have drawn. 'view' on
@@ -61,7 +62,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['AiCommitmentView']]
+        Response[ApiError | list[AiCommitmentView]]
     """
 
     kwargs = _get_kwargs()
@@ -75,8 +76,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["AiCommitmentView"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[AiCommitmentView] | None:
     """[Buyer] The Commitments tab: each active contract term with a committed spend or reserved capacity,
     with what the synced AI usage has used of it, what's left and (for spend) the pace to the term's
     end; and each prepaid credit purchase order line with what its invoices have drawn. 'view' on
@@ -87,7 +88,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['AiCommitmentView']
+        ApiError | list[AiCommitmentView]
     """
 
     return sync_detailed(
@@ -97,8 +98,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[List["AiCommitmentView"]]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | list[AiCommitmentView]]:
     """[Buyer] The Commitments tab: each active contract term with a committed spend or reserved capacity,
     with what the synced AI usage has used of it, what's left and (for spend) the pace to the term's
     end; and each prepaid credit purchase order line with what its invoices have drawn. 'view' on
@@ -109,7 +110,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['AiCommitmentView']]
+        Response[ApiError | list[AiCommitmentView]]
     """
 
     kwargs = _get_kwargs()
@@ -121,8 +122,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[List["AiCommitmentView"]]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | list[AiCommitmentView] | None:
     """[Buyer] The Commitments tab: each active contract term with a committed spend or reserved capacity,
     with what the synced AI usage has used of it, what's left and (for spend) the pace to the term's
     end; and each prepaid credit purchase order line with what its invoices have drawn. 'view' on
@@ -133,7 +134,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['AiCommitmentView']
+        ApiError | list[AiCommitmentView]
     """
 
     return (

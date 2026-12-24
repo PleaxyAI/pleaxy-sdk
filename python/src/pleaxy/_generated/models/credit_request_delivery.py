@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.credit_request_delivery_error import (
     CreditRequestDeliveryError,
@@ -20,34 +24,34 @@ T = TypeVar("T", bound="CreditRequestDelivery")
 class CreditRequestDelivery:
     """
     Attributes:
-        status (Union[Unset, CreditRequestDeliveryStatus]):
-        queued_at (Union[Unset, str]):
-        by_key (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        attempts (Union[Unset, float]):
-        last_attempt_at (Union[Unset, str]):
-        email (Union[Unset, str]):
-        locale (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        sent_at (Union[Unset, str]):
-        error (Union[Unset, CreditRequestDeliveryError]):
+        status (CreditRequestDeliveryStatus | Unset):
+        queued_at (str | Unset):
+        by_key (str | Unset):
+        by_name (str | Unset):
+        attempts (float | Unset):
+        last_attempt_at (str | Unset):
+        email (str | Unset):
+        locale (str | Unset):
+        supplier_org_id (str | Unset):
+        sent_at (str | Unset):
+        error (CreditRequestDeliveryError | Unset):
     """
 
-    status: Union[Unset, CreditRequestDeliveryStatus] = UNSET
-    queued_at: Union[Unset, str] = UNSET
-    by_key: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    attempts: Union[Unset, float] = UNSET
-    last_attempt_at: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    locale: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    sent_at: Union[Unset, str] = UNSET
-    error: Union[Unset, CreditRequestDeliveryError] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: CreditRequestDeliveryStatus | Unset = UNSET
+    queued_at: str | Unset = UNSET
+    by_key: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    attempts: float | Unset = UNSET
+    last_attempt_at: str | Unset = UNSET
+    email: str | Unset = UNSET
+    locale: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    sent_at: str | Unset = UNSET
+    error: CreditRequestDeliveryError | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -69,11 +73,11 @@ class CreditRequestDelivery:
 
         sent_at = self.sent_at
 
-        error: Union[Unset, str] = UNSET
+        error: str | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -102,10 +106,10 @@ class CreditRequestDelivery:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CreditRequestDeliveryStatus]
+        status: CreditRequestDeliveryStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -130,7 +134,7 @@ class CreditRequestDelivery:
         sent_at = d.pop("sentAt", UNSET)
 
         _error = d.pop("error", UNSET)
-        error: Union[Unset, CreditRequestDeliveryError]
+        error: CreditRequestDeliveryError | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:
@@ -154,7 +158,7 @@ class CreditRequestDelivery:
         return credit_request_delivery
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

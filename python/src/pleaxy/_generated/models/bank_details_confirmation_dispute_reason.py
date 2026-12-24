@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BankDetailsConfirmationDisputeReason = Literal["not_sent", "wrong_bank_details"]
 
-BANK_DETAILS_CONFIRMATION_DISPUTE_REASON_VALUES: Set[
+BANK_DETAILS_CONFIRMATION_DISPUTE_REASON_VALUES: set[
     BankDetailsConfirmationDisputeReason
 ] = {
     "not_sent",

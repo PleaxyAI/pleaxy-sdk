@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 QuestionnaireFieldDefDocType = Literal[
     "bank_letter", "business_license", "coi", "w8ben", "w9"
 ]
 
-QUESTIONNAIRE_FIELD_DEF_DOC_TYPE_VALUES: Set[QuestionnaireFieldDefDocType] = {
+QUESTIONNAIRE_FIELD_DEF_DOC_TYPE_VALUES: set[QuestionnaireFieldDefDocType] = {
     "bank_letter",
     "business_license",
     "coi",

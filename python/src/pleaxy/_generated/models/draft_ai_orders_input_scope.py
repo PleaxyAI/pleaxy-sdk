@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 DraftAiOrdersInputScope = Literal["account", "ai"]
 
-DRAFT_AI_ORDERS_INPUT_SCOPE_VALUES: Set[DraftAiOrdersInputScope] = {
+DRAFT_AI_ORDERS_INPUT_SCOPE_VALUES: set[DraftAiOrdersInputScope] = {
     "account",
     "ai",
 }

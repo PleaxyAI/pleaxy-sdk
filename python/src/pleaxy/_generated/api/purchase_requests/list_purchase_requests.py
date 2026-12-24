@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_purchase_requests_status import (
     ListPurchaseRequestsStatus,
 )
@@ -14,13 +14,14 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    status: Union[Unset, ListPurchaseRequestsStatus] = UNSET,
-    mine: Union[Unset, bool] = UNSET,
-    awaiting_me: Union[Unset, bool] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    status: ListPurchaseRequestsStatus | Unset = UNSET,
+    mine: bool | Unset = UNSET,
+    awaiting_me: bool | Unset = UNSET,
+) -> dict[str, Any]:
 
-    json_status: Union[Unset, str] = UNSET
+    params: dict[str, Any] = {}
+
+    json_status: str | Unset = UNSET
     if not isinstance(status, Unset):
         json_status = status
 
@@ -32,7 +33,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/purchase-requests",
         "params": params,
@@ -42,8 +43,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["PurchaseRequest"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | list[PurchaseRequest]:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -53,15 +54,15 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["PurchaseRequest"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | list[PurchaseRequest]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,25 +73,25 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListPurchaseRequestsStatus] = UNSET,
-    mine: Union[Unset, bool] = UNSET,
-    awaiting_me: Union[Unset, bool] = UNSET,
-) -> Response[List["PurchaseRequest"]]:
+    client: AuthenticatedClient | Client,
+    status: ListPurchaseRequestsStatus | Unset = UNSET,
+    mine: bool | Unset = UNSET,
+    awaiting_me: bool | Unset = UNSET,
+) -> Response[ApiError | list[PurchaseRequest]]:
     """[Buyer] Purchase requests the caller can see, newest first: their own, everyone's with purchase
     order access, and any waiting on them
 
     Args:
-        status (Union[Unset, ListPurchaseRequestsStatus]):
-        mine (Union[Unset, bool]):
-        awaiting_me (Union[Unset, bool]):
+        status (ListPurchaseRequestsStatus | Unset):
+        mine (bool | Unset):
+        awaiting_me (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['PurchaseRequest']]
+        Response[ApiError | list[PurchaseRequest]]
     """
 
     kwargs = _get_kwargs(
@@ -108,25 +109,25 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListPurchaseRequestsStatus] = UNSET,
-    mine: Union[Unset, bool] = UNSET,
-    awaiting_me: Union[Unset, bool] = UNSET,
-) -> Optional[List["PurchaseRequest"]]:
+    client: AuthenticatedClient | Client,
+    status: ListPurchaseRequestsStatus | Unset = UNSET,
+    mine: bool | Unset = UNSET,
+    awaiting_me: bool | Unset = UNSET,
+) -> ApiError | list[PurchaseRequest] | None:
     """[Buyer] Purchase requests the caller can see, newest first: their own, everyone's with purchase
     order access, and any waiting on them
 
     Args:
-        status (Union[Unset, ListPurchaseRequestsStatus]):
-        mine (Union[Unset, bool]):
-        awaiting_me (Union[Unset, bool]):
+        status (ListPurchaseRequestsStatus | Unset):
+        mine (bool | Unset):
+        awaiting_me (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['PurchaseRequest']
+        ApiError | list[PurchaseRequest]
     """
 
     return sync_detailed(
@@ -139,25 +140,25 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListPurchaseRequestsStatus] = UNSET,
-    mine: Union[Unset, bool] = UNSET,
-    awaiting_me: Union[Unset, bool] = UNSET,
-) -> Response[List["PurchaseRequest"]]:
+    client: AuthenticatedClient | Client,
+    status: ListPurchaseRequestsStatus | Unset = UNSET,
+    mine: bool | Unset = UNSET,
+    awaiting_me: bool | Unset = UNSET,
+) -> Response[ApiError | list[PurchaseRequest]]:
     """[Buyer] Purchase requests the caller can see, newest first: their own, everyone's with purchase
     order access, and any waiting on them
 
     Args:
-        status (Union[Unset, ListPurchaseRequestsStatus]):
-        mine (Union[Unset, bool]):
-        awaiting_me (Union[Unset, bool]):
+        status (ListPurchaseRequestsStatus | Unset):
+        mine (bool | Unset):
+        awaiting_me (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['PurchaseRequest']]
+        Response[ApiError | list[PurchaseRequest]]
     """
 
     kwargs = _get_kwargs(
@@ -173,25 +174,25 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    status: Union[Unset, ListPurchaseRequestsStatus] = UNSET,
-    mine: Union[Unset, bool] = UNSET,
-    awaiting_me: Union[Unset, bool] = UNSET,
-) -> Optional[List["PurchaseRequest"]]:
+    client: AuthenticatedClient | Client,
+    status: ListPurchaseRequestsStatus | Unset = UNSET,
+    mine: bool | Unset = UNSET,
+    awaiting_me: bool | Unset = UNSET,
+) -> ApiError | list[PurchaseRequest] | None:
     """[Buyer] Purchase requests the caller can see, newest first: their own, everyone's with purchase
     order access, and any waiting on them
 
     Args:
-        status (Union[Unset, ListPurchaseRequestsStatus]):
-        mine (Union[Unset, bool]):
-        awaiting_me (Union[Unset, bool]):
+        status (ListPurchaseRequestsStatus | Unset):
+        mine (bool | Unset):
+        awaiting_me (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['PurchaseRequest']
+        ApiError | list[PurchaseRequest]
     """
 
     return (

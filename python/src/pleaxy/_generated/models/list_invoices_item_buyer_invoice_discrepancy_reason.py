@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerInvoiceDiscrepancyReason = Literal[
     "amount", "controls", "currency", "no_po_variance"
 ]
 
-LIST_INVOICES_ITEM_BUYER_INVOICE_DISCREPANCY_REASON_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_INVOICE_DISCREPANCY_REASON_VALUES: set[
     ListInvoicesItemBuyerInvoiceDiscrepancyReason
 ] = {
     "amount",

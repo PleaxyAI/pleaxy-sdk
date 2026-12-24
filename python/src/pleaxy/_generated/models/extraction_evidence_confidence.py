@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ExtractionEvidenceConfidence = Literal["high", "low", "medium"]
 
-EXTRACTION_EVIDENCE_CONFIDENCE_VALUES: Set[ExtractionEvidenceConfidence] = {
+EXTRACTION_EVIDENCE_CONFIDENCE_VALUES: set[ExtractionEvidenceConfidence] = {
     "high",
     "low",
     "medium",

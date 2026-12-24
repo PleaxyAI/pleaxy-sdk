@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_contract_input_status import (
     CreateContractInputStatus,
@@ -30,37 +34,37 @@ class CreateContractInput:
         end_date (str):
         currency (str): ISO 4217, case-insensitive (stored uppercase). May differ from the region's currency; every term
             must match it.
-        terms (List['ContractTermInput']):
-        supplier_connection_id (Union[Unset, str]): The id of a supplier on your Suppliers list (not rejected) this
-            contract is with - see GET .../suppliers. Invoices recorded for that supplier are checked against this contract
-            by id. Not with supplierRegionId or supplierContactEmail.
-        supplier_region_id (Union[Unset, str]): regionId of the onboarded supplier org this contract is with, if known.
-            You must have a supplier connection to it that you haven't rejected; any other region is refused (400).
-        supplier_contact_email (Union[Unset, str]): Contact email of a supplier that isn't on Pleaxy yet (no
+        terms (list[ContractTermInput]):
+        supplier_connection_id (str | Unset): The id of a supplier on your Suppliers list (not rejected) this contract
+            is with - see GET .../suppliers. Invoices recorded for that supplier are checked against this contract by id.
+            Not with supplierRegionId or supplierContactEmail.
+        supplier_region_id (str | Unset): regionId of the onboarded supplier org this contract is with, if known. You
+            must have a supplier connection to it that you haven't rejected; any other region is refused (400).
+        supplier_contact_email (str | Unset): Contact email of a supplier that isn't on Pleaxy yet (no
             supplierRegionId). The supplier is invited with it when the contract is created, as an Other supplier on a PO
             is; the outcome is returned as supplierInvite.
-        status (Union[Unset, CreateContractInputStatus]):
-        total_cap_amount (Union[Unset, float]):
-        tolerance_pct (Union[Unset, float]): The price tolerance, in percent. Left out: the workspace's contract
-            settings' default (5% unless changed).
-        resale (Union[Unset, ContractResaleInput]):
-        default_payment_terms_days (Union[Unset, float]): Default payment terms, Net N days (0 = due on receipt, at most
-            365). Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those
-            POs; each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
-        payment_terms_rule (Union[Unset, DueRuleInput]):
-        notes (Union[Unset, str]):
-        require_supplier_acceptance (Union[Unset, bool]): Whether the supplier must accept the terms before they apply
+        status (CreateContractInputStatus | Unset):
+        total_cap_amount (float | Unset):
+        tolerance_pct (float | Unset): The price tolerance, in percent. Left out: the workspace's contract settings'
+            default (5% unless changed).
+        resale (ContractResaleInput | Unset):
+        default_payment_terms_days (float | Unset): Default payment terms, Net N days (0 = due on receipt, at most 365).
+            Prefills the payment terms of PO lines raised under this contract and of invoices recorded against those POs;
+            each PO and invoice can override them. Absent means Pleaxy's default (Net 30).
+        payment_terms_rule (DueRuleInput | Unset):
+        notes (str | Unset):
+        require_supplier_acceptance (bool | Unset): Whether the supplier must accept the terms before they apply
             (default for a supplier on Pleaxy: the workspace's contract settings, true unless changed). Until it accepts,
             invoices aren't checked against the contract, its rates don't price the catalog, and no PO can be raised under
             it. Only for a supplier on Pleaxy: true on a contract without a supplier account is a 400, and such a contract
             never requires it.
-        require_supplier_acceptance_on_join (Union[Unset, bool]): For a supplier not on Pleaxy yet: once it joins and
-            the contract is linked to its account, require its acceptance before the terms apply. Default false - a contract
+        require_supplier_acceptance_on_join (bool | Unset): For a supplier not on Pleaxy yet: once it joins and the
+            contract is linked to its account, require its acceptance before the terms apply. Default false - a contract
             with a supplier off Pleaxy was usually agreed outside it, so by default it keeps applying when the supplier
             joins (the supplier is still asked to acknowledge it). Only for a contract without a supplier account (400
             otherwise).
-        source_import_id (Union[Unset, str]): The contract import (an uploaded PDF, scan or photo, read and reviewed)
-            this was saved from: the document is kept with the contract and the version it creates.
+        source_import_id (str | Unset): The contract import (an uploaded PDF, scan or photo, read and reviewed) this was
+            saved from: the document is kept with the contract and the version it creates.
     """
 
     supplier_name: str
@@ -68,23 +72,23 @@ class CreateContractInput:
     start_date: str
     end_date: str
     currency: str
-    terms: List["ContractTermInput"]
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_region_id: Union[Unset, str] = UNSET
-    supplier_contact_email: Union[Unset, str] = UNSET
-    status: Union[Unset, CreateContractInputStatus] = UNSET
-    total_cap_amount: Union[Unset, float] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    resale: Union[Unset, "ContractResaleInput"] = UNSET
-    default_payment_terms_days: Union[Unset, float] = UNSET
-    payment_terms_rule: Union[Unset, "DueRuleInput"] = UNSET
-    notes: Union[Unset, str] = UNSET
-    require_supplier_acceptance: Union[Unset, bool] = UNSET
-    require_supplier_acceptance_on_join: Union[Unset, bool] = UNSET
-    source_import_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    terms: list[ContractTermInput]
+    supplier_connection_id: str | Unset = UNSET
+    supplier_region_id: str | Unset = UNSET
+    supplier_contact_email: str | Unset = UNSET
+    status: CreateContractInputStatus | Unset = UNSET
+    total_cap_amount: float | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    resale: ContractResaleInput | Unset = UNSET
+    default_payment_terms_days: float | Unset = UNSET
+    payment_terms_rule: DueRuleInput | Unset = UNSET
+    notes: str | Unset = UNSET
+    require_supplier_acceptance: bool | Unset = UNSET
+    require_supplier_acceptance_on_join: bool | Unset = UNSET
+    source_import_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_name = self.supplier_name
 
         title = self.title
@@ -106,7 +110,7 @@ class CreateContractInput:
 
         supplier_contact_email = self.supplier_contact_email
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -114,13 +118,13 @@ class CreateContractInput:
 
         tolerance_pct = self.tolerance_pct
 
-        resale: Union[Unset, Dict[str, Any]] = UNSET
+        resale: dict[str, Any] | Unset = UNSET
         if not isinstance(self.resale, Unset):
             resale = self.resale.to_dict()
 
         default_payment_terms_days = self.default_payment_terms_days
 
-        payment_terms_rule: Union[Unset, Dict[str, Any]] = UNSET
+        payment_terms_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_terms_rule, Unset):
             payment_terms_rule = self.payment_terms_rule.to_dict()
 
@@ -132,7 +136,7 @@ class CreateContractInput:
 
         source_import_id = self.source_import_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -176,12 +180,12 @@ class CreateContractInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_resale_input import ContractResaleInput
         from ..models.contract_term_input import ContractTermInput
         from ..models.due_rule_input import DueRuleInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         supplier_name = d.pop("supplierName")
 
         title = d.pop("title")
@@ -206,7 +210,7 @@ class CreateContractInput:
         supplier_contact_email = d.pop("supplierContactEmail", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CreateContractInputStatus]
+        status: CreateContractInputStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -217,7 +221,7 @@ class CreateContractInput:
         tolerance_pct = d.pop("tolerancePct", UNSET)
 
         _resale = d.pop("resale", UNSET)
-        resale: Union[Unset, ContractResaleInput]
+        resale: ContractResaleInput | Unset
         if isinstance(_resale, Unset):
             resale = UNSET
         else:
@@ -226,7 +230,7 @@ class CreateContractInput:
         default_payment_terms_days = d.pop("defaultPaymentTermsDays", UNSET)
 
         _payment_terms_rule = d.pop("paymentTermsRule", UNSET)
-        payment_terms_rule: Union[Unset, DueRuleInput]
+        payment_terms_rule: DueRuleInput | Unset
         if isinstance(_payment_terms_rule, Unset):
             payment_terms_rule = UNSET
         else:
@@ -268,7 +272,7 @@ class CreateContractInput:
         return create_contract_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

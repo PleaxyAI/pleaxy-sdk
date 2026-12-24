@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BankDetailsConfirmationStatus = Literal["confirmed", "disputed", "pending"]
 
-BANK_DETAILS_CONFIRMATION_STATUS_VALUES: Set[BankDetailsConfirmationStatus] = {
+BANK_DETAILS_CONFIRMATION_STATUS_VALUES: set[BankDetailsConfirmationStatus] = {
     "confirmed",
     "disputed",
     "pending",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="AiSpendTotal")
 class AiSpendTotal:
     """
     Attributes:
-        currency (Union[Unset, str]):
-        month_to_date (Union[Unset, float]):
-        forecast (Union[Unset, float]):
-        last_month (Union[Unset, float]):
-        change_pct (Union[Unset, float]):
+        currency (str | Unset):
+        month_to_date (float | Unset):
+        forecast (float | Unset):
+        last_month (float | Unset):
+        change_pct (float | Unset):
     """
 
-    currency: Union[Unset, str] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    last_month: Union[Unset, float] = UNSET
-    change_pct: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    currency: str | Unset = UNSET
+    month_to_date: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    last_month: float | Unset = UNSET
+    change_pct: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         currency = self.currency
 
         month_to_date = self.month_to_date
@@ -37,7 +41,7 @@ class AiSpendTotal:
 
         change_pct = self.change_pct
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if currency is not UNSET:
@@ -54,8 +58,8 @@ class AiSpendTotal:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         currency = d.pop("currency", UNSET)
 
         month_to_date = d.pop("monthToDate", UNSET)
@@ -78,7 +82,7 @@ class AiSpendTotal:
         return ai_spend_total
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

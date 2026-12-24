@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_resolution_proposal_codes_item import (
     InvoiceResolutionProposalCodesItem,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="InvoiceResolutionProposal")
 class InvoiceResolutionProposal:
     """
     Attributes:
-        kind (Union[Unset, InvoiceResolutionProposalKind]):
-        note (Union[Unset, str]):
-        codes (Union[Unset, List[InvoiceResolutionProposalCodesItem]]):
-        by_name (Union[Unset, str]):
-        at (Union[Unset, str]):
+        kind (InvoiceResolutionProposalKind | Unset):
+        note (str | Unset):
+        codes (list[InvoiceResolutionProposalCodesItem] | Unset):
+        by_name (str | Unset):
+        at (str | Unset):
     """
 
-    kind: Union[Unset, InvoiceResolutionProposalKind] = UNSET
-    note: Union[Unset, str] = UNSET
-    codes: Union[Unset, List[InvoiceResolutionProposalCodesItem]] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: InvoiceResolutionProposalKind | Unset = UNSET
+    note: str | Unset = UNSET
+    codes: list[InvoiceResolutionProposalCodesItem] | Unset = UNSET
+    by_name: str | Unset = UNSET
+    at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
         note = self.note
 
-        codes: Union[Unset, List[str]] = UNSET
+        codes: list[str] | Unset = UNSET
         if not isinstance(self.codes, Unset):
             codes = []
             for codes_item_data in self.codes:
@@ -52,7 +56,7 @@ class InvoiceResolutionProposal:
 
         at = self.at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -69,10 +73,10 @@ class InvoiceResolutionProposal:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, InvoiceResolutionProposalKind]
+        kind: InvoiceResolutionProposalKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -80,12 +84,16 @@ class InvoiceResolutionProposal:
 
         note = d.pop("note", UNSET)
 
-        codes = []
         _codes = d.pop("codes", UNSET)
-        for codes_item_data in _codes or []:
-            codes_item = check_invoice_resolution_proposal_codes_item(codes_item_data)
+        codes: list[InvoiceResolutionProposalCodesItem] | Unset = UNSET
+        if _codes is not UNSET:
+            codes = []
+            for codes_item_data in _codes:
+                codes_item = check_invoice_resolution_proposal_codes_item(
+                    codes_item_data
+                )
 
-            codes.append(codes_item)
+                codes.append(codes_item)
 
         by_name = d.pop("byName", UNSET)
 
@@ -103,7 +111,7 @@ class InvoiceResolutionProposal:
         return invoice_resolution_proposal
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

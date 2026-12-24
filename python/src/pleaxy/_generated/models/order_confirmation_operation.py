@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 OrderConfirmationOperation = Literal["new", "update"]
 
-ORDER_CONFIRMATION_OPERATION_VALUES: Set[OrderConfirmationOperation] = {
+ORDER_CONFIRMATION_OPERATION_VALUES: set[OrderConfirmationOperation] = {
     "new",
     "update",
 }

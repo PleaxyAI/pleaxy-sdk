@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.create_focus_export_input_format import (
     CreateFocusExportInputFormat,
@@ -26,36 +30,36 @@ class CreateFocusExportInput:
     Attributes:
         from_ (str):
         to (str):
-        version (Union[Unset, CreateFocusExportInputVersion]):
-        include (Union[Unset, CreateFocusExportInputInclude]):
-        format_ (Union[Unset, CreateFocusExportInputFormat]):
+        version (CreateFocusExportInputVersion | Unset):
+        include (CreateFocusExportInputInclude | Unset):
+        format_ (CreateFocusExportInputFormat | Unset):
     """
 
     from_: str
     to: str
-    version: Union[Unset, CreateFocusExportInputVersion] = UNSET
-    include: Union[Unset, CreateFocusExportInputInclude] = UNSET
-    format_: Union[Unset, CreateFocusExportInputFormat] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    version: CreateFocusExportInputVersion | Unset = UNSET
+    include: CreateFocusExportInputInclude | Unset = UNSET
+    format_: CreateFocusExportInputFormat | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_ = self.from_
 
         to = self.to
 
-        version: Union[Unset, str] = UNSET
+        version: str | Unset = UNSET
         if not isinstance(self.version, Unset):
             version = self.version
 
-        include: Union[Unset, str] = UNSET
+        include: str | Unset = UNSET
         if not isinstance(self.include, Unset):
             include = self.include
 
-        format_: Union[Unset, str] = UNSET
+        format_: str | Unset = UNSET
         if not isinstance(self.format_, Unset):
             format_ = self.format_
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -73,28 +77,28 @@ class CreateFocusExportInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         from_ = d.pop("from")
 
         to = d.pop("to")
 
         _version = d.pop("version", UNSET)
-        version: Union[Unset, CreateFocusExportInputVersion]
+        version: CreateFocusExportInputVersion | Unset
         if isinstance(_version, Unset):
             version = UNSET
         else:
             version = check_create_focus_export_input_version(_version)
 
         _include = d.pop("include", UNSET)
-        include: Union[Unset, CreateFocusExportInputInclude]
+        include: CreateFocusExportInputInclude | Unset
         if isinstance(_include, Unset):
             include = UNSET
         else:
             include = check_create_focus_export_input_include(_include)
 
         _format_ = d.pop("format", UNSET)
-        format_: Union[Unset, CreateFocusExportInputFormat]
+        format_: CreateFocusExportInputFormat | Unset
         if isinstance(_format_, Unset):
             format_ = UNSET
         else:
@@ -112,7 +116,7 @@ class CreateFocusExportInput:
         return create_focus_export_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

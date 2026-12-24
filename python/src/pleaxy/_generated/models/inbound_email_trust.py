@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailTrust = Literal["unverified", "verified"]
 
-INBOUND_EMAIL_TRUST_VALUES: Set[InboundEmailTrust] = {
+INBOUND_EMAIL_TRUST_VALUES: set[InboundEmailTrust] = {
     "unverified",
     "verified",
 }

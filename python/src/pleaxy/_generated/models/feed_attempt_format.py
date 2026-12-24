@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedAttemptFormat = Literal[
     "cii", "cxml", "facturae", "fatturapa", "json", "nfe", "nfse", "ubl"
 ]
 
-FEED_ATTEMPT_FORMAT_VALUES: Set[FeedAttemptFormat] = {
+FEED_ATTEMPT_FORMAT_VALUES: set[FeedAttemptFormat] = {
     "cii",
     "cxml",
     "facturae",

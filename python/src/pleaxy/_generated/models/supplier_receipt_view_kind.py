@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierReceiptViewKind = Literal["goods_receipt", "service_entry_sheet"]
 
-SUPPLIER_RECEIPT_VIEW_KIND_VALUES: Set[SupplierReceiptViewKind] = {
+SUPPLIER_RECEIPT_VIEW_KIND_VALUES: set[SupplierReceiptViewKind] = {
     "goods_receipt",
     "service_entry_sheet",
 }

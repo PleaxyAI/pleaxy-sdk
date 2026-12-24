@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerInvoiceReceiptCheckSkippedReason = Literal["small_invoice"]
 
-LIST_INVOICES_ITEM_BUYER_INVOICE_RECEIPT_CHECK_SKIPPED_REASON_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_INVOICE_RECEIPT_CHECK_SKIPPED_REASON_VALUES: set[
     ListInvoicesItemBuyerInvoiceReceiptCheckSkippedReason
 ] = {
     "small_invoice",

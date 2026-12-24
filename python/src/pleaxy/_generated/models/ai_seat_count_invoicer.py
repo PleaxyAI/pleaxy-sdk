@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSeatCountInvoicer = Literal[
     "anthropic",
@@ -24,7 +24,7 @@ AiSeatCountInvoicer = Literal[
     "zoom",
 ]
 
-AI_SEAT_COUNT_INVOICER_VALUES: Set[AiSeatCountInvoicer] = {
+AI_SEAT_COUNT_INVOICER_VALUES: set[AiSeatCountInvoicer] = {
     "anthropic",
     "aws",
     "azure",

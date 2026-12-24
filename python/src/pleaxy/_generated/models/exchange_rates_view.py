@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,35 +21,35 @@ T = TypeVar("T", bound="ExchangeRatesView")
 class ExchangeRatesView:
     """
     Attributes:
-        workspace_currency (Union[Unset, str]):
-        warning_pct (Union[Unset, float]):
-        rows (Union[Unset, List['ExchangeRateRow']]):
-        provider (Union[Unset, ExchangeRatesViewProvider]):
+        workspace_currency (str | Unset):
+        warning_pct (float | Unset):
+        rows (list[ExchangeRateRow] | Unset):
+        provider (ExchangeRatesViewProvider | Unset):
     """
 
-    workspace_currency: Union[Unset, str] = UNSET
-    warning_pct: Union[Unset, float] = UNSET
-    rows: Union[Unset, List["ExchangeRateRow"]] = UNSET
-    provider: Union[Unset, "ExchangeRatesViewProvider"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    workspace_currency: str | Unset = UNSET
+    warning_pct: float | Unset = UNSET
+    rows: list[ExchangeRateRow] | Unset = UNSET
+    provider: ExchangeRatesViewProvider | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         workspace_currency = self.workspace_currency
 
         warning_pct = self.warning_pct
 
-        rows: Union[Unset, List[Dict[str, Any]]] = UNSET
+        rows: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rows, Unset):
             rows = []
             for rows_item_data in self.rows:
                 rows_item = rows_item_data.to_dict()
                 rows.append(rows_item)
 
-        provider: Union[Unset, Dict[str, Any]] = UNSET
+        provider: dict[str, Any] | Unset = UNSET
         if not isinstance(self.provider, Unset):
             provider = self.provider.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if workspace_currency is not UNSET:
@@ -60,24 +64,26 @@ class ExchangeRatesView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.exchange_rate_row import ExchangeRateRow
         from ..models.exchange_rates_view_provider import ExchangeRatesViewProvider
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         workspace_currency = d.pop("workspaceCurrency", UNSET)
 
         warning_pct = d.pop("warningPct", UNSET)
 
-        rows = []
         _rows = d.pop("rows", UNSET)
-        for rows_item_data in _rows or []:
-            rows_item = ExchangeRateRow.from_dict(rows_item_data)
+        rows: list[ExchangeRateRow] | Unset = UNSET
+        if _rows is not UNSET:
+            rows = []
+            for rows_item_data in _rows:
+                rows_item = ExchangeRateRow.from_dict(rows_item_data)
 
-            rows.append(rows_item)
+                rows.append(rows_item)
 
         _provider = d.pop("provider", UNSET)
-        provider: Union[Unset, ExchangeRatesViewProvider]
+        provider: ExchangeRatesViewProvider | Unset
         if isinstance(_provider, Unset):
             provider = UNSET
         else:
@@ -94,7 +100,7 @@ class ExchangeRatesView:
         return exchange_rates_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

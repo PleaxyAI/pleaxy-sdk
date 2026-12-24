@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,51 +24,51 @@ T = TypeVar("T", bound="ApprovalQueue")
 class ApprovalQueue:
     """
     Attributes:
-        purchase_orders (Union[Unset, List['PurchaseOrder']]):
-        invoices (Union[Unset, List['InvoiceBuyerView']]):
-        service_entry_sheets (Union[Unset, List['ServiceEntrySheetQueueItem']]):
-        needs_assignment (Union[Unset, ApprovalQueueNeedsAssignment]):
-        decided (Union[Unset, ApprovalQueueDecided]):
+        purchase_orders (list[PurchaseOrder] | Unset):
+        invoices (list[InvoiceBuyerView] | Unset):
+        service_entry_sheets (list[ServiceEntrySheetQueueItem] | Unset):
+        needs_assignment (ApprovalQueueNeedsAssignment | Unset):
+        decided (ApprovalQueueDecided | Unset):
     """
 
-    purchase_orders: Union[Unset, List["PurchaseOrder"]] = UNSET
-    invoices: Union[Unset, List["InvoiceBuyerView"]] = UNSET
-    service_entry_sheets: Union[Unset, List["ServiceEntrySheetQueueItem"]] = UNSET
-    needs_assignment: Union[Unset, "ApprovalQueueNeedsAssignment"] = UNSET
-    decided: Union[Unset, "ApprovalQueueDecided"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    purchase_orders: list[PurchaseOrder] | Unset = UNSET
+    invoices: list[InvoiceBuyerView] | Unset = UNSET
+    service_entry_sheets: list[ServiceEntrySheetQueueItem] | Unset = UNSET
+    needs_assignment: ApprovalQueueNeedsAssignment | Unset = UNSET
+    decided: ApprovalQueueDecided | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        purchase_orders: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        purchase_orders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.purchase_orders, Unset):
             purchase_orders = []
             for purchase_orders_item_data in self.purchase_orders:
                 purchase_orders_item = purchase_orders_item_data.to_dict()
                 purchase_orders.append(purchase_orders_item)
 
-        invoices: Union[Unset, List[Dict[str, Any]]] = UNSET
+        invoices: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.invoices, Unset):
             invoices = []
             for invoices_item_data in self.invoices:
                 invoices_item = invoices_item_data.to_dict()
                 invoices.append(invoices_item)
 
-        service_entry_sheets: Union[Unset, List[Dict[str, Any]]] = UNSET
+        service_entry_sheets: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.service_entry_sheets, Unset):
             service_entry_sheets = []
             for service_entry_sheets_item_data in self.service_entry_sheets:
                 service_entry_sheets_item = service_entry_sheets_item_data.to_dict()
                 service_entry_sheets.append(service_entry_sheets_item)
 
-        needs_assignment: Union[Unset, Dict[str, Any]] = UNSET
+        needs_assignment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.needs_assignment, Unset):
             needs_assignment = self.needs_assignment.to_dict()
 
-        decided: Union[Unset, Dict[str, Any]] = UNSET
+        decided: dict[str, Any] | Unset = UNSET
         if not isinstance(self.decided, Unset):
             decided = self.decided.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if purchase_orders is not UNSET:
@@ -81,7 +85,7 @@ class ApprovalQueue:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_queue_decided import ApprovalQueueDecided
         from ..models.approval_queue_needs_assignment import (
             ApprovalQueueNeedsAssignment,
@@ -90,39 +94,47 @@ class ApprovalQueue:
         from ..models.purchase_order import PurchaseOrder
         from ..models.service_entry_sheet_queue_item import ServiceEntrySheetQueueItem
 
-        d = src_dict.copy()
-        purchase_orders = []
+        d = dict(src_dict)
         _purchase_orders = d.pop("purchaseOrders", UNSET)
-        for purchase_orders_item_data in _purchase_orders or []:
-            purchase_orders_item = PurchaseOrder.from_dict(purchase_orders_item_data)
+        purchase_orders: list[PurchaseOrder] | Unset = UNSET
+        if _purchase_orders is not UNSET:
+            purchase_orders = []
+            for purchase_orders_item_data in _purchase_orders:
+                purchase_orders_item = PurchaseOrder.from_dict(
+                    purchase_orders_item_data
+                )
 
-            purchase_orders.append(purchase_orders_item)
+                purchase_orders.append(purchase_orders_item)
 
-        invoices = []
         _invoices = d.pop("invoices", UNSET)
-        for invoices_item_data in _invoices or []:
-            invoices_item = InvoiceBuyerView.from_dict(invoices_item_data)
+        invoices: list[InvoiceBuyerView] | Unset = UNSET
+        if _invoices is not UNSET:
+            invoices = []
+            for invoices_item_data in _invoices:
+                invoices_item = InvoiceBuyerView.from_dict(invoices_item_data)
 
-            invoices.append(invoices_item)
+                invoices.append(invoices_item)
 
-        service_entry_sheets = []
         _service_entry_sheets = d.pop("serviceEntrySheets", UNSET)
-        for service_entry_sheets_item_data in _service_entry_sheets or []:
-            service_entry_sheets_item = ServiceEntrySheetQueueItem.from_dict(
-                service_entry_sheets_item_data
-            )
+        service_entry_sheets: list[ServiceEntrySheetQueueItem] | Unset = UNSET
+        if _service_entry_sheets is not UNSET:
+            service_entry_sheets = []
+            for service_entry_sheets_item_data in _service_entry_sheets:
+                service_entry_sheets_item = ServiceEntrySheetQueueItem.from_dict(
+                    service_entry_sheets_item_data
+                )
 
-            service_entry_sheets.append(service_entry_sheets_item)
+                service_entry_sheets.append(service_entry_sheets_item)
 
         _needs_assignment = d.pop("needsAssignment", UNSET)
-        needs_assignment: Union[Unset, ApprovalQueueNeedsAssignment]
+        needs_assignment: ApprovalQueueNeedsAssignment | Unset
         if isinstance(_needs_assignment, Unset):
             needs_assignment = UNSET
         else:
             needs_assignment = ApprovalQueueNeedsAssignment.from_dict(_needs_assignment)
 
         _decided = d.pop("decided", UNSET)
-        decided: Union[Unset, ApprovalQueueDecided]
+        decided: ApprovalQueueDecided | Unset
         if isinstance(_decided, Unset):
             decided = UNSET
         else:
@@ -140,7 +152,7 @@ class ApprovalQueue:
         return approval_queue
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.buyer_sourcing_invitee_view_state import (
     BuyerSourcingInviteeViewState,
@@ -16,37 +20,37 @@ T = TypeVar("T", bound="BuyerSourcingInviteeView")
 class BuyerSourcingInviteeView:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        supplier_connection_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        email (Union[Unset, str]):
-        on_pleaxy (Union[Unset, bool]):
-        state (Union[Unset, BuyerSourcingInviteeViewState]):
-        decline_reason (Union[Unset, str]):
-        invited_at (Union[Unset, str]):
-        viewed_at (Union[Unset, str]):
-        declined_at (Union[Unset, str]):
-        submitted_at (Union[Unset, str]):
-        submissions (Union[Unset, float]):
-        shortlisted (Union[Unset, bool]):
+        supplier_key (str | Unset):
+        supplier_connection_id (str | Unset):
+        supplier_name (str | Unset):
+        email (str | Unset):
+        on_pleaxy (bool | Unset):
+        state (BuyerSourcingInviteeViewState | Unset):
+        decline_reason (str | Unset):
+        invited_at (str | Unset):
+        viewed_at (str | Unset):
+        declined_at (str | Unset):
+        submitted_at (str | Unset):
+        submissions (float | Unset):
+        shortlisted (bool | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    on_pleaxy: Union[Unset, bool] = UNSET
-    state: Union[Unset, BuyerSourcingInviteeViewState] = UNSET
-    decline_reason: Union[Unset, str] = UNSET
-    invited_at: Union[Unset, str] = UNSET
-    viewed_at: Union[Unset, str] = UNSET
-    declined_at: Union[Unset, str] = UNSET
-    submitted_at: Union[Unset, str] = UNSET
-    submissions: Union[Unset, float] = UNSET
-    shortlisted: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    email: str | Unset = UNSET
+    on_pleaxy: bool | Unset = UNSET
+    state: BuyerSourcingInviteeViewState | Unset = UNSET
+    decline_reason: str | Unset = UNSET
+    invited_at: str | Unset = UNSET
+    viewed_at: str | Unset = UNSET
+    declined_at: str | Unset = UNSET
+    submitted_at: str | Unset = UNSET
+    submissions: float | Unset = UNSET
+    shortlisted: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         supplier_connection_id = self.supplier_connection_id
@@ -57,7 +61,7 @@ class BuyerSourcingInviteeView:
 
         on_pleaxy = self.on_pleaxy
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
@@ -75,7 +79,7 @@ class BuyerSourcingInviteeView:
 
         shortlisted = self.shortlisted
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -108,8 +112,8 @@ class BuyerSourcingInviteeView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
@@ -121,7 +125,7 @@ class BuyerSourcingInviteeView:
         on_pleaxy = d.pop("onPleaxy", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, BuyerSourcingInviteeViewState]
+        state: BuyerSourcingInviteeViewState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -161,7 +165,7 @@ class BuyerSourcingInviteeView:
         return buyer_sourcing_invitee_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

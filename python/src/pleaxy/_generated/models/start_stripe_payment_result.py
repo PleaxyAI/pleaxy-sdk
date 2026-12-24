@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.start_stripe_payment_result_state import (
     StartStripePaymentResultState,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="StartStripePaymentResult")
 class StartStripePaymentResult:
     """
     Attributes:
-        url (Union[Unset, str]):
-        state (Union[Unset, StartStripePaymentResultState]):
+        url (str | Unset):
+        state (StartStripePaymentResultState | Unset):
     """
 
-    url: Union[Unset, str] = UNSET
-    state: Union[Unset, StartStripePaymentResultState] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    url: str | Unset = UNSET
+    state: StartStripePaymentResultState | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         url = self.url
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if url is not UNSET:
@@ -42,12 +46,12 @@ class StartStripePaymentResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         url = d.pop("url", UNSET)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, StartStripePaymentResultState]
+        state: StartStripePaymentResultState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
@@ -62,7 +66,7 @@ class StartStripePaymentResult:
         return start_stripe_payment_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

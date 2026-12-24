@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.approval_chain_settings import ApprovalChainSettings
 from ...types import Response
 
 
 def _get_kwargs(
     process: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/approval-chains/{process}".format(
-            process=process,
+            process=quote(str(process), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ApprovalChainSettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ApprovalChainSettings:
     if response.status_code == 200:
         response_200 = ApprovalChainSettings.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ApprovalChainSettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ApprovalChainSettings]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ApprovalChainSettings]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ApprovalChainSettings]:
     """[Buyer] Get the configured approval chain for a process
 
     Args:
@@ -61,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ApprovalChainSettings]
+        Response[ApiError | ApprovalChainSettings]
     """
 
     kwargs = _get_kwargs(
@@ -78,8 +80,8 @@ def sync_detailed(
 def sync(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ApprovalChainSettings]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ApprovalChainSettings | None:
     """[Buyer] Get the configured approval chain for a process
 
     Args:
@@ -90,7 +92,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ApprovalChainSettings
+        ApiError | ApprovalChainSettings
     """
 
     return sync_detailed(
@@ -102,8 +104,8 @@ def sync(
 async def asyncio_detailed(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ApprovalChainSettings]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ApprovalChainSettings]:
     """[Buyer] Get the configured approval chain for a process
 
     Args:
@@ -114,7 +116,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ApprovalChainSettings]
+        Response[ApiError | ApprovalChainSettings]
     """
 
     kwargs = _get_kwargs(
@@ -129,8 +131,8 @@ async def asyncio_detailed(
 async def asyncio(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ApprovalChainSettings]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ApprovalChainSettings | None:
     """[Buyer] Get the configured approval chain for a process
 
     Args:
@@ -141,7 +143,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ApprovalChainSettings
+        ApiError | ApprovalChainSettings
     """
 
     return (

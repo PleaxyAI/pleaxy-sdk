@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_po_line_suggestion_price_source import (
     AiPoLineSuggestionPriceSource,
@@ -24,36 +28,36 @@ T = TypeVar("T", bound="AiPoLineSuggestion")
 class AiPoLineSuggestion:
     """
     Attributes:
-        ai (Union[Unset, AiPoLineSuggestionAi]):
-        unit (Union[Unset, AiPoLineSuggestionUnit]):
-        qty (Union[Unset, float]):
-        unit_price (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        price_source (Union[Unset, AiPoLineSuggestionPriceSource]):
-        contract_id (Union[Unset, str]):
-        contract_term_id (Union[Unset, str]):
-        period_quantity (Union[Unset, float]):
-        period_amount (Union[Unset, float]):
+        ai (AiPoLineSuggestionAi | Unset):
+        unit (AiPoLineSuggestionUnit | Unset):
+        qty (float | Unset):
+        unit_price (float | Unset):
+        currency (str | Unset):
+        price_source (AiPoLineSuggestionPriceSource | Unset):
+        contract_id (str | Unset):
+        contract_term_id (str | Unset):
+        period_quantity (float | Unset):
+        period_amount (float | Unset):
     """
 
-    ai: Union[Unset, "AiPoLineSuggestionAi"] = UNSET
-    unit: Union[Unset, AiPoLineSuggestionUnit] = UNSET
-    qty: Union[Unset, float] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    price_source: Union[Unset, AiPoLineSuggestionPriceSource] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_term_id: Union[Unset, str] = UNSET
-    period_quantity: Union[Unset, float] = UNSET
-    period_amount: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    ai: AiPoLineSuggestionAi | Unset = UNSET
+    unit: AiPoLineSuggestionUnit | Unset = UNSET
+    qty: float | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    price_source: AiPoLineSuggestionPriceSource | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_term_id: str | Unset = UNSET
+    period_quantity: float | Unset = UNSET
+    period_amount: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        ai: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        ai: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai, Unset):
             ai = self.ai.to_dict()
 
-        unit: Union[Unset, str] = UNSET
+        unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit
 
@@ -63,7 +67,7 @@ class AiPoLineSuggestion:
 
         currency = self.currency
 
-        price_source: Union[Unset, str] = UNSET
+        price_source: str | Unset = UNSET
         if not isinstance(self.price_source, Unset):
             price_source = self.price_source
 
@@ -75,7 +79,7 @@ class AiPoLineSuggestion:
 
         period_amount = self.period_amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if ai is not UNSET:
@@ -102,19 +106,19 @@ class AiPoLineSuggestion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_po_line_suggestion_ai import AiPoLineSuggestionAi
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _ai = d.pop("ai", UNSET)
-        ai: Union[Unset, AiPoLineSuggestionAi]
+        ai: AiPoLineSuggestionAi | Unset
         if isinstance(_ai, Unset):
             ai = UNSET
         else:
             ai = AiPoLineSuggestionAi.from_dict(_ai)
 
         _unit = d.pop("unit", UNSET)
-        unit: Union[Unset, AiPoLineSuggestionUnit]
+        unit: AiPoLineSuggestionUnit | Unset
         if isinstance(_unit, Unset):
             unit = UNSET
         else:
@@ -127,7 +131,7 @@ class AiPoLineSuggestion:
         currency = d.pop("currency", UNSET)
 
         _price_source = d.pop("priceSource", UNSET)
-        price_source: Union[Unset, AiPoLineSuggestionPriceSource]
+        price_source: AiPoLineSuggestionPriceSource | Unset
         if isinstance(_price_source, Unset):
             price_source = UNSET
         else:
@@ -158,7 +162,7 @@ class AiPoLineSuggestion:
         return ai_po_line_suggestion
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

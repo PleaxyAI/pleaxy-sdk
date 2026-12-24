@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BudgetControlSettingsMode = Literal["block", "off", "warn"]
 
-BUDGET_CONTROL_SETTINGS_MODE_VALUES: Set[BudgetControlSettingsMode] = {
+BUDGET_CONTROL_SETTINGS_MODE_VALUES: set[BudgetControlSettingsMode] = {
     "block",
     "off",
     "warn",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,28 +23,28 @@ T = TypeVar("T", bound="BankAccountViewRevealsItem")
 class BankAccountViewRevealsItem:
     """
     Attributes:
-        at (Union[Unset, str]):
-        by (Union[Unset, BankAccountViewRevealsItemBy]):
-        via (Union[Unset, BankAccountViewRevealsItemVia]):
+        at (str | Unset):
+        by (BankAccountViewRevealsItemBy | Unset):
+        via (BankAccountViewRevealsItemVia | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, "BankAccountViewRevealsItemBy"] = UNSET
-    via: Union[Unset, "BankAccountViewRevealsItemVia"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    by: BankAccountViewRevealsItemBy | Unset = UNSET
+    via: BankAccountViewRevealsItemVia | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
-        by: Union[Unset, Dict[str, Any]] = UNSET
+        by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.by, Unset):
             by = self.by.to_dict()
 
-        via: Union[Unset, Dict[str, Any]] = UNSET
+        via: dict[str, Any] | Unset = UNSET
         if not isinstance(self.via, Unset):
             via = self.via.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -53,7 +57,7 @@ class BankAccountViewRevealsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.bank_account_view_reveals_item_by import (
             BankAccountViewRevealsItemBy,
         )
@@ -61,18 +65,18 @@ class BankAccountViewRevealsItem:
             BankAccountViewRevealsItemVia,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         _by = d.pop("by", UNSET)
-        by: Union[Unset, BankAccountViewRevealsItemBy]
+        by: BankAccountViewRevealsItemBy | Unset
         if isinstance(_by, Unset):
             by = UNSET
         else:
             by = BankAccountViewRevealsItemBy.from_dict(_by)
 
         _via = d.pop("via", UNSET)
-        via: Union[Unset, BankAccountViewRevealsItemVia]
+        via: BankAccountViewRevealsItemVia | Unset
         if isinstance(_via, Unset):
             via = UNSET
         else:
@@ -88,7 +92,7 @@ class BankAccountViewRevealsItem:
         return bank_account_view_reveals_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

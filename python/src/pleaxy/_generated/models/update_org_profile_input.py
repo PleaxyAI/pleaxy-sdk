@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.update_org_profile_input_geography_preset_id import (
     UpdateOrgProfileInputGeographyPresetId,
@@ -33,64 +37,61 @@ T = TypeVar("T", bound="UpdateOrgProfileInput")
 class UpdateOrgProfileInput:
     """
     Attributes:
-        sells_categories (Union[Unset, List[UpdateOrgProfileInputSellsCategoriesItem]]): Supplier profiles only (ignored
-            for a buyer): what you sell, as Pleaxy category ids. The whole list each time; [] clears it. While you are
-            listed in the directory, buyers that don't know you find you by these, and under the UN segments each category
-            belongs to.
-        sells_segments (Union[Unset, List[UpdateOrgProfileInputSellsSegmentsItem]]): Supplier profiles only (ignored for
-            a buyer): what you sell, as two-digit UN standard (UNSPSC) segment codes, e.g. 43. The whole list each time; []
+        sells_categories (list[UpdateOrgProfileInputSellsCategoriesItem] | Unset): Supplier profiles only (ignored for a
+            buyer): what you sell, as Pleaxy category ids. The whole list each time; [] clears it. While you are listed in
+            the directory, buyers that don't know you find you by these, and under the UN segments each category belongs to.
+        sells_segments (list[UpdateOrgProfileInputSellsSegmentsItem] | Unset): Supplier profiles only (ignored for a
+            buyer): what you sell, as two-digit UN standard (UNSPSC) segment codes, e.g. 43. The whole list each time; []
             clears it.
-        region_name (Union[Unset, str]):
-        company_name (Union[Unset, str]):
-        billing_email (Union[Unset, str]):
-        billing_address (Union[Unset, str]):
-        billing_address_parts (Union[Unset, PostalAddressInput]):
-        tax_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        other_currencies (Union[Unset, List[str]]):
-        payment_currencies (Union[Unset, List[str]]):
-        primary_contact_name (Union[Unset, str]):
-        primary_contact_email (Union[Unset, str]):
-        countries (Union[Unset, List[str]]):
-        time_zone (Union[Unset, str]):
-        listed_in_directory (Union[Unset, bool]):
-        locale (Union[Unset, UpdateOrgProfileInputLocale]):
-        geography_preset_id (Union[Unset, UpdateOrgProfileInputGeographyPresetId]):
-        e_invoicing (Union[Unset, EInvoicingSettingsInput]):
+        region_name (str | Unset):
+        company_name (str | Unset):
+        billing_email (str | Unset):
+        billing_address (str | Unset):
+        billing_address_parts (PostalAddressInput | Unset):
+        tax_id (str | Unset):
+        currency (str | Unset):
+        other_currencies (list[str] | Unset):
+        payment_currencies (list[str] | Unset):
+        primary_contact_name (str | Unset):
+        primary_contact_email (str | Unset):
+        countries (list[str] | Unset):
+        time_zone (str | Unset):
+        listed_in_directory (bool | Unset):
+        locale (UpdateOrgProfileInputLocale | Unset):
+        geography_preset_id (UpdateOrgProfileInputGeographyPresetId | Unset):
+        e_invoicing (EInvoicingSettingsInput | Unset):
     """
 
-    sells_categories: Union[Unset, List[UpdateOrgProfileInputSellsCategoriesItem]] = (
-        UNSET
-    )
-    sells_segments: Union[Unset, List[UpdateOrgProfileInputSellsSegmentsItem]] = UNSET
-    region_name: Union[Unset, str] = UNSET
-    company_name: Union[Unset, str] = UNSET
-    billing_email: Union[Unset, str] = UNSET
-    billing_address: Union[Unset, str] = UNSET
-    billing_address_parts: Union[Unset, "PostalAddressInput"] = UNSET
-    tax_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    other_currencies: Union[Unset, List[str]] = UNSET
-    payment_currencies: Union[Unset, List[str]] = UNSET
-    primary_contact_name: Union[Unset, str] = UNSET
-    primary_contact_email: Union[Unset, str] = UNSET
-    countries: Union[Unset, List[str]] = UNSET
-    time_zone: Union[Unset, str] = UNSET
-    listed_in_directory: Union[Unset, bool] = UNSET
-    locale: Union[Unset, UpdateOrgProfileInputLocale] = UNSET
-    geography_preset_id: Union[Unset, UpdateOrgProfileInputGeographyPresetId] = UNSET
-    e_invoicing: Union[Unset, "EInvoicingSettingsInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    sells_categories: list[UpdateOrgProfileInputSellsCategoriesItem] | Unset = UNSET
+    sells_segments: list[UpdateOrgProfileInputSellsSegmentsItem] | Unset = UNSET
+    region_name: str | Unset = UNSET
+    company_name: str | Unset = UNSET
+    billing_email: str | Unset = UNSET
+    billing_address: str | Unset = UNSET
+    billing_address_parts: PostalAddressInput | Unset = UNSET
+    tax_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    other_currencies: list[str] | Unset = UNSET
+    payment_currencies: list[str] | Unset = UNSET
+    primary_contact_name: str | Unset = UNSET
+    primary_contact_email: str | Unset = UNSET
+    countries: list[str] | Unset = UNSET
+    time_zone: str | Unset = UNSET
+    listed_in_directory: bool | Unset = UNSET
+    locale: UpdateOrgProfileInputLocale | Unset = UNSET
+    geography_preset_id: UpdateOrgProfileInputGeographyPresetId | Unset = UNSET
+    e_invoicing: EInvoicingSettingsInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        sells_categories: Union[Unset, List[str]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        sells_categories: list[str] | Unset = UNSET
         if not isinstance(self.sells_categories, Unset):
             sells_categories = []
             for sells_categories_item_data in self.sells_categories:
                 sells_categories_item: str = sells_categories_item_data
                 sells_categories.append(sells_categories_item)
 
-        sells_segments: Union[Unset, List[str]] = UNSET
+        sells_segments: list[str] | Unset = UNSET
         if not isinstance(self.sells_segments, Unset):
             sells_segments = []
             for sells_segments_item_data in self.sells_segments:
@@ -105,7 +106,7 @@ class UpdateOrgProfileInput:
 
         billing_address = self.billing_address
 
-        billing_address_parts: Union[Unset, Dict[str, Any]] = UNSET
+        billing_address_parts: dict[str, Any] | Unset = UNSET
         if not isinstance(self.billing_address_parts, Unset):
             billing_address_parts = self.billing_address_parts.to_dict()
 
@@ -113,11 +114,11 @@ class UpdateOrgProfileInput:
 
         currency = self.currency
 
-        other_currencies: Union[Unset, List[str]] = UNSET
+        other_currencies: list[str] | Unset = UNSET
         if not isinstance(self.other_currencies, Unset):
             other_currencies = self.other_currencies
 
-        payment_currencies: Union[Unset, List[str]] = UNSET
+        payment_currencies: list[str] | Unset = UNSET
         if not isinstance(self.payment_currencies, Unset):
             payment_currencies = self.payment_currencies
 
@@ -125,7 +126,7 @@ class UpdateOrgProfileInput:
 
         primary_contact_email = self.primary_contact_email
 
-        countries: Union[Unset, List[str]] = UNSET
+        countries: list[str] | Unset = UNSET
         if not isinstance(self.countries, Unset):
             countries = self.countries
 
@@ -133,19 +134,19 @@ class UpdateOrgProfileInput:
 
         listed_in_directory = self.listed_in_directory
 
-        locale: Union[Unset, str] = UNSET
+        locale: str | Unset = UNSET
         if not isinstance(self.locale, Unset):
             locale = self.locale
 
-        geography_preset_id: Union[Unset, str] = UNSET
+        geography_preset_id: str | Unset = UNSET
         if not isinstance(self.geography_preset_id, Unset):
             geography_preset_id = self.geography_preset_id
 
-        e_invoicing: Union[Unset, Dict[str, Any]] = UNSET
+        e_invoicing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.e_invoicing, Unset):
             e_invoicing = self.e_invoicing.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if sells_categories is not UNSET:
@@ -190,30 +191,36 @@ class UpdateOrgProfileInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.e_invoicing_settings_input import EInvoicingSettingsInput
         from ..models.postal_address_input import PostalAddressInput
 
-        d = src_dict.copy()
-        sells_categories = []
+        d = dict(src_dict)
         _sells_categories = d.pop("sellsCategories", UNSET)
-        for sells_categories_item_data in _sells_categories or []:
-            sells_categories_item = (
-                check_update_org_profile_input_sells_categories_item(
-                    sells_categories_item_data
+        sells_categories: list[UpdateOrgProfileInputSellsCategoriesItem] | Unset = UNSET
+        if _sells_categories is not UNSET:
+            sells_categories = []
+            for sells_categories_item_data in _sells_categories:
+                sells_categories_item = (
+                    check_update_org_profile_input_sells_categories_item(
+                        sells_categories_item_data
+                    )
                 )
-            )
 
-            sells_categories.append(sells_categories_item)
+                sells_categories.append(sells_categories_item)
 
-        sells_segments = []
         _sells_segments = d.pop("sellsSegments", UNSET)
-        for sells_segments_item_data in _sells_segments or []:
-            sells_segments_item = check_update_org_profile_input_sells_segments_item(
-                sells_segments_item_data
-            )
+        sells_segments: list[UpdateOrgProfileInputSellsSegmentsItem] | Unset = UNSET
+        if _sells_segments is not UNSET:
+            sells_segments = []
+            for sells_segments_item_data in _sells_segments:
+                sells_segments_item = (
+                    check_update_org_profile_input_sells_segments_item(
+                        sells_segments_item_data
+                    )
+                )
 
-            sells_segments.append(sells_segments_item)
+                sells_segments.append(sells_segments_item)
 
         region_name = d.pop("regionName", UNSET)
 
@@ -224,7 +231,7 @@ class UpdateOrgProfileInput:
         billing_address = d.pop("billingAddress", UNSET)
 
         _billing_address_parts = d.pop("billingAddressParts", UNSET)
-        billing_address_parts: Union[Unset, PostalAddressInput]
+        billing_address_parts: PostalAddressInput | Unset
         if isinstance(_billing_address_parts, Unset):
             billing_address_parts = UNSET
         else:
@@ -234,29 +241,29 @@ class UpdateOrgProfileInput:
 
         currency = d.pop("currency", UNSET)
 
-        other_currencies = cast(List[str], d.pop("otherCurrencies", UNSET))
+        other_currencies = cast(list[str], d.pop("otherCurrencies", UNSET))
 
-        payment_currencies = cast(List[str], d.pop("paymentCurrencies", UNSET))
+        payment_currencies = cast(list[str], d.pop("paymentCurrencies", UNSET))
 
         primary_contact_name = d.pop("primaryContactName", UNSET)
 
         primary_contact_email = d.pop("primaryContactEmail", UNSET)
 
-        countries = cast(List[str], d.pop("countries", UNSET))
+        countries = cast(list[str], d.pop("countries", UNSET))
 
         time_zone = d.pop("timeZone", UNSET)
 
         listed_in_directory = d.pop("listedInDirectory", UNSET)
 
         _locale = d.pop("locale", UNSET)
-        locale: Union[Unset, UpdateOrgProfileInputLocale]
+        locale: UpdateOrgProfileInputLocale | Unset
         if isinstance(_locale, Unset):
             locale = UNSET
         else:
             locale = check_update_org_profile_input_locale(_locale)
 
         _geography_preset_id = d.pop("geographyPresetId", UNSET)
-        geography_preset_id: Union[Unset, UpdateOrgProfileInputGeographyPresetId]
+        geography_preset_id: UpdateOrgProfileInputGeographyPresetId | Unset
         if isinstance(_geography_preset_id, Unset):
             geography_preset_id = UNSET
         else:
@@ -265,7 +272,7 @@ class UpdateOrgProfileInput:
             )
 
         _e_invoicing = d.pop("eInvoicing", UNSET)
-        e_invoicing: Union[Unset, EInvoicingSettingsInput]
+        e_invoicing: EInvoicingSettingsInput | Unset
         if isinstance(_e_invoicing, Unset):
             e_invoicing = UNSET
         else:
@@ -297,7 +304,7 @@ class UpdateOrgProfileInput:
         return update_org_profile_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

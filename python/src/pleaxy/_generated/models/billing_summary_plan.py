@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingSummaryPlan = Literal[
     "assisted",
@@ -10,7 +10,7 @@ BillingSummaryPlan = Literal[
     "supplier-plus",
 ]
 
-BILLING_SUMMARY_PLAN_VALUES: Set[BillingSummaryPlan] = {
+BILLING_SUMMARY_PLAN_VALUES: set[BillingSummaryPlan] = {
     "assisted",
     "autonomous",
     "enterprise",

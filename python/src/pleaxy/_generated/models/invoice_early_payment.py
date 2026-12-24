@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_early_payment_source import (
     InvoiceEarlyPaymentSource,
@@ -20,36 +24,36 @@ T = TypeVar("T", bound="InvoiceEarlyPayment")
 class InvoiceEarlyPayment:
     """
     Attributes:
-        percent (Union[Unset, float]):
-        deadline (Union[Unset, str]):
-        source (Union[Unset, InvoiceEarlyPaymentSource]):
-        contract_id (Union[Unset, str]):
-        offered_by (Union[Unset, InvoiceEarlyPaymentOfferedBy]):
-        offered_at (Union[Unset, str]):
-        standing (Union[Unset, bool]):
+        percent (float | Unset):
+        deadline (str | Unset):
+        source (InvoiceEarlyPaymentSource | Unset):
+        contract_id (str | Unset):
+        offered_by (InvoiceEarlyPaymentOfferedBy | Unset):
+        offered_at (str | Unset):
+        standing (bool | Unset):
     """
 
-    percent: Union[Unset, float] = UNSET
-    deadline: Union[Unset, str] = UNSET
-    source: Union[Unset, InvoiceEarlyPaymentSource] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    offered_by: Union[Unset, "InvoiceEarlyPaymentOfferedBy"] = UNSET
-    offered_at: Union[Unset, str] = UNSET
-    standing: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    percent: float | Unset = UNSET
+    deadline: str | Unset = UNSET
+    source: InvoiceEarlyPaymentSource | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    offered_by: InvoiceEarlyPaymentOfferedBy | Unset = UNSET
+    offered_at: str | Unset = UNSET
+    standing: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         percent = self.percent
 
         deadline = self.deadline
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
         contract_id = self.contract_id
 
-        offered_by: Union[Unset, Dict[str, Any]] = UNSET
+        offered_by: dict[str, Any] | Unset = UNSET
         if not isinstance(self.offered_by, Unset):
             offered_by = self.offered_by.to_dict()
 
@@ -57,7 +61,7 @@ class InvoiceEarlyPayment:
 
         standing = self.standing
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if percent is not UNSET:
@@ -78,18 +82,18 @@ class InvoiceEarlyPayment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_early_payment_offered_by import (
             InvoiceEarlyPaymentOfferedBy,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         percent = d.pop("percent", UNSET)
 
         deadline = d.pop("deadline", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, InvoiceEarlyPaymentSource]
+        source: InvoiceEarlyPaymentSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -98,7 +102,7 @@ class InvoiceEarlyPayment:
         contract_id = d.pop("contractId", UNSET)
 
         _offered_by = d.pop("offeredBy", UNSET)
-        offered_by: Union[Unset, InvoiceEarlyPaymentOfferedBy]
+        offered_by: InvoiceEarlyPaymentOfferedBy | Unset
         if isinstance(_offered_by, Unset):
             offered_by = UNSET
         else:
@@ -122,7 +126,7 @@ class InvoiceEarlyPayment:
         return invoice_early_payment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

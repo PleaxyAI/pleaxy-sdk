@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceLineItemAiMeter = Literal[
     "audio_seconds",
@@ -20,7 +20,7 @@ InvoiceLineItemAiMeter = Literal[
     "seats",
 ]
 
-INVOICE_LINE_ITEM_AI_METER_VALUES: Set[InvoiceLineItemAiMeter] = {
+INVOICE_LINE_ITEM_AI_METER_VALUES: set[InvoiceLineItemAiMeter] = {
     "audio_seconds",
     "batch_input_tokens",
     "batch_output_tokens",

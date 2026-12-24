@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendGroupInvoicer = Literal[
     "anthropic",
@@ -24,7 +24,7 @@ AiSpendGroupInvoicer = Literal[
     "zoom",
 ]
 
-AI_SPEND_GROUP_INVOICER_VALUES: Set[AiSpendGroupInvoicer] = {
+AI_SPEND_GROUP_INVOICER_VALUES: set[AiSpendGroupInvoicer] = {
     "anthropic",
     "aws",
     "azure",

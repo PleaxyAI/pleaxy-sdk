@@ -1,24 +1,25 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.supplier_directory_page import SupplierDirectoryPage
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    offset: Union[Unset, str] = UNSET,
-    verified: Union[Unset, str] = UNSET,
-    country: Union[Unset, str] = UNSET,
-    segment: Union[Unset, str] = UNSET,
-    category: Union[Unset, str] = UNSET,
-    q: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    offset: str | Unset = UNSET,
+    verified: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    segment: str | Unset = UNSET,
+    category: str | Unset = UNSET,
+    q: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["offset"] = offset
 
@@ -34,7 +35,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/supplier-connections/directory/browse",
         "params": params,
@@ -44,21 +45,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SupplierDirectoryPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SupplierDirectoryPage:
     if response.status_code == 200:
         response_200 = SupplierDirectoryPage.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SupplierDirectoryPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SupplierDirectoryPage]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,14 +70,14 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    offset: Union[Unset, str] = UNSET,
-    verified: Union[Unset, str] = UNSET,
-    country: Union[Unset, str] = UNSET,
-    segment: Union[Unset, str] = UNSET,
-    category: Union[Unset, str] = UNSET,
-    q: Union[Unset, str] = UNSET,
-) -> Response[SupplierDirectoryPage]:
+    client: AuthenticatedClient | Client,
+    offset: str | Unset = UNSET,
+    verified: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    segment: str | Unset = UNSET,
+    category: str | Unset = UNSET,
+    q: str | Unset = UNSET,
+) -> Response[ApiError | SupplierDirectoryPage]:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
     UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
@@ -89,19 +90,19 @@ def sync_detailed(
     Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
-        offset (Union[Unset, str]):
-        verified (Union[Unset, str]):
-        country (Union[Unset, str]):
-        segment (Union[Unset, str]):
-        category (Union[Unset, str]):
-        q (Union[Unset, str]):
+        offset (str | Unset):
+        verified (str | Unset):
+        country (str | Unset):
+        segment (str | Unset):
+        category (str | Unset):
+        q (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierDirectoryPage]
+        Response[ApiError | SupplierDirectoryPage]
     """
 
     kwargs = _get_kwargs(
@@ -122,14 +123,14 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    offset: Union[Unset, str] = UNSET,
-    verified: Union[Unset, str] = UNSET,
-    country: Union[Unset, str] = UNSET,
-    segment: Union[Unset, str] = UNSET,
-    category: Union[Unset, str] = UNSET,
-    q: Union[Unset, str] = UNSET,
-) -> Optional[SupplierDirectoryPage]:
+    client: AuthenticatedClient | Client,
+    offset: str | Unset = UNSET,
+    verified: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    segment: str | Unset = UNSET,
+    category: str | Unset = UNSET,
+    q: str | Unset = UNSET,
+) -> ApiError | SupplierDirectoryPage | None:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
     UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
@@ -142,19 +143,19 @@ def sync(
     Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
-        offset (Union[Unset, str]):
-        verified (Union[Unset, str]):
-        country (Union[Unset, str]):
-        segment (Union[Unset, str]):
-        category (Union[Unset, str]):
-        q (Union[Unset, str]):
+        offset (str | Unset):
+        verified (str | Unset):
+        country (str | Unset):
+        segment (str | Unset):
+        category (str | Unset):
+        q (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierDirectoryPage
+        ApiError | SupplierDirectoryPage
     """
 
     return sync_detailed(
@@ -170,14 +171,14 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    offset: Union[Unset, str] = UNSET,
-    verified: Union[Unset, str] = UNSET,
-    country: Union[Unset, str] = UNSET,
-    segment: Union[Unset, str] = UNSET,
-    category: Union[Unset, str] = UNSET,
-    q: Union[Unset, str] = UNSET,
-) -> Response[SupplierDirectoryPage]:
+    client: AuthenticatedClient | Client,
+    offset: str | Unset = UNSET,
+    verified: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    segment: str | Unset = UNSET,
+    category: str | Unset = UNSET,
+    q: str | Unset = UNSET,
+) -> Response[ApiError | SupplierDirectoryPage]:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
     UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
@@ -190,19 +191,19 @@ async def asyncio_detailed(
     Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
-        offset (Union[Unset, str]):
-        verified (Union[Unset, str]):
-        country (Union[Unset, str]):
-        segment (Union[Unset, str]):
-        category (Union[Unset, str]):
-        q (Union[Unset, str]):
+        offset (str | Unset):
+        verified (str | Unset):
+        country (str | Unset):
+        segment (str | Unset):
+        category (str | Unset):
+        q (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SupplierDirectoryPage]
+        Response[ApiError | SupplierDirectoryPage]
     """
 
     kwargs = _get_kwargs(
@@ -221,14 +222,14 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    offset: Union[Unset, str] = UNSET,
-    verified: Union[Unset, str] = UNSET,
-    country: Union[Unset, str] = UNSET,
-    segment: Union[Unset, str] = UNSET,
-    category: Union[Unset, str] = UNSET,
-    q: Union[Unset, str] = UNSET,
-) -> Optional[SupplierDirectoryPage]:
+    client: AuthenticatedClient | Client,
+    offset: str | Unset = UNSET,
+    verified: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    segment: str | Unset = UNSET,
+    category: str | Unset = UNSET,
+    q: str | Unset = UNSET,
+) -> ApiError | SupplierDirectoryPage | None:
     """[Buyer] Browse the suppliers that chose to be found on Pleaxy, to find one you don't work with yet:
     all of them, or by `category` (a Pleaxy category id such as `software`), by `segment` (a two-digit
     UN standard code such as `43`; a category's suppliers are found under its segments too) by `q`, part
@@ -241,19 +242,19 @@ async def asyncio(
     Never a contact email. Everything a supplier lists is its own claim unless `verified`
 
     Args:
-        offset (Union[Unset, str]):
-        verified (Union[Unset, str]):
-        country (Union[Unset, str]):
-        segment (Union[Unset, str]):
-        category (Union[Unset, str]):
-        q (Union[Unset, str]):
+        offset (str | Unset):
+        verified (str | Unset):
+        country (str | Unset):
+        segment (str | Unset):
+        category (str | Unset):
+        q (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SupplierDirectoryPage
+        ApiError | SupplierDirectoryPage
     """
 
     return (

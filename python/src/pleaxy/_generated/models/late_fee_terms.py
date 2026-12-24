@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.late_fee_terms_basis import LateFeeTermsBasis, check_late_fee_terms_basis
 from ..models.late_fee_terms_statute import (
@@ -21,42 +25,42 @@ T = TypeVar("T", bound="LateFeeTerms")
 class LateFeeTerms:
     """
     Attributes:
-        grace_days (Union[Unset, float]):
-        basis (Union[Unset, LateFeeTermsBasis]):
-        statute (Union[Unset, LateFeeTermsStatute]):
-        statute_country (Union[Unset, str]):
-        interest (Union[Unset, LateFeeTermsInterest]):
-        fixed_charge (Union[Unset, float]):
+        grace_days (float | Unset):
+        basis (LateFeeTermsBasis | Unset):
+        statute (LateFeeTermsStatute | Unset):
+        statute_country (str | Unset):
+        interest (LateFeeTermsInterest | Unset):
+        fixed_charge (float | Unset):
     """
 
-    grace_days: Union[Unset, float] = UNSET
-    basis: Union[Unset, LateFeeTermsBasis] = UNSET
-    statute: Union[Unset, LateFeeTermsStatute] = UNSET
-    statute_country: Union[Unset, str] = UNSET
-    interest: Union[Unset, "LateFeeTermsInterest"] = UNSET
-    fixed_charge: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    grace_days: float | Unset = UNSET
+    basis: LateFeeTermsBasis | Unset = UNSET
+    statute: LateFeeTermsStatute | Unset = UNSET
+    statute_country: str | Unset = UNSET
+    interest: LateFeeTermsInterest | Unset = UNSET
+    fixed_charge: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         grace_days = self.grace_days
 
-        basis: Union[Unset, str] = UNSET
+        basis: str | Unset = UNSET
         if not isinstance(self.basis, Unset):
             basis = self.basis
 
-        statute: Union[Unset, str] = UNSET
+        statute: str | Unset = UNSET
         if not isinstance(self.statute, Unset):
             statute = self.statute
 
         statute_country = self.statute_country
 
-        interest: Union[Unset, Dict[str, Any]] = UNSET
+        interest: dict[str, Any] | Unset = UNSET
         if not isinstance(self.interest, Unset):
             interest = self.interest.to_dict()
 
         fixed_charge = self.fixed_charge
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if grace_days is not UNSET:
@@ -75,21 +79,21 @@ class LateFeeTerms:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.late_fee_terms_interest import LateFeeTermsInterest
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         grace_days = d.pop("graceDays", UNSET)
 
         _basis = d.pop("basis", UNSET)
-        basis: Union[Unset, LateFeeTermsBasis]
+        basis: LateFeeTermsBasis | Unset
         if isinstance(_basis, Unset):
             basis = UNSET
         else:
             basis = check_late_fee_terms_basis(_basis)
 
         _statute = d.pop("statute", UNSET)
-        statute: Union[Unset, LateFeeTermsStatute]
+        statute: LateFeeTermsStatute | Unset
         if isinstance(_statute, Unset):
             statute = UNSET
         else:
@@ -98,7 +102,7 @@ class LateFeeTerms:
         statute_country = d.pop("statuteCountry", UNSET)
 
         _interest = d.pop("interest", UNSET)
-        interest: Union[Unset, LateFeeTermsInterest]
+        interest: LateFeeTermsInterest | Unset
         if isinstance(_interest, Unset):
             interest = UNSET
         else:
@@ -119,7 +123,7 @@ class LateFeeTerms:
         return late_fee_terms
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

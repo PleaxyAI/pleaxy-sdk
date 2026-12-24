@@ -1,16 +1,11 @@
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    List,
-    Type,
-    TypeVar,
-    Union,
-    cast,
-)
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_comparison_status import (
     SourcingComparisonStatus,
@@ -44,46 +39,46 @@ T = TypeVar("T", bound="SourcingComparison")
 class SourcingComparison:
     """
     Attributes:
-        rfq_id (Union[Unset, str]):
-        status (Union[Unset, SourcingComparisonStatus]):
-        currency (Union[Unset, str]):
-        today (Union[Unset, str]):
-        lines (Union[Unset, List['SourcingComparisonLine']]):
-        responders (Union[Unset, List['SourcingComparisonResponder']]):
-        lowest_total (Union['SourcingComparisonLowestTotalType0', None, Unset]):
-        declined (Union[Unset, List['SourcingComparisonDeclinedItem']]):
-        no_answer (Union[Unset, List['SourcingComparisonNoAnswerItem']]):
-        questionnaire (Union[Unset, SourcingComparisonQuestionnaire]):
-        round_ (Union[Unset, float]):
-        rounds (Union[Unset, float]):
-        criteria (Union[Unset, List['SourcingCriterion']]):
-        evaluation (Union[Unset, SourcingComparisonEvaluation]):
+        rfq_id (str | Unset):
+        status (SourcingComparisonStatus | Unset):
+        currency (str | Unset):
+        today (str | Unset):
+        lines (list[SourcingComparisonLine] | Unset):
+        responders (list[SourcingComparisonResponder] | Unset):
+        lowest_total (None | SourcingComparisonLowestTotalType0 | Unset):
+        declined (list[SourcingComparisonDeclinedItem] | Unset):
+        no_answer (list[SourcingComparisonNoAnswerItem] | Unset):
+        questionnaire (SourcingComparisonQuestionnaire | Unset):
+        round_ (float | Unset):
+        rounds (float | Unset):
+        criteria (list[SourcingCriterion] | Unset):
+        evaluation (SourcingComparisonEvaluation | Unset):
     """
 
-    rfq_id: Union[Unset, str] = UNSET
-    status: Union[Unset, SourcingComparisonStatus] = UNSET
-    currency: Union[Unset, str] = UNSET
-    today: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["SourcingComparisonLine"]] = UNSET
-    responders: Union[Unset, List["SourcingComparisonResponder"]] = UNSET
-    lowest_total: Union["SourcingComparisonLowestTotalType0", None, Unset] = UNSET
-    declined: Union[Unset, List["SourcingComparisonDeclinedItem"]] = UNSET
-    no_answer: Union[Unset, List["SourcingComparisonNoAnswerItem"]] = UNSET
-    questionnaire: Union[Unset, "SourcingComparisonQuestionnaire"] = UNSET
-    round_: Union[Unset, float] = UNSET
-    rounds: Union[Unset, float] = UNSET
-    criteria: Union[Unset, List["SourcingCriterion"]] = UNSET
-    evaluation: Union[Unset, "SourcingComparisonEvaluation"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    rfq_id: str | Unset = UNSET
+    status: SourcingComparisonStatus | Unset = UNSET
+    currency: str | Unset = UNSET
+    today: str | Unset = UNSET
+    lines: list[SourcingComparisonLine] | Unset = UNSET
+    responders: list[SourcingComparisonResponder] | Unset = UNSET
+    lowest_total: None | SourcingComparisonLowestTotalType0 | Unset = UNSET
+    declined: list[SourcingComparisonDeclinedItem] | Unset = UNSET
+    no_answer: list[SourcingComparisonNoAnswerItem] | Unset = UNSET
+    questionnaire: SourcingComparisonQuestionnaire | Unset = UNSET
+    round_: float | Unset = UNSET
+    rounds: float | Unset = UNSET
+    criteria: list[SourcingCriterion] | Unset = UNSET
+    evaluation: SourcingComparisonEvaluation | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.sourcing_comparison_lowest_total_type_0 import (
             SourcingComparisonLowestTotalType0,
         )
 
         rfq_id = self.rfq_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -91,21 +86,21 @@ class SourcingComparison:
 
         today = self.today
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        responders: Union[Unset, List[Dict[str, Any]]] = UNSET
+        responders: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.responders, Unset):
             responders = []
             for responders_item_data in self.responders:
                 responders_item = responders_item_data.to_dict()
                 responders.append(responders_item)
 
-        lowest_total: Union[Dict[str, Any], None, Unset]
+        lowest_total: dict[str, Any] | None | Unset
         if isinstance(self.lowest_total, Unset):
             lowest_total = UNSET
         elif isinstance(self.lowest_total, SourcingComparisonLowestTotalType0):
@@ -113,21 +108,21 @@ class SourcingComparison:
         else:
             lowest_total = self.lowest_total
 
-        declined: Union[Unset, List[Dict[str, Any]]] = UNSET
+        declined: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.declined, Unset):
             declined = []
             for declined_item_data in self.declined:
                 declined_item = declined_item_data.to_dict()
                 declined.append(declined_item)
 
-        no_answer: Union[Unset, List[Dict[str, Any]]] = UNSET
+        no_answer: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.no_answer, Unset):
             no_answer = []
             for no_answer_item_data in self.no_answer:
                 no_answer_item = no_answer_item_data.to_dict()
                 no_answer.append(no_answer_item)
 
-        questionnaire: Union[Unset, Dict[str, Any]] = UNSET
+        questionnaire: dict[str, Any] | Unset = UNSET
         if not isinstance(self.questionnaire, Unset):
             questionnaire = self.questionnaire.to_dict()
 
@@ -135,18 +130,18 @@ class SourcingComparison:
 
         rounds = self.rounds
 
-        criteria: Union[Unset, List[Dict[str, Any]]] = UNSET
+        criteria: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.criteria, Unset):
             criteria = []
             for criteria_item_data in self.criteria:
                 criteria_item = criteria_item_data.to_dict()
                 criteria.append(criteria_item)
 
-        evaluation: Union[Unset, Dict[str, Any]] = UNSET
+        evaluation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.evaluation, Unset):
             evaluation = self.evaluation.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if rfq_id is not UNSET:
@@ -181,7 +176,7 @@ class SourcingComparison:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_comparison_declined_item import (
             SourcingComparisonDeclinedItem,
         )
@@ -199,11 +194,11 @@ class SourcingComparison:
         from ..models.sourcing_comparison_responder import SourcingComparisonResponder
         from ..models.sourcing_criterion import SourcingCriterion
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         rfq_id = d.pop("rfqId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SourcingComparisonStatus]
+        status: SourcingComparisonStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -213,25 +208,29 @@ class SourcingComparison:
 
         today = d.pop("today", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = SourcingComparisonLine.from_dict(lines_item_data)
+        lines: list[SourcingComparisonLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = SourcingComparisonLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
-        responders = []
         _responders = d.pop("responders", UNSET)
-        for responders_item_data in _responders or []:
-            responders_item = SourcingComparisonResponder.from_dict(
-                responders_item_data
-            )
+        responders: list[SourcingComparisonResponder] | Unset = UNSET
+        if _responders is not UNSET:
+            responders = []
+            for responders_item_data in _responders:
+                responders_item = SourcingComparisonResponder.from_dict(
+                    responders_item_data
+                )
 
-            responders.append(responders_item)
+                responders.append(responders_item)
 
         def _parse_lowest_total(
             data: object,
-        ) -> Union["SourcingComparisonLowestTotalType0", None, Unset]:
+        ) -> None | SourcingComparisonLowestTotalType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -242,30 +241,36 @@ class SourcingComparison:
                 lowest_total_type_0 = SourcingComparisonLowestTotalType0.from_dict(data)
 
                 return lowest_total_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["SourcingComparisonLowestTotalType0", None, Unset], data)
+            return cast(None | SourcingComparisonLowestTotalType0 | Unset, data)
 
         lowest_total = _parse_lowest_total(d.pop("lowestTotal", UNSET))
 
-        declined = []
         _declined = d.pop("declined", UNSET)
-        for declined_item_data in _declined or []:
-            declined_item = SourcingComparisonDeclinedItem.from_dict(declined_item_data)
+        declined: list[SourcingComparisonDeclinedItem] | Unset = UNSET
+        if _declined is not UNSET:
+            declined = []
+            for declined_item_data in _declined:
+                declined_item = SourcingComparisonDeclinedItem.from_dict(
+                    declined_item_data
+                )
 
-            declined.append(declined_item)
+                declined.append(declined_item)
 
-        no_answer = []
         _no_answer = d.pop("noAnswer", UNSET)
-        for no_answer_item_data in _no_answer or []:
-            no_answer_item = SourcingComparisonNoAnswerItem.from_dict(
-                no_answer_item_data
-            )
+        no_answer: list[SourcingComparisonNoAnswerItem] | Unset = UNSET
+        if _no_answer is not UNSET:
+            no_answer = []
+            for no_answer_item_data in _no_answer:
+                no_answer_item = SourcingComparisonNoAnswerItem.from_dict(
+                    no_answer_item_data
+                )
 
-            no_answer.append(no_answer_item)
+                no_answer.append(no_answer_item)
 
         _questionnaire = d.pop("questionnaire", UNSET)
-        questionnaire: Union[Unset, SourcingComparisonQuestionnaire]
+        questionnaire: SourcingComparisonQuestionnaire | Unset
         if isinstance(_questionnaire, Unset):
             questionnaire = UNSET
         else:
@@ -275,15 +280,17 @@ class SourcingComparison:
 
         rounds = d.pop("rounds", UNSET)
 
-        criteria = []
         _criteria = d.pop("criteria", UNSET)
-        for criteria_item_data in _criteria or []:
-            criteria_item = SourcingCriterion.from_dict(criteria_item_data)
+        criteria: list[SourcingCriterion] | Unset = UNSET
+        if _criteria is not UNSET:
+            criteria = []
+            for criteria_item_data in _criteria:
+                criteria_item = SourcingCriterion.from_dict(criteria_item_data)
 
-            criteria.append(criteria_item)
+                criteria.append(criteria_item)
 
         _evaluation = d.pop("evaluation", UNSET)
-        evaluation: Union[Unset, SourcingComparisonEvaluation]
+        evaluation: SourcingComparisonEvaluation | Unset
         if isinstance(_evaluation, Unset):
             evaluation = UNSET
         else:
@@ -310,7 +317,7 @@ class SourcingComparison:
         return sourcing_comparison
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

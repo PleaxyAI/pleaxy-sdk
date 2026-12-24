@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.invoice_buyer_view import InvoiceBuyerView
 from ...types import Response
 
 
 def _get_kwargs(
     invoice_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/invoices/{invoice_id}/payment-record".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[InvoiceBuyerView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | InvoiceBuyerView:
     if response.status_code == 200:
         response_200 = InvoiceBuyerView.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[InvoiceBuyerView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | InvoiceBuyerView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | InvoiceBuyerView]:
     """[Buyer] Withdraw a payment record: { confirm: true }. The invoice reads as unpaid again, the
     supplier is told, and any later remittance advice is marked Revised or Withdrawn. It doesn't cancel
     or reverse any payment. 409 NO_PAYMENT_RECORD when there is none. Human session only.
@@ -63,7 +65,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InvoiceBuyerView]
+        Response[ApiError | InvoiceBuyerView]
     """
 
     kwargs = _get_kwargs(
@@ -80,8 +82,8 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | InvoiceBuyerView | None:
     """[Buyer] Withdraw a payment record: { confirm: true }. The invoice reads as unpaid again, the
     supplier is told, and any later remittance advice is marked Revised or Withdrawn. It doesn't cancel
     or reverse any payment. 409 NO_PAYMENT_RECORD when there is none. Human session only.
@@ -94,7 +96,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InvoiceBuyerView
+        ApiError | InvoiceBuyerView
     """
 
     return sync_detailed(
@@ -106,8 +108,8 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | InvoiceBuyerView]:
     """[Buyer] Withdraw a payment record: { confirm: true }. The invoice reads as unpaid again, the
     supplier is told, and any later remittance advice is marked Revised or Withdrawn. It doesn't cancel
     or reverse any payment. 409 NO_PAYMENT_RECORD when there is none. Human session only.
@@ -120,7 +122,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InvoiceBuyerView]
+        Response[ApiError | InvoiceBuyerView]
     """
 
     kwargs = _get_kwargs(
@@ -135,8 +137,8 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | InvoiceBuyerView | None:
     """[Buyer] Withdraw a payment record: { confirm: true }. The invoice reads as unpaid again, the
     supplier is told, and any later remittance advice is marked Revised or Withdrawn. It doesn't cancel
     or reverse any payment. 409 NO_PAYMENT_RECORD when there is none. Human session only.
@@ -149,7 +151,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InvoiceBuyerView
+        ApiError | InvoiceBuyerView
     """
 
     return (

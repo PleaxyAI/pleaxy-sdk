@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.close_credit_request_input_outcome import (
     CloseCreditRequestInputOutcome,
@@ -22,31 +26,31 @@ class CloseCreditRequestInput:
     Attributes:
         outcome (CloseCreditRequestInputOutcome): credited needs a linked credit note, and is recorded as
             partly_credited when they cover less than asked. declined needs reason.
-        reason (Union[Unset, str]): declined: the supplier's reason, up to 1000 characters.
-        debit_note_id (Union[Unset, str]): Only for a request that stands for an amount held back on an invoice already
-            paid without it: the supplier's debit note against that invoice that pays what is still held back
-            (hold.debitNotes on GetCreditRequest).
-        payment (Union[Unset, HeldBackPaymentInput]):
+        reason (str | Unset): declined: the supplier's reason, up to 1000 characters.
+        debit_note_id (str | Unset): Only for a request that stands for an amount held back on an invoice already paid
+            without it: the supplier's debit note against that invoice that pays what is still held back (hold.debitNotes on
+            GetCreditRequest).
+        payment (HeldBackPaymentInput | Unset):
     """
 
     outcome: CloseCreditRequestInputOutcome
-    reason: Union[Unset, str] = UNSET
-    debit_note_id: Union[Unset, str] = UNSET
-    payment: Union[Unset, "HeldBackPaymentInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    reason: str | Unset = UNSET
+    debit_note_id: str | Unset = UNSET
+    payment: HeldBackPaymentInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         outcome: str = self.outcome
 
         reason = self.reason
 
         debit_note_id = self.debit_note_id
 
-        payment: Union[Unset, Dict[str, Any]] = UNSET
+        payment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment, Unset):
             payment = self.payment.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -63,10 +67,10 @@ class CloseCreditRequestInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.held_back_payment_input import HeldBackPaymentInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         outcome = check_close_credit_request_input_outcome(d.pop("outcome"))
 
         reason = d.pop("reason", UNSET)
@@ -74,7 +78,7 @@ class CloseCreditRequestInput:
         debit_note_id = d.pop("debitNoteId", UNSET)
 
         _payment = d.pop("payment", UNSET)
-        payment: Union[Unset, HeldBackPaymentInput]
+        payment: HeldBackPaymentInput | Unset
         if isinstance(_payment, Unset):
             payment = UNSET
         else:
@@ -91,7 +95,7 @@ class CloseCreditRequestInput:
         return close_credit_request_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountHistoryEntryVerification = Literal[
     "buyer_approved", "paid_before", "supplier_confirmed"
 ]
 
-SUPPLIER_BANK_ACCOUNT_HISTORY_ENTRY_VERIFICATION_VALUES: Set[
+SUPPLIER_BANK_ACCOUNT_HISTORY_ENTRY_VERIFICATION_VALUES: set[
     SupplierBankAccountHistoryEntryVerification
 ] = {
     "buyer_approved",

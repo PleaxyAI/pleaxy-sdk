@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.buyer_sourcing_response_view_answered_via import (
     BuyerSourcingResponseViewAnsweredVia,
@@ -22,48 +26,48 @@ T = TypeVar("T", bound="BuyerSourcingResponseView")
 class BuyerSourcingResponseView:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        lines (Union[Unset, List['SourcingResponseLine']]):
-        valid_until (Union[Unset, str]):
-        payment_terms_days (Union[Unset, float]):
-        reference (Union[Unset, str]):
-        note (Union[Unset, str]):
-        attachments (Union[Unset, List['SourcingAttachment']]):
-        quote_import_id (Union[Unset, str]):
-        submitted_at (Union[Unset, str]):
-        version (Union[Unset, float]):
-        total (Union[None, Unset, float]):
-        answers (Union[Unset, List['SourcingQuestionAnswer']]):
-        answered_via (Union[Unset, BuyerSourcingResponseViewAnsweredVia]):
-        answered_by_email (Union[Unset, str]):
-        carried_from (Union[Unset, float]):
+        supplier_key (str | Unset):
+        supplier_name (str | Unset):
+        lines (list[SourcingResponseLine] | Unset):
+        valid_until (str | Unset):
+        payment_terms_days (float | Unset):
+        reference (str | Unset):
+        note (str | Unset):
+        attachments (list[SourcingAttachment] | Unset):
+        quote_import_id (str | Unset):
+        submitted_at (str | Unset):
+        version (float | Unset):
+        total (float | None | Unset):
+        answers (list[SourcingQuestionAnswer] | Unset):
+        answered_via (BuyerSourcingResponseViewAnsweredVia | Unset):
+        answered_by_email (str | Unset):
+        carried_from (float | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["SourcingResponseLine"]] = UNSET
-    valid_until: Union[Unset, str] = UNSET
-    payment_terms_days: Union[Unset, float] = UNSET
-    reference: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    attachments: Union[Unset, List["SourcingAttachment"]] = UNSET
-    quote_import_id: Union[Unset, str] = UNSET
-    submitted_at: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    total: Union[None, Unset, float] = UNSET
-    answers: Union[Unset, List["SourcingQuestionAnswer"]] = UNSET
-    answered_via: Union[Unset, BuyerSourcingResponseViewAnsweredVia] = UNSET
-    answered_by_email: Union[Unset, str] = UNSET
-    carried_from: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    lines: list[SourcingResponseLine] | Unset = UNSET
+    valid_until: str | Unset = UNSET
+    payment_terms_days: float | Unset = UNSET
+    reference: str | Unset = UNSET
+    note: str | Unset = UNSET
+    attachments: list[SourcingAttachment] | Unset = UNSET
+    quote_import_id: str | Unset = UNSET
+    submitted_at: str | Unset = UNSET
+    version: float | Unset = UNSET
+    total: float | None | Unset = UNSET
+    answers: list[SourcingQuestionAnswer] | Unset = UNSET
+    answered_via: BuyerSourcingResponseViewAnsweredVia | Unset = UNSET
+    answered_by_email: str | Unset = UNSET
+    carried_from: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         supplier_name = self.supplier_name
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -78,7 +82,7 @@ class BuyerSourcingResponseView:
 
         note = self.note
 
-        attachments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        attachments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.attachments, Unset):
             attachments = []
             for attachments_item_data in self.attachments:
@@ -91,20 +95,20 @@ class BuyerSourcingResponseView:
 
         version = self.version
 
-        total: Union[None, Unset, float]
+        total: float | None | Unset
         if isinstance(self.total, Unset):
             total = UNSET
         else:
             total = self.total
 
-        answers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        answers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.answers, Unset):
             answers = []
             for answers_item_data in self.answers:
                 answers_item = answers_item_data.to_dict()
                 answers.append(answers_item)
 
-        answered_via: Union[Unset, str] = UNSET
+        answered_via: str | Unset = UNSET
         if not isinstance(self.answered_via, Unset):
             answered_via = self.answered_via
 
@@ -112,7 +116,7 @@ class BuyerSourcingResponseView:
 
         carried_from = self.carried_from
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -151,22 +155,24 @@ class BuyerSourcingResponseView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_attachment import SourcingAttachment
         from ..models.sourcing_question_answer import SourcingQuestionAnswer
         from ..models.sourcing_response_line import SourcingResponseLine
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         supplier_name = d.pop("supplierName", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = SourcingResponseLine.from_dict(lines_item_data)
+        lines: list[SourcingResponseLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = SourcingResponseLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         valid_until = d.pop("validUntil", UNSET)
 
@@ -176,12 +182,14 @@ class BuyerSourcingResponseView:
 
         note = d.pop("note", UNSET)
 
-        attachments = []
         _attachments = d.pop("attachments", UNSET)
-        for attachments_item_data in _attachments or []:
-            attachments_item = SourcingAttachment.from_dict(attachments_item_data)
+        attachments: list[SourcingAttachment] | Unset = UNSET
+        if _attachments is not UNSET:
+            attachments = []
+            for attachments_item_data in _attachments:
+                attachments_item = SourcingAttachment.from_dict(attachments_item_data)
 
-            attachments.append(attachments_item)
+                attachments.append(attachments_item)
 
         quote_import_id = d.pop("quoteImportId", UNSET)
 
@@ -189,24 +197,26 @@ class BuyerSourcingResponseView:
 
         version = d.pop("version", UNSET)
 
-        def _parse_total(data: object) -> Union[None, Unset, float]:
+        def _parse_total(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         total = _parse_total(d.pop("total", UNSET))
 
-        answers = []
         _answers = d.pop("answers", UNSET)
-        for answers_item_data in _answers or []:
-            answers_item = SourcingQuestionAnswer.from_dict(answers_item_data)
+        answers: list[SourcingQuestionAnswer] | Unset = UNSET
+        if _answers is not UNSET:
+            answers = []
+            for answers_item_data in _answers:
+                answers_item = SourcingQuestionAnswer.from_dict(answers_item_data)
 
-            answers.append(answers_item)
+                answers.append(answers_item)
 
         _answered_via = d.pop("answeredVia", UNSET)
-        answered_via: Union[Unset, BuyerSourcingResponseViewAnsweredVia]
+        answered_via: BuyerSourcingResponseViewAnsweredVia | Unset
         if isinstance(_answered_via, Unset):
             answered_via = UNSET
         else:
@@ -241,7 +251,7 @@ class BuyerSourcingResponseView:
         return buyer_sourcing_response_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

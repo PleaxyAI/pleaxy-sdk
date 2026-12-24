@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.create_feed_invoice_input import CreateFeedInvoiceInput
 from ...models.invoice_supplier_view import InvoiceSupplierView
 from ...models.supplier_credit_note_view import SupplierCreditNoteView
@@ -15,19 +16,18 @@ def _get_kwargs(
     connection_id: str,
     *,
     body: CreateFeedInvoiceInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/connections/{connection_id}".format(
-            connection_id=connection_id,
+            connection_id=quote(str(connection_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -35,13 +35,13 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union["InvoiceSupplierView", "SupplierCreditNoteView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | InvoiceSupplierView | SupplierCreditNoteView:
     if response.status_code == 201:
 
         def _parse_response_201(
             data: object,
-        ) -> Union["InvoiceSupplierView", "SupplierCreditNoteView"]:
+        ) -> InvoiceSupplierView | SupplierCreditNoteView:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -50,7 +50,7 @@ def _parse_response(
                 )
 
                 return componentsschemas_submit_feed_invoice_result_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -63,15 +63,15 @@ def _parse_response(
         response_201 = _parse_response_201(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union["InvoiceSupplierView", "SupplierCreditNoteView"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | InvoiceSupplierView | SupplierCreditNoteView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,9 +83,9 @@ def _build_response(
 def sync_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFeedInvoiceInput,
-) -> Response[Union["InvoiceSupplierView", "SupplierCreditNoteView"]]:
+) -> Response[ApiError | InvoiceSupplierView | SupplierCreditNoteView]:
     r"""[Supplier] Submit an invoice - or a credit note: UBL <CreditNote>, a cXML credit memo, or JSON with
     documentType \"credit_note\" - to one connected buyer from an automated feed (JSON, UBL 2.1 or
     cXML). API key with the invoices:feed scope only; the buyer must turn on automated invoices for the
@@ -100,7 +100,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['InvoiceSupplierView', 'SupplierCreditNoteView']]
+        Response[ApiError | InvoiceSupplierView | SupplierCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -118,9 +118,9 @@ def sync_detailed(
 def sync(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFeedInvoiceInput,
-) -> Optional[Union["InvoiceSupplierView", "SupplierCreditNoteView"]]:
+) -> ApiError | InvoiceSupplierView | SupplierCreditNoteView | None:
     r"""[Supplier] Submit an invoice - or a credit note: UBL <CreditNote>, a cXML credit memo, or JSON with
     documentType \"credit_note\" - to one connected buyer from an automated feed (JSON, UBL 2.1 or
     cXML). API key with the invoices:feed scope only; the buyer must turn on automated invoices for the
@@ -135,7 +135,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['InvoiceSupplierView', 'SupplierCreditNoteView']
+        ApiError | InvoiceSupplierView | SupplierCreditNoteView
     """
 
     return sync_detailed(
@@ -148,9 +148,9 @@ def sync(
 async def asyncio_detailed(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFeedInvoiceInput,
-) -> Response[Union["InvoiceSupplierView", "SupplierCreditNoteView"]]:
+) -> Response[ApiError | InvoiceSupplierView | SupplierCreditNoteView]:
     r"""[Supplier] Submit an invoice - or a credit note: UBL <CreditNote>, a cXML credit memo, or JSON with
     documentType \"credit_note\" - to one connected buyer from an automated feed (JSON, UBL 2.1 or
     cXML). API key with the invoices:feed scope only; the buyer must turn on automated invoices for the
@@ -165,7 +165,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union['InvoiceSupplierView', 'SupplierCreditNoteView']]
+        Response[ApiError | InvoiceSupplierView | SupplierCreditNoteView]
     """
 
     kwargs = _get_kwargs(
@@ -181,9 +181,9 @@ async def asyncio_detailed(
 async def asyncio(
     connection_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CreateFeedInvoiceInput,
-) -> Optional[Union["InvoiceSupplierView", "SupplierCreditNoteView"]]:
+) -> ApiError | InvoiceSupplierView | SupplierCreditNoteView | None:
     r"""[Supplier] Submit an invoice - or a credit note: UBL <CreditNote>, a cXML credit memo, or JSON with
     documentType \"credit_note\" - to one connected buyer from an automated feed (JSON, UBL 2.1 or
     cXML). API key with the invoices:feed scope only; the buyer must turn on automated invoices for the
@@ -198,7 +198,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union['InvoiceSupplierView', 'SupplierCreditNoteView']
+        ApiError | InvoiceSupplierView | SupplierCreditNoteView
     """
 
     return (

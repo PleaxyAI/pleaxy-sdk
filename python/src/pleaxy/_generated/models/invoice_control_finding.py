@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_control_finding_code import (
     InvoiceControlFindingCode,
@@ -20,32 +24,32 @@ T = TypeVar("T", bound="InvoiceControlFinding")
 class InvoiceControlFinding:
     """
     Attributes:
-        code (Union[Unset, InvoiceControlFindingCode]):
-        message (Union[Unset, str]):
-        message_id (Union[Unset, str]):
-        params (Union[Unset, ServerMessageParams]):
-        invoice_line (Union[Unset, float]):
-        po_line_no (Union[Unset, float]):
-        contract_id (Union[Unset, str]):
-        allowed (Union[Unset, float]):
-        billed (Union[Unset, float]):
-        contract_version (Union[Unset, float]):
+        code (InvoiceControlFindingCode | Unset):
+        message (str | Unset):
+        message_id (str | Unset):
+        params (ServerMessageParams | Unset):
+        invoice_line (float | Unset):
+        po_line_no (float | Unset):
+        contract_id (str | Unset):
+        allowed (float | Unset):
+        billed (float | Unset):
+        contract_version (float | Unset):
     """
 
-    code: Union[Unset, InvoiceControlFindingCode] = UNSET
-    message: Union[Unset, str] = UNSET
-    message_id: Union[Unset, str] = UNSET
-    params: Union[Unset, "ServerMessageParams"] = UNSET
-    invoice_line: Union[Unset, float] = UNSET
-    po_line_no: Union[Unset, float] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    allowed: Union[Unset, float] = UNSET
-    billed: Union[Unset, float] = UNSET
-    contract_version: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    code: InvoiceControlFindingCode | Unset = UNSET
+    message: str | Unset = UNSET
+    message_id: str | Unset = UNSET
+    params: ServerMessageParams | Unset = UNSET
+    invoice_line: float | Unset = UNSET
+    po_line_no: float | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    allowed: float | Unset = UNSET
+    billed: float | Unset = UNSET
+    contract_version: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        code: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        code: str | Unset = UNSET
         if not isinstance(self.code, Unset):
             code = self.code
 
@@ -53,7 +57,7 @@ class InvoiceControlFinding:
 
         message_id = self.message_id
 
-        params: Union[Unset, Dict[str, Any]] = UNSET
+        params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.params, Unset):
             params = self.params.to_dict()
 
@@ -69,7 +73,7 @@ class InvoiceControlFinding:
 
         contract_version = self.contract_version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if code is not UNSET:
@@ -96,12 +100,12 @@ class InvoiceControlFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.server_message_params import ServerMessageParams
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _code = d.pop("code", UNSET)
-        code: Union[Unset, InvoiceControlFindingCode]
+        code: InvoiceControlFindingCode | Unset
         if isinstance(_code, Unset):
             code = UNSET
         else:
@@ -112,7 +116,7 @@ class InvoiceControlFinding:
         message_id = d.pop("messageId", UNSET)
 
         _params = d.pop("params", UNSET)
-        params: Union[Unset, ServerMessageParams]
+        params: ServerMessageParams | Unset
         if isinstance(_params, Unset):
             params = UNSET
         else:
@@ -147,7 +151,7 @@ class InvoiceControlFinding:
         return invoice_control_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

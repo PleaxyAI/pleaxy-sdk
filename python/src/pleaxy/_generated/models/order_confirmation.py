@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.order_confirmation_operation import (
     OrderConfirmationOperation,
@@ -30,43 +34,43 @@ class OrderConfirmation:
     """
     Attributes:
         id (str):
-        po_id (Union[Unset, str]):
-        outcome (Union[Unset, OrderConfirmationOutcome]):
-        confirm_id (Union[Unset, str]):
-        operation (Union[Unset, OrderConfirmationOperation]):
-        delivery_date (Union[Unset, str]):
-        note (Union[Unset, str]):
-        lines (Union[Unset, List['OrderConfirmationLine']]):
-        source (Union[Unset, OrderConfirmationSource]):
-        created_at (Union[Unset, str]):
-        decision (Union[Unset, OrderConfirmationDecision]):
+        po_id (str | Unset):
+        outcome (OrderConfirmationOutcome | Unset):
+        confirm_id (str | Unset):
+        operation (OrderConfirmationOperation | Unset):
+        delivery_date (str | Unset):
+        note (str | Unset):
+        lines (list[OrderConfirmationLine] | Unset):
+        source (OrderConfirmationSource | Unset):
+        created_at (str | Unset):
+        decision (OrderConfirmationDecision | Unset):
     """
 
     id: str
-    po_id: Union[Unset, str] = UNSET
-    outcome: Union[Unset, OrderConfirmationOutcome] = UNSET
-    confirm_id: Union[Unset, str] = UNSET
-    operation: Union[Unset, OrderConfirmationOperation] = UNSET
-    delivery_date: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["OrderConfirmationLine"]] = UNSET
-    source: Union[Unset, OrderConfirmationSource] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    decision: Union[Unset, "OrderConfirmationDecision"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_id: str | Unset = UNSET
+    outcome: OrderConfirmationOutcome | Unset = UNSET
+    confirm_id: str | Unset = UNSET
+    operation: OrderConfirmationOperation | Unset = UNSET
+    delivery_date: str | Unset = UNSET
+    note: str | Unset = UNSET
+    lines: list[OrderConfirmationLine] | Unset = UNSET
+    source: OrderConfirmationSource | Unset = UNSET
+    created_at: str | Unset = UNSET
+    decision: OrderConfirmationDecision | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         po_id = self.po_id
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
         confirm_id = self.confirm_id
 
-        operation: Union[Unset, str] = UNSET
+        operation: str | Unset = UNSET
         if not isinstance(self.operation, Unset):
             operation = self.operation
 
@@ -74,24 +78,24 @@ class OrderConfirmation:
 
         note = self.note
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
         created_at = self.created_at
 
-        decision: Union[Unset, Dict[str, Any]] = UNSET
+        decision: dict[str, Any] | Unset = UNSET
         if not isinstance(self.decision, Unset):
             decision = self.decision.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -122,17 +126,17 @@ class OrderConfirmation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.order_confirmation_decision import OrderConfirmationDecision
         from ..models.order_confirmation_line import OrderConfirmationLine
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         po_id = d.pop("poId", UNSET)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, OrderConfirmationOutcome]
+        outcome: OrderConfirmationOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -141,7 +145,7 @@ class OrderConfirmation:
         confirm_id = d.pop("confirmId", UNSET)
 
         _operation = d.pop("operation", UNSET)
-        operation: Union[Unset, OrderConfirmationOperation]
+        operation: OrderConfirmationOperation | Unset
         if isinstance(_operation, Unset):
             operation = UNSET
         else:
@@ -151,15 +155,17 @@ class OrderConfirmation:
 
         note = d.pop("note", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = OrderConfirmationLine.from_dict(lines_item_data)
+        lines: list[OrderConfirmationLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = OrderConfirmationLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, OrderConfirmationSource]
+        source: OrderConfirmationSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -168,7 +174,7 @@ class OrderConfirmation:
         created_at = d.pop("createdAt", UNSET)
 
         _decision = d.pop("decision", UNSET)
-        decision: Union[Unset, OrderConfirmationDecision]
+        decision: OrderConfirmationDecision | Unset
         if isinstance(_decision, Unset):
             decision = UNSET
         else:
@@ -192,7 +198,7 @@ class OrderConfirmation:
         return order_confirmation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

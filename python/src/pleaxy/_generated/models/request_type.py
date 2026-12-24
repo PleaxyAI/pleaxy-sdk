@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,36 +22,36 @@ class RequestType:
     """
     Attributes:
         id (str):
-        name (Union[Unset, str]):
-        description (Union[Unset, str]):
-        active (Union[Unset, bool]):
-        order (Union[Unset, float]):
-        defaults (Union[Unset, RequestTypeDefaults]):
-        supplier_questionnaire_id (Union[Unset, str]):
-        fields (Union[Unset, List['QuestionnaireFieldDef']]):
-        version (Union[Unset, float]):
-        used_at (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
-        updated_by (Union[Unset, str]):
+        name (str | Unset):
+        description (str | Unset):
+        active (bool | Unset):
+        order (float | Unset):
+        defaults (RequestTypeDefaults | Unset):
+        supplier_questionnaire_id (str | Unset):
+        fields (list[QuestionnaireFieldDef] | Unset):
+        version (float | Unset):
+        used_at (str | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
+        updated_by (str | Unset):
     """
 
     id: str
-    name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    active: Union[Unset, bool] = UNSET
-    order: Union[Unset, float] = UNSET
-    defaults: Union[Unset, "RequestTypeDefaults"] = UNSET
-    supplier_questionnaire_id: Union[Unset, str] = UNSET
-    fields: Union[Unset, List["QuestionnaireFieldDef"]] = UNSET
-    version: Union[Unset, float] = UNSET
-    used_at: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    updated_by: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    active: bool | Unset = UNSET
+    order: float | Unset = UNSET
+    defaults: RequestTypeDefaults | Unset = UNSET
+    supplier_questionnaire_id: str | Unset = UNSET
+    fields: list[QuestionnaireFieldDef] | Unset = UNSET
+    version: float | Unset = UNSET
+    used_at: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    updated_by: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         name = self.name
@@ -58,13 +62,13 @@ class RequestType:
 
         order = self.order
 
-        defaults: Union[Unset, Dict[str, Any]] = UNSET
+        defaults: dict[str, Any] | Unset = UNSET
         if not isinstance(self.defaults, Unset):
             defaults = self.defaults.to_dict()
 
         supplier_questionnaire_id = self.supplier_questionnaire_id
 
-        fields: Union[Unset, List[Dict[str, Any]]] = UNSET
+        fields: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.fields, Unset):
             fields = []
             for fields_item_data in self.fields:
@@ -81,7 +85,7 @@ class RequestType:
 
         updated_by = self.updated_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -116,11 +120,11 @@ class RequestType:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.questionnaire_field_def import QuestionnaireFieldDef
         from ..models.request_type_defaults import RequestTypeDefaults
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         name = d.pop("name", UNSET)
@@ -132,7 +136,7 @@ class RequestType:
         order = d.pop("order", UNSET)
 
         _defaults = d.pop("defaults", UNSET)
-        defaults: Union[Unset, RequestTypeDefaults]
+        defaults: RequestTypeDefaults | Unset
         if isinstance(_defaults, Unset):
             defaults = UNSET
         else:
@@ -140,12 +144,14 @@ class RequestType:
 
         supplier_questionnaire_id = d.pop("supplierQuestionnaireId", UNSET)
 
-        fields = []
         _fields = d.pop("fields", UNSET)
-        for fields_item_data in _fields or []:
-            fields_item = QuestionnaireFieldDef.from_dict(fields_item_data)
+        fields: list[QuestionnaireFieldDef] | Unset = UNSET
+        if _fields is not UNSET:
+            fields = []
+            for fields_item_data in _fields:
+                fields_item = QuestionnaireFieldDef.from_dict(fields_item_data)
 
-            fields.append(fields_item)
+                fields.append(fields_item)
 
         version = d.pop("version", UNSET)
 
@@ -177,7 +183,7 @@ class RequestType:
         return request_type
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

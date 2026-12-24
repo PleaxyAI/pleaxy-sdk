@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_version_acknowledgement_status import (
     ContractVersionAcknowledgementStatus,
@@ -16,26 +20,26 @@ T = TypeVar("T", bound="ContractVersionAcknowledgement")
 class ContractVersionAcknowledgement:
     """
     Attributes:
-        version (Union[Unset, float]):
-        status (Union[Unset, ContractVersionAcknowledgementStatus]):
-        requested_at (Union[Unset, str]):
-        answered_at (Union[Unset, str]):
-        answered_by (Union[Unset, str]):
-        reason (Union[Unset, str]):
+        version (float | Unset):
+        status (ContractVersionAcknowledgementStatus | Unset):
+        requested_at (str | Unset):
+        answered_at (str | Unset):
+        answered_by (str | Unset):
+        reason (str | Unset):
     """
 
-    version: Union[Unset, float] = UNSET
-    status: Union[Unset, ContractVersionAcknowledgementStatus] = UNSET
-    requested_at: Union[Unset, str] = UNSET
-    answered_at: Union[Unset, str] = UNSET
-    answered_by: Union[Unset, str] = UNSET
-    reason: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    version: float | Unset = UNSET
+    status: ContractVersionAcknowledgementStatus | Unset = UNSET
+    requested_at: str | Unset = UNSET
+    answered_at: str | Unset = UNSET
+    answered_by: str | Unset = UNSET
+    reason: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         version = self.version
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -47,7 +51,7 @@ class ContractVersionAcknowledgement:
 
         reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if version is not UNSET:
@@ -66,12 +70,12 @@ class ContractVersionAcknowledgement:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         version = d.pop("version", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ContractVersionAcknowledgementStatus]
+        status: ContractVersionAcknowledgementStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -98,7 +102,7 @@ class ContractVersionAcknowledgement:
         return contract_version_acknowledgement
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

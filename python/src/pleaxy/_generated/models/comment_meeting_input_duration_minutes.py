@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CommentMeetingInputDurationMinutes = Literal[15, 30, 45]
 
-COMMENT_MEETING_INPUT_DURATION_MINUTES_VALUES: Set[
+COMMENT_MEETING_INPUT_DURATION_MINUTES_VALUES: set[
     CommentMeetingInputDurationMinutes
 ] = {
     15,

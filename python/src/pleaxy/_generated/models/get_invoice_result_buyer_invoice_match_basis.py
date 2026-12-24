@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultBuyerInvoiceMatchBasis = Literal["no_po_history", "purchase_order"]
 
-GET_INVOICE_RESULT_BUYER_INVOICE_MATCH_BASIS_VALUES: Set[
+GET_INVOICE_RESULT_BUYER_INVOICE_MATCH_BASIS_VALUES: set[
     GetInvoiceResultBuyerInvoiceMatchBasis
 ] = {
     "no_po_history",

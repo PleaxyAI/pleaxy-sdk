@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultUnverifiedReason = Literal[
     "debit_note",
@@ -9,7 +9,7 @@ RemoveInvoiceReplacementLinkResultUnverifiedReason = Literal[
     "payer_account_unclear",
 ]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_UNVERIFIED_REASON_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_UNVERIFIED_REASON_VALUES: set[
     RemoveInvoiceReplacementLinkResultUnverifiedReason
 ] = {
     "debit_note",

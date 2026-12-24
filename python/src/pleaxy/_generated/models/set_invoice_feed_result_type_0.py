@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.set_invoice_feed_result_type_0_ai_provider import (
     SetInvoiceFeedResultType0AiProvider,
@@ -42,109 +46,109 @@ class SetInvoiceFeedResultType0:
     """
     Attributes:
         id (str):
-        feed_readiness (Union[Unset, SetInvoiceFeedResultType0FeedReadiness]):
-        buyer_org_id (Union[Unset, str]):
-        buyer_name (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        invited_as_name (Union[Unset, str]):
-        supplier_contact_email (Union[Unset, str]):
-        status (Union[Unset, SetInvoiceFeedResultType0Status]):
-        origin (Union[Unset, SetInvoiceFeedResultType0Origin]):
-        questionnaire_requested (Union[Unset, bool]):
-        questionnaire_template_id (Union[Unset, str]):
-        questionnaire_template_version (Union[Unset, float]):
-        fields (Union[Unset, List['QuestionnaireFieldDef']]):
-        responses (Union[Unset, List['QuestionnaireResponseItem']]):
-        created_at (Union[Unset, str]):
-        invited_at (Union[Unset, str]):
-        invite_bounce (Union[Unset, InviteBounce]):
-        responded_at (Union[Unset, str]):
-        reviewed_at (Union[Unset, str]):
-        reviewed_by (Union[Unset, str]):
-        rejection_reason (Union[Unset, str]):
-        cloud_provider (Union[Unset, SetInvoiceFeedResultType0CloudProvider]):
-        ai_provider (Union[Unset, SetInvoiceFeedResultType0AiProvider]):
-        billing_currency (Union[Unset, str]):
-        payment_currency (Union[Unset, str]):
-        off_platform_invoices_recorded (Union[Unset, bool]):
-        supplier_region (Union[Unset, SupplierRegionRequest]):
-        accepted_region_name (Union[Unset, str]):
-        accepted_region_matches_request (Union[Unset, bool]):
-        invoice_feed_enabled (Union[Unset, bool]):
-        invoice_feed_updated_at (Union[Unset, str]):
-        invoice_feed_updated_by (Union[Unset, str]):
-        comments_muted (Union[Unset, bool]):
-        comments_muted_at (Union[Unset, str]):
-        comments_muted_by (Union[Unset, str]):
-        feed_last_attempt_at (Union[Unset, str]):
-        feed_last_accepted_at (Union[Unset, str]):
-        feed_accepted_count (Union[Unset, float]):
-        feed_last_refused_at (Union[Unset, str]):
-        feed_last_refused_code (Union[Unset, str]):
-        feed_last_valid_at (Union[Unset, str]):
-        feed_valid_count (Union[Unset, float]):
-        late_fee_terms (Union[Unset, LateFeeTerms]):
-        late_fee_terms_updated_at (Union[Unset, str]):
-        early_payment_standing_offer (Union[Unset, EarlyPaymentStandingOffer]):
-        late_fee_terms_attested_at (Union[Unset, str]):
-        late_fee_terms_attestation_version (Union[Unset, str]):
+        feed_readiness (SetInvoiceFeedResultType0FeedReadiness | Unset):
+        buyer_org_id (str | Unset):
+        buyer_name (str | Unset):
+        supplier_org_id (str | Unset):
+        supplier_name (str | Unset):
+        invited_as_name (str | Unset):
+        supplier_contact_email (str | Unset):
+        status (SetInvoiceFeedResultType0Status | Unset):
+        origin (SetInvoiceFeedResultType0Origin | Unset):
+        questionnaire_requested (bool | Unset):
+        questionnaire_template_id (str | Unset):
+        questionnaire_template_version (float | Unset):
+        fields (list[QuestionnaireFieldDef] | Unset):
+        responses (list[QuestionnaireResponseItem] | Unset):
+        created_at (str | Unset):
+        invited_at (str | Unset):
+        invite_bounce (InviteBounce | Unset):
+        responded_at (str | Unset):
+        reviewed_at (str | Unset):
+        reviewed_by (str | Unset):
+        rejection_reason (str | Unset):
+        cloud_provider (SetInvoiceFeedResultType0CloudProvider | Unset):
+        ai_provider (SetInvoiceFeedResultType0AiProvider | Unset):
+        billing_currency (str | Unset):
+        payment_currency (str | Unset):
+        off_platform_invoices_recorded (bool | Unset):
+        supplier_region (SupplierRegionRequest | Unset):
+        accepted_region_name (str | Unset):
+        accepted_region_matches_request (bool | Unset):
+        invoice_feed_enabled (bool | Unset):
+        invoice_feed_updated_at (str | Unset):
+        invoice_feed_updated_by (str | Unset):
+        comments_muted (bool | Unset):
+        comments_muted_at (str | Unset):
+        comments_muted_by (str | Unset):
+        feed_last_attempt_at (str | Unset):
+        feed_last_accepted_at (str | Unset):
+        feed_accepted_count (float | Unset):
+        feed_last_refused_at (str | Unset):
+        feed_last_refused_code (str | Unset):
+        feed_last_valid_at (str | Unset):
+        feed_valid_count (float | Unset):
+        late_fee_terms (LateFeeTerms | Unset):
+        late_fee_terms_updated_at (str | Unset):
+        early_payment_standing_offer (EarlyPaymentStandingOffer | Unset):
+        late_fee_terms_attested_at (str | Unset):
+        late_fee_terms_attestation_version (str | Unset):
     """
 
     id: str
-    feed_readiness: Union[Unset, SetInvoiceFeedResultType0FeedReadiness] = UNSET
-    buyer_org_id: Union[Unset, str] = UNSET
-    buyer_name: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    invited_as_name: Union[Unset, str] = UNSET
-    supplier_contact_email: Union[Unset, str] = UNSET
-    status: Union[Unset, SetInvoiceFeedResultType0Status] = UNSET
-    origin: Union[Unset, SetInvoiceFeedResultType0Origin] = UNSET
-    questionnaire_requested: Union[Unset, bool] = UNSET
-    questionnaire_template_id: Union[Unset, str] = UNSET
-    questionnaire_template_version: Union[Unset, float] = UNSET
-    fields: Union[Unset, List["QuestionnaireFieldDef"]] = UNSET
-    responses: Union[Unset, List["QuestionnaireResponseItem"]] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    invited_at: Union[Unset, str] = UNSET
-    invite_bounce: Union[Unset, "InviteBounce"] = UNSET
-    responded_at: Union[Unset, str] = UNSET
-    reviewed_at: Union[Unset, str] = UNSET
-    reviewed_by: Union[Unset, str] = UNSET
-    rejection_reason: Union[Unset, str] = UNSET
-    cloud_provider: Union[Unset, SetInvoiceFeedResultType0CloudProvider] = UNSET
-    ai_provider: Union[Unset, SetInvoiceFeedResultType0AiProvider] = UNSET
-    billing_currency: Union[Unset, str] = UNSET
-    payment_currency: Union[Unset, str] = UNSET
-    off_platform_invoices_recorded: Union[Unset, bool] = UNSET
-    supplier_region: Union[Unset, "SupplierRegionRequest"] = UNSET
-    accepted_region_name: Union[Unset, str] = UNSET
-    accepted_region_matches_request: Union[Unset, bool] = UNSET
-    invoice_feed_enabled: Union[Unset, bool] = UNSET
-    invoice_feed_updated_at: Union[Unset, str] = UNSET
-    invoice_feed_updated_by: Union[Unset, str] = UNSET
-    comments_muted: Union[Unset, bool] = UNSET
-    comments_muted_at: Union[Unset, str] = UNSET
-    comments_muted_by: Union[Unset, str] = UNSET
-    feed_last_attempt_at: Union[Unset, str] = UNSET
-    feed_last_accepted_at: Union[Unset, str] = UNSET
-    feed_accepted_count: Union[Unset, float] = UNSET
-    feed_last_refused_at: Union[Unset, str] = UNSET
-    feed_last_refused_code: Union[Unset, str] = UNSET
-    feed_last_valid_at: Union[Unset, str] = UNSET
-    feed_valid_count: Union[Unset, float] = UNSET
-    late_fee_terms: Union[Unset, "LateFeeTerms"] = UNSET
-    late_fee_terms_updated_at: Union[Unset, str] = UNSET
-    early_payment_standing_offer: Union[Unset, "EarlyPaymentStandingOffer"] = UNSET
-    late_fee_terms_attested_at: Union[Unset, str] = UNSET
-    late_fee_terms_attestation_version: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    feed_readiness: SetInvoiceFeedResultType0FeedReadiness | Unset = UNSET
+    buyer_org_id: str | Unset = UNSET
+    buyer_name: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    invited_as_name: str | Unset = UNSET
+    supplier_contact_email: str | Unset = UNSET
+    status: SetInvoiceFeedResultType0Status | Unset = UNSET
+    origin: SetInvoiceFeedResultType0Origin | Unset = UNSET
+    questionnaire_requested: bool | Unset = UNSET
+    questionnaire_template_id: str | Unset = UNSET
+    questionnaire_template_version: float | Unset = UNSET
+    fields: list[QuestionnaireFieldDef] | Unset = UNSET
+    responses: list[QuestionnaireResponseItem] | Unset = UNSET
+    created_at: str | Unset = UNSET
+    invited_at: str | Unset = UNSET
+    invite_bounce: InviteBounce | Unset = UNSET
+    responded_at: str | Unset = UNSET
+    reviewed_at: str | Unset = UNSET
+    reviewed_by: str | Unset = UNSET
+    rejection_reason: str | Unset = UNSET
+    cloud_provider: SetInvoiceFeedResultType0CloudProvider | Unset = UNSET
+    ai_provider: SetInvoiceFeedResultType0AiProvider | Unset = UNSET
+    billing_currency: str | Unset = UNSET
+    payment_currency: str | Unset = UNSET
+    off_platform_invoices_recorded: bool | Unset = UNSET
+    supplier_region: SupplierRegionRequest | Unset = UNSET
+    accepted_region_name: str | Unset = UNSET
+    accepted_region_matches_request: bool | Unset = UNSET
+    invoice_feed_enabled: bool | Unset = UNSET
+    invoice_feed_updated_at: str | Unset = UNSET
+    invoice_feed_updated_by: str | Unset = UNSET
+    comments_muted: bool | Unset = UNSET
+    comments_muted_at: str | Unset = UNSET
+    comments_muted_by: str | Unset = UNSET
+    feed_last_attempt_at: str | Unset = UNSET
+    feed_last_accepted_at: str | Unset = UNSET
+    feed_accepted_count: float | Unset = UNSET
+    feed_last_refused_at: str | Unset = UNSET
+    feed_last_refused_code: str | Unset = UNSET
+    feed_last_valid_at: str | Unset = UNSET
+    feed_valid_count: float | Unset = UNSET
+    late_fee_terms: LateFeeTerms | Unset = UNSET
+    late_fee_terms_updated_at: str | Unset = UNSET
+    early_payment_standing_offer: EarlyPaymentStandingOffer | Unset = UNSET
+    late_fee_terms_attested_at: str | Unset = UNSET
+    late_fee_terms_attestation_version: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        feed_readiness: Union[Unset, str] = UNSET
+        feed_readiness: str | Unset = UNSET
         if not isinstance(self.feed_readiness, Unset):
             feed_readiness = self.feed_readiness
 
@@ -160,11 +164,11 @@ class SetInvoiceFeedResultType0:
 
         supplier_contact_email = self.supplier_contact_email
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        origin: Union[Unset, str] = UNSET
+        origin: str | Unset = UNSET
         if not isinstance(self.origin, Unset):
             origin = self.origin
 
@@ -174,14 +178,14 @@ class SetInvoiceFeedResultType0:
 
         questionnaire_template_version = self.questionnaire_template_version
 
-        fields: Union[Unset, List[Dict[str, Any]]] = UNSET
+        fields: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.fields, Unset):
             fields = []
             for fields_item_data in self.fields:
                 fields_item = fields_item_data.to_dict()
                 fields.append(fields_item)
 
-        responses: Union[Unset, List[Dict[str, Any]]] = UNSET
+        responses: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.responses, Unset):
             responses = []
             for responses_item_data in self.responses:
@@ -192,7 +196,7 @@ class SetInvoiceFeedResultType0:
 
         invited_at = self.invited_at
 
-        invite_bounce: Union[Unset, Dict[str, Any]] = UNSET
+        invite_bounce: dict[str, Any] | Unset = UNSET
         if not isinstance(self.invite_bounce, Unset):
             invite_bounce = self.invite_bounce.to_dict()
 
@@ -204,11 +208,11 @@ class SetInvoiceFeedResultType0:
 
         rejection_reason = self.rejection_reason
 
-        cloud_provider: Union[Unset, str] = UNSET
+        cloud_provider: str | Unset = UNSET
         if not isinstance(self.cloud_provider, Unset):
             cloud_provider = self.cloud_provider
 
-        ai_provider: Union[Unset, str] = UNSET
+        ai_provider: str | Unset = UNSET
         if not isinstance(self.ai_provider, Unset):
             ai_provider = self.ai_provider
 
@@ -218,7 +222,7 @@ class SetInvoiceFeedResultType0:
 
         off_platform_invoices_recorded = self.off_platform_invoices_recorded
 
-        supplier_region: Union[Unset, Dict[str, Any]] = UNSET
+        supplier_region: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier_region, Unset):
             supplier_region = self.supplier_region.to_dict()
 
@@ -252,13 +256,13 @@ class SetInvoiceFeedResultType0:
 
         feed_valid_count = self.feed_valid_count
 
-        late_fee_terms: Union[Unset, Dict[str, Any]] = UNSET
+        late_fee_terms: dict[str, Any] | Unset = UNSET
         if not isinstance(self.late_fee_terms, Unset):
             late_fee_terms = self.late_fee_terms.to_dict()
 
         late_fee_terms_updated_at = self.late_fee_terms_updated_at
 
-        early_payment_standing_offer: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment_standing_offer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment_standing_offer, Unset):
             early_payment_standing_offer = self.early_payment_standing_offer.to_dict()
 
@@ -266,7 +270,7 @@ class SetInvoiceFeedResultType0:
 
         late_fee_terms_attestation_version = self.late_fee_terms_attestation_version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -373,7 +377,7 @@ class SetInvoiceFeedResultType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.early_payment_standing_offer import EarlyPaymentStandingOffer
         from ..models.invite_bounce import InviteBounce
         from ..models.late_fee_terms import LateFeeTerms
@@ -381,11 +385,11 @@ class SetInvoiceFeedResultType0:
         from ..models.questionnaire_response_item import QuestionnaireResponseItem
         from ..models.supplier_region_request import SupplierRegionRequest
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _feed_readiness = d.pop("feedReadiness", UNSET)
-        feed_readiness: Union[Unset, SetInvoiceFeedResultType0FeedReadiness]
+        feed_readiness: SetInvoiceFeedResultType0FeedReadiness | Unset
         if isinstance(_feed_readiness, Unset):
             feed_readiness = UNSET
         else:
@@ -406,14 +410,14 @@ class SetInvoiceFeedResultType0:
         supplier_contact_email = d.pop("supplierContactEmail", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SetInvoiceFeedResultType0Status]
+        status: SetInvoiceFeedResultType0Status | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_set_invoice_feed_result_type_0_status(_status)
 
         _origin = d.pop("origin", UNSET)
-        origin: Union[Unset, SetInvoiceFeedResultType0Origin]
+        origin: SetInvoiceFeedResultType0Origin | Unset
         if isinstance(_origin, Unset):
             origin = UNSET
         else:
@@ -425,26 +429,32 @@ class SetInvoiceFeedResultType0:
 
         questionnaire_template_version = d.pop("questionnaireTemplateVersion", UNSET)
 
-        fields = []
         _fields = d.pop("fields", UNSET)
-        for fields_item_data in _fields or []:
-            fields_item = QuestionnaireFieldDef.from_dict(fields_item_data)
+        fields: list[QuestionnaireFieldDef] | Unset = UNSET
+        if _fields is not UNSET:
+            fields = []
+            for fields_item_data in _fields:
+                fields_item = QuestionnaireFieldDef.from_dict(fields_item_data)
 
-            fields.append(fields_item)
+                fields.append(fields_item)
 
-        responses = []
         _responses = d.pop("responses", UNSET)
-        for responses_item_data in _responses or []:
-            responses_item = QuestionnaireResponseItem.from_dict(responses_item_data)
+        responses: list[QuestionnaireResponseItem] | Unset = UNSET
+        if _responses is not UNSET:
+            responses = []
+            for responses_item_data in _responses:
+                responses_item = QuestionnaireResponseItem.from_dict(
+                    responses_item_data
+                )
 
-            responses.append(responses_item)
+                responses.append(responses_item)
 
         created_at = d.pop("createdAt", UNSET)
 
         invited_at = d.pop("invitedAt", UNSET)
 
         _invite_bounce = d.pop("inviteBounce", UNSET)
-        invite_bounce: Union[Unset, InviteBounce]
+        invite_bounce: InviteBounce | Unset
         if isinstance(_invite_bounce, Unset):
             invite_bounce = UNSET
         else:
@@ -459,7 +469,7 @@ class SetInvoiceFeedResultType0:
         rejection_reason = d.pop("rejectionReason", UNSET)
 
         _cloud_provider = d.pop("cloudProvider", UNSET)
-        cloud_provider: Union[Unset, SetInvoiceFeedResultType0CloudProvider]
+        cloud_provider: SetInvoiceFeedResultType0CloudProvider | Unset
         if isinstance(_cloud_provider, Unset):
             cloud_provider = UNSET
         else:
@@ -468,7 +478,7 @@ class SetInvoiceFeedResultType0:
             )
 
         _ai_provider = d.pop("aiProvider", UNSET)
-        ai_provider: Union[Unset, SetInvoiceFeedResultType0AiProvider]
+        ai_provider: SetInvoiceFeedResultType0AiProvider | Unset
         if isinstance(_ai_provider, Unset):
             ai_provider = UNSET
         else:
@@ -481,7 +491,7 @@ class SetInvoiceFeedResultType0:
         off_platform_invoices_recorded = d.pop("offPlatformInvoicesRecorded", UNSET)
 
         _supplier_region = d.pop("supplierRegion", UNSET)
-        supplier_region: Union[Unset, SupplierRegionRequest]
+        supplier_region: SupplierRegionRequest | Unset
         if isinstance(_supplier_region, Unset):
             supplier_region = UNSET
         else:
@@ -518,7 +528,7 @@ class SetInvoiceFeedResultType0:
         feed_valid_count = d.pop("feedValidCount", UNSET)
 
         _late_fee_terms = d.pop("lateFeeTerms", UNSET)
-        late_fee_terms: Union[Unset, LateFeeTerms]
+        late_fee_terms: LateFeeTerms | Unset
         if isinstance(_late_fee_terms, Unset):
             late_fee_terms = UNSET
         else:
@@ -527,7 +537,7 @@ class SetInvoiceFeedResultType0:
         late_fee_terms_updated_at = d.pop("lateFeeTermsUpdatedAt", UNSET)
 
         _early_payment_standing_offer = d.pop("earlyPaymentStandingOffer", UNSET)
-        early_payment_standing_offer: Union[Unset, EarlyPaymentStandingOffer]
+        early_payment_standing_offer: EarlyPaymentStandingOffer | Unset
         if isinstance(_early_payment_standing_offer, Unset):
             early_payment_standing_offer = UNSET
         else:
@@ -596,7 +606,7 @@ class SetInvoiceFeedResultType0:
         return set_invoice_feed_result_type_0
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

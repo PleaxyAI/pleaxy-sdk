@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_step_condition_field import (
     ApprovalStepConditionField,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="ApprovalStepCondition")
 class ApprovalStepCondition:
     """
     Attributes:
-        field (Union[Unset, ApprovalStepConditionField]):
-        operator (Union[Unset, ApprovalStepConditionOperator]):
-        value (Union[Unset, float, str]):
-        question_id (Union[Unset, str]):
+        field (ApprovalStepConditionField | Unset):
+        operator (ApprovalStepConditionOperator | Unset):
+        value (float | str | Unset):
+        question_id (str | Unset):
     """
 
-    field: Union[Unset, ApprovalStepConditionField] = UNSET
-    operator: Union[Unset, ApprovalStepConditionOperator] = UNSET
-    value: Union[Unset, float, str] = UNSET
-    question_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    field: ApprovalStepConditionField | Unset = UNSET
+    operator: ApprovalStepConditionOperator | Unset = UNSET
+    value: float | str | Unset = UNSET
+    question_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        field: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        field: str | Unset = UNSET
         if not isinstance(self.field, Unset):
             field = self.field
 
-        operator: Union[Unset, str] = UNSET
+        operator: str | Unset = UNSET
         if not isinstance(self.operator, Unset):
             operator = self.operator
 
-        value: Union[Unset, float, str]
+        value: float | str | Unset
         if isinstance(self.value, Unset):
             value = UNSET
         else:
@@ -49,7 +53,7 @@ class ApprovalStepCondition:
 
         question_id = self.question_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if field is not UNSET:
@@ -64,26 +68,26 @@ class ApprovalStepCondition:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _field = d.pop("field", UNSET)
-        field: Union[Unset, ApprovalStepConditionField]
+        field: ApprovalStepConditionField | Unset
         if isinstance(_field, Unset):
             field = UNSET
         else:
             field = check_approval_step_condition_field(_field)
 
         _operator = d.pop("operator", UNSET)
-        operator: Union[Unset, ApprovalStepConditionOperator]
+        operator: ApprovalStepConditionOperator | Unset
         if isinstance(_operator, Unset):
             operator = UNSET
         else:
             operator = check_approval_step_condition_operator(_operator)
 
-        def _parse_value(data: object) -> Union[Unset, float, str]:
+        def _parse_value(data: object) -> float | str | Unset:
             if isinstance(data, Unset):
                 return data
-            return cast(Union[Unset, float, str], data)
+            return cast(float | str | Unset, data)
 
         value = _parse_value(d.pop("value", UNSET))
 
@@ -100,7 +104,7 @@ class ApprovalStepCondition:
         return approval_step_condition
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed = Literal[
     "create", "edit", "inspect"
 ]
 
-PURCHASE_ORDER_PUNCHOUT_CLAIMED_ADDITIONAL_PROPERTY_OPERATION_ALLOWED_VALUES: Set[
+PURCHASE_ORDER_PUNCHOUT_CLAIMED_ADDITIONAL_PROPERTY_OPERATION_ALLOWED_VALUES: set[
     PurchaseOrderPunchoutClaimedAdditionalPropertyOperationAllowed
 ] = {
     "create",

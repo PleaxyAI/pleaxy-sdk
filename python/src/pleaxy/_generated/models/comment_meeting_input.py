@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.comment_meeting_input_duration_minutes import (
     CommentMeetingInputDurationMinutes,
@@ -19,18 +23,18 @@ class CommentMeetingInput:
         topic (str): What the meeting is about, on one line.
         duration_minutes (CommentMeetingInputDurationMinutes): How long the meeting lasts, in minutes.
         time_zone (str): Your time zone, as an IANA name such as Europe/Madrid.
-        times (List[str]): Two or three proposed start times, ISO 8601 with an offset, in the future.
-        link (Union[Unset, str]): An https link to the call.
+        times (list[str]): Two or three proposed start times, ISO 8601 with an offset, in the future.
+        link (str | Unset): An https link to the call.
     """
 
     topic: str
     duration_minutes: CommentMeetingInputDurationMinutes
     time_zone: str
-    times: List[str]
-    link: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    times: list[str]
+    link: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         topic = self.topic
 
         duration_minutes: int = self.duration_minutes
@@ -41,7 +45,7 @@ class CommentMeetingInput:
 
         link = self.link
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -57,8 +61,8 @@ class CommentMeetingInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         topic = d.pop("topic")
 
         duration_minutes = check_comment_meeting_input_duration_minutes(
@@ -67,7 +71,7 @@ class CommentMeetingInput:
 
         time_zone = d.pop("timeZone")
 
-        times = cast(List[str], d.pop("times"))
+        times = cast(list[str], d.pop("times"))
 
         link = d.pop("link", UNSET)
 
@@ -83,7 +87,7 @@ class CommentMeetingInput:
         return comment_meeting_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

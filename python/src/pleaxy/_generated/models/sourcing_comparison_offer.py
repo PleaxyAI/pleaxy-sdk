@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,40 +16,40 @@ T = TypeVar("T", bound="SourcingComparisonOffer")
 class SourcingComparisonOffer:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        unit_price (Union[None, Unset, float]):
-        line_total (Union[None, Unset, float]):
-        lead_time_days (Union[None, Unset, float]):
-        note (Union[Unset, str]):
-        lowest (Union[Unset, bool]):
-        meets_needed_by (Union[None, Unset, bool]):
+        supplier_key (str | Unset):
+        unit_price (float | None | Unset):
+        line_total (float | None | Unset):
+        lead_time_days (float | None | Unset):
+        note (str | Unset):
+        lowest (bool | Unset):
+        meets_needed_by (bool | None | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    unit_price: Union[None, Unset, float] = UNSET
-    line_total: Union[None, Unset, float] = UNSET
-    lead_time_days: Union[None, Unset, float] = UNSET
-    note: Union[Unset, str] = UNSET
-    lowest: Union[Unset, bool] = UNSET
-    meets_needed_by: Union[None, Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    unit_price: float | None | Unset = UNSET
+    line_total: float | None | Unset = UNSET
+    lead_time_days: float | None | Unset = UNSET
+    note: str | Unset = UNSET
+    lowest: bool | Unset = UNSET
+    meets_needed_by: bool | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
-        unit_price: Union[None, Unset, float]
+        unit_price: float | None | Unset
         if isinstance(self.unit_price, Unset):
             unit_price = UNSET
         else:
             unit_price = self.unit_price
 
-        line_total: Union[None, Unset, float]
+        line_total: float | None | Unset
         if isinstance(self.line_total, Unset):
             line_total = UNSET
         else:
             line_total = self.line_total
 
-        lead_time_days: Union[None, Unset, float]
+        lead_time_days: float | None | Unset
         if isinstance(self.lead_time_days, Unset):
             lead_time_days = UNSET
         else:
@@ -55,13 +59,13 @@ class SourcingComparisonOffer:
 
         lowest = self.lowest
 
-        meets_needed_by: Union[None, Unset, bool]
+        meets_needed_by: bool | None | Unset
         if isinstance(self.meets_needed_by, Unset):
             meets_needed_by = UNSET
         else:
             meets_needed_by = self.meets_needed_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -82,34 +86,34 @@ class SourcingComparisonOffer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
-        def _parse_unit_price(data: object) -> Union[None, Unset, float]:
+        def _parse_unit_price(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         unit_price = _parse_unit_price(d.pop("unitPrice", UNSET))
 
-        def _parse_line_total(data: object) -> Union[None, Unset, float]:
+        def _parse_line_total(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         line_total = _parse_line_total(d.pop("lineTotal", UNSET))
 
-        def _parse_lead_time_days(data: object) -> Union[None, Unset, float]:
+        def _parse_lead_time_days(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         lead_time_days = _parse_lead_time_days(d.pop("leadTimeDays", UNSET))
 
@@ -117,12 +121,12 @@ class SourcingComparisonOffer:
 
         lowest = d.pop("lowest", UNSET)
 
-        def _parse_meets_needed_by(data: object) -> Union[None, Unset, bool]:
+        def _parse_meets_needed_by(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         meets_needed_by = _parse_meets_needed_by(d.pop("meetsNeededBy", UNSET))
 
@@ -140,7 +144,7 @@ class SourcingComparisonOffer:
         return sourcing_comparison_offer
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudAiSyncStateStatus = Literal["error", "ok", "throttled"]
 
-CLOUD_AI_SYNC_STATE_STATUS_VALUES: Set[CloudAiSyncStateStatus] = {
+CLOUD_AI_SYNC_STATE_STATUS_VALUES: set[CloudAiSyncStateStatus] = {
     "error",
     "ok",
     "throttled",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 GetInvoiceResultSupplierInvoiceWithdrawnPaymentType0Status = Literal["recorded"]
 
-GET_INVOICE_RESULT_SUPPLIER_INVOICE_WITHDRAWN_PAYMENT_TYPE_0_STATUS_VALUES: Set[
+GET_INVOICE_RESULT_SUPPLIER_INVOICE_WITHDRAWN_PAYMENT_TYPE_0_STATUS_VALUES: set[
     GetInvoiceResultSupplierInvoiceWithdrawnPaymentType0Status
 ] = {
     "recorded",

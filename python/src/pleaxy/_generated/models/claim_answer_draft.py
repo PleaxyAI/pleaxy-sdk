@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.claim_answer_draft_kind import (
     ClaimAnswerDraftKind,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="ClaimAnswerDraft")
 class ClaimAnswerDraft:
     """
     Attributes:
-        kind (Union[Unset, ClaimAnswerDraftKind]):
-        reason (Union[Unset, str]):
-        at (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        by_agent (Union[Unset, bool]):
+        kind (ClaimAnswerDraftKind | Unset):
+        reason (str | Unset):
+        at (str | Unset):
+        by_name (str | Unset):
+        by_agent (bool | Unset):
     """
 
-    kind: Union[Unset, ClaimAnswerDraftKind] = UNSET
-    reason: Union[Unset, str] = UNSET
-    at: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    by_agent: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    kind: ClaimAnswerDraftKind | Unset = UNSET
+    reason: str | Unset = UNSET
+    at: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    by_agent: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -43,7 +47,7 @@ class ClaimAnswerDraft:
 
         by_agent = self.by_agent
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if kind is not UNSET:
@@ -60,10 +64,10 @@ class ClaimAnswerDraft:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, ClaimAnswerDraftKind]
+        kind: ClaimAnswerDraftKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -89,7 +93,7 @@ class ClaimAnswerDraft:
         return claim_answer_draft
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

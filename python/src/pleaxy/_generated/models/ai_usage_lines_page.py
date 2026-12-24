@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,16 +20,16 @@ T = TypeVar("T", bound="AiUsageLinesPage")
 class AiUsageLinesPage:
     """
     Attributes:
-        lines (Union[Unset, List['AiUsageLine']]):
-        next_cursor (Union[Unset, str]):
+        lines (list[AiUsageLine] | Unset):
+        next_cursor (str | Unset):
     """
 
-    lines: Union[Unset, List["AiUsageLine"]] = UNSET
-    next_cursor: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    lines: list[AiUsageLine] | Unset = UNSET
+    next_cursor: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -34,7 +38,7 @@ class AiUsageLinesPage:
 
         next_cursor = self.next_cursor
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if lines is not UNSET:
@@ -45,16 +49,18 @@ class AiUsageLinesPage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_usage_line import AiUsageLine
 
-        d = src_dict.copy()
-        lines = []
+        d = dict(src_dict)
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = AiUsageLine.from_dict(lines_item_data)
+        lines: list[AiUsageLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = AiUsageLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         next_cursor = d.pop("nextCursor", UNSET)
 
@@ -67,7 +73,7 @@ class AiUsageLinesPage:
         return ai_usage_lines_page
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

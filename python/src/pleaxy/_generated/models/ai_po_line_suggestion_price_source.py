@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiPoLineSuggestionPriceSource = Literal["billed", "contract", "list"]
 
-AI_PO_LINE_SUGGESTION_PRICE_SOURCE_VALUES: Set[AiPoLineSuggestionPriceSource] = {
+AI_PO_LINE_SUGGESTION_PRICE_SOURCE_VALUES: set[AiPoLineSuggestionPriceSource] = {
     "billed",
     "contract",
     "list",

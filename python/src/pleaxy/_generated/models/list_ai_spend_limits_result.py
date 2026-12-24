@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,39 +24,39 @@ T = TypeVar("T", bound="ListAiSpendLimitsResult")
 class ListAiSpendLimitsResult:
     """
     Attributes:
-        credentials (Union[Unset, List['AiLimitCredential']]):
-        limits (Union[Unset, List['AiSpendLimit']]):
-        aws_setup (Union[Unset, List['ListAiSpendLimitsResultAwsSetupItem']]):
+        credentials (list[AiLimitCredential] | Unset):
+        limits (list[AiSpendLimit] | Unset):
+        aws_setup (list[ListAiSpendLimitsResultAwsSetupItem] | Unset):
     """
 
-    credentials: Union[Unset, List["AiLimitCredential"]] = UNSET
-    limits: Union[Unset, List["AiSpendLimit"]] = UNSET
-    aws_setup: Union[Unset, List["ListAiSpendLimitsResultAwsSetupItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    credentials: list[AiLimitCredential] | Unset = UNSET
+    limits: list[AiSpendLimit] | Unset = UNSET
+    aws_setup: list[ListAiSpendLimitsResultAwsSetupItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        credentials: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        credentials: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = []
             for credentials_item_data in self.credentials:
                 credentials_item = credentials_item_data.to_dict()
                 credentials.append(credentials_item)
 
-        limits: Union[Unset, List[Dict[str, Any]]] = UNSET
+        limits: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.limits, Unset):
             limits = []
             for limits_item_data in self.limits:
                 limits_item = limits_item_data.to_dict()
                 limits.append(limits_item)
 
-        aws_setup: Union[Unset, List[Dict[str, Any]]] = UNSET
+        aws_setup: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.aws_setup, Unset):
             aws_setup = []
             for aws_setup_item_data in self.aws_setup:
                 aws_setup_item = aws_setup_item_data.to_dict()
                 aws_setup.append(aws_setup_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if credentials is not UNSET:
@@ -65,36 +69,42 @@ class ListAiSpendLimitsResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_limit_credential import AiLimitCredential
         from ..models.ai_spend_limit import AiSpendLimit
         from ..models.list_ai_spend_limits_result_aws_setup_item import (
             ListAiSpendLimitsResultAwsSetupItem,
         )
 
-        d = src_dict.copy()
-        credentials = []
+        d = dict(src_dict)
         _credentials = d.pop("credentials", UNSET)
-        for credentials_item_data in _credentials or []:
-            credentials_item = AiLimitCredential.from_dict(credentials_item_data)
+        credentials: list[AiLimitCredential] | Unset = UNSET
+        if _credentials is not UNSET:
+            credentials = []
+            for credentials_item_data in _credentials:
+                credentials_item = AiLimitCredential.from_dict(credentials_item_data)
 
-            credentials.append(credentials_item)
+                credentials.append(credentials_item)
 
-        limits = []
         _limits = d.pop("limits", UNSET)
-        for limits_item_data in _limits or []:
-            limits_item = AiSpendLimit.from_dict(limits_item_data)
+        limits: list[AiSpendLimit] | Unset = UNSET
+        if _limits is not UNSET:
+            limits = []
+            for limits_item_data in _limits:
+                limits_item = AiSpendLimit.from_dict(limits_item_data)
 
-            limits.append(limits_item)
+                limits.append(limits_item)
 
-        aws_setup = []
         _aws_setup = d.pop("awsSetup", UNSET)
-        for aws_setup_item_data in _aws_setup or []:
-            aws_setup_item = ListAiSpendLimitsResultAwsSetupItem.from_dict(
-                aws_setup_item_data
-            )
+        aws_setup: list[ListAiSpendLimitsResultAwsSetupItem] | Unset = UNSET
+        if _aws_setup is not UNSET:
+            aws_setup = []
+            for aws_setup_item_data in _aws_setup:
+                aws_setup_item = ListAiSpendLimitsResultAwsSetupItem.from_dict(
+                    aws_setup_item_data
+                )
 
-            aws_setup.append(aws_setup_item)
+                aws_setup.append(aws_setup_item)
 
         list_ai_spend_limits_result = cls(
             credentials=credentials,
@@ -106,7 +116,7 @@ class ListAiSpendLimitsResult:
         return list_ai_spend_limits_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

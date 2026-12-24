@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApiKeySummaryScopesItem = Literal["invoices:feed", "orders:fulfill", "payments:record"]
 
-API_KEY_SUMMARY_SCOPES_ITEM_VALUES: Set[ApiKeySummaryScopesItem] = {
+API_KEY_SUMMARY_SCOPES_ITEM_VALUES: set[ApiKeySummaryScopesItem] = {
     "invoices:feed",
     "orders:fulfill",
     "payments:record",

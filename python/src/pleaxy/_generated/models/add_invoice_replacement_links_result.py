@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.add_invoice_replacement_links_result_cloud_provider import (
     AddInvoiceReplacementLinksResultCloudProvider,
@@ -112,237 +116,233 @@ class AddInvoiceReplacementLinksResult:
     """
     Attributes:
         id (str):
-        replacement (Union[Unset, InvoiceReplacementCheck]):
-        uncredited_originals (Union[Unset, List['UncreditedOriginal']]):
-        supplier (Union[Unset, str]):
-        buyer_org_id (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        cloud_provider (Union[Unset, AddInvoiceReplacementLinksResultCloudProvider]):
-        late_fee_terms (Union[Unset, LateFeeTerms]):
-        amount (Union[Unset, float]):
-        settlement (Union[Unset, InvoiceSettlement]):
-        approval_version (Union[Unset, float]):
-        approval (Union[Unset, ApprovalChain]):
-        supplier_connection_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        buyer_org_name (Union[Unset, str]):
-        buyer_region_name (Union[Unset, str]):
-        supplier_region_name (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
-        line_items (Union[Unset, List['InvoiceLineItem']]):
-        po (Union[Unset, str]):
-        po_line_no (Union[Unset, float]):
-        bills_no_po_line (Union[Unset, bool]):
-        party_details (Union[Unset, AddInvoiceReplacementLinksResultPartyDetails]):
-        usage_amount (Union[Unset, float]):
-        usage_amount_simulated (Union[Unset, bool]):
-        usage_simulated_after_disconnect (Union[Unset, bool]):
-        usage_currency (Union[Unset, str]):
-        usage_source (Union[Unset, AddInvoiceReplacementLinksResultUsageSource]):
-        usage_lines (Union[Unset, List['InvoiceUsageLine']]):
-        tolerance_pct (Union[Unset, float]):
-        match_status (Union[Unset, AddInvoiceReplacementLinksResultMatchStatus]):
-        unverified_reason (Union[Unset, AddInvoiceReplacementLinksResultUnverifiedReason]):
-        match_basis (Union[Unset, AddInvoiceReplacementLinksResultMatchBasis]):
-        no_po_comparison (Union[Unset, NoPoComparison]):
-        payment_route (Union[Unset, AddInvoiceReplacementLinksResultPaymentRoute]):
-        receipt_check_skipped (Union[Unset, AddInvoiceReplacementLinksResultReceiptCheckSkipped]):
-        receipt_tolerance_applied (Union[Unset, AddInvoiceReplacementLinksResultReceiptToleranceApplied]):
-        match_type (Union[Unset, AddInvoiceReplacementLinksResultMatchType]):
-        discrepancy_reason (Union[Unset, AddInvoiceReplacementLinksResultDiscrepancyReason]):
-        control_findings (Union[Unset, List['InvoiceControlFinding']]):
-        paid (Union[Unset, bool]):
-        due_in_days (Union[Unset, float]):
-        due_date (Union[Unset, str]):
-        paid_at (Union[Unset, str]):
-        payment (Union[Unset, InvoicePaymentRecord]):
-        remittances (Union[Unset, List['InvoiceRemittance']]):
-        payment_history (Union[Unset, List['PaymentHistoryEntry']]):
-        payment_problem (Union[Unset, InvoicePaymentProblem]):
-        receipt_confirmation_reminded_at (Union[Unset, str]):
-        export_available_from (Union[Unset, str]):
-        previous_exported_at (Union[Unset, str]):
-        due_date_source (Union[Unset, AddInvoiceReplacementLinksResultDueDateSource]):
-        early_payment (Union[Unset, InvoiceEarlyPayment]):
-        contract_early_payment (Union[Unset, InvoiceEarlyPayment]):
-        early_payment_credit_note_id (Union[Unset, str]):
-        last_reminded_at (Union[Unset, str]):
-        last_approver_reminded_at (Union[Unset, str]):
-        rejection (Union[Unset, InvoiceRejection]):
-        supplier_proposal (Union[Unset, InvoiceResolutionProposal]):
-        replaces_invoice_id (Union[Unset, str]):
-        replaces_invoice_ids (Union[Unset, List[str]]):
-        replaced_by_invoice_ids (Union[Unset, List[str]]):
-        possible_duplicates (Union[Unset, List['InvoiceDuplicateRef']]):
-        duplicates_checked (Union[Unset, bool]):
-        has_lookup_rows (Union[Unset, bool]):
-        source (Union[Unset, AddInvoiceReplacementLinksResultSource]):
-        cloud_connection_id (Union[Unset, str]):
-        entered_by (Union[Unset, AddInvoiceReplacementLinksResultEnteredBy]):
-        invoice_date (Union[Unset, str]):
-        sod_excluded_keys (Union[Unset, List[str]]):
-        submitted_format (Union[Unset, AddInvoiceReplacementLinksResultSubmittedFormat]):
-        e_invoice (Union[Unset, EInvoiceSummary]):
-        e_invoice_details (Union[Unset, InvoiceEInvoiceDetails]):
-        e_invoice_buyer_downloaded_at (Union[Unset, str]):
-        issued_in_billing_software (Union[Unset, bool]):
-        submitted_by (Union[Unset, str]):
-        feed_payload_hash (Union[Unset, str]):
-        external_invoice_number (Union[Unset, str]):
-        adjustments (Union[Unset, List['InvoiceAdjustment']]):
-        tax_amount (Union[Unset, float]):
-        tax_breakdown (Union[Unset, List['InvoiceBreakdownEntry']]):
-        withholdings (Union[Unset, List['InvoiceBreakdownEntry']]):
-        document_type (Union[Unset, AddInvoiceReplacementLinksResultDocumentType]):
-        amends_invoice_id (Union[Unset, str]):
-        amends_external_invoice_number (Union[Unset, str]):
-        debit_note_ids (Union[Unset, List[str]]):
-        invoice_kind (Union[Unset, AddInvoiceReplacementLinksResultInvoiceKind]):
-        deductions (Union[Unset, List['InvoiceDeduction']]):
-        credit_applications (Union[Unset, List['InvoiceCreditApplication']]):
-        held_back (Union[Unset, InvoiceHeldBack]):
-        credit_note_ids (Union[Unset, List[str]]):
-        credit_version (Union[Unset, float]):
-        payment_currency_amount (Union[Unset, InvoiceCurrencyAmount]):
-        tax_currency_amount (Union[Unset, InvoiceCurrencyAmount]):
-        rate_warnings (Union[Unset, List['InvoiceRateWarning']]):
-        remittance_instructions (Union[Unset, RemittanceInstructions]):
-        remittance_check (Union[Unset, RemittanceCheck]):
-        bank_details_confirmation (Union[Unset, BankDetailsConfirmation]):
-        bank_lane (Union[Unset, str]):
-        source_document (Union[Unset, InvoiceSourceDocument]):
-        has_original_pdf (Union[Unset, bool]):
-        base_currency_amount (Union[Unset, InvoiceBaseCurrencyAmount]):
-        viewer_is_supplier_member (Union[Unset, bool]):
-        next_approver_reminder_at (Union[Unset, str]):
+        replacement (InvoiceReplacementCheck | Unset):
+        uncredited_originals (list[UncreditedOriginal] | Unset):
+        supplier (str | Unset):
+        buyer_org_id (str | Unset):
+        supplier_org_id (str | Unset):
+        created_at (str | Unset):
+        cloud_provider (AddInvoiceReplacementLinksResultCloudProvider | Unset):
+        late_fee_terms (LateFeeTerms | Unset):
+        amount (float | Unset):
+        settlement (InvoiceSettlement | Unset):
+        approval_version (float | Unset):
+        approval (ApprovalChain | Unset):
+        supplier_connection_id (str | Unset):
+        currency (str | Unset):
+        buyer_org_name (str | Unset):
+        buyer_region_name (str | Unset):
+        supplier_region_name (str | Unset):
+        contract_id (str | Unset):
+        line_items (list[InvoiceLineItem] | Unset):
+        po (str | Unset):
+        po_line_no (float | Unset):
+        bills_no_po_line (bool | Unset):
+        party_details (AddInvoiceReplacementLinksResultPartyDetails | Unset):
+        usage_amount (float | Unset):
+        usage_amount_simulated (bool | Unset):
+        usage_simulated_after_disconnect (bool | Unset):
+        usage_currency (str | Unset):
+        usage_source (AddInvoiceReplacementLinksResultUsageSource | Unset):
+        usage_lines (list[InvoiceUsageLine] | Unset):
+        tolerance_pct (float | Unset):
+        match_status (AddInvoiceReplacementLinksResultMatchStatus | Unset):
+        unverified_reason (AddInvoiceReplacementLinksResultUnverifiedReason | Unset):
+        match_basis (AddInvoiceReplacementLinksResultMatchBasis | Unset):
+        no_po_comparison (NoPoComparison | Unset):
+        payment_route (AddInvoiceReplacementLinksResultPaymentRoute | Unset):
+        receipt_check_skipped (AddInvoiceReplacementLinksResultReceiptCheckSkipped | Unset):
+        receipt_tolerance_applied (AddInvoiceReplacementLinksResultReceiptToleranceApplied | Unset):
+        match_type (AddInvoiceReplacementLinksResultMatchType | Unset):
+        discrepancy_reason (AddInvoiceReplacementLinksResultDiscrepancyReason | Unset):
+        control_findings (list[InvoiceControlFinding] | Unset):
+        paid (bool | Unset):
+        due_in_days (float | Unset):
+        due_date (str | Unset):
+        paid_at (str | Unset):
+        payment (InvoicePaymentRecord | Unset):
+        remittances (list[InvoiceRemittance] | Unset):
+        payment_history (list[PaymentHistoryEntry] | Unset):
+        payment_problem (InvoicePaymentProblem | Unset):
+        receipt_confirmation_reminded_at (str | Unset):
+        export_available_from (str | Unset):
+        previous_exported_at (str | Unset):
+        due_date_source (AddInvoiceReplacementLinksResultDueDateSource | Unset):
+        early_payment (InvoiceEarlyPayment | Unset):
+        contract_early_payment (InvoiceEarlyPayment | Unset):
+        early_payment_credit_note_id (str | Unset):
+        last_reminded_at (str | Unset):
+        last_approver_reminded_at (str | Unset):
+        rejection (InvoiceRejection | Unset):
+        supplier_proposal (InvoiceResolutionProposal | Unset):
+        replaces_invoice_id (str | Unset):
+        replaces_invoice_ids (list[str] | Unset):
+        replaced_by_invoice_ids (list[str] | Unset):
+        possible_duplicates (list[InvoiceDuplicateRef] | Unset):
+        duplicates_checked (bool | Unset):
+        has_lookup_rows (bool | Unset):
+        source (AddInvoiceReplacementLinksResultSource | Unset):
+        cloud_connection_id (str | Unset):
+        entered_by (AddInvoiceReplacementLinksResultEnteredBy | Unset):
+        invoice_date (str | Unset):
+        sod_excluded_keys (list[str] | Unset):
+        submitted_format (AddInvoiceReplacementLinksResultSubmittedFormat | Unset):
+        e_invoice (EInvoiceSummary | Unset):
+        e_invoice_details (InvoiceEInvoiceDetails | Unset):
+        e_invoice_buyer_downloaded_at (str | Unset):
+        issued_in_billing_software (bool | Unset):
+        submitted_by (str | Unset):
+        feed_payload_hash (str | Unset):
+        external_invoice_number (str | Unset):
+        adjustments (list[InvoiceAdjustment] | Unset):
+        tax_amount (float | Unset):
+        tax_breakdown (list[InvoiceBreakdownEntry] | Unset):
+        withholdings (list[InvoiceBreakdownEntry] | Unset):
+        document_type (AddInvoiceReplacementLinksResultDocumentType | Unset):
+        amends_invoice_id (str | Unset):
+        amends_external_invoice_number (str | Unset):
+        debit_note_ids (list[str] | Unset):
+        invoice_kind (AddInvoiceReplacementLinksResultInvoiceKind | Unset):
+        deductions (list[InvoiceDeduction] | Unset):
+        credit_applications (list[InvoiceCreditApplication] | Unset):
+        held_back (InvoiceHeldBack | Unset):
+        credit_note_ids (list[str] | Unset):
+        credit_version (float | Unset):
+        payment_currency_amount (InvoiceCurrencyAmount | Unset):
+        tax_currency_amount (InvoiceCurrencyAmount | Unset):
+        rate_warnings (list[InvoiceRateWarning] | Unset):
+        remittance_instructions (RemittanceInstructions | Unset):
+        remittance_check (RemittanceCheck | Unset):
+        bank_details_confirmation (BankDetailsConfirmation | Unset):
+        bank_lane (str | Unset):
+        source_document (InvoiceSourceDocument | Unset):
+        has_original_pdf (bool | Unset):
+        base_currency_amount (InvoiceBaseCurrencyAmount | Unset):
+        viewer_is_supplier_member (bool | Unset):
+        next_approver_reminder_at (str | Unset):
     """
 
     id: str
-    replacement: Union[Unset, "InvoiceReplacementCheck"] = UNSET
-    uncredited_originals: Union[Unset, List["UncreditedOriginal"]] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    buyer_org_id: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    cloud_provider: Union[Unset, AddInvoiceReplacementLinksResultCloudProvider] = UNSET
-    late_fee_terms: Union[Unset, "LateFeeTerms"] = UNSET
-    amount: Union[Unset, float] = UNSET
-    settlement: Union[Unset, "InvoiceSettlement"] = UNSET
-    approval_version: Union[Unset, float] = UNSET
-    approval: Union[Unset, "ApprovalChain"] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    buyer_org_name: Union[Unset, str] = UNSET
-    buyer_region_name: Union[Unset, str] = UNSET
-    supplier_region_name: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    line_items: Union[Unset, List["InvoiceLineItem"]] = UNSET
-    po: Union[Unset, str] = UNSET
-    po_line_no: Union[Unset, float] = UNSET
-    bills_no_po_line: Union[Unset, bool] = UNSET
-    party_details: Union[Unset, "AddInvoiceReplacementLinksResultPartyDetails"] = UNSET
-    usage_amount: Union[Unset, float] = UNSET
-    usage_amount_simulated: Union[Unset, bool] = UNSET
-    usage_simulated_after_disconnect: Union[Unset, bool] = UNSET
-    usage_currency: Union[Unset, str] = UNSET
-    usage_source: Union[Unset, AddInvoiceReplacementLinksResultUsageSource] = UNSET
-    usage_lines: Union[Unset, List["InvoiceUsageLine"]] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    match_status: Union[Unset, AddInvoiceReplacementLinksResultMatchStatus] = UNSET
-    unverified_reason: Union[
-        Unset, AddInvoiceReplacementLinksResultUnverifiedReason
-    ] = UNSET
-    match_basis: Union[Unset, AddInvoiceReplacementLinksResultMatchBasis] = UNSET
-    no_po_comparison: Union[Unset, "NoPoComparison"] = UNSET
-    payment_route: Union[Unset, AddInvoiceReplacementLinksResultPaymentRoute] = UNSET
-    receipt_check_skipped: Union[
-        Unset, "AddInvoiceReplacementLinksResultReceiptCheckSkipped"
-    ] = UNSET
-    receipt_tolerance_applied: Union[
-        Unset, "AddInvoiceReplacementLinksResultReceiptToleranceApplied"
-    ] = UNSET
-    match_type: Union[Unset, AddInvoiceReplacementLinksResultMatchType] = UNSET
-    discrepancy_reason: Union[
-        Unset, AddInvoiceReplacementLinksResultDiscrepancyReason
-    ] = UNSET
-    control_findings: Union[Unset, List["InvoiceControlFinding"]] = UNSET
-    paid: Union[Unset, bool] = UNSET
-    due_in_days: Union[Unset, float] = UNSET
-    due_date: Union[Unset, str] = UNSET
-    paid_at: Union[Unset, str] = UNSET
-    payment: Union[Unset, "InvoicePaymentRecord"] = UNSET
-    remittances: Union[Unset, List["InvoiceRemittance"]] = UNSET
-    payment_history: Union[Unset, List["PaymentHistoryEntry"]] = UNSET
-    payment_problem: Union[Unset, "InvoicePaymentProblem"] = UNSET
-    receipt_confirmation_reminded_at: Union[Unset, str] = UNSET
-    export_available_from: Union[Unset, str] = UNSET
-    previous_exported_at: Union[Unset, str] = UNSET
-    due_date_source: Union[Unset, AddInvoiceReplacementLinksResultDueDateSource] = UNSET
-    early_payment: Union[Unset, "InvoiceEarlyPayment"] = UNSET
-    contract_early_payment: Union[Unset, "InvoiceEarlyPayment"] = UNSET
-    early_payment_credit_note_id: Union[Unset, str] = UNSET
-    last_reminded_at: Union[Unset, str] = UNSET
-    last_approver_reminded_at: Union[Unset, str] = UNSET
-    rejection: Union[Unset, "InvoiceRejection"] = UNSET
-    supplier_proposal: Union[Unset, "InvoiceResolutionProposal"] = UNSET
-    replaces_invoice_id: Union[Unset, str] = UNSET
-    replaces_invoice_ids: Union[Unset, List[str]] = UNSET
-    replaced_by_invoice_ids: Union[Unset, List[str]] = UNSET
-    possible_duplicates: Union[Unset, List["InvoiceDuplicateRef"]] = UNSET
-    duplicates_checked: Union[Unset, bool] = UNSET
-    has_lookup_rows: Union[Unset, bool] = UNSET
-    source: Union[Unset, AddInvoiceReplacementLinksResultSource] = UNSET
-    cloud_connection_id: Union[Unset, str] = UNSET
-    entered_by: Union[Unset, AddInvoiceReplacementLinksResultEnteredBy] = UNSET
-    invoice_date: Union[Unset, str] = UNSET
-    sod_excluded_keys: Union[Unset, List[str]] = UNSET
-    submitted_format: Union[Unset, AddInvoiceReplacementLinksResultSubmittedFormat] = (
+    replacement: InvoiceReplacementCheck | Unset = UNSET
+    uncredited_originals: list[UncreditedOriginal] | Unset = UNSET
+    supplier: str | Unset = UNSET
+    buyer_org_id: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    cloud_provider: AddInvoiceReplacementLinksResultCloudProvider | Unset = UNSET
+    late_fee_terms: LateFeeTerms | Unset = UNSET
+    amount: float | Unset = UNSET
+    settlement: InvoiceSettlement | Unset = UNSET
+    approval_version: float | Unset = UNSET
+    approval: ApprovalChain | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    buyer_org_name: str | Unset = UNSET
+    buyer_region_name: str | Unset = UNSET
+    supplier_region_name: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    line_items: list[InvoiceLineItem] | Unset = UNSET
+    po: str | Unset = UNSET
+    po_line_no: float | Unset = UNSET
+    bills_no_po_line: bool | Unset = UNSET
+    party_details: AddInvoiceReplacementLinksResultPartyDetails | Unset = UNSET
+    usage_amount: float | Unset = UNSET
+    usage_amount_simulated: bool | Unset = UNSET
+    usage_simulated_after_disconnect: bool | Unset = UNSET
+    usage_currency: str | Unset = UNSET
+    usage_source: AddInvoiceReplacementLinksResultUsageSource | Unset = UNSET
+    usage_lines: list[InvoiceUsageLine] | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    match_status: AddInvoiceReplacementLinksResultMatchStatus | Unset = UNSET
+    unverified_reason: AddInvoiceReplacementLinksResultUnverifiedReason | Unset = UNSET
+    match_basis: AddInvoiceReplacementLinksResultMatchBasis | Unset = UNSET
+    no_po_comparison: NoPoComparison | Unset = UNSET
+    payment_route: AddInvoiceReplacementLinksResultPaymentRoute | Unset = UNSET
+    receipt_check_skipped: (
+        AddInvoiceReplacementLinksResultReceiptCheckSkipped | Unset
+    ) = UNSET
+    receipt_tolerance_applied: (
+        AddInvoiceReplacementLinksResultReceiptToleranceApplied | Unset
+    ) = UNSET
+    match_type: AddInvoiceReplacementLinksResultMatchType | Unset = UNSET
+    discrepancy_reason: AddInvoiceReplacementLinksResultDiscrepancyReason | Unset = (
         UNSET
     )
-    e_invoice: Union[Unset, "EInvoiceSummary"] = UNSET
-    e_invoice_details: Union[Unset, "InvoiceEInvoiceDetails"] = UNSET
-    e_invoice_buyer_downloaded_at: Union[Unset, str] = UNSET
-    issued_in_billing_software: Union[Unset, bool] = UNSET
-    submitted_by: Union[Unset, str] = UNSET
-    feed_payload_hash: Union[Unset, str] = UNSET
-    external_invoice_number: Union[Unset, str] = UNSET
-    adjustments: Union[Unset, List["InvoiceAdjustment"]] = UNSET
-    tax_amount: Union[Unset, float] = UNSET
-    tax_breakdown: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    withholdings: Union[Unset, List["InvoiceBreakdownEntry"]] = UNSET
-    document_type: Union[Unset, AddInvoiceReplacementLinksResultDocumentType] = UNSET
-    amends_invoice_id: Union[Unset, str] = UNSET
-    amends_external_invoice_number: Union[Unset, str] = UNSET
-    debit_note_ids: Union[Unset, List[str]] = UNSET
-    invoice_kind: Union[Unset, AddInvoiceReplacementLinksResultInvoiceKind] = UNSET
-    deductions: Union[Unset, List["InvoiceDeduction"]] = UNSET
-    credit_applications: Union[Unset, List["InvoiceCreditApplication"]] = UNSET
-    held_back: Union[Unset, "InvoiceHeldBack"] = UNSET
-    credit_note_ids: Union[Unset, List[str]] = UNSET
-    credit_version: Union[Unset, float] = UNSET
-    payment_currency_amount: Union[Unset, "InvoiceCurrencyAmount"] = UNSET
-    tax_currency_amount: Union[Unset, "InvoiceCurrencyAmount"] = UNSET
-    rate_warnings: Union[Unset, List["InvoiceRateWarning"]] = UNSET
-    remittance_instructions: Union[Unset, "RemittanceInstructions"] = UNSET
-    remittance_check: Union[Unset, "RemittanceCheck"] = UNSET
-    bank_details_confirmation: Union[Unset, "BankDetailsConfirmation"] = UNSET
-    bank_lane: Union[Unset, str] = UNSET
-    source_document: Union[Unset, "InvoiceSourceDocument"] = UNSET
-    has_original_pdf: Union[Unset, bool] = UNSET
-    base_currency_amount: Union[Unset, "InvoiceBaseCurrencyAmount"] = UNSET
-    viewer_is_supplier_member: Union[Unset, bool] = UNSET
-    next_approver_reminder_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    control_findings: list[InvoiceControlFinding] | Unset = UNSET
+    paid: bool | Unset = UNSET
+    due_in_days: float | Unset = UNSET
+    due_date: str | Unset = UNSET
+    paid_at: str | Unset = UNSET
+    payment: InvoicePaymentRecord | Unset = UNSET
+    remittances: list[InvoiceRemittance] | Unset = UNSET
+    payment_history: list[PaymentHistoryEntry] | Unset = UNSET
+    payment_problem: InvoicePaymentProblem | Unset = UNSET
+    receipt_confirmation_reminded_at: str | Unset = UNSET
+    export_available_from: str | Unset = UNSET
+    previous_exported_at: str | Unset = UNSET
+    due_date_source: AddInvoiceReplacementLinksResultDueDateSource | Unset = UNSET
+    early_payment: InvoiceEarlyPayment | Unset = UNSET
+    contract_early_payment: InvoiceEarlyPayment | Unset = UNSET
+    early_payment_credit_note_id: str | Unset = UNSET
+    last_reminded_at: str | Unset = UNSET
+    last_approver_reminded_at: str | Unset = UNSET
+    rejection: InvoiceRejection | Unset = UNSET
+    supplier_proposal: InvoiceResolutionProposal | Unset = UNSET
+    replaces_invoice_id: str | Unset = UNSET
+    replaces_invoice_ids: list[str] | Unset = UNSET
+    replaced_by_invoice_ids: list[str] | Unset = UNSET
+    possible_duplicates: list[InvoiceDuplicateRef] | Unset = UNSET
+    duplicates_checked: bool | Unset = UNSET
+    has_lookup_rows: bool | Unset = UNSET
+    source: AddInvoiceReplacementLinksResultSource | Unset = UNSET
+    cloud_connection_id: str | Unset = UNSET
+    entered_by: AddInvoiceReplacementLinksResultEnteredBy | Unset = UNSET
+    invoice_date: str | Unset = UNSET
+    sod_excluded_keys: list[str] | Unset = UNSET
+    submitted_format: AddInvoiceReplacementLinksResultSubmittedFormat | Unset = UNSET
+    e_invoice: EInvoiceSummary | Unset = UNSET
+    e_invoice_details: InvoiceEInvoiceDetails | Unset = UNSET
+    e_invoice_buyer_downloaded_at: str | Unset = UNSET
+    issued_in_billing_software: bool | Unset = UNSET
+    submitted_by: str | Unset = UNSET
+    feed_payload_hash: str | Unset = UNSET
+    external_invoice_number: str | Unset = UNSET
+    adjustments: list[InvoiceAdjustment] | Unset = UNSET
+    tax_amount: float | Unset = UNSET
+    tax_breakdown: list[InvoiceBreakdownEntry] | Unset = UNSET
+    withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+    document_type: AddInvoiceReplacementLinksResultDocumentType | Unset = UNSET
+    amends_invoice_id: str | Unset = UNSET
+    amends_external_invoice_number: str | Unset = UNSET
+    debit_note_ids: list[str] | Unset = UNSET
+    invoice_kind: AddInvoiceReplacementLinksResultInvoiceKind | Unset = UNSET
+    deductions: list[InvoiceDeduction] | Unset = UNSET
+    credit_applications: list[InvoiceCreditApplication] | Unset = UNSET
+    held_back: InvoiceHeldBack | Unset = UNSET
+    credit_note_ids: list[str] | Unset = UNSET
+    credit_version: float | Unset = UNSET
+    payment_currency_amount: InvoiceCurrencyAmount | Unset = UNSET
+    tax_currency_amount: InvoiceCurrencyAmount | Unset = UNSET
+    rate_warnings: list[InvoiceRateWarning] | Unset = UNSET
+    remittance_instructions: RemittanceInstructions | Unset = UNSET
+    remittance_check: RemittanceCheck | Unset = UNSET
+    bank_details_confirmation: BankDetailsConfirmation | Unset = UNSET
+    bank_lane: str | Unset = UNSET
+    source_document: InvoiceSourceDocument | Unset = UNSET
+    has_original_pdf: bool | Unset = UNSET
+    base_currency_amount: InvoiceBaseCurrencyAmount | Unset = UNSET
+    viewer_is_supplier_member: bool | Unset = UNSET
+    next_approver_reminder_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        replacement: Union[Unset, Dict[str, Any]] = UNSET
+        replacement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.replacement, Unset):
             replacement = self.replacement.to_dict()
 
-        uncredited_originals: Union[Unset, List[Dict[str, Any]]] = UNSET
+        uncredited_originals: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.uncredited_originals, Unset):
             uncredited_originals = []
             for uncredited_originals_item_data in self.uncredited_originals:
@@ -357,23 +357,23 @@ class AddInvoiceReplacementLinksResult:
 
         created_at = self.created_at
 
-        cloud_provider: Union[Unset, str] = UNSET
+        cloud_provider: str | Unset = UNSET
         if not isinstance(self.cloud_provider, Unset):
             cloud_provider = self.cloud_provider
 
-        late_fee_terms: Union[Unset, Dict[str, Any]] = UNSET
+        late_fee_terms: dict[str, Any] | Unset = UNSET
         if not isinstance(self.late_fee_terms, Unset):
             late_fee_terms = self.late_fee_terms.to_dict()
 
         amount = self.amount
 
-        settlement: Union[Unset, Dict[str, Any]] = UNSET
+        settlement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.settlement, Unset):
             settlement = self.settlement.to_dict()
 
         approval_version = self.approval_version
 
-        approval: Union[Unset, Dict[str, Any]] = UNSET
+        approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
 
@@ -389,7 +389,7 @@ class AddInvoiceReplacementLinksResult:
 
         contract_id = self.contract_id
 
-        line_items: Union[Unset, List[Dict[str, Any]]] = UNSET
+        line_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.line_items, Unset):
             line_items = []
             for line_items_item_data in self.line_items:
@@ -402,7 +402,7 @@ class AddInvoiceReplacementLinksResult:
 
         bills_no_po_line = self.bills_no_po_line
 
-        party_details: Union[Unset, Dict[str, Any]] = UNSET
+        party_details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.party_details, Unset):
             party_details = self.party_details.to_dict()
 
@@ -414,11 +414,11 @@ class AddInvoiceReplacementLinksResult:
 
         usage_currency = self.usage_currency
 
-        usage_source: Union[Unset, str] = UNSET
+        usage_source: str | Unset = UNSET
         if not isinstance(self.usage_source, Unset):
             usage_source = self.usage_source
 
-        usage_lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        usage_lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.usage_lines, Unset):
             usage_lines = []
             for usage_lines_item_data in self.usage_lines:
@@ -427,43 +427,43 @@ class AddInvoiceReplacementLinksResult:
 
         tolerance_pct = self.tolerance_pct
 
-        match_status: Union[Unset, str] = UNSET
+        match_status: str | Unset = UNSET
         if not isinstance(self.match_status, Unset):
             match_status = self.match_status
 
-        unverified_reason: Union[Unset, str] = UNSET
+        unverified_reason: str | Unset = UNSET
         if not isinstance(self.unverified_reason, Unset):
             unverified_reason = self.unverified_reason
 
-        match_basis: Union[Unset, str] = UNSET
+        match_basis: str | Unset = UNSET
         if not isinstance(self.match_basis, Unset):
             match_basis = self.match_basis
 
-        no_po_comparison: Union[Unset, Dict[str, Any]] = UNSET
+        no_po_comparison: dict[str, Any] | Unset = UNSET
         if not isinstance(self.no_po_comparison, Unset):
             no_po_comparison = self.no_po_comparison.to_dict()
 
-        payment_route: Union[Unset, str] = UNSET
+        payment_route: str | Unset = UNSET
         if not isinstance(self.payment_route, Unset):
             payment_route = self.payment_route
 
-        receipt_check_skipped: Union[Unset, Dict[str, Any]] = UNSET
+        receipt_check_skipped: dict[str, Any] | Unset = UNSET
         if not isinstance(self.receipt_check_skipped, Unset):
             receipt_check_skipped = self.receipt_check_skipped.to_dict()
 
-        receipt_tolerance_applied: Union[Unset, Dict[str, Any]] = UNSET
+        receipt_tolerance_applied: dict[str, Any] | Unset = UNSET
         if not isinstance(self.receipt_tolerance_applied, Unset):
             receipt_tolerance_applied = self.receipt_tolerance_applied.to_dict()
 
-        match_type: Union[Unset, str] = UNSET
+        match_type: str | Unset = UNSET
         if not isinstance(self.match_type, Unset):
             match_type = self.match_type
 
-        discrepancy_reason: Union[Unset, str] = UNSET
+        discrepancy_reason: str | Unset = UNSET
         if not isinstance(self.discrepancy_reason, Unset):
             discrepancy_reason = self.discrepancy_reason
 
-        control_findings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        control_findings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.control_findings, Unset):
             control_findings = []
             for control_findings_item_data in self.control_findings:
@@ -478,25 +478,25 @@ class AddInvoiceReplacementLinksResult:
 
         paid_at = self.paid_at
 
-        payment: Union[Unset, Dict[str, Any]] = UNSET
+        payment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment, Unset):
             payment = self.payment.to_dict()
 
-        remittances: Union[Unset, List[Dict[str, Any]]] = UNSET
+        remittances: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.remittances, Unset):
             remittances = []
             for remittances_item_data in self.remittances:
                 remittances_item = remittances_item_data.to_dict()
                 remittances.append(remittances_item)
 
-        payment_history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        payment_history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.payment_history, Unset):
             payment_history = []
             for payment_history_item_data in self.payment_history:
                 payment_history_item = payment_history_item_data.to_dict()
                 payment_history.append(payment_history_item)
 
-        payment_problem: Union[Unset, Dict[str, Any]] = UNSET
+        payment_problem: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_problem, Unset):
             payment_problem = self.payment_problem.to_dict()
 
@@ -506,15 +506,15 @@ class AddInvoiceReplacementLinksResult:
 
         previous_exported_at = self.previous_exported_at
 
-        due_date_source: Union[Unset, str] = UNSET
+        due_date_source: str | Unset = UNSET
         if not isinstance(self.due_date_source, Unset):
             due_date_source = self.due_date_source
 
-        early_payment: Union[Unset, Dict[str, Any]] = UNSET
+        early_payment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.early_payment, Unset):
             early_payment = self.early_payment.to_dict()
 
-        contract_early_payment: Union[Unset, Dict[str, Any]] = UNSET
+        contract_early_payment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.contract_early_payment, Unset):
             contract_early_payment = self.contract_early_payment.to_dict()
 
@@ -524,25 +524,25 @@ class AddInvoiceReplacementLinksResult:
 
         last_approver_reminded_at = self.last_approver_reminded_at
 
-        rejection: Union[Unset, Dict[str, Any]] = UNSET
+        rejection: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rejection, Unset):
             rejection = self.rejection.to_dict()
 
-        supplier_proposal: Union[Unset, Dict[str, Any]] = UNSET
+        supplier_proposal: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier_proposal, Unset):
             supplier_proposal = self.supplier_proposal.to_dict()
 
         replaces_invoice_id = self.replaces_invoice_id
 
-        replaces_invoice_ids: Union[Unset, List[str]] = UNSET
+        replaces_invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.replaces_invoice_ids, Unset):
             replaces_invoice_ids = self.replaces_invoice_ids
 
-        replaced_by_invoice_ids: Union[Unset, List[str]] = UNSET
+        replaced_by_invoice_ids: list[str] | Unset = UNSET
         if not isinstance(self.replaced_by_invoice_ids, Unset):
             replaced_by_invoice_ids = self.replaced_by_invoice_ids
 
-        possible_duplicates: Union[Unset, List[Dict[str, Any]]] = UNSET
+        possible_duplicates: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.possible_duplicates, Unset):
             possible_duplicates = []
             for possible_duplicates_item_data in self.possible_duplicates:
@@ -553,31 +553,31 @@ class AddInvoiceReplacementLinksResult:
 
         has_lookup_rows = self.has_lookup_rows
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
         cloud_connection_id = self.cloud_connection_id
 
-        entered_by: Union[Unset, str] = UNSET
+        entered_by: str | Unset = UNSET
         if not isinstance(self.entered_by, Unset):
             entered_by = self.entered_by
 
         invoice_date = self.invoice_date
 
-        sod_excluded_keys: Union[Unset, List[str]] = UNSET
+        sod_excluded_keys: list[str] | Unset = UNSET
         if not isinstance(self.sod_excluded_keys, Unset):
             sod_excluded_keys = self.sod_excluded_keys
 
-        submitted_format: Union[Unset, str] = UNSET
+        submitted_format: str | Unset = UNSET
         if not isinstance(self.submitted_format, Unset):
             submitted_format = self.submitted_format
 
-        e_invoice: Union[Unset, Dict[str, Any]] = UNSET
+        e_invoice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.e_invoice, Unset):
             e_invoice = self.e_invoice.to_dict()
 
-        e_invoice_details: Union[Unset, Dict[str, Any]] = UNSET
+        e_invoice_details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.e_invoice_details, Unset):
             e_invoice_details = self.e_invoice_details.to_dict()
 
@@ -591,7 +591,7 @@ class AddInvoiceReplacementLinksResult:
 
         external_invoice_number = self.external_invoice_number
 
-        adjustments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        adjustments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.adjustments, Unset):
             adjustments = []
             for adjustments_item_data in self.adjustments:
@@ -600,21 +600,21 @@ class AddInvoiceReplacementLinksResult:
 
         tax_amount = self.tax_amount
 
-        tax_breakdown: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tax_breakdown: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tax_breakdown, Unset):
             tax_breakdown = []
             for tax_breakdown_item_data in self.tax_breakdown:
                 tax_breakdown_item = tax_breakdown_item_data.to_dict()
                 tax_breakdown.append(tax_breakdown_item)
 
-        withholdings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        withholdings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withholdings, Unset):
             withholdings = []
             for withholdings_item_data in self.withholdings:
                 withholdings_item = withholdings_item_data.to_dict()
                 withholdings.append(withholdings_item)
 
-        document_type: Union[Unset, str] = UNSET
+        document_type: str | Unset = UNSET
         if not isinstance(self.document_type, Unset):
             document_type = self.document_type
 
@@ -622,74 +622,74 @@ class AddInvoiceReplacementLinksResult:
 
         amends_external_invoice_number = self.amends_external_invoice_number
 
-        debit_note_ids: Union[Unset, List[str]] = UNSET
+        debit_note_ids: list[str] | Unset = UNSET
         if not isinstance(self.debit_note_ids, Unset):
             debit_note_ids = self.debit_note_ids
 
-        invoice_kind: Union[Unset, str] = UNSET
+        invoice_kind: str | Unset = UNSET
         if not isinstance(self.invoice_kind, Unset):
             invoice_kind = self.invoice_kind
 
-        deductions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        deductions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.deductions, Unset):
             deductions = []
             for deductions_item_data in self.deductions:
                 deductions_item = deductions_item_data.to_dict()
                 deductions.append(deductions_item)
 
-        credit_applications: Union[Unset, List[Dict[str, Any]]] = UNSET
+        credit_applications: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credit_applications, Unset):
             credit_applications = []
             for credit_applications_item_data in self.credit_applications:
                 credit_applications_item = credit_applications_item_data.to_dict()
                 credit_applications.append(credit_applications_item)
 
-        held_back: Union[Unset, Dict[str, Any]] = UNSET
+        held_back: dict[str, Any] | Unset = UNSET
         if not isinstance(self.held_back, Unset):
             held_back = self.held_back.to_dict()
 
-        credit_note_ids: Union[Unset, List[str]] = UNSET
+        credit_note_ids: list[str] | Unset = UNSET
         if not isinstance(self.credit_note_ids, Unset):
             credit_note_ids = self.credit_note_ids
 
         credit_version = self.credit_version
 
-        payment_currency_amount: Union[Unset, Dict[str, Any]] = UNSET
+        payment_currency_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.payment_currency_amount, Unset):
             payment_currency_amount = self.payment_currency_amount.to_dict()
 
-        tax_currency_amount: Union[Unset, Dict[str, Any]] = UNSET
+        tax_currency_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tax_currency_amount, Unset):
             tax_currency_amount = self.tax_currency_amount.to_dict()
 
-        rate_warnings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        rate_warnings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rate_warnings, Unset):
             rate_warnings = []
             for rate_warnings_item_data in self.rate_warnings:
                 rate_warnings_item = rate_warnings_item_data.to_dict()
                 rate_warnings.append(rate_warnings_item)
 
-        remittance_instructions: Union[Unset, Dict[str, Any]] = UNSET
+        remittance_instructions: dict[str, Any] | Unset = UNSET
         if not isinstance(self.remittance_instructions, Unset):
             remittance_instructions = self.remittance_instructions.to_dict()
 
-        remittance_check: Union[Unset, Dict[str, Any]] = UNSET
+        remittance_check: dict[str, Any] | Unset = UNSET
         if not isinstance(self.remittance_check, Unset):
             remittance_check = self.remittance_check.to_dict()
 
-        bank_details_confirmation: Union[Unset, Dict[str, Any]] = UNSET
+        bank_details_confirmation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.bank_details_confirmation, Unset):
             bank_details_confirmation = self.bank_details_confirmation.to_dict()
 
         bank_lane = self.bank_lane
 
-        source_document: Union[Unset, Dict[str, Any]] = UNSET
+        source_document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.source_document, Unset):
             source_document = self.source_document.to_dict()
 
         has_original_pdf = self.has_original_pdf
 
-        base_currency_amount: Union[Unset, Dict[str, Any]] = UNSET
+        base_currency_amount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.base_currency_amount, Unset):
             base_currency_amount = self.base_currency_amount.to_dict()
 
@@ -697,7 +697,7 @@ class AddInvoiceReplacementLinksResult:
 
         next_approver_reminder_at = self.next_approver_reminder_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -920,7 +920,7 @@ class AddInvoiceReplacementLinksResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.add_invoice_replacement_links_result_party_details import (
             AddInvoiceReplacementLinksResultPartyDetails,
         )
@@ -962,24 +962,26 @@ class AddInvoiceReplacementLinksResult:
         from ..models.remittance_instructions import RemittanceInstructions
         from ..models.uncredited_original import UncreditedOriginal
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         _replacement = d.pop("replacement", UNSET)
-        replacement: Union[Unset, InvoiceReplacementCheck]
+        replacement: InvoiceReplacementCheck | Unset
         if isinstance(_replacement, Unset):
             replacement = UNSET
         else:
             replacement = InvoiceReplacementCheck.from_dict(_replacement)
 
-        uncredited_originals = []
         _uncredited_originals = d.pop("uncreditedOriginals", UNSET)
-        for uncredited_originals_item_data in _uncredited_originals or []:
-            uncredited_originals_item = UncreditedOriginal.from_dict(
-                uncredited_originals_item_data
-            )
+        uncredited_originals: list[UncreditedOriginal] | Unset = UNSET
+        if _uncredited_originals is not UNSET:
+            uncredited_originals = []
+            for uncredited_originals_item_data in _uncredited_originals:
+                uncredited_originals_item = UncreditedOriginal.from_dict(
+                    uncredited_originals_item_data
+                )
 
-            uncredited_originals.append(uncredited_originals_item)
+                uncredited_originals.append(uncredited_originals_item)
 
         supplier = d.pop("supplier", UNSET)
 
@@ -990,7 +992,7 @@ class AddInvoiceReplacementLinksResult:
         created_at = d.pop("createdAt", UNSET)
 
         _cloud_provider = d.pop("cloudProvider", UNSET)
-        cloud_provider: Union[Unset, AddInvoiceReplacementLinksResultCloudProvider]
+        cloud_provider: AddInvoiceReplacementLinksResultCloudProvider | Unset
         if isinstance(_cloud_provider, Unset):
             cloud_provider = UNSET
         else:
@@ -999,7 +1001,7 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _late_fee_terms = d.pop("lateFeeTerms", UNSET)
-        late_fee_terms: Union[Unset, LateFeeTerms]
+        late_fee_terms: LateFeeTerms | Unset
         if isinstance(_late_fee_terms, Unset):
             late_fee_terms = UNSET
         else:
@@ -1008,7 +1010,7 @@ class AddInvoiceReplacementLinksResult:
         amount = d.pop("amount", UNSET)
 
         _settlement = d.pop("settlement", UNSET)
-        settlement: Union[Unset, InvoiceSettlement]
+        settlement: InvoiceSettlement | Unset
         if isinstance(_settlement, Unset):
             settlement = UNSET
         else:
@@ -1017,7 +1019,7 @@ class AddInvoiceReplacementLinksResult:
         approval_version = d.pop("approvalVersion", UNSET)
 
         _approval = d.pop("approval", UNSET)
-        approval: Union[Unset, ApprovalChain]
+        approval: ApprovalChain | Unset
         if isinstance(_approval, Unset):
             approval = UNSET
         else:
@@ -1035,12 +1037,14 @@ class AddInvoiceReplacementLinksResult:
 
         contract_id = d.pop("contractId", UNSET)
 
-        line_items = []
         _line_items = d.pop("lineItems", UNSET)
-        for line_items_item_data in _line_items or []:
-            line_items_item = InvoiceLineItem.from_dict(line_items_item_data)
+        line_items: list[InvoiceLineItem] | Unset = UNSET
+        if _line_items is not UNSET:
+            line_items = []
+            for line_items_item_data in _line_items:
+                line_items_item = InvoiceLineItem.from_dict(line_items_item_data)
 
-            line_items.append(line_items_item)
+                line_items.append(line_items_item)
 
         po = d.pop("po", UNSET)
 
@@ -1049,7 +1053,7 @@ class AddInvoiceReplacementLinksResult:
         bills_no_po_line = d.pop("billsNoPoLine", UNSET)
 
         _party_details = d.pop("partyDetails", UNSET)
-        party_details: Union[Unset, AddInvoiceReplacementLinksResultPartyDetails]
+        party_details: AddInvoiceReplacementLinksResultPartyDetails | Unset
         if isinstance(_party_details, Unset):
             party_details = UNSET
         else:
@@ -1066,7 +1070,7 @@ class AddInvoiceReplacementLinksResult:
         usage_currency = d.pop("usageCurrency", UNSET)
 
         _usage_source = d.pop("usageSource", UNSET)
-        usage_source: Union[Unset, AddInvoiceReplacementLinksResultUsageSource]
+        usage_source: AddInvoiceReplacementLinksResultUsageSource | Unset
         if isinstance(_usage_source, Unset):
             usage_source = UNSET
         else:
@@ -1074,17 +1078,19 @@ class AddInvoiceReplacementLinksResult:
                 _usage_source
             )
 
-        usage_lines = []
         _usage_lines = d.pop("usageLines", UNSET)
-        for usage_lines_item_data in _usage_lines or []:
-            usage_lines_item = InvoiceUsageLine.from_dict(usage_lines_item_data)
+        usage_lines: list[InvoiceUsageLine] | Unset = UNSET
+        if _usage_lines is not UNSET:
+            usage_lines = []
+            for usage_lines_item_data in _usage_lines:
+                usage_lines_item = InvoiceUsageLine.from_dict(usage_lines_item_data)
 
-            usage_lines.append(usage_lines_item)
+                usage_lines.append(usage_lines_item)
 
         tolerance_pct = d.pop("tolerancePct", UNSET)
 
         _match_status = d.pop("matchStatus", UNSET)
-        match_status: Union[Unset, AddInvoiceReplacementLinksResultMatchStatus]
+        match_status: AddInvoiceReplacementLinksResultMatchStatus | Unset
         if isinstance(_match_status, Unset):
             match_status = UNSET
         else:
@@ -1093,9 +1099,7 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _unverified_reason = d.pop("unverifiedReason", UNSET)
-        unverified_reason: Union[
-            Unset, AddInvoiceReplacementLinksResultUnverifiedReason
-        ]
+        unverified_reason: AddInvoiceReplacementLinksResultUnverifiedReason | Unset
         if isinstance(_unverified_reason, Unset):
             unverified_reason = UNSET
         else:
@@ -1106,7 +1110,7 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _match_basis = d.pop("matchBasis", UNSET)
-        match_basis: Union[Unset, AddInvoiceReplacementLinksResultMatchBasis]
+        match_basis: AddInvoiceReplacementLinksResultMatchBasis | Unset
         if isinstance(_match_basis, Unset):
             match_basis = UNSET
         else:
@@ -1115,14 +1119,14 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _no_po_comparison = d.pop("noPoComparison", UNSET)
-        no_po_comparison: Union[Unset, NoPoComparison]
+        no_po_comparison: NoPoComparison | Unset
         if isinstance(_no_po_comparison, Unset):
             no_po_comparison = UNSET
         else:
             no_po_comparison = NoPoComparison.from_dict(_no_po_comparison)
 
         _payment_route = d.pop("paymentRoute", UNSET)
-        payment_route: Union[Unset, AddInvoiceReplacementLinksResultPaymentRoute]
+        payment_route: AddInvoiceReplacementLinksResultPaymentRoute | Unset
         if isinstance(_payment_route, Unset):
             payment_route = UNSET
         else:
@@ -1131,9 +1135,9 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _receipt_check_skipped = d.pop("receiptCheckSkipped", UNSET)
-        receipt_check_skipped: Union[
-            Unset, AddInvoiceReplacementLinksResultReceiptCheckSkipped
-        ]
+        receipt_check_skipped: (
+            AddInvoiceReplacementLinksResultReceiptCheckSkipped | Unset
+        )
         if isinstance(_receipt_check_skipped, Unset):
             receipt_check_skipped = UNSET
         else:
@@ -1144,9 +1148,9 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _receipt_tolerance_applied = d.pop("receiptToleranceApplied", UNSET)
-        receipt_tolerance_applied: Union[
-            Unset, AddInvoiceReplacementLinksResultReceiptToleranceApplied
-        ]
+        receipt_tolerance_applied: (
+            AddInvoiceReplacementLinksResultReceiptToleranceApplied | Unset
+        )
         if isinstance(_receipt_tolerance_applied, Unset):
             receipt_tolerance_applied = UNSET
         else:
@@ -1157,7 +1161,7 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _match_type = d.pop("matchType", UNSET)
-        match_type: Union[Unset, AddInvoiceReplacementLinksResultMatchType]
+        match_type: AddInvoiceReplacementLinksResultMatchType | Unset
         if isinstance(_match_type, Unset):
             match_type = UNSET
         else:
@@ -1166,9 +1170,7 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _discrepancy_reason = d.pop("discrepancyReason", UNSET)
-        discrepancy_reason: Union[
-            Unset, AddInvoiceReplacementLinksResultDiscrepancyReason
-        ]
+        discrepancy_reason: AddInvoiceReplacementLinksResultDiscrepancyReason | Unset
         if isinstance(_discrepancy_reason, Unset):
             discrepancy_reason = UNSET
         else:
@@ -1178,14 +1180,16 @@ class AddInvoiceReplacementLinksResult:
                 )
             )
 
-        control_findings = []
         _control_findings = d.pop("controlFindings", UNSET)
-        for control_findings_item_data in _control_findings or []:
-            control_findings_item = InvoiceControlFinding.from_dict(
-                control_findings_item_data
-            )
+        control_findings: list[InvoiceControlFinding] | Unset = UNSET
+        if _control_findings is not UNSET:
+            control_findings = []
+            for control_findings_item_data in _control_findings:
+                control_findings_item = InvoiceControlFinding.from_dict(
+                    control_findings_item_data
+                )
 
-            control_findings.append(control_findings_item)
+                control_findings.append(control_findings_item)
 
         paid = d.pop("paid", UNSET)
 
@@ -1196,30 +1200,34 @@ class AddInvoiceReplacementLinksResult:
         paid_at = d.pop("paidAt", UNSET)
 
         _payment = d.pop("payment", UNSET)
-        payment: Union[Unset, InvoicePaymentRecord]
+        payment: InvoicePaymentRecord | Unset
         if isinstance(_payment, Unset):
             payment = UNSET
         else:
             payment = InvoicePaymentRecord.from_dict(_payment)
 
-        remittances = []
         _remittances = d.pop("remittances", UNSET)
-        for remittances_item_data in _remittances or []:
-            remittances_item = InvoiceRemittance.from_dict(remittances_item_data)
+        remittances: list[InvoiceRemittance] | Unset = UNSET
+        if _remittances is not UNSET:
+            remittances = []
+            for remittances_item_data in _remittances:
+                remittances_item = InvoiceRemittance.from_dict(remittances_item_data)
 
-            remittances.append(remittances_item)
+                remittances.append(remittances_item)
 
-        payment_history = []
         _payment_history = d.pop("paymentHistory", UNSET)
-        for payment_history_item_data in _payment_history or []:
-            payment_history_item = PaymentHistoryEntry.from_dict(
-                payment_history_item_data
-            )
+        payment_history: list[PaymentHistoryEntry] | Unset = UNSET
+        if _payment_history is not UNSET:
+            payment_history = []
+            for payment_history_item_data in _payment_history:
+                payment_history_item = PaymentHistoryEntry.from_dict(
+                    payment_history_item_data
+                )
 
-            payment_history.append(payment_history_item)
+                payment_history.append(payment_history_item)
 
         _payment_problem = d.pop("paymentProblem", UNSET)
-        payment_problem: Union[Unset, InvoicePaymentProblem]
+        payment_problem: InvoicePaymentProblem | Unset
         if isinstance(_payment_problem, Unset):
             payment_problem = UNSET
         else:
@@ -1232,7 +1240,7 @@ class AddInvoiceReplacementLinksResult:
         previous_exported_at = d.pop("previousExportedAt", UNSET)
 
         _due_date_source = d.pop("dueDateSource", UNSET)
-        due_date_source: Union[Unset, AddInvoiceReplacementLinksResultDueDateSource]
+        due_date_source: AddInvoiceReplacementLinksResultDueDateSource | Unset
         if isinstance(_due_date_source, Unset):
             due_date_source = UNSET
         else:
@@ -1243,14 +1251,14 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _early_payment = d.pop("earlyPayment", UNSET)
-        early_payment: Union[Unset, InvoiceEarlyPayment]
+        early_payment: InvoiceEarlyPayment | Unset
         if isinstance(_early_payment, Unset):
             early_payment = UNSET
         else:
             early_payment = InvoiceEarlyPayment.from_dict(_early_payment)
 
         _contract_early_payment = d.pop("contractEarlyPayment", UNSET)
-        contract_early_payment: Union[Unset, InvoiceEarlyPayment]
+        contract_early_payment: InvoiceEarlyPayment | Unset
         if isinstance(_contract_early_payment, Unset):
             contract_early_payment = UNSET
         else:
@@ -1265,14 +1273,14 @@ class AddInvoiceReplacementLinksResult:
         last_approver_reminded_at = d.pop("lastApproverRemindedAt", UNSET)
 
         _rejection = d.pop("rejection", UNSET)
-        rejection: Union[Unset, InvoiceRejection]
+        rejection: InvoiceRejection | Unset
         if isinstance(_rejection, Unset):
             rejection = UNSET
         else:
             rejection = InvoiceRejection.from_dict(_rejection)
 
         _supplier_proposal = d.pop("supplierProposal", UNSET)
-        supplier_proposal: Union[Unset, InvoiceResolutionProposal]
+        supplier_proposal: InvoiceResolutionProposal | Unset
         if isinstance(_supplier_proposal, Unset):
             supplier_proposal = UNSET
         else:
@@ -1280,25 +1288,27 @@ class AddInvoiceReplacementLinksResult:
 
         replaces_invoice_id = d.pop("replacesInvoiceId", UNSET)
 
-        replaces_invoice_ids = cast(List[str], d.pop("replacesInvoiceIds", UNSET))
+        replaces_invoice_ids = cast(list[str], d.pop("replacesInvoiceIds", UNSET))
 
-        replaced_by_invoice_ids = cast(List[str], d.pop("replacedByInvoiceIds", UNSET))
+        replaced_by_invoice_ids = cast(list[str], d.pop("replacedByInvoiceIds", UNSET))
 
-        possible_duplicates = []
         _possible_duplicates = d.pop("possibleDuplicates", UNSET)
-        for possible_duplicates_item_data in _possible_duplicates or []:
-            possible_duplicates_item = InvoiceDuplicateRef.from_dict(
-                possible_duplicates_item_data
-            )
+        possible_duplicates: list[InvoiceDuplicateRef] | Unset = UNSET
+        if _possible_duplicates is not UNSET:
+            possible_duplicates = []
+            for possible_duplicates_item_data in _possible_duplicates:
+                possible_duplicates_item = InvoiceDuplicateRef.from_dict(
+                    possible_duplicates_item_data
+                )
 
-            possible_duplicates.append(possible_duplicates_item)
+                possible_duplicates.append(possible_duplicates_item)
 
         duplicates_checked = d.pop("duplicatesChecked", UNSET)
 
         has_lookup_rows = d.pop("hasLookupRows", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, AddInvoiceReplacementLinksResultSource]
+        source: AddInvoiceReplacementLinksResultSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -1307,7 +1317,7 @@ class AddInvoiceReplacementLinksResult:
         cloud_connection_id = d.pop("cloudConnectionId", UNSET)
 
         _entered_by = d.pop("enteredBy", UNSET)
-        entered_by: Union[Unset, AddInvoiceReplacementLinksResultEnteredBy]
+        entered_by: AddInvoiceReplacementLinksResultEnteredBy | Unset
         if isinstance(_entered_by, Unset):
             entered_by = UNSET
         else:
@@ -1317,10 +1327,10 @@ class AddInvoiceReplacementLinksResult:
 
         invoice_date = d.pop("invoiceDate", UNSET)
 
-        sod_excluded_keys = cast(List[str], d.pop("sodExcludedKeys", UNSET))
+        sod_excluded_keys = cast(list[str], d.pop("sodExcludedKeys", UNSET))
 
         _submitted_format = d.pop("submittedFormat", UNSET)
-        submitted_format: Union[Unset, AddInvoiceReplacementLinksResultSubmittedFormat]
+        submitted_format: AddInvoiceReplacementLinksResultSubmittedFormat | Unset
         if isinstance(_submitted_format, Unset):
             submitted_format = UNSET
         else:
@@ -1331,14 +1341,14 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _e_invoice = d.pop("eInvoice", UNSET)
-        e_invoice: Union[Unset, EInvoiceSummary]
+        e_invoice: EInvoiceSummary | Unset
         if isinstance(_e_invoice, Unset):
             e_invoice = UNSET
         else:
             e_invoice = EInvoiceSummary.from_dict(_e_invoice)
 
         _e_invoice_details = d.pop("eInvoiceDetails", UNSET)
-        e_invoice_details: Union[Unset, InvoiceEInvoiceDetails]
+        e_invoice_details: InvoiceEInvoiceDetails | Unset
         if isinstance(_e_invoice_details, Unset):
             e_invoice_details = UNSET
         else:
@@ -1354,33 +1364,41 @@ class AddInvoiceReplacementLinksResult:
 
         external_invoice_number = d.pop("externalInvoiceNumber", UNSET)
 
-        adjustments = []
         _adjustments = d.pop("adjustments", UNSET)
-        for adjustments_item_data in _adjustments or []:
-            adjustments_item = InvoiceAdjustment.from_dict(adjustments_item_data)
+        adjustments: list[InvoiceAdjustment] | Unset = UNSET
+        if _adjustments is not UNSET:
+            adjustments = []
+            for adjustments_item_data in _adjustments:
+                adjustments_item = InvoiceAdjustment.from_dict(adjustments_item_data)
 
-            adjustments.append(adjustments_item)
+                adjustments.append(adjustments_item)
 
         tax_amount = d.pop("taxAmount", UNSET)
 
-        tax_breakdown = []
         _tax_breakdown = d.pop("taxBreakdown", UNSET)
-        for tax_breakdown_item_data in _tax_breakdown or []:
-            tax_breakdown_item = InvoiceBreakdownEntry.from_dict(
-                tax_breakdown_item_data
-            )
+        tax_breakdown: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _tax_breakdown is not UNSET:
+            tax_breakdown = []
+            for tax_breakdown_item_data in _tax_breakdown:
+                tax_breakdown_item = InvoiceBreakdownEntry.from_dict(
+                    tax_breakdown_item_data
+                )
 
-            tax_breakdown.append(tax_breakdown_item)
+                tax_breakdown.append(tax_breakdown_item)
 
-        withholdings = []
         _withholdings = d.pop("withholdings", UNSET)
-        for withholdings_item_data in _withholdings or []:
-            withholdings_item = InvoiceBreakdownEntry.from_dict(withholdings_item_data)
+        withholdings: list[InvoiceBreakdownEntry] | Unset = UNSET
+        if _withholdings is not UNSET:
+            withholdings = []
+            for withholdings_item_data in _withholdings:
+                withholdings_item = InvoiceBreakdownEntry.from_dict(
+                    withholdings_item_data
+                )
 
-            withholdings.append(withholdings_item)
+                withholdings.append(withholdings_item)
 
         _document_type = d.pop("documentType", UNSET)
-        document_type: Union[Unset, AddInvoiceReplacementLinksResultDocumentType]
+        document_type: AddInvoiceReplacementLinksResultDocumentType | Unset
         if isinstance(_document_type, Unset):
             document_type = UNSET
         else:
@@ -1392,10 +1410,10 @@ class AddInvoiceReplacementLinksResult:
 
         amends_external_invoice_number = d.pop("amendsExternalInvoiceNumber", UNSET)
 
-        debit_note_ids = cast(List[str], d.pop("debitNoteIds", UNSET))
+        debit_note_ids = cast(list[str], d.pop("debitNoteIds", UNSET))
 
         _invoice_kind = d.pop("invoiceKind", UNSET)
-        invoice_kind: Union[Unset, AddInvoiceReplacementLinksResultInvoiceKind]
+        invoice_kind: AddInvoiceReplacementLinksResultInvoiceKind | Unset
         if isinstance(_invoice_kind, Unset):
             invoice_kind = UNSET
         else:
@@ -1403,35 +1421,39 @@ class AddInvoiceReplacementLinksResult:
                 _invoice_kind
             )
 
-        deductions = []
         _deductions = d.pop("deductions", UNSET)
-        for deductions_item_data in _deductions or []:
-            deductions_item = InvoiceDeduction.from_dict(deductions_item_data)
+        deductions: list[InvoiceDeduction] | Unset = UNSET
+        if _deductions is not UNSET:
+            deductions = []
+            for deductions_item_data in _deductions:
+                deductions_item = InvoiceDeduction.from_dict(deductions_item_data)
 
-            deductions.append(deductions_item)
+                deductions.append(deductions_item)
 
-        credit_applications = []
         _credit_applications = d.pop("creditApplications", UNSET)
-        for credit_applications_item_data in _credit_applications or []:
-            credit_applications_item = InvoiceCreditApplication.from_dict(
-                credit_applications_item_data
-            )
+        credit_applications: list[InvoiceCreditApplication] | Unset = UNSET
+        if _credit_applications is not UNSET:
+            credit_applications = []
+            for credit_applications_item_data in _credit_applications:
+                credit_applications_item = InvoiceCreditApplication.from_dict(
+                    credit_applications_item_data
+                )
 
-            credit_applications.append(credit_applications_item)
+                credit_applications.append(credit_applications_item)
 
         _held_back = d.pop("heldBack", UNSET)
-        held_back: Union[Unset, InvoiceHeldBack]
+        held_back: InvoiceHeldBack | Unset
         if isinstance(_held_back, Unset):
             held_back = UNSET
         else:
             held_back = InvoiceHeldBack.from_dict(_held_back)
 
-        credit_note_ids = cast(List[str], d.pop("creditNoteIds", UNSET))
+        credit_note_ids = cast(list[str], d.pop("creditNoteIds", UNSET))
 
         credit_version = d.pop("creditVersion", UNSET)
 
         _payment_currency_amount = d.pop("paymentCurrencyAmount", UNSET)
-        payment_currency_amount: Union[Unset, InvoiceCurrencyAmount]
+        payment_currency_amount: InvoiceCurrencyAmount | Unset
         if isinstance(_payment_currency_amount, Unset):
             payment_currency_amount = UNSET
         else:
@@ -1440,21 +1462,25 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _tax_currency_amount = d.pop("taxCurrencyAmount", UNSET)
-        tax_currency_amount: Union[Unset, InvoiceCurrencyAmount]
+        tax_currency_amount: InvoiceCurrencyAmount | Unset
         if isinstance(_tax_currency_amount, Unset):
             tax_currency_amount = UNSET
         else:
             tax_currency_amount = InvoiceCurrencyAmount.from_dict(_tax_currency_amount)
 
-        rate_warnings = []
         _rate_warnings = d.pop("rateWarnings", UNSET)
-        for rate_warnings_item_data in _rate_warnings or []:
-            rate_warnings_item = InvoiceRateWarning.from_dict(rate_warnings_item_data)
+        rate_warnings: list[InvoiceRateWarning] | Unset = UNSET
+        if _rate_warnings is not UNSET:
+            rate_warnings = []
+            for rate_warnings_item_data in _rate_warnings:
+                rate_warnings_item = InvoiceRateWarning.from_dict(
+                    rate_warnings_item_data
+                )
 
-            rate_warnings.append(rate_warnings_item)
+                rate_warnings.append(rate_warnings_item)
 
         _remittance_instructions = d.pop("remittanceInstructions", UNSET)
-        remittance_instructions: Union[Unset, RemittanceInstructions]
+        remittance_instructions: RemittanceInstructions | Unset
         if isinstance(_remittance_instructions, Unset):
             remittance_instructions = UNSET
         else:
@@ -1463,14 +1489,14 @@ class AddInvoiceReplacementLinksResult:
             )
 
         _remittance_check = d.pop("remittanceCheck", UNSET)
-        remittance_check: Union[Unset, RemittanceCheck]
+        remittance_check: RemittanceCheck | Unset
         if isinstance(_remittance_check, Unset):
             remittance_check = UNSET
         else:
             remittance_check = RemittanceCheck.from_dict(_remittance_check)
 
         _bank_details_confirmation = d.pop("bankDetailsConfirmation", UNSET)
-        bank_details_confirmation: Union[Unset, BankDetailsConfirmation]
+        bank_details_confirmation: BankDetailsConfirmation | Unset
         if isinstance(_bank_details_confirmation, Unset):
             bank_details_confirmation = UNSET
         else:
@@ -1481,7 +1507,7 @@ class AddInvoiceReplacementLinksResult:
         bank_lane = d.pop("bankLane", UNSET)
 
         _source_document = d.pop("sourceDocument", UNSET)
-        source_document: Union[Unset, InvoiceSourceDocument]
+        source_document: InvoiceSourceDocument | Unset
         if isinstance(_source_document, Unset):
             source_document = UNSET
         else:
@@ -1490,7 +1516,7 @@ class AddInvoiceReplacementLinksResult:
         has_original_pdf = d.pop("hasOriginalPdf", UNSET)
 
         _base_currency_amount = d.pop("baseCurrencyAmount", UNSET)
-        base_currency_amount: Union[Unset, InvoiceBaseCurrencyAmount]
+        base_currency_amount: InvoiceBaseCurrencyAmount | Unset
         if isinstance(_base_currency_amount, Unset):
             base_currency_amount = UNSET
         else:
@@ -1614,7 +1640,7 @@ class AddInvoiceReplacementLinksResult:
         return add_invoice_replacement_links_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

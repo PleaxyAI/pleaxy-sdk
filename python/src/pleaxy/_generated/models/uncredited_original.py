@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="UncreditedOriginal")
 class UncreditedOriginal:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        external_invoice_number (Union[Unset, str]):
-        uncredited (Union[Unset, float]):
-        currency (Union[Unset, str]):
+        invoice_id (str | Unset):
+        external_invoice_number (str | Unset):
+        uncredited (float | Unset):
+        currency (str | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    external_invoice_number: Union[Unset, str] = UNSET
-    uncredited: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    external_invoice_number: str | Unset = UNSET
+    uncredited: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         external_invoice_number = self.external_invoice_number
@@ -33,7 +37,7 @@ class UncreditedOriginal:
 
         currency = self.currency
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -48,8 +52,8 @@ class UncreditedOriginal:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         external_invoice_number = d.pop("externalInvoiceNumber", UNSET)
@@ -69,7 +73,7 @@ class UncreditedOriginal:
         return uncredited_original
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

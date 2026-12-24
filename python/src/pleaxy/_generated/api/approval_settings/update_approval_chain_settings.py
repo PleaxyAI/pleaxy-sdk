@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.approval_chain_settings import ApprovalChainSettings
 from ...models.update_approval_chain_input import UpdateApprovalChainInput
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     process: str,
     *,
     body: UpdateApprovalChainInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/approval-chains/{process}".format(
-            process=process,
+            process=quote(str(process), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ApprovalChainSettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ApprovalChainSettings:
     if response.status_code == 200:
         response_200 = ApprovalChainSettings.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ApprovalChainSettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ApprovalChainSettings]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateApprovalChainInput,
-) -> Response[ApprovalChainSettings]:
+) -> Response[ApiError | ApprovalChainSettings]:
     """[Buyer] Configure the approval chain for a process - its stages, a link to another process's chain,
     or `useDefault: true` for the region-administrator default. Needs a signed-in session.
 
@@ -75,7 +75,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ApprovalChainSettings]
+        Response[ApiError | ApprovalChainSettings]
     """
 
     kwargs = _get_kwargs(
@@ -93,9 +93,9 @@ def sync_detailed(
 def sync(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateApprovalChainInput,
-) -> Optional[ApprovalChainSettings]:
+) -> ApiError | ApprovalChainSettings | None:
     """[Buyer] Configure the approval chain for a process - its stages, a link to another process's chain,
     or `useDefault: true` for the region-administrator default. Needs a signed-in session.
 
@@ -108,7 +108,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ApprovalChainSettings
+        ApiError | ApprovalChainSettings
     """
 
     return sync_detailed(
@@ -121,9 +121,9 @@ def sync(
 async def asyncio_detailed(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateApprovalChainInput,
-) -> Response[ApprovalChainSettings]:
+) -> Response[ApiError | ApprovalChainSettings]:
     """[Buyer] Configure the approval chain for a process - its stages, a link to another process's chain,
     or `useDefault: true` for the region-administrator default. Needs a signed-in session.
 
@@ -136,7 +136,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ApprovalChainSettings]
+        Response[ApiError | ApprovalChainSettings]
     """
 
     kwargs = _get_kwargs(
@@ -152,9 +152,9 @@ async def asyncio_detailed(
 async def asyncio(
     process: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateApprovalChainInput,
-) -> Optional[ApprovalChainSettings]:
+) -> ApiError | ApprovalChainSettings | None:
     """[Buyer] Configure the approval chain for a process - its stages, a link to another process's chain,
     or `useDefault: true` for the region-administrator default. Needs a signed-in session.
 
@@ -167,7 +167,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ApprovalChainSettings
+        ApiError | ApprovalChainSettings
     """
 
     return (

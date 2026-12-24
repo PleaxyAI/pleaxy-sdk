@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.sourcing_comparison import SourcingComparison
 from ...types import UNSET, Response, Unset
 
@@ -12,18 +13,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     rfq_id: str,
     *,
-    round_: Union[Unset, float] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    round_: float | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     params["round"] = round_
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/sourcing-events/{rfq_id}/comparison".format(
-            rfq_id=rfq_id,
+            rfq_id=quote(str(rfq_id), safe=""),
         ),
         "params": params,
     }
@@ -32,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SourcingComparison]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SourcingComparison:
     if response.status_code == 200:
         response_200 = SourcingComparison.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SourcingComparison]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SourcingComparison]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,9 +60,9 @@ def _build_response(
 def sync_detailed(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    round_: Union[Unset, float] = UNSET,
-) -> Response[SourcingComparison]:
+    client: AuthenticatedClient | Client,
+    round_: float | Unset = UNSET,
+) -> Response[ApiError | SourcingComparison]:
     """[Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times
     against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators
     their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows
@@ -68,14 +70,14 @@ def sync_detailed(
 
     Args:
         rfq_id (str):
-        round_ (Union[Unset, float]):
+        round_ (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SourcingComparison]
+        Response[ApiError | SourcingComparison]
     """
 
     kwargs = _get_kwargs(
@@ -93,9 +95,9 @@ def sync_detailed(
 def sync(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    round_: Union[Unset, float] = UNSET,
-) -> Optional[SourcingComparison]:
+    client: AuthenticatedClient | Client,
+    round_: float | Unset = UNSET,
+) -> ApiError | SourcingComparison | None:
     """[Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times
     against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators
     their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows
@@ -103,14 +105,14 @@ def sync(
 
     Args:
         rfq_id (str):
-        round_ (Union[Unset, float]):
+        round_ (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SourcingComparison
+        ApiError | SourcingComparison
     """
 
     return sync_detailed(
@@ -123,9 +125,9 @@ def sync(
 async def asyncio_detailed(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    round_: Union[Unset, float] = UNSET,
-) -> Response[SourcingComparison]:
+    client: AuthenticatedClient | Client,
+    round_: float | Unset = UNSET,
+) -> Response[ApiError | SourcingComparison]:
     """[Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times
     against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators
     their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows
@@ -133,14 +135,14 @@ async def asyncio_detailed(
 
     Args:
         rfq_id (str):
-        round_ (Union[Unset, float]):
+        round_ (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SourcingComparison]
+        Response[ApiError | SourcingComparison]
     """
 
     kwargs = _get_kwargs(
@@ -156,9 +158,9 @@ async def asyncio_detailed(
 async def asyncio(
     rfq_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    round_: Union[Unset, float] = UNSET,
-) -> Optional[SourcingComparison]:
+    client: AuthenticatedClient | Client,
+    round_: float | Unset = UNSET,
+) -> ApiError | SourcingComparison | None:
     """[Buyer] The answers side by side: per line each price and total (lowest marked), totals, lead times
     against needed-by, terms, risk and onboarding; with criteria the weighted total, with evaluators
     their averages and spread (hidden from an evaluator until its own scorecard is in). `?round=n` shows
@@ -166,14 +168,14 @@ async def asyncio(
 
     Args:
         rfq_id (str):
-        round_ (Union[Unset, float]):
+        round_ (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SourcingComparison
+        ApiError | SourcingComparison
     """
 
     return (

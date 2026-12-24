@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 MarkAllNotificationsReadAudience = Literal["buyer", "supplier"]
 
-MARK_ALL_NOTIFICATIONS_READ_AUDIENCE_VALUES: Set[MarkAllNotificationsReadAudience] = {
+MARK_ALL_NOTIFICATIONS_READ_AUDIENCE_VALUES: set[MarkAllNotificationsReadAudience] = {
     "buyer",
     "supplier",
 }

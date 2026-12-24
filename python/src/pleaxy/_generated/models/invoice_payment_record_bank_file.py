@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.invoice_payment_record_bank_file_format import (
     InvoicePaymentRecordBankFileFormat,
@@ -22,22 +26,22 @@ T = TypeVar("T", bound="InvoicePaymentRecordBankFile")
 class InvoicePaymentRecordBankFile:
     """
     Attributes:
-        format_ (Union[Unset, InvoicePaymentRecordBankFileFormat]):
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        by_name (Union[Unset, str]):
-        credits_ (Union[Unset, List['InvoicePaymentRecordBankFileCreditsItem']]):
+        format_ (InvoicePaymentRecordBankFileFormat | Unset):
+        at (str | Unset):
+        by (str | Unset):
+        by_name (str | Unset):
+        credits_ (list[InvoicePaymentRecordBankFileCreditsItem] | Unset):
     """
 
-    format_: Union[Unset, InvoicePaymentRecordBankFileFormat] = UNSET
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    by_name: Union[Unset, str] = UNSET
-    credits_: Union[Unset, List["InvoicePaymentRecordBankFileCreditsItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    format_: InvoicePaymentRecordBankFileFormat | Unset = UNSET
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    by_name: str | Unset = UNSET
+    credits_: list[InvoicePaymentRecordBankFileCreditsItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        format_: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        format_: str | Unset = UNSET
         if not isinstance(self.format_, Unset):
             format_ = self.format_
 
@@ -47,14 +51,14 @@ class InvoicePaymentRecordBankFile:
 
         by_name = self.by_name
 
-        credits_: Union[Unset, List[Dict[str, Any]]] = UNSET
+        credits_: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credits_, Unset):
             credits_ = []
             for credits_item_data in self.credits_:
                 credits_item = credits_item_data.to_dict()
                 credits_.append(credits_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if format_ is not UNSET:
@@ -71,14 +75,14 @@ class InvoicePaymentRecordBankFile:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_payment_record_bank_file_credits_item import (
             InvoicePaymentRecordBankFileCreditsItem,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _format_ = d.pop("format", UNSET)
-        format_: Union[Unset, InvoicePaymentRecordBankFileFormat]
+        format_: InvoicePaymentRecordBankFileFormat | Unset
         if isinstance(_format_, Unset):
             format_ = UNSET
         else:
@@ -90,14 +94,16 @@ class InvoicePaymentRecordBankFile:
 
         by_name = d.pop("byName", UNSET)
 
-        credits_ = []
         _credits_ = d.pop("credits", UNSET)
-        for credits_item_data in _credits_ or []:
-            credits_item = InvoicePaymentRecordBankFileCreditsItem.from_dict(
-                credits_item_data
-            )
+        credits_: list[InvoicePaymentRecordBankFileCreditsItem] | Unset = UNSET
+        if _credits_ is not UNSET:
+            credits_ = []
+            for credits_item_data in _credits_:
+                credits_item = InvoicePaymentRecordBankFileCreditsItem.from_dict(
+                    credits_item_data
+                )
 
-            credits_.append(credits_item)
+                credits_.append(credits_item)
 
         invoice_payment_record_bank_file = cls(
             format_=format_,
@@ -111,7 +117,7 @@ class InvoicePaymentRecordBankFile:
         return invoice_payment_record_bank_file
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

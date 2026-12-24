@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -19,20 +23,20 @@ class CurrencyAmountInput:
     Attributes:
         currency_code (str): ISO 4217. Must differ from the invoice's currency.
         currency_exchange_details (CurrencyExchangeDetailsInput):
-        total_amount (Union[Unset, float]): Required on paymentCurrencyAmount: the amount owed in this currency.
-            Optional on taxCurrencyAmount.
-        total_amount_before_tax (Union[Unset, float]):
-        amount_breakdown (Union[Unset, AmountBreakdownInput]):
+        total_amount (float | Unset): Required on paymentCurrencyAmount: the amount owed in this currency. Optional on
+            taxCurrencyAmount.
+        total_amount_before_tax (float | Unset):
+        amount_breakdown (AmountBreakdownInput | Unset):
     """
 
     currency_code: str
-    currency_exchange_details: "CurrencyExchangeDetailsInput"
-    total_amount: Union[Unset, float] = UNSET
-    total_amount_before_tax: Union[Unset, float] = UNSET
-    amount_breakdown: Union[Unset, "AmountBreakdownInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    currency_exchange_details: CurrencyExchangeDetailsInput
+    total_amount: float | Unset = UNSET
+    total_amount_before_tax: float | Unset = UNSET
+    amount_breakdown: AmountBreakdownInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         currency_code = self.currency_code
 
         currency_exchange_details = self.currency_exchange_details.to_dict()
@@ -41,11 +45,11 @@ class CurrencyAmountInput:
 
         total_amount_before_tax = self.total_amount_before_tax
 
-        amount_breakdown: Union[Unset, Dict[str, Any]] = UNSET
+        amount_breakdown: dict[str, Any] | Unset = UNSET
         if not isinstance(self.amount_breakdown, Unset):
             amount_breakdown = self.amount_breakdown.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -63,13 +67,13 @@ class CurrencyAmountInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.amount_breakdown_input import AmountBreakdownInput
         from ..models.currency_exchange_details_input import (
             CurrencyExchangeDetailsInput,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         currency_code = d.pop("currencyCode")
 
         currency_exchange_details = CurrencyExchangeDetailsInput.from_dict(
@@ -81,7 +85,7 @@ class CurrencyAmountInput:
         total_amount_before_tax = d.pop("totalAmountBeforeTax", UNSET)
 
         _amount_breakdown = d.pop("amountBreakdown", UNSET)
-        amount_breakdown: Union[Unset, AmountBreakdownInput]
+        amount_breakdown: AmountBreakdownInput | Unset
         if isinstance(_amount_breakdown, Unset):
             amount_breakdown = UNSET
         else:
@@ -99,7 +103,7 @@ class CurrencyAmountInput:
         return currency_amount_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

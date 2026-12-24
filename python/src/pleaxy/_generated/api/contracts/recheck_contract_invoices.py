@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.recheck_contract_invoices_result import RecheckContractInvoicesResult
 from ...types import Response
 
 
 def _get_kwargs(
     contract_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/contracts/{contract_id}/recheck".format(
-            contract_id=contract_id,
+            contract_id=quote(str(contract_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RecheckContractInvoicesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RecheckContractInvoicesResult:
     if response.status_code == 201:
         response_201 = RecheckContractInvoicesResult.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RecheckContractInvoicesResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RecheckContractInvoicesResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RecheckContractInvoicesResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RecheckContractInvoicesResult]:
     """[Buyer] Check again every invoice checked against this contract that nobody approved, rejected or
     paid, against the terms as they now stand - releasing one held only for what no longer breaks.
     Returns the compliance history and how many invoices were checked again or couldn't be.
@@ -63,7 +65,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RecheckContractInvoicesResult]
+        Response[ApiError | RecheckContractInvoicesResult]
     """
 
     kwargs = _get_kwargs(
@@ -80,8 +82,8 @@ def sync_detailed(
 def sync(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RecheckContractInvoicesResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RecheckContractInvoicesResult | None:
     """[Buyer] Check again every invoice checked against this contract that nobody approved, rejected or
     paid, against the terms as they now stand - releasing one held only for what no longer breaks.
     Returns the compliance history and how many invoices were checked again or couldn't be.
@@ -94,7 +96,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RecheckContractInvoicesResult
+        ApiError | RecheckContractInvoicesResult
     """
 
     return sync_detailed(
@@ -106,8 +108,8 @@ def sync(
 async def asyncio_detailed(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RecheckContractInvoicesResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RecheckContractInvoicesResult]:
     """[Buyer] Check again every invoice checked against this contract that nobody approved, rejected or
     paid, against the terms as they now stand - releasing one held only for what no longer breaks.
     Returns the compliance history and how many invoices were checked again or couldn't be.
@@ -120,7 +122,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RecheckContractInvoicesResult]
+        Response[ApiError | RecheckContractInvoicesResult]
     """
 
     kwargs = _get_kwargs(
@@ -135,8 +137,8 @@ async def asyncio_detailed(
 async def asyncio(
     contract_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RecheckContractInvoicesResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RecheckContractInvoicesResult | None:
     """[Buyer] Check again every invoice checked against this contract that nobody approved, rejected or
     paid, against the terms as they now stand - releasing one held only for what no longer breaks.
     Returns the compliance history and how many invoices were checked again or couldn't be.
@@ -149,7 +151,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RecheckContractInvoicesResult
+        ApiError | RecheckContractInvoicesResult
     """
 
     return (

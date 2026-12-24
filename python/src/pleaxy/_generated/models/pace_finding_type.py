@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaceFindingType = Literal["pace"]
 
-PACE_FINDING_TYPE_VALUES: Set[PaceFindingType] = {
+PACE_FINDING_TYPE_VALUES: set[PaceFindingType] = {
     "pace",
 }
 

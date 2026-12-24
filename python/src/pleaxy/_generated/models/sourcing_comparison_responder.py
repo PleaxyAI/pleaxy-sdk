@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.sourcing_comparison_responder_answered_via import (
     SourcingComparisonResponderAnsweredVia,
@@ -32,68 +36,68 @@ T = TypeVar("T", bound="SourcingComparisonResponder")
 class SourcingComparisonResponder:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        supplier_connection_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        total (Union[None, Unset, float]):
-        complete (Union[Unset, bool]):
-        lowest_total (Union[Unset, bool]):
-        longest_lead_time_days (Union[None, Unset, float]):
-        meets_needed_by (Union[None, Unset, bool]):
-        payment_terms_days (Union[Unset, float]):
-        valid_until (Union[Unset, str]):
-        reference (Union[Unset, str]):
-        note (Union[Unset, str]):
-        quote_import_id (Union[Unset, str]):
-        attachments (Union[Unset, List['SourcingAttachment']]):
-        submitted_at (Union[Unset, str]):
-        version (Union[Unset, float]):
-        answered_via (Union[Unset, SourcingComparisonResponderAnsweredVia]):
-        answered_by_email (Union[Unset, str]):
-        risk_level (Union[Unset, SourcingComparisonResponderRiskLevel]):
-        onboarding (Union[Unset, SourcingComparisonResponderOnboarding]):
-        score (Union[None, Unset, float]):
-        score_complete (Union[Unset, bool]):
-        carried_from (Union[Unset, float]):
-        weighted (Union[Unset, SourcingWeightedScore]):
-        evaluation (Union[Unset, SourcingComparisonResponderEvaluation]):
+        supplier_key (str | Unset):
+        supplier_connection_id (str | Unset):
+        supplier_name (str | Unset):
+        total (float | None | Unset):
+        complete (bool | Unset):
+        lowest_total (bool | Unset):
+        longest_lead_time_days (float | None | Unset):
+        meets_needed_by (bool | None | Unset):
+        payment_terms_days (float | Unset):
+        valid_until (str | Unset):
+        reference (str | Unset):
+        note (str | Unset):
+        quote_import_id (str | Unset):
+        attachments (list[SourcingAttachment] | Unset):
+        submitted_at (str | Unset):
+        version (float | Unset):
+        answered_via (SourcingComparisonResponderAnsweredVia | Unset):
+        answered_by_email (str | Unset):
+        risk_level (SourcingComparisonResponderRiskLevel | Unset):
+        onboarding (SourcingComparisonResponderOnboarding | Unset):
+        score (float | None | Unset):
+        score_complete (bool | Unset):
+        carried_from (float | Unset):
+        weighted (SourcingWeightedScore | Unset):
+        evaluation (SourcingComparisonResponderEvaluation | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    total: Union[None, Unset, float] = UNSET
-    complete: Union[Unset, bool] = UNSET
-    lowest_total: Union[Unset, bool] = UNSET
-    longest_lead_time_days: Union[None, Unset, float] = UNSET
-    meets_needed_by: Union[None, Unset, bool] = UNSET
-    payment_terms_days: Union[Unset, float] = UNSET
-    valid_until: Union[Unset, str] = UNSET
-    reference: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    quote_import_id: Union[Unset, str] = UNSET
-    attachments: Union[Unset, List["SourcingAttachment"]] = UNSET
-    submitted_at: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    answered_via: Union[Unset, SourcingComparisonResponderAnsweredVia] = UNSET
-    answered_by_email: Union[Unset, str] = UNSET
-    risk_level: Union[Unset, SourcingComparisonResponderRiskLevel] = UNSET
-    onboarding: Union[Unset, SourcingComparisonResponderOnboarding] = UNSET
-    score: Union[None, Unset, float] = UNSET
-    score_complete: Union[Unset, bool] = UNSET
-    carried_from: Union[Unset, float] = UNSET
-    weighted: Union[Unset, "SourcingWeightedScore"] = UNSET
-    evaluation: Union[Unset, "SourcingComparisonResponderEvaluation"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    total: float | None | Unset = UNSET
+    complete: bool | Unset = UNSET
+    lowest_total: bool | Unset = UNSET
+    longest_lead_time_days: float | None | Unset = UNSET
+    meets_needed_by: bool | None | Unset = UNSET
+    payment_terms_days: float | Unset = UNSET
+    valid_until: str | Unset = UNSET
+    reference: str | Unset = UNSET
+    note: str | Unset = UNSET
+    quote_import_id: str | Unset = UNSET
+    attachments: list[SourcingAttachment] | Unset = UNSET
+    submitted_at: str | Unset = UNSET
+    version: float | Unset = UNSET
+    answered_via: SourcingComparisonResponderAnsweredVia | Unset = UNSET
+    answered_by_email: str | Unset = UNSET
+    risk_level: SourcingComparisonResponderRiskLevel | Unset = UNSET
+    onboarding: SourcingComparisonResponderOnboarding | Unset = UNSET
+    score: float | None | Unset = UNSET
+    score_complete: bool | Unset = UNSET
+    carried_from: float | Unset = UNSET
+    weighted: SourcingWeightedScore | Unset = UNSET
+    evaluation: SourcingComparisonResponderEvaluation | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         supplier_connection_id = self.supplier_connection_id
 
         supplier_name = self.supplier_name
 
-        total: Union[None, Unset, float]
+        total: float | None | Unset
         if isinstance(self.total, Unset):
             total = UNSET
         else:
@@ -103,13 +107,13 @@ class SourcingComparisonResponder:
 
         lowest_total = self.lowest_total
 
-        longest_lead_time_days: Union[None, Unset, float]
+        longest_lead_time_days: float | None | Unset
         if isinstance(self.longest_lead_time_days, Unset):
             longest_lead_time_days = UNSET
         else:
             longest_lead_time_days = self.longest_lead_time_days
 
-        meets_needed_by: Union[None, Unset, bool]
+        meets_needed_by: bool | None | Unset
         if isinstance(self.meets_needed_by, Unset):
             meets_needed_by = UNSET
         else:
@@ -125,7 +129,7 @@ class SourcingComparisonResponder:
 
         quote_import_id = self.quote_import_id
 
-        attachments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        attachments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.attachments, Unset):
             attachments = []
             for attachments_item_data in self.attachments:
@@ -136,21 +140,21 @@ class SourcingComparisonResponder:
 
         version = self.version
 
-        answered_via: Union[Unset, str] = UNSET
+        answered_via: str | Unset = UNSET
         if not isinstance(self.answered_via, Unset):
             answered_via = self.answered_via
 
         answered_by_email = self.answered_by_email
 
-        risk_level: Union[Unset, str] = UNSET
+        risk_level: str | Unset = UNSET
         if not isinstance(self.risk_level, Unset):
             risk_level = self.risk_level
 
-        onboarding: Union[Unset, str] = UNSET
+        onboarding: str | Unset = UNSET
         if not isinstance(self.onboarding, Unset):
             onboarding = self.onboarding
 
-        score: Union[None, Unset, float]
+        score: float | None | Unset
         if isinstance(self.score, Unset):
             score = UNSET
         else:
@@ -160,15 +164,15 @@ class SourcingComparisonResponder:
 
         carried_from = self.carried_from
 
-        weighted: Union[Unset, Dict[str, Any]] = UNSET
+        weighted: dict[str, Any] | Unset = UNSET
         if not isinstance(self.weighted, Unset):
             weighted = self.weighted.to_dict()
 
-        evaluation: Union[Unset, Dict[str, Any]] = UNSET
+        evaluation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.evaluation, Unset):
             evaluation = self.evaluation.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -225,26 +229,26 @@ class SourcingComparisonResponder:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_attachment import SourcingAttachment
         from ..models.sourcing_comparison_responder_evaluation import (
             SourcingComparisonResponderEvaluation,
         )
         from ..models.sourcing_weighted_score import SourcingWeightedScore
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         supplier_connection_id = d.pop("supplierConnectionId", UNSET)
 
         supplier_name = d.pop("supplierName", UNSET)
 
-        def _parse_total(data: object) -> Union[None, Unset, float]:
+        def _parse_total(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         total = _parse_total(d.pop("total", UNSET))
 
@@ -252,23 +256,23 @@ class SourcingComparisonResponder:
 
         lowest_total = d.pop("lowestTotal", UNSET)
 
-        def _parse_longest_lead_time_days(data: object) -> Union[None, Unset, float]:
+        def _parse_longest_lead_time_days(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         longest_lead_time_days = _parse_longest_lead_time_days(
             d.pop("longestLeadTimeDays", UNSET)
         )
 
-        def _parse_meets_needed_by(data: object) -> Union[None, Unset, bool]:
+        def _parse_meets_needed_by(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         meets_needed_by = _parse_meets_needed_by(d.pop("meetsNeededBy", UNSET))
 
@@ -282,19 +286,21 @@ class SourcingComparisonResponder:
 
         quote_import_id = d.pop("quoteImportId", UNSET)
 
-        attachments = []
         _attachments = d.pop("attachments", UNSET)
-        for attachments_item_data in _attachments or []:
-            attachments_item = SourcingAttachment.from_dict(attachments_item_data)
+        attachments: list[SourcingAttachment] | Unset = UNSET
+        if _attachments is not UNSET:
+            attachments = []
+            for attachments_item_data in _attachments:
+                attachments_item = SourcingAttachment.from_dict(attachments_item_data)
 
-            attachments.append(attachments_item)
+                attachments.append(attachments_item)
 
         submitted_at = d.pop("submittedAt", UNSET)
 
         version = d.pop("version", UNSET)
 
         _answered_via = d.pop("answeredVia", UNSET)
-        answered_via: Union[Unset, SourcingComparisonResponderAnsweredVia]
+        answered_via: SourcingComparisonResponderAnsweredVia | Unset
         if isinstance(_answered_via, Unset):
             answered_via = UNSET
         else:
@@ -305,25 +311,25 @@ class SourcingComparisonResponder:
         answered_by_email = d.pop("answeredByEmail", UNSET)
 
         _risk_level = d.pop("riskLevel", UNSET)
-        risk_level: Union[Unset, SourcingComparisonResponderRiskLevel]
+        risk_level: SourcingComparisonResponderRiskLevel | Unset
         if isinstance(_risk_level, Unset):
             risk_level = UNSET
         else:
             risk_level = check_sourcing_comparison_responder_risk_level(_risk_level)
 
         _onboarding = d.pop("onboarding", UNSET)
-        onboarding: Union[Unset, SourcingComparisonResponderOnboarding]
+        onboarding: SourcingComparisonResponderOnboarding | Unset
         if isinstance(_onboarding, Unset):
             onboarding = UNSET
         else:
             onboarding = check_sourcing_comparison_responder_onboarding(_onboarding)
 
-        def _parse_score(data: object) -> Union[None, Unset, float]:
+        def _parse_score(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         score = _parse_score(d.pop("score", UNSET))
 
@@ -332,14 +338,14 @@ class SourcingComparisonResponder:
         carried_from = d.pop("carriedFrom", UNSET)
 
         _weighted = d.pop("weighted", UNSET)
-        weighted: Union[Unset, SourcingWeightedScore]
+        weighted: SourcingWeightedScore | Unset
         if isinstance(_weighted, Unset):
             weighted = UNSET
         else:
             weighted = SourcingWeightedScore.from_dict(_weighted)
 
         _evaluation = d.pop("evaluation", UNSET)
-        evaluation: Union[Unset, SourcingComparisonResponderEvaluation]
+        evaluation: SourcingComparisonResponderEvaluation | Unset
         if isinstance(_evaluation, Unset):
             evaluation = UNSET
         else:
@@ -377,7 +383,7 @@ class SourcingComparisonResponder:
         return sourcing_comparison_responder
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

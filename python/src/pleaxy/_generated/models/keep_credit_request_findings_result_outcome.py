@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 KeepCreditRequestFindingsResultOutcome = Literal[
     "credited", "declined", "partly_credited", "withdrawn"
 ]
 
-KEEP_CREDIT_REQUEST_FINDINGS_RESULT_OUTCOME_VALUES: Set[
+KEEP_CREDIT_REQUEST_FINDINGS_RESULT_OUTCOME_VALUES: set[
     KeepCreditRequestFindingsResultOutcome
 ] = {
     "credited",

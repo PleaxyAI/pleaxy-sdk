@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="FeedValidationResultReplayType0")
 class FeedValidationResultReplayType0:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        identical (Union[Unset, bool]):
+        invoice_id (str | Unset):
+        identical (bool | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    identical: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    identical: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         identical = self.identical
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -36,8 +40,8 @@ class FeedValidationResultReplayType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         identical = d.pop("identical", UNSET)
@@ -51,7 +55,7 @@ class FeedValidationResultReplayType0:
         return feed_validation_result_replay_type_0
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

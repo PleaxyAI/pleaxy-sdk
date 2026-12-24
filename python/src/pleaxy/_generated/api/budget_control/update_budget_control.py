@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.budget_control_settings import BudgetControlSettings
 from ...models.update_budget_control_input import UpdateBudgetControlInput
 from ...types import Response
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: UpdateBudgetControlInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/budget-control",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[BudgetControlSettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | BudgetControlSettings:
     if response.status_code == 200:
         response_200 = BudgetControlSettings.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[BudgetControlSettings]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | BudgetControlSettings]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateBudgetControlInput,
-) -> Response[BudgetControlSettings]:
+) -> Response[ApiError | BudgetControlSettings]:
     """[Buyer] Change budget control. Applies to orders and requests submitted or approved from now on.
     Needs a signed-in session.
 
@@ -70,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BudgetControlSettings]
+        Response[ApiError | BudgetControlSettings]
     """
 
     kwargs = _get_kwargs(
@@ -86,9 +85,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateBudgetControlInput,
-) -> Optional[BudgetControlSettings]:
+) -> ApiError | BudgetControlSettings | None:
     """[Buyer] Change budget control. Applies to orders and requests submitted or approved from now on.
     Needs a signed-in session.
 
@@ -100,7 +99,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BudgetControlSettings
+        ApiError | BudgetControlSettings
     """
 
     return sync_detailed(
@@ -111,9 +110,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateBudgetControlInput,
-) -> Response[BudgetControlSettings]:
+) -> Response[ApiError | BudgetControlSettings]:
     """[Buyer] Change budget control. Applies to orders and requests submitted or approved from now on.
     Needs a signed-in session.
 
@@ -125,7 +124,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BudgetControlSettings]
+        Response[ApiError | BudgetControlSettings]
     """
 
     kwargs = _get_kwargs(
@@ -139,9 +138,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: UpdateBudgetControlInput,
-) -> Optional[BudgetControlSettings]:
+) -> ApiError | BudgetControlSettings | None:
     """[Buyer] Change budget control. Applies to orders and requests submitted or approved from now on.
     Needs a signed-in session.
 
@@ -153,7 +152,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BudgetControlSettings
+        ApiError | BudgetControlSettings
     """
 
     return (

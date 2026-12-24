@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListCreditRequestsResultCreditRequestsItemStatus = Literal[
     "closed", "draft", "requested"
 ]
 
-LIST_CREDIT_REQUESTS_RESULT_CREDIT_REQUESTS_ITEM_STATUS_VALUES: Set[
+LIST_CREDIT_REQUESTS_RESULT_CREDIT_REQUESTS_ITEM_STATUS_VALUES: set[
     ListCreditRequestsResultCreditRequestsItemStatus
 ] = {
     "closed",

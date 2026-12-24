@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudBulkAccountViewSource = Literal["list", "register"]
 
-CLOUD_BULK_ACCOUNT_VIEW_SOURCE_VALUES: Set[CloudBulkAccountViewSource] = {
+CLOUD_BULK_ACCOUNT_VIEW_SOURCE_VALUES: set[CloudBulkAccountViewSource] = {
     "list",
     "register",
 }

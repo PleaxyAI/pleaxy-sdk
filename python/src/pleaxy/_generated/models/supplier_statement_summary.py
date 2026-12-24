@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_statement_summary_closing_balance_source import (
     SupplierStatementSummaryClosingBalanceSource,
@@ -37,64 +41,62 @@ class SupplierStatementSummary:
     """
     Attributes:
         id (str):
-        error (Union[Unset, str]):
-        supplier_org_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        status (Union[Unset, SupplierStatementSummaryStatus]):
-        created_at (Union[Unset, str]):
-        supplier_connection_id (Union[Unset, str]):
-        currency (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        stated (Union[Unset, SupplierStatementSummaryStated]):
-        created_by (Union[Unset, str]):
-        created_by_name (Union[Unset, str]):
-        statement_date (Union[Unset, str]):
-        closing_balance (Union[Unset, float]):
-        closing_balance_source (Union[Unset, SupplierStatementSummaryClosingBalanceSource]):
-        running_balance (Union[Unset, bool]):
-        summary (Union[Unset, SupplierStatementSummarySummary]):
-        checked_at (Union[Unset, str]):
-        document (Union[Unset, SupplierStatementSummaryDocument]):
-        started_at (Union[Unset, str]):
-        finished_at (Union[Unset, str]):
-        error_message_id (Union[Unset, str]):
-        error_params (Union[Unset, SupplierStatementSummaryErrorParams]):
-        messages (Union[Unset, List['StatementMessage']]):
-        documents_requested_at (Union[Unset, str]):
-        payment_details_sent_at (Union[Unset, str]):
+        error (str | Unset):
+        supplier_org_id (str | Unset):
+        supplier_name (str | Unset):
+        status (SupplierStatementSummaryStatus | Unset):
+        created_at (str | Unset):
+        supplier_connection_id (str | Unset):
+        currency (str | Unset):
+        file_name (str | Unset):
+        stated (SupplierStatementSummaryStated | Unset):
+        created_by (str | Unset):
+        created_by_name (str | Unset):
+        statement_date (str | Unset):
+        closing_balance (float | Unset):
+        closing_balance_source (SupplierStatementSummaryClosingBalanceSource | Unset):
+        running_balance (bool | Unset):
+        summary (SupplierStatementSummarySummary | Unset):
+        checked_at (str | Unset):
+        document (SupplierStatementSummaryDocument | Unset):
+        started_at (str | Unset):
+        finished_at (str | Unset):
+        error_message_id (str | Unset):
+        error_params (SupplierStatementSummaryErrorParams | Unset):
+        messages (list[StatementMessage] | Unset):
+        documents_requested_at (str | Unset):
+        payment_details_sent_at (str | Unset):
     """
 
     id: str
-    error: Union[Unset, str] = UNSET
-    supplier_org_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    status: Union[Unset, SupplierStatementSummaryStatus] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    supplier_connection_id: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    stated: Union[Unset, "SupplierStatementSummaryStated"] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    created_by_name: Union[Unset, str] = UNSET
-    statement_date: Union[Unset, str] = UNSET
-    closing_balance: Union[Unset, float] = UNSET
-    closing_balance_source: Union[
-        Unset, SupplierStatementSummaryClosingBalanceSource
-    ] = UNSET
-    running_balance: Union[Unset, bool] = UNSET
-    summary: Union[Unset, "SupplierStatementSummarySummary"] = UNSET
-    checked_at: Union[Unset, str] = UNSET
-    document: Union[Unset, "SupplierStatementSummaryDocument"] = UNSET
-    started_at: Union[Unset, str] = UNSET
-    finished_at: Union[Unset, str] = UNSET
-    error_message_id: Union[Unset, str] = UNSET
-    error_params: Union[Unset, "SupplierStatementSummaryErrorParams"] = UNSET
-    messages: Union[Unset, List["StatementMessage"]] = UNSET
-    documents_requested_at: Union[Unset, str] = UNSET
-    payment_details_sent_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    error: str | Unset = UNSET
+    supplier_org_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    status: SupplierStatementSummaryStatus | Unset = UNSET
+    created_at: str | Unset = UNSET
+    supplier_connection_id: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    stated: SupplierStatementSummaryStated | Unset = UNSET
+    created_by: str | Unset = UNSET
+    created_by_name: str | Unset = UNSET
+    statement_date: str | Unset = UNSET
+    closing_balance: float | Unset = UNSET
+    closing_balance_source: SupplierStatementSummaryClosingBalanceSource | Unset = UNSET
+    running_balance: bool | Unset = UNSET
+    summary: SupplierStatementSummarySummary | Unset = UNSET
+    checked_at: str | Unset = UNSET
+    document: SupplierStatementSummaryDocument | Unset = UNSET
+    started_at: str | Unset = UNSET
+    finished_at: str | Unset = UNSET
+    error_message_id: str | Unset = UNSET
+    error_params: SupplierStatementSummaryErrorParams | Unset = UNSET
+    messages: list[StatementMessage] | Unset = UNSET
+    documents_requested_at: str | Unset = UNSET
+    payment_details_sent_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         error = self.error
@@ -103,7 +105,7 @@ class SupplierStatementSummary:
 
         supplier_name = self.supplier_name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -115,7 +117,7 @@ class SupplierStatementSummary:
 
         file_name = self.file_name
 
-        stated: Union[Unset, Dict[str, Any]] = UNSET
+        stated: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stated, Unset):
             stated = self.stated.to_dict()
 
@@ -127,19 +129,19 @@ class SupplierStatementSummary:
 
         closing_balance = self.closing_balance
 
-        closing_balance_source: Union[Unset, str] = UNSET
+        closing_balance_source: str | Unset = UNSET
         if not isinstance(self.closing_balance_source, Unset):
             closing_balance_source = self.closing_balance_source
 
         running_balance = self.running_balance
 
-        summary: Union[Unset, Dict[str, Any]] = UNSET
+        summary: dict[str, Any] | Unset = UNSET
         if not isinstance(self.summary, Unset):
             summary = self.summary.to_dict()
 
         checked_at = self.checked_at
 
-        document: Union[Unset, Dict[str, Any]] = UNSET
+        document: dict[str, Any] | Unset = UNSET
         if not isinstance(self.document, Unset):
             document = self.document.to_dict()
 
@@ -149,11 +151,11 @@ class SupplierStatementSummary:
 
         error_message_id = self.error_message_id
 
-        error_params: Union[Unset, Dict[str, Any]] = UNSET
+        error_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.error_params, Unset):
             error_params = self.error_params.to_dict()
 
-        messages: Union[Unset, List[Dict[str, Any]]] = UNSET
+        messages: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.messages, Unset):
             messages = []
             for messages_item_data in self.messages:
@@ -164,7 +166,7 @@ class SupplierStatementSummary:
 
         payment_details_sent_at = self.payment_details_sent_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -225,7 +227,7 @@ class SupplierStatementSummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.statement_message import StatementMessage
         from ..models.supplier_statement_summary_document import (
             SupplierStatementSummaryDocument,
@@ -240,7 +242,7 @@ class SupplierStatementSummary:
             SupplierStatementSummarySummary,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         error = d.pop("error", UNSET)
@@ -250,7 +252,7 @@ class SupplierStatementSummary:
         supplier_name = d.pop("supplierName", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SupplierStatementSummaryStatus]
+        status: SupplierStatementSummaryStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -265,7 +267,7 @@ class SupplierStatementSummary:
         file_name = d.pop("fileName", UNSET)
 
         _stated = d.pop("stated", UNSET)
-        stated: Union[Unset, SupplierStatementSummaryStated]
+        stated: SupplierStatementSummaryStated | Unset
         if isinstance(_stated, Unset):
             stated = UNSET
         else:
@@ -280,9 +282,7 @@ class SupplierStatementSummary:
         closing_balance = d.pop("closingBalance", UNSET)
 
         _closing_balance_source = d.pop("closingBalanceSource", UNSET)
-        closing_balance_source: Union[
-            Unset, SupplierStatementSummaryClosingBalanceSource
-        ]
+        closing_balance_source: SupplierStatementSummaryClosingBalanceSource | Unset
         if isinstance(_closing_balance_source, Unset):
             closing_balance_source = UNSET
         else:
@@ -295,7 +295,7 @@ class SupplierStatementSummary:
         running_balance = d.pop("runningBalance", UNSET)
 
         _summary = d.pop("summary", UNSET)
-        summary: Union[Unset, SupplierStatementSummarySummary]
+        summary: SupplierStatementSummarySummary | Unset
         if isinstance(_summary, Unset):
             summary = UNSET
         else:
@@ -304,7 +304,7 @@ class SupplierStatementSummary:
         checked_at = d.pop("checkedAt", UNSET)
 
         _document = d.pop("document", UNSET)
-        document: Union[Unset, SupplierStatementSummaryDocument]
+        document: SupplierStatementSummaryDocument | Unset
         if isinstance(_document, Unset):
             document = UNSET
         else:
@@ -317,18 +317,20 @@ class SupplierStatementSummary:
         error_message_id = d.pop("errorMessageId", UNSET)
 
         _error_params = d.pop("errorParams", UNSET)
-        error_params: Union[Unset, SupplierStatementSummaryErrorParams]
+        error_params: SupplierStatementSummaryErrorParams | Unset
         if isinstance(_error_params, Unset):
             error_params = UNSET
         else:
             error_params = SupplierStatementSummaryErrorParams.from_dict(_error_params)
 
-        messages = []
         _messages = d.pop("messages", UNSET)
-        for messages_item_data in _messages or []:
-            messages_item = StatementMessage.from_dict(messages_item_data)
+        messages: list[StatementMessage] | Unset = UNSET
+        if _messages is not UNSET:
+            messages = []
+            for messages_item_data in _messages:
+                messages_item = StatementMessage.from_dict(messages_item_data)
 
-            messages.append(messages_item)
+                messages.append(messages_item)
 
         documents_requested_at = d.pop("documentsRequestedAt", UNSET)
 
@@ -367,7 +369,7 @@ class SupplierStatementSummary:
         return supplier_statement_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

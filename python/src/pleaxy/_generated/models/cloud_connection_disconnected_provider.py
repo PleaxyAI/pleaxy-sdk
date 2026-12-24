@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CloudConnectionDisconnectedProvider = Literal["aws", "azure", "gcp", "oci"]
 
-CLOUD_CONNECTION_DISCONNECTED_PROVIDER_VALUES: Set[
+CLOUD_CONNECTION_DISCONNECTED_PROVIDER_VALUES: set[
     CloudConnectionDisconnectedProvider
 ] = {
     "aws",

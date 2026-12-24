@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 KeepCreditRequestFindingsResultStatus = Literal["closed", "draft", "requested"]
 
-KEEP_CREDIT_REQUEST_FINDINGS_RESULT_STATUS_VALUES: Set[
+KEEP_CREDIT_REQUEST_FINDINGS_RESULT_STATUS_VALUES: set[
     KeepCreditRequestFindingsResultStatus
 ] = {
     "closed",

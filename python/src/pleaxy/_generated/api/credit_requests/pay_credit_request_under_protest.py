@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.pay_credit_request_under_protest_result import (
     PayCreditRequestUnderProtestResult,
 )
@@ -16,19 +17,18 @@ def _get_kwargs(
     credit_request_id: str,
     *,
     body: PayUnderProtestInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/credit-requests/{credit_request_id}/pay-under-protest".format(
-            credit_request_id=credit_request_id,
+            credit_request_id=quote(str(credit_request_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PayCreditRequestUnderProtestResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | PayCreditRequestUnderProtestResult:
     if response.status_code == 200:
         response_200 = PayCreditRequestUnderProtestResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PayCreditRequestUnderProtestResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | PayCreditRequestUnderProtestResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,9 +62,9 @@ def _build_response(
 def sync_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: PayUnderProtestInput,
-) -> Response[PayCreditRequestUnderProtestResult]:
+) -> Response[ApiError | PayCreditRequestUnderProtestResult]:
     """[Buyer] Pay what is still held back for a sent request after all, and keep the request open: the
     invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on,
     the amount is owed again with the rest. On one already paid without it, send the second payment you
@@ -80,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PayCreditRequestUnderProtestResult]
+        Response[ApiError | PayCreditRequestUnderProtestResult]
     """
 
     kwargs = _get_kwargs(
@@ -98,9 +98,9 @@ def sync_detailed(
 def sync(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: PayUnderProtestInput,
-) -> Optional[PayCreditRequestUnderProtestResult]:
+) -> ApiError | PayCreditRequestUnderProtestResult | None:
     """[Buyer] Pay what is still held back for a sent request after all, and keep the request open: the
     invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on,
     the amount is owed again with the rest. On one already paid without it, send the second payment you
@@ -116,7 +116,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PayCreditRequestUnderProtestResult
+        ApiError | PayCreditRequestUnderProtestResult
     """
 
     return sync_detailed(
@@ -129,9 +129,9 @@ def sync(
 async def asyncio_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: PayUnderProtestInput,
-) -> Response[PayCreditRequestUnderProtestResult]:
+) -> Response[ApiError | PayCreditRequestUnderProtestResult]:
     """[Buyer] Pay what is still held back for a sent request after all, and keep the request open: the
     invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on,
     the amount is owed again with the rest. On one already paid without it, send the second payment you
@@ -147,7 +147,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PayCreditRequestUnderProtestResult]
+        Response[ApiError | PayCreditRequestUnderProtestResult]
     """
 
     kwargs = _get_kwargs(
@@ -163,9 +163,9 @@ async def asyncio_detailed(
 async def asyncio(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: PayUnderProtestInput,
-) -> Optional[PayCreditRequestUnderProtestResult]:
+) -> ApiError | PayCreditRequestUnderProtestResult | None:
     """[Buyer] Pay what is still held back for a sent request after all, and keep the request open: the
     invoice is no longer short while you wait for the credit note. On an invoice nothing was paid on,
     the amount is owed again with the rest. On one already paid without it, send the second payment you
@@ -181,7 +181,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PayCreditRequestUnderProtestResult
+        ApiError | PayCreditRequestUnderProtestResult
     """
 
     return (

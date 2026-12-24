@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.pace_finding_last_month_source import (
     PaceFindingLastMonthSource,
@@ -24,52 +28,52 @@ T = TypeVar("T", bound="PaceFinding")
 class PaceFinding:
     """
     Attributes:
-        type (Union[Unset, PaceFindingType]):
-        subject (Union['PaceFindingSubjectType0', 'PaceFindingSubjectType1', 'PaceFindingSubjectType2',
-            'PaceFindingSubjectType3', Unset]):
-        month_to_date (Union[Unset, float]):
-        as_of (Union[Unset, str]):
-        projected (Union[Unset, float]):
-        last_month (Union[Unset, float]):
-        last_month_source (Union[Unset, PaceFindingLastMonthSource]):
-        rise_pct (Union[Unset, float]):
-        excess (Union[Unset, float]):
+        type_ (PaceFindingType | Unset):
+        subject (PaceFindingSubjectType0 | PaceFindingSubjectType1 | PaceFindingSubjectType2 | PaceFindingSubjectType3 |
+            Unset):
+        month_to_date (float | Unset):
+        as_of (str | Unset):
+        projected (float | Unset):
+        last_month (float | Unset):
+        last_month_source (PaceFindingLastMonthSource | Unset):
+        rise_pct (float | Unset):
+        excess (float | Unset):
     """
 
-    type: Union[Unset, PaceFindingType] = UNSET
-    subject: Union[
-        "PaceFindingSubjectType0",
-        "PaceFindingSubjectType1",
-        "PaceFindingSubjectType2",
-        "PaceFindingSubjectType3",
-        Unset,
-    ] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    as_of: Union[Unset, str] = UNSET
-    projected: Union[Unset, float] = UNSET
-    last_month: Union[Unset, float] = UNSET
-    last_month_source: Union[Unset, PaceFindingLastMonthSource] = UNSET
-    rise_pct: Union[Unset, float] = UNSET
-    excess: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: PaceFindingType | Unset = UNSET
+    subject: (
+        PaceFindingSubjectType0
+        | PaceFindingSubjectType1
+        | PaceFindingSubjectType2
+        | PaceFindingSubjectType3
+        | Unset
+    ) = UNSET
+    month_to_date: float | Unset = UNSET
+    as_of: str | Unset = UNSET
+    projected: float | Unset = UNSET
+    last_month: float | Unset = UNSET
+    last_month_source: PaceFindingLastMonthSource | Unset = UNSET
+    rise_pct: float | Unset = UNSET
+    excess: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from ..models.pace_finding_subject_type_0 import PaceFindingSubjectType0
         from ..models.pace_finding_subject_type_1 import PaceFindingSubjectType1
         from ..models.pace_finding_subject_type_2 import PaceFindingSubjectType2
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
-        subject: Union[Dict[str, Any], Unset]
+        subject: dict[str, Any] | Unset
         if isinstance(self.subject, Unset):
             subject = UNSET
-        elif isinstance(self.subject, PaceFindingSubjectType0):
-            subject = self.subject.to_dict()
-        elif isinstance(self.subject, PaceFindingSubjectType1):
-            subject = self.subject.to_dict()
-        elif isinstance(self.subject, PaceFindingSubjectType2):
+        elif (
+            isinstance(self.subject, PaceFindingSubjectType0)
+            or isinstance(self.subject, PaceFindingSubjectType1)
+            or isinstance(self.subject, PaceFindingSubjectType2)
+        ):
             subject = self.subject.to_dict()
         else:
             subject = self.subject.to_dict()
@@ -82,7 +86,7 @@ class PaceFinding:
 
         last_month = self.last_month
 
-        last_month_source: Union[Unset, str] = UNSET
+        last_month_source: str | Unset = UNSET
         if not isinstance(self.last_month_source, Unset):
             last_month_source = self.last_month_source
 
@@ -90,11 +94,11 @@ class PaceFinding:
 
         excess = self.excess
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if subject is not UNSET:
             field_dict["subject"] = subject
         if month_to_date is not UNSET:
@@ -115,29 +119,29 @@ class PaceFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pace_finding_subject_type_0 import PaceFindingSubjectType0
         from ..models.pace_finding_subject_type_1 import PaceFindingSubjectType1
         from ..models.pace_finding_subject_type_2 import PaceFindingSubjectType2
         from ..models.pace_finding_subject_type_3 import PaceFindingSubjectType3
 
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, PaceFindingType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: PaceFindingType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_pace_finding_type(_type)
+            type_ = check_pace_finding_type(_type_)
 
         def _parse_subject(
             data: object,
-        ) -> Union[
-            "PaceFindingSubjectType0",
-            "PaceFindingSubjectType1",
-            "PaceFindingSubjectType2",
-            "PaceFindingSubjectType3",
-            Unset,
-        ]:
+        ) -> (
+            PaceFindingSubjectType0
+            | PaceFindingSubjectType1
+            | PaceFindingSubjectType2
+            | PaceFindingSubjectType3
+            | Unset
+        ):
             if isinstance(data, Unset):
                 return data
             try:
@@ -146,7 +150,7 @@ class PaceFinding:
                 subject_type_0 = PaceFindingSubjectType0.from_dict(data)
 
                 return subject_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -154,7 +158,7 @@ class PaceFinding:
                 subject_type_1 = PaceFindingSubjectType1.from_dict(data)
 
                 return subject_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
@@ -162,7 +166,7 @@ class PaceFinding:
                 subject_type_2 = PaceFindingSubjectType2.from_dict(data)
 
                 return subject_type_2
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
@@ -181,7 +185,7 @@ class PaceFinding:
         last_month = d.pop("lastMonth", UNSET)
 
         _last_month_source = d.pop("lastMonthSource", UNSET)
-        last_month_source: Union[Unset, PaceFindingLastMonthSource]
+        last_month_source: PaceFindingLastMonthSource | Unset
         if isinstance(_last_month_source, Unset):
             last_month_source = UNSET
         else:
@@ -192,7 +196,7 @@ class PaceFinding:
         excess = d.pop("excess", UNSET)
 
         pace_finding = cls(
-            type=type,
+            type_=type_,
             subject=subject,
             month_to_date=month_to_date,
             as_of=as_of,
@@ -207,7 +211,7 @@ class PaceFinding:
         return pace_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

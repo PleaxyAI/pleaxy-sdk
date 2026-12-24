@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_bank_account_learned_from_side import (
     SupplierBankAccountLearnedFromSide,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="SupplierBankAccountLearnedFrom")
 class SupplierBankAccountLearnedFrom:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        side (Union[Unset, SupplierBankAccountLearnedFromSide]):
+        invoice_id (str | Unset):
+        side (SupplierBankAccountLearnedFromSide | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    side: Union[Unset, SupplierBankAccountLearnedFromSide] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    side: SupplierBankAccountLearnedFromSide | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
-        side: Union[Unset, str] = UNSET
+        side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
             side = self.side
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -42,12 +46,12 @@ class SupplierBankAccountLearnedFrom:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         _side = d.pop("side", UNSET)
-        side: Union[Unset, SupplierBankAccountLearnedFromSide]
+        side: SupplierBankAccountLearnedFromSide | Unset
         if isinstance(_side, Unset):
             side = UNSET
         else:
@@ -62,7 +66,7 @@ class SupplierBankAccountLearnedFrom:
         return supplier_bank_account_learned_from
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

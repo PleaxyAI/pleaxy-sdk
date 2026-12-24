@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SourcingComparisonResponderAnsweredVia = Literal["link"]
 
-SOURCING_COMPARISON_RESPONDER_ANSWERED_VIA_VALUES: Set[
+SOURCING_COMPARISON_RESPONDER_ANSWERED_VIA_VALUES: set[
     SourcingComparisonResponderAnsweredVia
 ] = {
     "link",

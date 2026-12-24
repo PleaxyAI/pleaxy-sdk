@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,26 +17,26 @@ class CreateWebhookInput:
     """
     Attributes:
         url (str): https:// address on a host name that answers a POST with a 2xx within 10 seconds.
-        description (Union[Unset, str]): Up to 100 characters, to tell endpoints apart.
-        events (Union[Unset, List[str]]): The event types to send (ListSyncEvents' types for your side). Leave out, or
-            send [], for all of them.
+        description (str | Unset): Up to 100 characters, to tell endpoints apart.
+        events (list[str] | Unset): The event types to send (ListSyncEvents' types for your side). Leave out, or send
+            [], for all of them.
     """
 
     url: str
-    description: Union[Unset, str] = UNSET
-    events: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    description: str | Unset = UNSET
+    events: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         url = self.url
 
         description = self.description
 
-        events: Union[Unset, List[str]] = UNSET
+        events: list[str] | Unset = UNSET
         if not isinstance(self.events, Unset):
             events = self.events
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -47,13 +51,13 @@ class CreateWebhookInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         url = d.pop("url")
 
         description = d.pop("description", UNSET)
 
-        events = cast(List[str], d.pop("events", UNSET))
+        events = cast(list[str], d.pop("events", UNSET))
 
         create_webhook_input = cls(
             url=url,
@@ -65,7 +69,7 @@ class CreateWebhookInput:
         return create_webhook_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

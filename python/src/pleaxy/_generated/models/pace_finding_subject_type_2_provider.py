@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaceFindingSubjectType2Provider = Literal["aws", "azure", "gcp", "oci"]
 
-PACE_FINDING_SUBJECT_TYPE_2_PROVIDER_VALUES: Set[PaceFindingSubjectType2Provider] = {
+PACE_FINDING_SUBJECT_TYPE_2_PROVIDER_VALUES: set[PaceFindingSubjectType2Provider] = {
     "aws",
     "azure",
     "gcp",

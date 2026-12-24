@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_routing_touchless_skipped import (
     ApprovalRoutingTouchlessSkipped,
@@ -24,57 +28,57 @@ T = TypeVar("T", bound="ApprovalRouting")
 class ApprovalRouting:
     """
     Attributes:
-        budget (Union[Unset, ApprovalRoutingBudget]):
-        spend_limit (Union[Unset, ApprovalRoutingSpendLimit]):
-        rule (Union[Unset, ApprovalRoutingRule]):
-        autonomy (Union[Unset, ApprovalRoutingAutonomy]):
-        touchless_skipped (Union[Unset, ApprovalRoutingTouchlessSkipped]):
-        flagged_answers (Union[Unset, List[str]]):
-        steps (Union[Unset, List['ApprovalRoutingStep']]):
+        budget (ApprovalRoutingBudget | Unset):
+        spend_limit (ApprovalRoutingSpendLimit | Unset):
+        rule (ApprovalRoutingRule | Unset):
+        autonomy (ApprovalRoutingAutonomy | Unset):
+        touchless_skipped (ApprovalRoutingTouchlessSkipped | Unset):
+        flagged_answers (list[str] | Unset):
+        steps (list[ApprovalRoutingStep] | Unset):
     """
 
-    budget: Union[Unset, "ApprovalRoutingBudget"] = UNSET
-    spend_limit: Union[Unset, "ApprovalRoutingSpendLimit"] = UNSET
-    rule: Union[Unset, "ApprovalRoutingRule"] = UNSET
-    autonomy: Union[Unset, "ApprovalRoutingAutonomy"] = UNSET
-    touchless_skipped: Union[Unset, ApprovalRoutingTouchlessSkipped] = UNSET
-    flagged_answers: Union[Unset, List[str]] = UNSET
-    steps: Union[Unset, List["ApprovalRoutingStep"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    budget: ApprovalRoutingBudget | Unset = UNSET
+    spend_limit: ApprovalRoutingSpendLimit | Unset = UNSET
+    rule: ApprovalRoutingRule | Unset = UNSET
+    autonomy: ApprovalRoutingAutonomy | Unset = UNSET
+    touchless_skipped: ApprovalRoutingTouchlessSkipped | Unset = UNSET
+    flagged_answers: list[str] | Unset = UNSET
+    steps: list[ApprovalRoutingStep] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        budget: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        budget: dict[str, Any] | Unset = UNSET
         if not isinstance(self.budget, Unset):
             budget = self.budget.to_dict()
 
-        spend_limit: Union[Unset, Dict[str, Any]] = UNSET
+        spend_limit: dict[str, Any] | Unset = UNSET
         if not isinstance(self.spend_limit, Unset):
             spend_limit = self.spend_limit.to_dict()
 
-        rule: Union[Unset, Dict[str, Any]] = UNSET
+        rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rule, Unset):
             rule = self.rule.to_dict()
 
-        autonomy: Union[Unset, Dict[str, Any]] = UNSET
+        autonomy: dict[str, Any] | Unset = UNSET
         if not isinstance(self.autonomy, Unset):
             autonomy = self.autonomy.to_dict()
 
-        touchless_skipped: Union[Unset, str] = UNSET
+        touchless_skipped: str | Unset = UNSET
         if not isinstance(self.touchless_skipped, Unset):
             touchless_skipped = self.touchless_skipped
 
-        flagged_answers: Union[Unset, List[str]] = UNSET
+        flagged_answers: list[str] | Unset = UNSET
         if not isinstance(self.flagged_answers, Unset):
             flagged_answers = self.flagged_answers
 
-        steps: Union[Unset, List[Dict[str, Any]]] = UNSET
+        steps: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.steps, Unset):
             steps = []
             for steps_item_data in self.steps:
                 steps_item = steps_item_data.to_dict()
                 steps.append(steps_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if budget is not UNSET:
@@ -95,44 +99,44 @@ class ApprovalRouting:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_routing_autonomy import ApprovalRoutingAutonomy
         from ..models.approval_routing_budget import ApprovalRoutingBudget
         from ..models.approval_routing_rule import ApprovalRoutingRule
         from ..models.approval_routing_spend_limit import ApprovalRoutingSpendLimit
         from ..models.approval_routing_step import ApprovalRoutingStep
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _budget = d.pop("budget", UNSET)
-        budget: Union[Unset, ApprovalRoutingBudget]
+        budget: ApprovalRoutingBudget | Unset
         if isinstance(_budget, Unset):
             budget = UNSET
         else:
             budget = ApprovalRoutingBudget.from_dict(_budget)
 
         _spend_limit = d.pop("spendLimit", UNSET)
-        spend_limit: Union[Unset, ApprovalRoutingSpendLimit]
+        spend_limit: ApprovalRoutingSpendLimit | Unset
         if isinstance(_spend_limit, Unset):
             spend_limit = UNSET
         else:
             spend_limit = ApprovalRoutingSpendLimit.from_dict(_spend_limit)
 
         _rule = d.pop("rule", UNSET)
-        rule: Union[Unset, ApprovalRoutingRule]
+        rule: ApprovalRoutingRule | Unset
         if isinstance(_rule, Unset):
             rule = UNSET
         else:
             rule = ApprovalRoutingRule.from_dict(_rule)
 
         _autonomy = d.pop("autonomy", UNSET)
-        autonomy: Union[Unset, ApprovalRoutingAutonomy]
+        autonomy: ApprovalRoutingAutonomy | Unset
         if isinstance(_autonomy, Unset):
             autonomy = UNSET
         else:
             autonomy = ApprovalRoutingAutonomy.from_dict(_autonomy)
 
         _touchless_skipped = d.pop("touchlessSkipped", UNSET)
-        touchless_skipped: Union[Unset, ApprovalRoutingTouchlessSkipped]
+        touchless_skipped: ApprovalRoutingTouchlessSkipped | Unset
         if isinstance(_touchless_skipped, Unset):
             touchless_skipped = UNSET
         else:
@@ -140,14 +144,16 @@ class ApprovalRouting:
                 _touchless_skipped
             )
 
-        flagged_answers = cast(List[str], d.pop("flaggedAnswers", UNSET))
+        flagged_answers = cast(list[str], d.pop("flaggedAnswers", UNSET))
 
-        steps = []
         _steps = d.pop("steps", UNSET)
-        for steps_item_data in _steps or []:
-            steps_item = ApprovalRoutingStep.from_dict(steps_item_data)
+        steps: list[ApprovalRoutingStep] | Unset = UNSET
+        if _steps is not UNSET:
+            steps = []
+            for steps_item_data in _steps:
+                steps_item = ApprovalRoutingStep.from_dict(steps_item_data)
 
-            steps.append(steps_item)
+                steps.append(steps_item)
 
         approval_routing = cls(
             budget=budget,
@@ -163,7 +169,7 @@ class ApprovalRouting:
         return approval_routing
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

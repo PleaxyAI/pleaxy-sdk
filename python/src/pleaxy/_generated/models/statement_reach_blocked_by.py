@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StatementReachBlockedBy = Literal["email_off", "no_channel"]
 
-STATEMENT_REACH_BLOCKED_BY_VALUES: Set[StatementReachBlockedBy] = {
+STATEMENT_REACH_BLOCKED_BY_VALUES: set[StatementReachBlockedBy] = {
     "email_off",
     "no_channel",
 }

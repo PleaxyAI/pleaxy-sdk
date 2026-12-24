@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 DocumentCommentViewAuthorSide = Literal["buyer", "supplier"]
 
-DOCUMENT_COMMENT_VIEW_AUTHOR_SIDE_VALUES: Set[DocumentCommentViewAuthorSide] = {
+DOCUMENT_COMMENT_VIEW_AUTHOR_SIDE_VALUES: set[DocumentCommentViewAuthorSide] = {
     "buyer",
     "supplier",
 }

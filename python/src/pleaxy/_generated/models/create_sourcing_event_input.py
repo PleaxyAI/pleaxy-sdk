@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,33 +20,33 @@ T = TypeVar("T", bound="CreateSourcingEventInput")
 class CreateSourcingEventInput:
     """
     Attributes:
-        from_request_id (Union[Unset, str]): An approved purchase request with no order: its lines, cost center, GL
-            account, needed-by and files are copied, and it moves to `sourcing`.
-        title (Union[Unset, str]): 1–200 characters. From a request: the request's title unless given.
-        description (Union[Unset, str]): What the suppliers are asked for, up to 5,000 characters.
-        currency (Union[Unset, str]): ISO 4217: the currency suppliers answer in. Default: the request's, else the
+        from_request_id (str | Unset): An approved purchase request with no order: its lines, cost center, GL account,
+            needed-by and files are copied, and it moves to `sourcing`.
+        title (str | Unset): 1–200 characters. From a request: the request's title unless given.
+        description (str | Unset): What the suppliers are asked for, up to 5,000 characters.
+        currency (str | Unset): ISO 4217: the currency suppliers answer in. Default: the request's, else the
             workspace's.
-        due_at (Union[Unset, str]): The answer deadline, an ISO timestamp; it must be in the future when the RFQ is
-            sent. Default: 7 days from now.
-        sealed (Union[Unset, bool]): Sealed (the default): until it closes, the buyer sees who answered and when, never
-            prices or files.
-        lines (Union[Unset, List['SourcingLineInput']]): From a request: the request's lines unless given.
-        cost_center (Union[Unset, str]):
-        gl_code (Union[Unset, str]):
+        due_at (str | Unset): The answer deadline, an ISO timestamp; it must be in the future when the RFQ is sent.
+            Default: 7 days from now.
+        sealed (bool | Unset): Sealed (the default): until it closes, the buyer sees who answered and when, never prices
+            or files.
+        lines (list[SourcingLineInput] | Unset): From a request: the request's lines unless given.
+        cost_center (str | Unset):
+        gl_code (str | Unset):
     """
 
-    from_request_id: Union[Unset, str] = UNSET
-    title: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    currency: Union[Unset, str] = UNSET
-    due_at: Union[Unset, str] = UNSET
-    sealed: Union[Unset, bool] = UNSET
-    lines: Union[Unset, List["SourcingLineInput"]] = UNSET
-    cost_center: Union[Unset, str] = UNSET
-    gl_code: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_request_id: str | Unset = UNSET
+    title: str | Unset = UNSET
+    description: str | Unset = UNSET
+    currency: str | Unset = UNSET
+    due_at: str | Unset = UNSET
+    sealed: bool | Unset = UNSET
+    lines: list[SourcingLineInput] | Unset = UNSET
+    cost_center: str | Unset = UNSET
+    gl_code: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_request_id = self.from_request_id
 
         title = self.title
@@ -55,7 +59,7 @@ class CreateSourcingEventInput:
 
         sealed = self.sealed
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
@@ -66,7 +70,7 @@ class CreateSourcingEventInput:
 
         gl_code = self.gl_code
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_request_id is not UNSET:
@@ -91,10 +95,10 @@ class CreateSourcingEventInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_line_input import SourcingLineInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         from_request_id = d.pop("fromRequestId", UNSET)
 
         title = d.pop("title", UNSET)
@@ -107,12 +111,14 @@ class CreateSourcingEventInput:
 
         sealed = d.pop("sealed", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = SourcingLineInput.from_dict(lines_item_data)
+        lines: list[SourcingLineInput] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = SourcingLineInput.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         cost_center = d.pop("costCenter", UNSET)
 
@@ -134,7 +140,7 @@ class CreateSourcingEventInput:
         return create_sourcing_event_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

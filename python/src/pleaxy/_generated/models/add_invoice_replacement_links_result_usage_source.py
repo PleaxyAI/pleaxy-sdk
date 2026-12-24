@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddInvoiceReplacementLinksResultUsageSource = Literal[
     "aws_invoice",
@@ -11,7 +11,7 @@ AddInvoiceReplacementLinksResultUsageSource = Literal[
     "usage_api_closed_month",
 ]
 
-ADD_INVOICE_REPLACEMENT_LINKS_RESULT_USAGE_SOURCE_VALUES: Set[
+ADD_INVOICE_REPLACEMENT_LINKS_RESULT_USAGE_SOURCE_VALUES: set[
     AddInvoiceReplacementLinksResultUsageSource
 ] = {
     "aws_invoice",

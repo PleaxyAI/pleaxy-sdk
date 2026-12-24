@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_usage_line_invoicer import (
     AiUsageLineInvoicer,
@@ -26,64 +30,64 @@ T = TypeVar("T", bound="AiUsageLine")
 class AiUsageLine:
     """
     Attributes:
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, AiUsageLineInvoicer]):
-        vendor (Union[Unset, AiUsageLineVendor]):
-        model (Union[Unset, str]):
-        shape (Union[Unset, AiUsageLineShape]):
-        meter (Union[Unset, AiUsageLineMeter]):
-        region (Union[Unset, str]):
-        day (Union[Unset, str]):
-        quantity (Union[Unset, float]):
-        unit (Union[Unset, AiUsageLineUnit]):
-        credits_ (Union[Unset, AiUsageLineCredits]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        unit_price (Union[Unset, float]):
-        attribution (Union[Unset, AiUsageLineAttribution]):
-        source (Union[Unset, AiUsageLineSource]):
-        raw_service (Union[Unset, str]):
-        raw_usage_type (Union[Unset, str]):
+        invoicer_id (str | Unset):
+        invoicer (AiUsageLineInvoicer | Unset):
+        vendor (AiUsageLineVendor | Unset):
+        model (str | Unset):
+        shape (AiUsageLineShape | Unset):
+        meter (AiUsageLineMeter | Unset):
+        region (str | Unset):
+        day (str | Unset):
+        quantity (float | Unset):
+        unit (AiUsageLineUnit | Unset):
+        credits_ (AiUsageLineCredits | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        unit_price (float | Unset):
+        attribution (AiUsageLineAttribution | Unset):
+        source (AiUsageLineSource | Unset):
+        raw_service (str | Unset):
+        raw_usage_type (str | Unset):
     """
 
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiUsageLineInvoicer] = UNSET
-    vendor: Union[Unset, AiUsageLineVendor] = UNSET
-    model: Union[Unset, str] = UNSET
-    shape: Union[Unset, AiUsageLineShape] = UNSET
-    meter: Union[Unset, AiUsageLineMeter] = UNSET
-    region: Union[Unset, str] = UNSET
-    day: Union[Unset, str] = UNSET
-    quantity: Union[Unset, float] = UNSET
-    unit: Union[Unset, AiUsageLineUnit] = UNSET
-    credits_: Union[Unset, "AiUsageLineCredits"] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    attribution: Union[Unset, "AiUsageLineAttribution"] = UNSET
-    source: Union[Unset, AiUsageLineSource] = UNSET
-    raw_service: Union[Unset, str] = UNSET
-    raw_usage_type: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    invoicer: AiUsageLineInvoicer | Unset = UNSET
+    vendor: AiUsageLineVendor | Unset = UNSET
+    model: str | Unset = UNSET
+    shape: AiUsageLineShape | Unset = UNSET
+    meter: AiUsageLineMeter | Unset = UNSET
+    region: str | Unset = UNSET
+    day: str | Unset = UNSET
+    quantity: float | Unset = UNSET
+    unit: AiUsageLineUnit | Unset = UNSET
+    credits_: AiUsageLineCredits | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    attribution: AiUsageLineAttribution | Unset = UNSET
+    source: AiUsageLineSource | Unset = UNSET
+    raw_service: str | Unset = UNSET
+    raw_usage_type: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
-        vendor: Union[Unset, str] = UNSET
+        vendor: str | Unset = UNSET
         if not isinstance(self.vendor, Unset):
             vendor = self.vendor
 
         model = self.model
 
-        shape: Union[Unset, str] = UNSET
+        shape: str | Unset = UNSET
         if not isinstance(self.shape, Unset):
             shape = self.shape
 
-        meter: Union[Unset, str] = UNSET
+        meter: str | Unset = UNSET
         if not isinstance(self.meter, Unset):
             meter = self.meter
 
@@ -93,11 +97,11 @@ class AiUsageLine:
 
         quantity = self.quantity
 
-        unit: Union[Unset, str] = UNSET
+        unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit
 
-        credits_: Union[Unset, Dict[str, Any]] = UNSET
+        credits_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credits_, Unset):
             credits_ = self.credits_.to_dict()
 
@@ -107,11 +111,11 @@ class AiUsageLine:
 
         unit_price = self.unit_price
 
-        attribution: Union[Unset, Dict[str, Any]] = UNSET
+        attribution: dict[str, Any] | Unset = UNSET
         if not isinstance(self.attribution, Unset):
             attribution = self.attribution.to_dict()
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -119,7 +123,7 @@ class AiUsageLine:
 
         raw_usage_type = self.raw_usage_type
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer_id is not UNSET:
@@ -162,22 +166,22 @@ class AiUsageLine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_usage_line_attribution import AiUsageLineAttribution
         from ..models.ai_usage_line_credits import AiUsageLineCredits
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiUsageLineInvoicer]
+        invoicer: AiUsageLineInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
             invoicer = check_ai_usage_line_invoicer(_invoicer)
 
         _vendor = d.pop("vendor", UNSET)
-        vendor: Union[Unset, AiUsageLineVendor]
+        vendor: AiUsageLineVendor | Unset
         if isinstance(_vendor, Unset):
             vendor = UNSET
         else:
@@ -186,14 +190,14 @@ class AiUsageLine:
         model = d.pop("model", UNSET)
 
         _shape = d.pop("shape", UNSET)
-        shape: Union[Unset, AiUsageLineShape]
+        shape: AiUsageLineShape | Unset
         if isinstance(_shape, Unset):
             shape = UNSET
         else:
             shape = check_ai_usage_line_shape(_shape)
 
         _meter = d.pop("meter", UNSET)
-        meter: Union[Unset, AiUsageLineMeter]
+        meter: AiUsageLineMeter | Unset
         if isinstance(_meter, Unset):
             meter = UNSET
         else:
@@ -206,14 +210,14 @@ class AiUsageLine:
         quantity = d.pop("quantity", UNSET)
 
         _unit = d.pop("unit", UNSET)
-        unit: Union[Unset, AiUsageLineUnit]
+        unit: AiUsageLineUnit | Unset
         if isinstance(_unit, Unset):
             unit = UNSET
         else:
             unit = check_ai_usage_line_unit(_unit)
 
         _credits_ = d.pop("credits", UNSET)
-        credits_: Union[Unset, AiUsageLineCredits]
+        credits_: AiUsageLineCredits | Unset
         if isinstance(_credits_, Unset):
             credits_ = UNSET
         else:
@@ -226,14 +230,14 @@ class AiUsageLine:
         unit_price = d.pop("unitPrice", UNSET)
 
         _attribution = d.pop("attribution", UNSET)
-        attribution: Union[Unset, AiUsageLineAttribution]
+        attribution: AiUsageLineAttribution | Unset
         if isinstance(_attribution, Unset):
             attribution = UNSET
         else:
             attribution = AiUsageLineAttribution.from_dict(_attribution)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, AiUsageLineSource]
+        source: AiUsageLineSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -268,7 +272,7 @@ class AiUsageLine:
         return ai_usage_line
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

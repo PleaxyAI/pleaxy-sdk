@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.test_webhook_result import TestWebhookResult
 from ...types import Response
 
 
 def _get_kwargs(
     webhook_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/webhooks/{webhook_id}/test".format(
-            webhook_id=webhook_id,
+            webhook_id=quote(str(webhook_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[TestWebhookResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | TestWebhookResult:
     if response.status_code == 200:
         response_200 = TestWebhookResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[TestWebhookResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | TestWebhookResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[TestWebhookResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | TestWebhookResult]:
     """[Both, admin] Send the endpoint a signed ping now, once: { ok, status?, errorCode?, durationMs }.
 
     Args:
@@ -61,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[TestWebhookResult]
+        Response[ApiError | TestWebhookResult]
     """
 
     kwargs = _get_kwargs(
@@ -78,8 +80,8 @@ def sync_detailed(
 def sync(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[TestWebhookResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | TestWebhookResult | None:
     """[Both, admin] Send the endpoint a signed ping now, once: { ok, status?, errorCode?, durationMs }.
 
     Args:
@@ -90,7 +92,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        TestWebhookResult
+        ApiError | TestWebhookResult
     """
 
     return sync_detailed(
@@ -102,8 +104,8 @@ def sync(
 async def asyncio_detailed(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[TestWebhookResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | TestWebhookResult]:
     """[Both, admin] Send the endpoint a signed ping now, once: { ok, status?, errorCode?, durationMs }.
 
     Args:
@@ -114,7 +116,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[TestWebhookResult]
+        Response[ApiError | TestWebhookResult]
     """
 
     kwargs = _get_kwargs(
@@ -129,8 +131,8 @@ async def asyncio_detailed(
 async def asyncio(
     webhook_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[TestWebhookResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | TestWebhookResult | None:
     """[Both, admin] Send the endpoint a signed ping now, once: { ok, status?, errorCode?, durationMs }.
 
     Args:
@@ -141,7 +143,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        TestWebhookResult
+        ApiError | TestWebhookResult
     """
 
     return (

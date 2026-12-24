@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InboundEmailDraftConfirmationType = Literal["accept", "backordered", "detail", "reject"]
 
-INBOUND_EMAIL_DRAFT_CONFIRMATION_TYPE_VALUES: Set[InboundEmailDraftConfirmationType] = {
+INBOUND_EMAIL_DRAFT_CONFIRMATION_TYPE_VALUES: set[InboundEmailDraftConfirmationType] = {
     "accept",
     "backordered",
     "detail",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.billing_audit_finding_code import (
     BillingAuditFindingCode,
@@ -37,57 +41,57 @@ T = TypeVar("T", bound="BillingAuditFinding")
 class BillingAuditFinding:
     """
     Attributes:
-        invoice_id (Union[Unset, str]):
-        invoice_number (Union[Unset, str]):
-        supplier (Union[Unset, str]):
-        invoice_date (Union[Unset, str]):
-        code (Union[Unset, BillingAuditFindingCode]):
-        kind (Union[Unset, BillingAuditFindingKind]):
-        amount (Union[Unset, float]):
-        own_amount (Union[Unset, float]):
-        invoice_line (Union[Unset, float]):
-        line_description (Union[Unset, str]):
-        allowed (Union[Unset, float]):
-        billed (Union[Unset, float]):
-        contract_id (Union[Unset, str]):
-        contract_title (Union[Unset, str]):
-        message (Union[Unset, str]):
-        message_id (Union[Unset, str]):
-        params (Union[Unset, ServerMessageParams]):
-        usage_amount (Union[Unset, float]):
-        duplicate_of (Union[Unset, BillingAuditFindingDuplicateOf]):
-        discount (Union[Unset, BillingAuditFindingDiscount]):
-        shortfall_charge (Union[Unset, BillingAuditFindingShortfallCharge]):
-        tier_lines (Union[Unset, List['BillingAuditFindingTierLinesItem']]):
-        fixed_discount (Union[Unset, BillingAuditFindingFixedDiscount]):
+        invoice_id (str | Unset):
+        invoice_number (str | Unset):
+        supplier (str | Unset):
+        invoice_date (str | Unset):
+        code (BillingAuditFindingCode | Unset):
+        kind (BillingAuditFindingKind | Unset):
+        amount (float | Unset):
+        own_amount (float | Unset):
+        invoice_line (float | Unset):
+        line_description (str | Unset):
+        allowed (float | Unset):
+        billed (float | Unset):
+        contract_id (str | Unset):
+        contract_title (str | Unset):
+        message (str | Unset):
+        message_id (str | Unset):
+        params (ServerMessageParams | Unset):
+        usage_amount (float | Unset):
+        duplicate_of (BillingAuditFindingDuplicateOf | Unset):
+        discount (BillingAuditFindingDiscount | Unset):
+        shortfall_charge (BillingAuditFindingShortfallCharge | Unset):
+        tier_lines (list[BillingAuditFindingTierLinesItem] | Unset):
+        fixed_discount (BillingAuditFindingFixedDiscount | Unset):
     """
 
-    invoice_id: Union[Unset, str] = UNSET
-    invoice_number: Union[Unset, str] = UNSET
-    supplier: Union[Unset, str] = UNSET
-    invoice_date: Union[Unset, str] = UNSET
-    code: Union[Unset, BillingAuditFindingCode] = UNSET
-    kind: Union[Unset, BillingAuditFindingKind] = UNSET
-    amount: Union[Unset, float] = UNSET
-    own_amount: Union[Unset, float] = UNSET
-    invoice_line: Union[Unset, float] = UNSET
-    line_description: Union[Unset, str] = UNSET
-    allowed: Union[Unset, float] = UNSET
-    billed: Union[Unset, float] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    contract_title: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
-    message_id: Union[Unset, str] = UNSET
-    params: Union[Unset, "ServerMessageParams"] = UNSET
-    usage_amount: Union[Unset, float] = UNSET
-    duplicate_of: Union[Unset, "BillingAuditFindingDuplicateOf"] = UNSET
-    discount: Union[Unset, "BillingAuditFindingDiscount"] = UNSET
-    shortfall_charge: Union[Unset, "BillingAuditFindingShortfallCharge"] = UNSET
-    tier_lines: Union[Unset, List["BillingAuditFindingTierLinesItem"]] = UNSET
-    fixed_discount: Union[Unset, "BillingAuditFindingFixedDiscount"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoice_id: str | Unset = UNSET
+    invoice_number: str | Unset = UNSET
+    supplier: str | Unset = UNSET
+    invoice_date: str | Unset = UNSET
+    code: BillingAuditFindingCode | Unset = UNSET
+    kind: BillingAuditFindingKind | Unset = UNSET
+    amount: float | Unset = UNSET
+    own_amount: float | Unset = UNSET
+    invoice_line: float | Unset = UNSET
+    line_description: str | Unset = UNSET
+    allowed: float | Unset = UNSET
+    billed: float | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    contract_title: str | Unset = UNSET
+    message: str | Unset = UNSET
+    message_id: str | Unset = UNSET
+    params: ServerMessageParams | Unset = UNSET
+    usage_amount: float | Unset = UNSET
+    duplicate_of: BillingAuditFindingDuplicateOf | Unset = UNSET
+    discount: BillingAuditFindingDiscount | Unset = UNSET
+    shortfall_charge: BillingAuditFindingShortfallCharge | Unset = UNSET
+    tier_lines: list[BillingAuditFindingTierLinesItem] | Unset = UNSET
+    fixed_discount: BillingAuditFindingFixedDiscount | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         invoice_number = self.invoice_number
@@ -96,11 +100,11 @@ class BillingAuditFinding:
 
         invoice_date = self.invoice_date
 
-        code: Union[Unset, str] = UNSET
+        code: str | Unset = UNSET
         if not isinstance(self.code, Unset):
             code = self.code
 
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
@@ -124,36 +128,36 @@ class BillingAuditFinding:
 
         message_id = self.message_id
 
-        params: Union[Unset, Dict[str, Any]] = UNSET
+        params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.params, Unset):
             params = self.params.to_dict()
 
         usage_amount = self.usage_amount
 
-        duplicate_of: Union[Unset, Dict[str, Any]] = UNSET
+        duplicate_of: dict[str, Any] | Unset = UNSET
         if not isinstance(self.duplicate_of, Unset):
             duplicate_of = self.duplicate_of.to_dict()
 
-        discount: Union[Unset, Dict[str, Any]] = UNSET
+        discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.discount, Unset):
             discount = self.discount.to_dict()
 
-        shortfall_charge: Union[Unset, Dict[str, Any]] = UNSET
+        shortfall_charge: dict[str, Any] | Unset = UNSET
         if not isinstance(self.shortfall_charge, Unset):
             shortfall_charge = self.shortfall_charge.to_dict()
 
-        tier_lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tier_lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tier_lines, Unset):
             tier_lines = []
             for tier_lines_item_data in self.tier_lines:
                 tier_lines_item = tier_lines_item_data.to_dict()
                 tier_lines.append(tier_lines_item)
 
-        fixed_discount: Union[Unset, Dict[str, Any]] = UNSET
+        fixed_discount: dict[str, Any] | Unset = UNSET
         if not isinstance(self.fixed_discount, Unset):
             fixed_discount = self.fixed_discount.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoice_id is not UNSET:
@@ -206,7 +210,7 @@ class BillingAuditFinding:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.billing_audit_finding_discount import BillingAuditFindingDiscount
         from ..models.billing_audit_finding_duplicate_of import (
             BillingAuditFindingDuplicateOf,
@@ -222,7 +226,7 @@ class BillingAuditFinding:
         )
         from ..models.server_message_params import ServerMessageParams
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId", UNSET)
 
         invoice_number = d.pop("invoiceNumber", UNSET)
@@ -232,14 +236,14 @@ class BillingAuditFinding:
         invoice_date = d.pop("invoiceDate", UNSET)
 
         _code = d.pop("code", UNSET)
-        code: Union[Unset, BillingAuditFindingCode]
+        code: BillingAuditFindingCode | Unset
         if isinstance(_code, Unset):
             code = UNSET
         else:
             code = check_billing_audit_finding_code(_code)
 
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, BillingAuditFindingKind]
+        kind: BillingAuditFindingKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
@@ -266,7 +270,7 @@ class BillingAuditFinding:
         message_id = d.pop("messageId", UNSET)
 
         _params = d.pop("params", UNSET)
-        params: Union[Unset, ServerMessageParams]
+        params: ServerMessageParams | Unset
         if isinstance(_params, Unset):
             params = UNSET
         else:
@@ -275,21 +279,21 @@ class BillingAuditFinding:
         usage_amount = d.pop("usageAmount", UNSET)
 
         _duplicate_of = d.pop("duplicateOf", UNSET)
-        duplicate_of: Union[Unset, BillingAuditFindingDuplicateOf]
+        duplicate_of: BillingAuditFindingDuplicateOf | Unset
         if isinstance(_duplicate_of, Unset):
             duplicate_of = UNSET
         else:
             duplicate_of = BillingAuditFindingDuplicateOf.from_dict(_duplicate_of)
 
         _discount = d.pop("discount", UNSET)
-        discount: Union[Unset, BillingAuditFindingDiscount]
+        discount: BillingAuditFindingDiscount | Unset
         if isinstance(_discount, Unset):
             discount = UNSET
         else:
             discount = BillingAuditFindingDiscount.from_dict(_discount)
 
         _shortfall_charge = d.pop("shortfallCharge", UNSET)
-        shortfall_charge: Union[Unset, BillingAuditFindingShortfallCharge]
+        shortfall_charge: BillingAuditFindingShortfallCharge | Unset
         if isinstance(_shortfall_charge, Unset):
             shortfall_charge = UNSET
         else:
@@ -297,17 +301,19 @@ class BillingAuditFinding:
                 _shortfall_charge
             )
 
-        tier_lines = []
         _tier_lines = d.pop("tierLines", UNSET)
-        for tier_lines_item_data in _tier_lines or []:
-            tier_lines_item = BillingAuditFindingTierLinesItem.from_dict(
-                tier_lines_item_data
-            )
+        tier_lines: list[BillingAuditFindingTierLinesItem] | Unset = UNSET
+        if _tier_lines is not UNSET:
+            tier_lines = []
+            for tier_lines_item_data in _tier_lines:
+                tier_lines_item = BillingAuditFindingTierLinesItem.from_dict(
+                    tier_lines_item_data
+                )
 
-            tier_lines.append(tier_lines_item)
+                tier_lines.append(tier_lines_item)
 
         _fixed_discount = d.pop("fixedDiscount", UNSET)
-        fixed_discount: Union[Unset, BillingAuditFindingFixedDiscount]
+        fixed_discount: BillingAuditFindingFixedDiscount | Unset
         if isinstance(_fixed_discount, Unset):
             fixed_discount = UNSET
         else:
@@ -343,7 +349,7 @@ class BillingAuditFinding:
         return billing_audit_finding
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

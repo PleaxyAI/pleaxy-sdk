@@ -1,16 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_webhooks_result import ListWebhooksResult
 from ...types import Response
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs() -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/webhooks",
     }
@@ -19,21 +20,21 @@ def _get_kwargs() -> Dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ListWebhooksResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | ListWebhooksResult:
     if response.status_code == 200:
         response_200 = ListWebhooksResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ListWebhooksResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | ListWebhooksResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -44,8 +45,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListWebhooksResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListWebhooksResult]:
     """[Both, admin] Your side's webhook endpoints and the event types they can take: { endpoints: [{ id,
     url, description, events, enabled, secretHint, lastAttemptAt, lastStatus, lastErrorCode,
     lastSuccessAt, failedDeliveries }], eventTypes }. Never the signing secret.
@@ -55,7 +56,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListWebhooksResult]
+        Response[ApiError | ListWebhooksResult]
     """
 
     kwargs = _get_kwargs()
@@ -69,8 +70,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListWebhooksResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListWebhooksResult | None:
     """[Both, admin] Your side's webhook endpoints and the event types they can take: { endpoints: [{ id,
     url, description, events, enabled, secretHint, lastAttemptAt, lastStatus, lastErrorCode,
     lastSuccessAt, failedDeliveries }], eventTypes }. Never the signing secret.
@@ -80,7 +81,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListWebhooksResult
+        ApiError | ListWebhooksResult
     """
 
     return sync_detailed(
@@ -90,8 +91,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[ListWebhooksResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | ListWebhooksResult]:
     """[Both, admin] Your side's webhook endpoints and the event types they can take: { endpoints: [{ id,
     url, description, events, enabled, secretHint, lastAttemptAt, lastStatus, lastErrorCode,
     lastSuccessAt, failedDeliveries }], eventTypes }. Never the signing secret.
@@ -101,7 +102,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ListWebhooksResult]
+        Response[ApiError | ListWebhooksResult]
     """
 
     kwargs = _get_kwargs()
@@ -113,8 +114,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[ListWebhooksResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | ListWebhooksResult | None:
     """[Both, admin] Your side's webhook endpoints and the event types they can take: { endpoints: [{ id,
     url, description, events, enabled, secretHint, lastAttemptAt, lastStatus, lastErrorCode,
     lastSuccessAt, failedDeliveries }], eventTypes }. Never the signing secret.
@@ -124,7 +125,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ListWebhooksResult
+        ApiError | ListWebhooksResult
     """
 
     return (

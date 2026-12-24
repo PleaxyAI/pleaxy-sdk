@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.record_payment_item_input_method import (
     RecordPaymentItemInputMethod,
@@ -24,31 +28,31 @@ class RecordPaymentItemInput:
         method (RecordPaymentItemInputMethod):
         payment_date (str):
         reference (str):
-        note (Union[Unset, str]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        rate (Union[Unset, float]):
-        rate_date (Union[Unset, str]):
-        withholdings (Union[Unset, List['BreakdownEntryInput']]):
-        early_payment_discount (Union[Unset, bool]):
-        confirm_replaced (Union[Unset, bool]):
+        note (str | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        rate (float | Unset):
+        rate_date (str | Unset):
+        withholdings (list[BreakdownEntryInput] | Unset):
+        early_payment_discount (bool | Unset):
+        confirm_replaced (bool | Unset):
     """
 
     invoice_id: str
     method: RecordPaymentItemInputMethod
     payment_date: str
     reference: str
-    note: Union[Unset, str] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    rate: Union[Unset, float] = UNSET
-    rate_date: Union[Unset, str] = UNSET
-    withholdings: Union[Unset, List["BreakdownEntryInput"]] = UNSET
-    early_payment_discount: Union[Unset, bool] = UNSET
-    confirm_replaced: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    note: str | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    rate: float | Unset = UNSET
+    rate_date: str | Unset = UNSET
+    withholdings: list[BreakdownEntryInput] | Unset = UNSET
+    early_payment_discount: bool | Unset = UNSET
+    confirm_replaced: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoice_id = self.invoice_id
 
         method: str = self.method
@@ -67,7 +71,7 @@ class RecordPaymentItemInput:
 
         rate_date = self.rate_date
 
-        withholdings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        withholdings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.withholdings, Unset):
             withholdings = []
             for withholdings_item_data in self.withholdings:
@@ -78,7 +82,7 @@ class RecordPaymentItemInput:
 
         confirm_replaced = self.confirm_replaced
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -108,10 +112,10 @@ class RecordPaymentItemInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.breakdown_entry_input import BreakdownEntryInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoice_id = d.pop("invoiceId")
 
         method = check_record_payment_item_input_method(d.pop("method"))
@@ -130,12 +134,16 @@ class RecordPaymentItemInput:
 
         rate_date = d.pop("rateDate", UNSET)
 
-        withholdings = []
         _withholdings = d.pop("withholdings", UNSET)
-        for withholdings_item_data in _withholdings or []:
-            withholdings_item = BreakdownEntryInput.from_dict(withholdings_item_data)
+        withholdings: list[BreakdownEntryInput] | Unset = UNSET
+        if _withholdings is not UNSET:
+            withholdings = []
+            for withholdings_item_data in _withholdings:
+                withholdings_item = BreakdownEntryInput.from_dict(
+                    withholdings_item_data
+                )
 
-            withholdings.append(withholdings_item)
+                withholdings.append(withholdings_item)
 
         early_payment_discount = d.pop("earlyPaymentDiscount", UNSET)
 
@@ -160,7 +168,7 @@ class RecordPaymentItemInput:
         return record_payment_item_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

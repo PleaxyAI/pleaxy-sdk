@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReceiptReadingDocumentType = Literal[
     "delivery_note", "invoice", "other", "packing_slip", "service_report", "timesheet"
 ]
 
-RECEIPT_READING_DOCUMENT_TYPE_VALUES: Set[ReceiptReadingDocumentType] = {
+RECEIPT_READING_DOCUMENT_TYPE_VALUES: set[ReceiptReadingDocumentType] = {
     "delivery_note",
     "invoice",
     "other",

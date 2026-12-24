@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemittanceViewRemittancesItemFileContentType = Literal[
     "application/pdf", "image/jpeg", "image/png"
 ]
 
-REMITTANCE_VIEW_REMITTANCES_ITEM_FILE_CONTENT_TYPE_VALUES: Set[
+REMITTANCE_VIEW_REMITTANCES_ITEM_FILE_CONTENT_TYPE_VALUES: set[
     RemittanceViewRemittancesItemFileContentType
 ] = {
     "application/pdf",

@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.keep_credit_request_findings_result import (
     KeepCreditRequestFindingsResult,
 )
@@ -16,19 +17,18 @@ def _get_kwargs(
     credit_request_id: str,
     *,
     body: KeepFindingsInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/credit-requests/{credit_request_id}/findings".format(
-            credit_request_id=credit_request_id,
+            credit_request_id=quote(str(credit_request_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -36,21 +36,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[KeepCreditRequestFindingsResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | KeepCreditRequestFindingsResult:
     if response.status_code == 200:
         response_200 = KeepCreditRequestFindingsResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[KeepCreditRequestFindingsResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | KeepCreditRequestFindingsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,9 +62,9 @@ def _build_response(
 def sync_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: KeepFindingsInput,
-) -> Response[KeepCreditRequestFindingsResult]:
+) -> Response[ApiError | KeepCreditRequestFindingsResult]:
     """[Buyer] A draft keeps only the findings named (findingKeys), at least one.
 
     Args:
@@ -76,7 +76,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[KeepCreditRequestFindingsResult]
+        Response[ApiError | KeepCreditRequestFindingsResult]
     """
 
     kwargs = _get_kwargs(
@@ -94,9 +94,9 @@ def sync_detailed(
 def sync(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: KeepFindingsInput,
-) -> Optional[KeepCreditRequestFindingsResult]:
+) -> ApiError | KeepCreditRequestFindingsResult | None:
     """[Buyer] A draft keeps only the findings named (findingKeys), at least one.
 
     Args:
@@ -108,7 +108,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        KeepCreditRequestFindingsResult
+        ApiError | KeepCreditRequestFindingsResult
     """
 
     return sync_detailed(
@@ -121,9 +121,9 @@ def sync(
 async def asyncio_detailed(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: KeepFindingsInput,
-) -> Response[KeepCreditRequestFindingsResult]:
+) -> Response[ApiError | KeepCreditRequestFindingsResult]:
     """[Buyer] A draft keeps only the findings named (findingKeys), at least one.
 
     Args:
@@ -135,7 +135,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[KeepCreditRequestFindingsResult]
+        Response[ApiError | KeepCreditRequestFindingsResult]
     """
 
     kwargs = _get_kwargs(
@@ -151,9 +151,9 @@ async def asyncio_detailed(
 async def asyncio(
     credit_request_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: KeepFindingsInput,
-) -> Optional[KeepCreditRequestFindingsResult]:
+) -> ApiError | KeepCreditRequestFindingsResult | None:
     """[Buyer] A draft keeps only the findings named (findingKeys), at least one.
 
     Args:
@@ -165,7 +165,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        KeepCreditRequestFindingsResult
+        ApiError | KeepCreditRequestFindingsResult
     """
 
     return (

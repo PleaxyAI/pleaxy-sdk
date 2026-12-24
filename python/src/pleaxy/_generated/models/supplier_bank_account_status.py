@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierBankAccountStatus = Literal["changing", "unverified", "verified"]
 
-SUPPLIER_BANK_ACCOUNT_STATUS_VALUES: Set[SupplierBankAccountStatus] = {
+SUPPLIER_BANK_ACCOUNT_STATUS_VALUES: set[SupplierBankAccountStatus] = {
     "changing",
     "unverified",
     "verified",

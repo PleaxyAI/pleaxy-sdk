@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.inbound_email_draft_ship_notice_status import (
     InboundEmailDraftShipNoticeStatus,
@@ -20,32 +24,32 @@ T = TypeVar("T", bound="InboundEmailDraftShipNotice")
 class InboundEmailDraftShipNotice:
     """
     Attributes:
-        shipment_id (Union[Unset, str]):
-        status (Union[Unset, InboundEmailDraftShipNoticeStatus]):
-        shipment_date (Union[Unset, str]):
-        delivery_date (Union[Unset, str]):
-        carrier (Union[Unset, str]):
-        tracking_number (Union[Unset, str]):
-        tracking_url (Union[Unset, str]):
-        note (Union[Unset, str]):
-        lines (Union[Unset, List['ShipNoticeLine']]):
+        shipment_id (str | Unset):
+        status (InboundEmailDraftShipNoticeStatus | Unset):
+        shipment_date (str | Unset):
+        delivery_date (str | Unset):
+        carrier (str | Unset):
+        tracking_number (str | Unset):
+        tracking_url (str | Unset):
+        note (str | Unset):
+        lines (list[ShipNoticeLine] | Unset):
     """
 
-    shipment_id: Union[Unset, str] = UNSET
-    status: Union[Unset, InboundEmailDraftShipNoticeStatus] = UNSET
-    shipment_date: Union[Unset, str] = UNSET
-    delivery_date: Union[Unset, str] = UNSET
-    carrier: Union[Unset, str] = UNSET
-    tracking_number: Union[Unset, str] = UNSET
-    tracking_url: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["ShipNoticeLine"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    shipment_id: str | Unset = UNSET
+    status: InboundEmailDraftShipNoticeStatus | Unset = UNSET
+    shipment_date: str | Unset = UNSET
+    delivery_date: str | Unset = UNSET
+    carrier: str | Unset = UNSET
+    tracking_number: str | Unset = UNSET
+    tracking_url: str | Unset = UNSET
+    note: str | Unset = UNSET
+    lines: list[ShipNoticeLine] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         shipment_id = self.shipment_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -61,14 +65,14 @@ class InboundEmailDraftShipNotice:
 
         note = self.note
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if shipment_id is not UNSET:
@@ -93,14 +97,14 @@ class InboundEmailDraftShipNotice:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ship_notice_line import ShipNoticeLine
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         shipment_id = d.pop("shipmentId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, InboundEmailDraftShipNoticeStatus]
+        status: InboundEmailDraftShipNoticeStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -118,12 +122,14 @@ class InboundEmailDraftShipNotice:
 
         note = d.pop("note", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = ShipNoticeLine.from_dict(lines_item_data)
+        lines: list[ShipNoticeLine] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = ShipNoticeLine.from_dict(lines_item_data)
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         inbound_email_draft_ship_notice = cls(
             shipment_id=shipment_id,
@@ -141,7 +147,7 @@ class InboundEmailDraftShipNotice:
         return inbound_email_draft_ship_notice
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

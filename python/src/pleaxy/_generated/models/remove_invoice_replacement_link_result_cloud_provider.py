@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemoveInvoiceReplacementLinkResultCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_CLOUD_PROVIDER_VALUES: Set[
+REMOVE_INVOICE_REPLACEMENT_LINK_RESULT_CLOUD_PROVIDER_VALUES: set[
     RemoveInvoiceReplacementLinkResultCloudProvider
 ] = {
     "aws",

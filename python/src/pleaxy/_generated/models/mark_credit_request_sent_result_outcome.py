@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 MarkCreditRequestSentResultOutcome = Literal[
     "credited", "declined", "partly_credited", "withdrawn"
 ]
 
-MARK_CREDIT_REQUEST_SENT_RESULT_OUTCOME_VALUES: Set[
+MARK_CREDIT_REQUEST_SENT_RESULT_OUTCOME_VALUES: set[
     MarkCreditRequestSentResultOutcome
 ] = {
     "credited",

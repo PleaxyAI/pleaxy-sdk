@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerInvoiceSource = Literal[
     "cloud_sync", "direct", "feed", "manual", "po-flip"
 ]
 
-LIST_INVOICES_ITEM_BUYER_INVOICE_SOURCE_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_INVOICE_SOURCE_VALUES: set[
     ListInvoicesItemBuyerInvoiceSource
 ] = {
     "cloud_sync",

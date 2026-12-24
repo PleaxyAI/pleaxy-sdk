@@ -55,7 +55,10 @@ def signature(module_file: Path) -> tuple[list[str], list[str], str]:
         params.extend(kwonly)
     returns = ast.unparse(fn.returns)
     inner = re.fullmatch(r"Response\[(.*)\]", returns)
-    return params, names, inner.group(1) if inner else "Any"
+    # The generator types every operation's error body (ApiError) into its result. The facade never returns one:
+    # Transport raises PleaxyError for a non-2xx status.
+    kinds = [k for k in (inner.group(1) if inner else "Any").split(" | ") if k != "ApiError"]
+    return params, names, " | ".join(kinds) or "Any"
 
 
 def docstring(op: dict) -> str:
@@ -104,7 +107,9 @@ def main() -> None:
             call_args = ", ".join(f"{n}={n}" for n in names)
             out.append(f"    def {name}({args}) -> {returns}:")
             out.append(docstring(op).rstrip("\n")) if docstring(op) else None
-            out.append(f'        return self._transport.call("{module}"{", binary=True" if binary else ""}{", " + call_args if call_args else ""})')
+            listed = [int(code) for code in op["responses"] if code.isdigit() and code.startswith("2")]
+            statuses = f", statuses=({', '.join(map(str, listed))},)" if listed and not binary else ""
+            out.append(f'        return self._transport.call("{module}"{", binary=True" if binary else ""}{statuses}{", " + call_args if call_args else ""})')
             out.append("")
 
     out += ["", "class Resources:", '    """Every resource, one per API area."""', "", "    def __init__(self, transport: Transport) -> None:"]

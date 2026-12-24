@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.record_payments_result_results_item_outcome import (
     RecordPaymentsResultResultsItemOutcome,
@@ -20,25 +24,25 @@ T = TypeVar("T", bound="RecordPaymentsResultResultsItem")
 class RecordPaymentsResultResultsItem:
     """
     Attributes:
-        status (Union[Unset, float]):
-        code (Union[Unset, str]):
-        message (Union[Unset, str]):
-        message_id (Union[Unset, str]):
-        params (Union[Unset, ErrorParams]):
-        invoice_id (Union[Unset, str]):
-        outcome (Union[Unset, RecordPaymentsResultResultsItemOutcome]):
+        status (float | Unset):
+        code (str | Unset):
+        message (str | Unset):
+        message_id (str | Unset):
+        params (ErrorParams | Unset):
+        invoice_id (str | Unset):
+        outcome (RecordPaymentsResultResultsItemOutcome | Unset):
     """
 
-    status: Union[Unset, float] = UNSET
-    code: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
-    message_id: Union[Unset, str] = UNSET
-    params: Union[Unset, "ErrorParams"] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    outcome: Union[Unset, RecordPaymentsResultResultsItemOutcome] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: float | Unset = UNSET
+    code: str | Unset = UNSET
+    message: str | Unset = UNSET
+    message_id: str | Unset = UNSET
+    params: ErrorParams | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    outcome: RecordPaymentsResultResultsItemOutcome | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         status = self.status
 
         code = self.code
@@ -47,17 +51,17 @@ class RecordPaymentsResultResultsItem:
 
         message_id = self.message_id
 
-        params: Union[Unset, Dict[str, Any]] = UNSET
+        params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.params, Unset):
             params = self.params.to_dict()
 
         invoice_id = self.invoice_id
 
-        outcome: Union[Unset, str] = UNSET
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -78,10 +82,10 @@ class RecordPaymentsResultResultsItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.error_params import ErrorParams
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         status = d.pop("status", UNSET)
 
         code = d.pop("code", UNSET)
@@ -91,7 +95,7 @@ class RecordPaymentsResultResultsItem:
         message_id = d.pop("messageId", UNSET)
 
         _params = d.pop("params", UNSET)
-        params: Union[Unset, ErrorParams]
+        params: ErrorParams | Unset
         if isinstance(_params, Unset):
             params = UNSET
         else:
@@ -100,7 +104,7 @@ class RecordPaymentsResultResultsItem:
         invoice_id = d.pop("invoiceId", UNSET)
 
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, RecordPaymentsResultResultsItemOutcome]
+        outcome: RecordPaymentsResultResultsItemOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
@@ -120,7 +124,7 @@ class RecordPaymentsResultResultsItem:
         return record_payments_result_results_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

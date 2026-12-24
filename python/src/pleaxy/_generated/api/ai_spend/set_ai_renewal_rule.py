@@ -1,11 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ai_renewal_rule import AiRenewalRule
+from ...models.api_error import ApiError
 from ...models.set_ai_renewal_rule_input import SetAiRenewalRuleInput
 from ...types import Response
 
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: SetAiRenewalRuleInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/ai-spend/renewal-rule",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AiRenewalRule]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AiRenewalRule | ApiError:
     if response.status_code == 200:
         response_200 = AiRenewalRule.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AiRenewalRule]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[AiRenewalRule | ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiRenewalRuleInput,
-) -> Response[AiRenewalRule]:
+) -> Response[AiRenewalRule | ApiError]:
     """[Buyer] Switches the renewal automation rule on or off: on or after dayOfMonth (1-28, default 25),
     once a month, Pleaxy drafts next month's order for each open order with AI lines, at the forecast,
     as the person who switched it on. With draftUncovered, it also drafts an order for this month's
@@ -74,7 +73,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiRenewalRule]
+        Response[AiRenewalRule | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -90,9 +89,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiRenewalRuleInput,
-) -> Optional[AiRenewalRule]:
+) -> AiRenewalRule | ApiError | None:
     """[Buyer] Switches the renewal automation rule on or off: on or after dayOfMonth (1-28, default 25),
     once a month, Pleaxy drafts next month's order for each open order with AI lines, at the forecast,
     as the person who switched it on. With draftUncovered, it also drafts an order for this month's
@@ -108,7 +107,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiRenewalRule
+        AiRenewalRule | ApiError
     """
 
     return sync_detailed(
@@ -119,9 +118,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiRenewalRuleInput,
-) -> Response[AiRenewalRule]:
+) -> Response[AiRenewalRule | ApiError]:
     """[Buyer] Switches the renewal automation rule on or off: on or after dayOfMonth (1-28, default 25),
     once a month, Pleaxy drafts next month's order for each open order with AI lines, at the forecast,
     as the person who switched it on. With draftUncovered, it also drafts an order for this month's
@@ -137,7 +136,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AiRenewalRule]
+        Response[AiRenewalRule | ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -151,9 +150,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetAiRenewalRuleInput,
-) -> Optional[AiRenewalRule]:
+) -> AiRenewalRule | ApiError | None:
     """[Buyer] Switches the renewal automation rule on or off: on or after dayOfMonth (1-28, default 25),
     once a month, Pleaxy drafts next month's order for each open order with AI lines, at the forecast,
     as the person who switched it on. With draftUncovered, it also drafts an order for this month's
@@ -169,7 +168,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AiRenewalRule
+        AiRenewalRule | ApiError
     """
 
     return (

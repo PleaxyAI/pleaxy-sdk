@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_risk_level import SupplierRiskLevel, check_supplier_risk_level
 from ..types import UNSET, Unset
@@ -21,56 +25,56 @@ T = TypeVar("T", bound="SupplierRisk")
 class SupplierRisk:
     """
     Attributes:
-        connection_id (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        level (Union[Unset, SupplierRiskLevel]):
-        bank (Union[Unset, SupplierRiskBank]):
-        screening (Union[Unset, SupplierRiskScreening]):
-        flagged_answers (Union[Unset, SupplierRiskFlaggedAnswers]):
-        missing_documents (Union[Unset, SupplierRiskMissingDocuments]):
-        expiring_documents (Union[Unset, SupplierRiskExpiringDocuments]):
+        connection_id (str | Unset):
+        supplier_name (str | Unset):
+        level (SupplierRiskLevel | Unset):
+        bank (SupplierRiskBank | Unset):
+        screening (SupplierRiskScreening | Unset):
+        flagged_answers (SupplierRiskFlaggedAnswers | Unset):
+        missing_documents (SupplierRiskMissingDocuments | Unset):
+        expiring_documents (SupplierRiskExpiringDocuments | Unset):
     """
 
-    connection_id: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    level: Union[Unset, SupplierRiskLevel] = UNSET
-    bank: Union[Unset, "SupplierRiskBank"] = UNSET
-    screening: Union[Unset, "SupplierRiskScreening"] = UNSET
-    flagged_answers: Union[Unset, "SupplierRiskFlaggedAnswers"] = UNSET
-    missing_documents: Union[Unset, "SupplierRiskMissingDocuments"] = UNSET
-    expiring_documents: Union[Unset, "SupplierRiskExpiringDocuments"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    connection_id: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    level: SupplierRiskLevel | Unset = UNSET
+    bank: SupplierRiskBank | Unset = UNSET
+    screening: SupplierRiskScreening | Unset = UNSET
+    flagged_answers: SupplierRiskFlaggedAnswers | Unset = UNSET
+    missing_documents: SupplierRiskMissingDocuments | Unset = UNSET
+    expiring_documents: SupplierRiskExpiringDocuments | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         connection_id = self.connection_id
 
         supplier_name = self.supplier_name
 
-        level: Union[Unset, str] = UNSET
+        level: str | Unset = UNSET
         if not isinstance(self.level, Unset):
             level = self.level
 
-        bank: Union[Unset, Dict[str, Any]] = UNSET
+        bank: dict[str, Any] | Unset = UNSET
         if not isinstance(self.bank, Unset):
             bank = self.bank.to_dict()
 
-        screening: Union[Unset, Dict[str, Any]] = UNSET
+        screening: dict[str, Any] | Unset = UNSET
         if not isinstance(self.screening, Unset):
             screening = self.screening.to_dict()
 
-        flagged_answers: Union[Unset, Dict[str, Any]] = UNSET
+        flagged_answers: dict[str, Any] | Unset = UNSET
         if not isinstance(self.flagged_answers, Unset):
             flagged_answers = self.flagged_answers.to_dict()
 
-        missing_documents: Union[Unset, Dict[str, Any]] = UNSET
+        missing_documents: dict[str, Any] | Unset = UNSET
         if not isinstance(self.missing_documents, Unset):
             missing_documents = self.missing_documents.to_dict()
 
-        expiring_documents: Union[Unset, Dict[str, Any]] = UNSET
+        expiring_documents: dict[str, Any] | Unset = UNSET
         if not isinstance(self.expiring_documents, Unset):
             expiring_documents = self.expiring_documents.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if connection_id is not UNSET:
@@ -93,7 +97,7 @@ class SupplierRisk:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.supplier_risk_bank import SupplierRiskBank
         from ..models.supplier_risk_expiring_documents import (
             SupplierRiskExpiringDocuments,
@@ -104,41 +108,41 @@ class SupplierRisk:
         )
         from ..models.supplier_risk_screening import SupplierRiskScreening
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         connection_id = d.pop("connectionId", UNSET)
 
         supplier_name = d.pop("supplierName", UNSET)
 
         _level = d.pop("level", UNSET)
-        level: Union[Unset, SupplierRiskLevel]
+        level: SupplierRiskLevel | Unset
         if isinstance(_level, Unset):
             level = UNSET
         else:
             level = check_supplier_risk_level(_level)
 
         _bank = d.pop("bank", UNSET)
-        bank: Union[Unset, SupplierRiskBank]
+        bank: SupplierRiskBank | Unset
         if isinstance(_bank, Unset):
             bank = UNSET
         else:
             bank = SupplierRiskBank.from_dict(_bank)
 
         _screening = d.pop("screening", UNSET)
-        screening: Union[Unset, SupplierRiskScreening]
+        screening: SupplierRiskScreening | Unset
         if isinstance(_screening, Unset):
             screening = UNSET
         else:
             screening = SupplierRiskScreening.from_dict(_screening)
 
         _flagged_answers = d.pop("flaggedAnswers", UNSET)
-        flagged_answers: Union[Unset, SupplierRiskFlaggedAnswers]
+        flagged_answers: SupplierRiskFlaggedAnswers | Unset
         if isinstance(_flagged_answers, Unset):
             flagged_answers = UNSET
         else:
             flagged_answers = SupplierRiskFlaggedAnswers.from_dict(_flagged_answers)
 
         _missing_documents = d.pop("missingDocuments", UNSET)
-        missing_documents: Union[Unset, SupplierRiskMissingDocuments]
+        missing_documents: SupplierRiskMissingDocuments | Unset
         if isinstance(_missing_documents, Unset):
             missing_documents = UNSET
         else:
@@ -147,7 +151,7 @@ class SupplierRisk:
             )
 
         _expiring_documents = d.pop("expiringDocuments", UNSET)
-        expiring_documents: Union[Unset, SupplierRiskExpiringDocuments]
+        expiring_documents: SupplierRiskExpiringDocuments | Unset
         if isinstance(_expiring_documents, Unset):
             expiring_documents = UNSET
         else:
@@ -170,7 +174,7 @@ class SupplierRisk:
         return supplier_risk
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

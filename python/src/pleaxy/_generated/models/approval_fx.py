@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_fx_source import ApprovalFxSource, check_approval_fx_source
 from ..types import UNSET, Unset
@@ -17,32 +21,32 @@ T = TypeVar("T", bound="ApprovalFx")
 class ApprovalFx:
     """
     Attributes:
-        from_ (Union[Unset, str]):
-        to (Union[Unset, str]):
-        rate (Union[Unset, float]):
-        source (Union[Unset, ApprovalFxSource]):
-        as_of (Union[Unset, str]):
-        control_amount (Union[Unset, float]):
-        supplier_stated (Union[Unset, ApprovalFxSupplierStated]):
+        from_ (str | Unset):
+        to (str | Unset):
+        rate (float | Unset):
+        source (ApprovalFxSource | Unset):
+        as_of (str | Unset):
+        control_amount (float | Unset):
+        supplier_stated (ApprovalFxSupplierStated | Unset):
     """
 
-    from_: Union[Unset, str] = UNSET
-    to: Union[Unset, str] = UNSET
-    rate: Union[Unset, float] = UNSET
-    source: Union[Unset, ApprovalFxSource] = UNSET
-    as_of: Union[Unset, str] = UNSET
-    control_amount: Union[Unset, float] = UNSET
-    supplier_stated: Union[Unset, "ApprovalFxSupplierStated"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_: str | Unset = UNSET
+    to: str | Unset = UNSET
+    rate: float | Unset = UNSET
+    source: ApprovalFxSource | Unset = UNSET
+    as_of: str | Unset = UNSET
+    control_amount: float | Unset = UNSET
+    supplier_stated: ApprovalFxSupplierStated | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_ = self.from_
 
         to = self.to
 
         rate = self.rate
 
-        source: Union[Unset, str] = UNSET
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source
 
@@ -50,11 +54,11 @@ class ApprovalFx:
 
         control_amount = self.control_amount
 
-        supplier_stated: Union[Unset, Dict[str, Any]] = UNSET
+        supplier_stated: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier_stated, Unset):
             supplier_stated = self.supplier_stated.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_ is not UNSET:
@@ -75,10 +79,10 @@ class ApprovalFx:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_fx_supplier_stated import ApprovalFxSupplierStated
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         from_ = d.pop("from", UNSET)
 
         to = d.pop("to", UNSET)
@@ -86,7 +90,7 @@ class ApprovalFx:
         rate = d.pop("rate", UNSET)
 
         _source = d.pop("source", UNSET)
-        source: Union[Unset, ApprovalFxSource]
+        source: ApprovalFxSource | Unset
         if isinstance(_source, Unset):
             source = UNSET
         else:
@@ -97,7 +101,7 @@ class ApprovalFx:
         control_amount = d.pop("controlAmount", UNSET)
 
         _supplier_stated = d.pop("supplierStated", UNSET)
-        supplier_stated: Union[Unset, ApprovalFxSupplierStated]
+        supplier_stated: ApprovalFxSupplierStated | Unset
         if isinstance(_supplier_stated, Unset):
             supplier_stated = UNSET
         else:
@@ -117,7 +121,7 @@ class ApprovalFx:
         return approval_fx
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.reconciliation_result_checked_item_group import (
     ReconciliationResultCheckedItemGroup,
@@ -20,24 +24,24 @@ T = TypeVar("T", bound="ReconciliationResultCheckedItem")
 class ReconciliationResultCheckedItem:
     """
     Attributes:
-        group (Union[Unset, ReconciliationResultCheckedItemGroup]):
-        result (Union[Unset, ReconciliationResultCheckedItemResult]):
+        group (ReconciliationResultCheckedItemGroup | Unset):
+        result (ReconciliationResultCheckedItemResult | Unset):
     """
 
-    group: Union[Unset, ReconciliationResultCheckedItemGroup] = UNSET
-    result: Union[Unset, ReconciliationResultCheckedItemResult] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    group: ReconciliationResultCheckedItemGroup | Unset = UNSET
+    result: ReconciliationResultCheckedItemResult | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        group: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        group: str | Unset = UNSET
         if not isinstance(self.group, Unset):
             group = self.group
 
-        result: Union[Unset, str] = UNSET
+        result: str | Unset = UNSET
         if not isinstance(self.result, Unset):
             result = self.result
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if group is not UNSET:
@@ -48,17 +52,17 @@ class ReconciliationResultCheckedItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _group = d.pop("group", UNSET)
-        group: Union[Unset, ReconciliationResultCheckedItemGroup]
+        group: ReconciliationResultCheckedItemGroup | Unset
         if isinstance(_group, Unset):
             group = UNSET
         else:
             group = check_reconciliation_result_checked_item_group(_group)
 
         _result = d.pop("result", UNSET)
-        result: Union[Unset, ReconciliationResultCheckedItemResult]
+        result: ReconciliationResultCheckedItemResult | Unset
         if isinstance(_result, Unset):
             result = UNSET
         else:
@@ -73,7 +77,7 @@ class ReconciliationResultCheckedItem:
         return reconciliation_result_checked_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

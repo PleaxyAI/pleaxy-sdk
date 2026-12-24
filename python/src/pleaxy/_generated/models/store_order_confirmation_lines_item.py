@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.store_order_confirmation_lines_item_status import (
     StoreOrderConfirmationLinesItemStatus,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="StoreOrderConfirmationLinesItem")
 class StoreOrderConfirmationLinesItem:
     """
     Attributes:
-        line_no (Union[Unset, float]):
-        status (Union[Unset, StoreOrderConfirmationLinesItemStatus]):
-        quantity (Union[Unset, float]):
-        reason (Union[Unset, str]):
+        line_no (float | Unset):
+        status (StoreOrderConfirmationLinesItemStatus | Unset):
+        quantity (float | Unset):
+        reason (str | Unset):
     """
 
-    line_no: Union[Unset, float] = UNSET
-    status: Union[Unset, StoreOrderConfirmationLinesItemStatus] = UNSET
-    quantity: Union[Unset, float] = UNSET
-    reason: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_no: float | Unset = UNSET
+    status: StoreOrderConfirmationLinesItemStatus | Unset = UNSET
+    quantity: float | Unset = UNSET
+    reason: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         line_no = self.line_no
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -39,7 +43,7 @@ class StoreOrderConfirmationLinesItem:
 
         reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if line_no is not UNSET:
@@ -54,12 +58,12 @@ class StoreOrderConfirmationLinesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         line_no = d.pop("lineNo", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, StoreOrderConfirmationLinesItemStatus]
+        status: StoreOrderConfirmationLinesItemStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -80,7 +84,7 @@ class StoreOrderConfirmationLinesItem:
         return store_order_confirmation_lines_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

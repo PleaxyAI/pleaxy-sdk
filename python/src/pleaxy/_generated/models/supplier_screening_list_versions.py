@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="SupplierScreeningListVersions")
 class SupplierScreeningListVersions:
     """
     Attributes:
-        eu (Union[Unset, str]):
-        uk (Union[Unset, str]):
-        ofac (Union[Unset, str]):
-        un (Union[Unset, str]):
+        eu (str | Unset):
+        uk (str | Unset):
+        ofac (str | Unset):
+        un (str | Unset):
     """
 
-    eu: Union[Unset, str] = UNSET
-    uk: Union[Unset, str] = UNSET
-    ofac: Union[Unset, str] = UNSET
-    un: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    eu: str | Unset = UNSET
+    uk: str | Unset = UNSET
+    ofac: str | Unset = UNSET
+    un: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         eu = self.eu
 
         uk = self.uk
@@ -33,7 +37,7 @@ class SupplierScreeningListVersions:
 
         un = self.un
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if eu is not UNSET:
@@ -48,8 +52,8 @@ class SupplierScreeningListVersions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         eu = d.pop("eu", UNSET)
 
         uk = d.pop("uk", UNSET)
@@ -69,7 +73,7 @@ class SupplierScreeningListVersions:
         return supplier_screening_list_versions
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.comment_meeting_attendee_side import (
     CommentMeetingAttendeeSide,
@@ -16,18 +20,18 @@ T = TypeVar("T", bound="CommentMeetingAttendee")
 class CommentMeetingAttendee:
     """
     Attributes:
-        side (Union[Unset, CommentMeetingAttendeeSide]):
-        name (Union[Unset, str]):
-        email (Union[Unset, str]):
+        side (CommentMeetingAttendeeSide | Unset):
+        name (str | Unset):
+        email (str | Unset):
     """
 
-    side: Union[Unset, CommentMeetingAttendeeSide] = UNSET
-    name: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    side: CommentMeetingAttendeeSide | Unset = UNSET
+    name: str | Unset = UNSET
+    email: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        side: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
             side = self.side
 
@@ -35,7 +39,7 @@ class CommentMeetingAttendee:
 
         email = self.email
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if side is not UNSET:
@@ -48,10 +52,10 @@ class CommentMeetingAttendee:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _side = d.pop("side", UNSET)
-        side: Union[Unset, CommentMeetingAttendeeSide]
+        side: CommentMeetingAttendeeSide | Unset
         if isinstance(_side, Unset):
             side = UNSET
         else:
@@ -71,7 +75,7 @@ class CommentMeetingAttendee:
         return comment_meeting_attendee
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,21 +16,21 @@ T = TypeVar("T", bound="InvoiceCurrencyExchangeDetails")
 class InvoiceCurrencyExchangeDetails:
     """
     Attributes:
-        source_currency_code (Union[Unset, str]):
-        target_currency_code (Union[Unset, str]):
-        rate (Union[Unset, float]):
-        rate_date (Union[Unset, str]):
-        rate_source (Union[Unset, str]):
+        source_currency_code (str | Unset):
+        target_currency_code (str | Unset):
+        rate (float | Unset):
+        rate_date (str | Unset):
+        rate_source (str | Unset):
     """
 
-    source_currency_code: Union[Unset, str] = UNSET
-    target_currency_code: Union[Unset, str] = UNSET
-    rate: Union[Unset, float] = UNSET
-    rate_date: Union[Unset, str] = UNSET
-    rate_source: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source_currency_code: str | Unset = UNSET
+    target_currency_code: str | Unset = UNSET
+    rate: float | Unset = UNSET
+    rate_date: str | Unset = UNSET
+    rate_source: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         source_currency_code = self.source_currency_code
 
         target_currency_code = self.target_currency_code
@@ -37,7 +41,7 @@ class InvoiceCurrencyExchangeDetails:
 
         rate_source = self.rate_source
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if source_currency_code is not UNSET:
@@ -54,8 +58,8 @@ class InvoiceCurrencyExchangeDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         source_currency_code = d.pop("sourceCurrencyCode", UNSET)
 
         target_currency_code = d.pop("targetCurrencyCode", UNSET)
@@ -78,7 +82,7 @@ class InvoiceCurrencyExchangeDetails:
         return invoice_currency_exchange_details
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

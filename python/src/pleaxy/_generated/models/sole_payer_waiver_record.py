@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,16 +20,16 @@ T = TypeVar("T", bound="SolePayerWaiverRecord")
 class SolePayerWaiverRecord:
     """
     Attributes:
-        access_removed (Union[Unset, List['InvoiceAccessRemoval']]):
-        access_removed_total (Union[Unset, float]):
+        access_removed (list[InvoiceAccessRemoval] | Unset):
+        access_removed_total (float | Unset):
     """
 
-    access_removed: Union[Unset, List["InvoiceAccessRemoval"]] = UNSET
-    access_removed_total: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    access_removed: list[InvoiceAccessRemoval] | Unset = UNSET
+    access_removed_total: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        access_removed: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        access_removed: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.access_removed, Unset):
             access_removed = []
             for access_removed_item_data in self.access_removed:
@@ -34,7 +38,7 @@ class SolePayerWaiverRecord:
 
         access_removed_total = self.access_removed_total
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if access_removed is not UNSET:
@@ -45,18 +49,20 @@ class SolePayerWaiverRecord:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_access_removal import InvoiceAccessRemoval
 
-        d = src_dict.copy()
-        access_removed = []
+        d = dict(src_dict)
         _access_removed = d.pop("accessRemoved", UNSET)
-        for access_removed_item_data in _access_removed or []:
-            access_removed_item = InvoiceAccessRemoval.from_dict(
-                access_removed_item_data
-            )
+        access_removed: list[InvoiceAccessRemoval] | Unset = UNSET
+        if _access_removed is not UNSET:
+            access_removed = []
+            for access_removed_item_data in _access_removed:
+                access_removed_item = InvoiceAccessRemoval.from_dict(
+                    access_removed_item_data
+                )
 
-            access_removed.append(access_removed_item)
+                access_removed.append(access_removed_item)
 
         access_removed_total = d.pop("accessRemovedTotal", UNSET)
 
@@ -69,7 +75,7 @@ class SolePayerWaiverRecord:
         return sole_payer_waiver_record
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

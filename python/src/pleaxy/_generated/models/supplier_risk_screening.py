@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_risk_screening_state import (
     SupplierRiskScreeningState,
@@ -20,28 +24,28 @@ T = TypeVar("T", bound="SupplierRiskScreening")
 class SupplierRiskScreening:
     """
     Attributes:
-        state (Union[Unset, SupplierRiskScreeningState]):
-        status (Union[Unset, SupplierRiskScreeningStatus]):
-        checked_at (Union[Unset, str]):
+        state (SupplierRiskScreeningState | Unset):
+        status (SupplierRiskScreeningStatus | Unset):
+        checked_at (str | Unset):
     """
 
-    state: Union[Unset, SupplierRiskScreeningState] = UNSET
-    status: Union[Unset, SupplierRiskScreeningStatus] = UNSET
-    checked_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    state: SupplierRiskScreeningState | Unset = UNSET
+    status: SupplierRiskScreeningStatus | Unset = UNSET
+    checked_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        state: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
         checked_at = self.checked_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if state is not UNSET:
@@ -54,17 +58,17 @@ class SupplierRiskScreening:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _state = d.pop("state", UNSET)
-        state: Union[Unset, SupplierRiskScreeningState]
+        state: SupplierRiskScreeningState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = check_supplier_risk_screening_state(_state)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SupplierRiskScreeningStatus]
+        status: SupplierRiskScreeningStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -82,7 +86,7 @@ class SupplierRiskScreening:
         return supplier_risk_screening
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="FocusRunSkippedByReason")
 class FocusRunSkippedByReason:
     """
     Attributes:
-        no_billing_period (Union[Unset, float]):
-        bad_number (Union[Unset, float]):
-        bad_currency (Union[Unset, float]):
-        bad_charge_period (Union[Unset, float]):
+        no_billing_period (float | Unset):
+        bad_number (float | Unset):
+        bad_currency (float | Unset):
+        bad_charge_period (float | Unset):
     """
 
-    no_billing_period: Union[Unset, float] = UNSET
-    bad_number: Union[Unset, float] = UNSET
-    bad_currency: Union[Unset, float] = UNSET
-    bad_charge_period: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    no_billing_period: float | Unset = UNSET
+    bad_number: float | Unset = UNSET
+    bad_currency: float | Unset = UNSET
+    bad_charge_period: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         no_billing_period = self.no_billing_period
 
         bad_number = self.bad_number
@@ -33,7 +37,7 @@ class FocusRunSkippedByReason:
 
         bad_charge_period = self.bad_charge_period
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if no_billing_period is not UNSET:
@@ -48,8 +52,8 @@ class FocusRunSkippedByReason:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         no_billing_period = d.pop("noBillingPeriod", UNSET)
 
         bad_number = d.pop("badNumber", UNSET)
@@ -69,7 +73,7 @@ class FocusRunSkippedByReason:
         return focus_run_skipped_by_reason
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

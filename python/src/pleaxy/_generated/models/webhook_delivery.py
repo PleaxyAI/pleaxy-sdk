@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.webhook_delivery_last_error_code import (
     WebhookDeliveryLastErrorCode,
@@ -24,42 +28,42 @@ T = TypeVar("T", bound="WebhookDelivery")
 class WebhookDelivery:
     """
     Attributes:
-        event_id (Union[Unset, str]):
-        endpoint_id (Union[Unset, str]):
-        type (Union[Unset, WebhookDeliveryType]):
-        status (Union[Unset, WebhookDeliveryStatus]):
-        attempts (Union[Unset, float]):
-        created_at (Union[Unset, str]):
-        next_attempt_at (Union[Unset, str]):
-        last_attempt_at (Union[Unset, str]):
-        last_status (Union[Unset, float]):
-        last_error_code (Union[Unset, WebhookDeliveryLastErrorCode]):
-        delivered_at (Union[Unset, str]):
+        event_id (str | Unset):
+        endpoint_id (str | Unset):
+        type_ (WebhookDeliveryType | Unset):
+        status (WebhookDeliveryStatus | Unset):
+        attempts (float | Unset):
+        created_at (str | Unset):
+        next_attempt_at (str | Unset):
+        last_attempt_at (str | Unset):
+        last_status (float | Unset):
+        last_error_code (WebhookDeliveryLastErrorCode | Unset):
+        delivered_at (str | Unset):
     """
 
-    event_id: Union[Unset, str] = UNSET
-    endpoint_id: Union[Unset, str] = UNSET
-    type: Union[Unset, WebhookDeliveryType] = UNSET
-    status: Union[Unset, WebhookDeliveryStatus] = UNSET
-    attempts: Union[Unset, float] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    next_attempt_at: Union[Unset, str] = UNSET
-    last_attempt_at: Union[Unset, str] = UNSET
-    last_status: Union[Unset, float] = UNSET
-    last_error_code: Union[Unset, WebhookDeliveryLastErrorCode] = UNSET
-    delivered_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    event_id: str | Unset = UNSET
+    endpoint_id: str | Unset = UNSET
+    type_: WebhookDeliveryType | Unset = UNSET
+    status: WebhookDeliveryStatus | Unset = UNSET
+    attempts: float | Unset = UNSET
+    created_at: str | Unset = UNSET
+    next_attempt_at: str | Unset = UNSET
+    last_attempt_at: str | Unset = UNSET
+    last_status: float | Unset = UNSET
+    last_error_code: WebhookDeliveryLastErrorCode | Unset = UNSET
+    delivered_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         event_id = self.event_id
 
         endpoint_id = self.endpoint_id
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -73,21 +77,21 @@ class WebhookDelivery:
 
         last_status = self.last_status
 
-        last_error_code: Union[Unset, str] = UNSET
+        last_error_code: str | Unset = UNSET
         if not isinstance(self.last_error_code, Unset):
             last_error_code = self.last_error_code
 
         delivered_at = self.delivered_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if event_id is not UNSET:
             field_dict["eventId"] = event_id
         if endpoint_id is not UNSET:
             field_dict["endpointId"] = endpoint_id
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if status is not UNSET:
             field_dict["status"] = status
         if attempts is not UNSET:
@@ -108,21 +112,21 @@ class WebhookDelivery:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         event_id = d.pop("eventId", UNSET)
 
         endpoint_id = d.pop("endpointId", UNSET)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, WebhookDeliveryType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: WebhookDeliveryType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_webhook_delivery_type(_type)
+            type_ = check_webhook_delivery_type(_type_)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, WebhookDeliveryStatus]
+        status: WebhookDeliveryStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -139,7 +143,7 @@ class WebhookDelivery:
         last_status = d.pop("lastStatus", UNSET)
 
         _last_error_code = d.pop("lastErrorCode", UNSET)
-        last_error_code: Union[Unset, WebhookDeliveryLastErrorCode]
+        last_error_code: WebhookDeliveryLastErrorCode | Unset
         if isinstance(_last_error_code, Unset):
             last_error_code = UNSET
         else:
@@ -150,7 +154,7 @@ class WebhookDelivery:
         webhook_delivery = cls(
             event_id=event_id,
             endpoint_id=endpoint_id,
-            type=type,
+            type_=type_,
             status=status,
             attempts=attempts,
             created_at=created_at,
@@ -165,7 +169,7 @@ class WebhookDelivery:
         return webhook_delivery
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

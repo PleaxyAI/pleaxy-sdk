@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.request_remittance_upload_input import RequestRemittanceUploadInput
 from ...models.request_remittance_upload_result import RequestRemittanceUploadResult
 from ...types import Response
@@ -14,19 +15,18 @@ def _get_kwargs(
     invoice_id: str,
     *,
     body: RequestRemittanceUploadInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/{invoice_id}/remittance-upload".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -34,21 +34,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RequestRemittanceUploadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RequestRemittanceUploadResult:
     if response.status_code == 200:
         response_200 = RequestRemittanceUploadResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RequestRemittanceUploadResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RequestRemittanceUploadResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,9 +60,9 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestRemittanceUploadInput,
-) -> Response[RequestRemittanceUploadResult]:
+) -> Response[ApiError | RequestRemittanceUploadResult]:
     """[Buyer] A presigned URL to upload a proof of payment (a bank's transfer receipt) for an approved or
     paid invoice: { contentType: application/pdf|image/png|image/jpeg }. PUT the file to uploadUrl with
     that Content-Type within 5 minutes, up to maxBytes (10 MB), then send its fileId with SendRemittance
@@ -78,7 +78,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RequestRemittanceUploadResult]
+        Response[ApiError | RequestRemittanceUploadResult]
     """
 
     kwargs = _get_kwargs(
@@ -96,9 +96,9 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestRemittanceUploadInput,
-) -> Optional[RequestRemittanceUploadResult]:
+) -> ApiError | RequestRemittanceUploadResult | None:
     """[Buyer] A presigned URL to upload a proof of payment (a bank's transfer receipt) for an approved or
     paid invoice: { contentType: application/pdf|image/png|image/jpeg }. PUT the file to uploadUrl with
     that Content-Type within 5 minutes, up to maxBytes (10 MB), then send its fileId with SendRemittance
@@ -114,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RequestRemittanceUploadResult
+        ApiError | RequestRemittanceUploadResult
     """
 
     return sync_detailed(
@@ -127,9 +127,9 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestRemittanceUploadInput,
-) -> Response[RequestRemittanceUploadResult]:
+) -> Response[ApiError | RequestRemittanceUploadResult]:
     """[Buyer] A presigned URL to upload a proof of payment (a bank's transfer receipt) for an approved or
     paid invoice: { contentType: application/pdf|image/png|image/jpeg }. PUT the file to uploadUrl with
     that Content-Type within 5 minutes, up to maxBytes (10 MB), then send its fileId with SendRemittance
@@ -145,7 +145,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RequestRemittanceUploadResult]
+        Response[ApiError | RequestRemittanceUploadResult]
     """
 
     kwargs = _get_kwargs(
@@ -161,9 +161,9 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: RequestRemittanceUploadInput,
-) -> Optional[RequestRemittanceUploadResult]:
+) -> ApiError | RequestRemittanceUploadResult | None:
     """[Buyer] A presigned URL to upload a proof of payment (a bank's transfer receipt) for an approved or
     paid invoice: { contentType: application/pdf|image/png|image/jpeg }. PUT the file to uploadUrl with
     that Content-Type within 5 minutes, up to maxBytes (10 MB), then send its fileId with SendRemittance
@@ -179,7 +179,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RequestRemittanceUploadResult
+        ApiError | RequestRemittanceUploadResult
     """
 
     return (

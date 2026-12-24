@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceAccessRemovalAction = Literal["removed", "role_changed"]
 
-INVOICE_ACCESS_REMOVAL_ACTION_VALUES: Set[InvoiceAccessRemovalAction] = {
+INVOICE_ACCESS_REMOVAL_ACTION_VALUES: set[InvoiceAccessRemovalAction] = {
     "removed",
     "role_changed",
 }

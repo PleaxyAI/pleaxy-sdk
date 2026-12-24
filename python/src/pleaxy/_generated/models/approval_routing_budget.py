@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_routing_budget_mode import (
     ApprovalRoutingBudgetMode,
@@ -24,34 +28,34 @@ T = TypeVar("T", bound="ApprovalRoutingBudget")
 class ApprovalRoutingBudget:
     """
     Attributes:
-        outcome (Union[Unset, ApprovalRoutingBudgetOutcome]):
-        mode (Union[Unset, ApprovalRoutingBudgetMode]):
-        cost_center (Union[Unset, str]):
-        period (Union[Unset, ApprovalRoutingBudgetPeriod]):
-        currency (Union[Unset, str]):
-        over_by (Union[Unset, float]):
+        outcome (ApprovalRoutingBudgetOutcome | Unset):
+        mode (ApprovalRoutingBudgetMode | Unset):
+        cost_center (str | Unset):
+        period (ApprovalRoutingBudgetPeriod | Unset):
+        currency (str | Unset):
+        over_by (float | Unset):
     """
 
-    outcome: Union[Unset, ApprovalRoutingBudgetOutcome] = UNSET
-    mode: Union[Unset, ApprovalRoutingBudgetMode] = UNSET
-    cost_center: Union[Unset, str] = UNSET
-    period: Union[Unset, "ApprovalRoutingBudgetPeriod"] = UNSET
-    currency: Union[Unset, str] = UNSET
-    over_by: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    outcome: ApprovalRoutingBudgetOutcome | Unset = UNSET
+    mode: ApprovalRoutingBudgetMode | Unset = UNSET
+    cost_center: str | Unset = UNSET
+    period: ApprovalRoutingBudgetPeriod | Unset = UNSET
+    currency: str | Unset = UNSET
+    over_by: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        outcome: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
             outcome = self.outcome
 
-        mode: Union[Unset, str] = UNSET
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode
 
         cost_center = self.cost_center
 
-        period: Union[Unset, Dict[str, Any]] = UNSET
+        period: dict[str, Any] | Unset = UNSET
         if not isinstance(self.period, Unset):
             period = self.period.to_dict()
 
@@ -59,7 +63,7 @@ class ApprovalRoutingBudget:
 
         over_by = self.over_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if outcome is not UNSET:
@@ -78,19 +82,19 @@ class ApprovalRoutingBudget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_routing_budget_period import ApprovalRoutingBudgetPeriod
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _outcome = d.pop("outcome", UNSET)
-        outcome: Union[Unset, ApprovalRoutingBudgetOutcome]
+        outcome: ApprovalRoutingBudgetOutcome | Unset
         if isinstance(_outcome, Unset):
             outcome = UNSET
         else:
             outcome = check_approval_routing_budget_outcome(_outcome)
 
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, ApprovalRoutingBudgetMode]
+        mode: ApprovalRoutingBudgetMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
@@ -99,7 +103,7 @@ class ApprovalRoutingBudget:
         cost_center = d.pop("costCenter", UNSET)
 
         _period = d.pop("period", UNSET)
-        period: Union[Unset, ApprovalRoutingBudgetPeriod]
+        period: ApprovalRoutingBudgetPeriod | Unset
         if isinstance(_period, Unset):
             period = UNSET
         else:
@@ -122,7 +126,7 @@ class ApprovalRoutingBudget:
         return approval_routing_budget
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

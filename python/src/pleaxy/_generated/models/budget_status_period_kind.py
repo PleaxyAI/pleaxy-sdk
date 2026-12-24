@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BudgetStatusPeriodKind = Literal["month", "quarter", "year"]
 
-BUDGET_STATUS_PERIOD_KIND_VALUES: Set[BudgetStatusPeriodKind] = {
+BUDGET_STATUS_PERIOD_KIND_VALUES: set[BudgetStatusPeriodKind] = {
     "month",
     "quarter",
     "year",

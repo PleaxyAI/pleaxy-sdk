@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 EInvoiceSummaryRuleSetsItem = Literal["en16931", "xrechnung"]
 
-E_INVOICE_SUMMARY_RULE_SETS_ITEM_VALUES: Set[EInvoiceSummaryRuleSetsItem] = {
+E_INVOICE_SUMMARY_RULE_SETS_ITEM_VALUES: set[EInvoiceSummaryRuleSetsItem] = {
     "en16931",
     "xrechnung",
 }

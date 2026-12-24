@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="ListPurchaseOrderCommentsResult")
 class ListPurchaseOrderCommentsResult:
     """
     Attributes:
-        sharing (Union[Unset, str]):
-        comments (Union[Unset, List['DocumentCommentView']]):
-        awaiting_reply (Union[Unset, bool]):
-        meeting_requests (Union[Unset, str]):
+        sharing (str | Unset):
+        comments (list[DocumentCommentView] | Unset):
+        awaiting_reply (bool | Unset):
+        meeting_requests (str | Unset):
     """
 
-    sharing: Union[Unset, str] = UNSET
-    comments: Union[Unset, List["DocumentCommentView"]] = UNSET
-    awaiting_reply: Union[Unset, bool] = UNSET
-    meeting_requests: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    sharing: str | Unset = UNSET
+    comments: list[DocumentCommentView] | Unset = UNSET
+    awaiting_reply: bool | Unset = UNSET
+    meeting_requests: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         sharing = self.sharing
 
-        comments: Union[Unset, List[Dict[str, Any]]] = UNSET
+        comments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.comments, Unset):
             comments = []
             for comments_item_data in self.comments:
@@ -42,7 +46,7 @@ class ListPurchaseOrderCommentsResult:
 
         meeting_requests = self.meeting_requests
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if sharing is not UNSET:
@@ -57,18 +61,20 @@ class ListPurchaseOrderCommentsResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.document_comment_view import DocumentCommentView
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         sharing = d.pop("sharing", UNSET)
 
-        comments = []
         _comments = d.pop("comments", UNSET)
-        for comments_item_data in _comments or []:
-            comments_item = DocumentCommentView.from_dict(comments_item_data)
+        comments: list[DocumentCommentView] | Unset = UNSET
+        if _comments is not UNSET:
+            comments = []
+            for comments_item_data in _comments:
+                comments_item = DocumentCommentView.from_dict(comments_item_data)
 
-            comments.append(comments_item)
+                comments.append(comments_item)
 
         awaiting_reply = d.pop("awaitingReply", UNSET)
 
@@ -85,7 +91,7 @@ class ListPurchaseOrderCommentsResult:
         return list_purchase_order_comments_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

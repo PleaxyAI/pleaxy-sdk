@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RemittanceCheckStatus = Literal["changed", "first", "same"]
 
-REMITTANCE_CHECK_STATUS_VALUES: Set[RemittanceCheckStatus] = {
+REMITTANCE_CHECK_STATUS_VALUES: set[RemittanceCheckStatus] = {
     "changed",
     "first",
     "same",

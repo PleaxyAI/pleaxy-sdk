@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.buyer_sourcing_event_summary_status import (
     BuyerSourcingEventSummaryStatus,
@@ -27,45 +31,45 @@ class BuyerSourcingEventSummary:
     """
     Attributes:
         id (str):
-        title (Union[Unset, str]):
-        status (Union[Unset, BuyerSourcingEventSummaryStatus]):
-        currency (Union[Unset, str]):
-        due_at (Union[Unset, str]):
-        sealed (Union[Unset, bool]):
-        sealed_now (Union[Unset, bool]):
-        answers (Union[Unset, SourcingAnswerCounts]):
-        line_count (Union[Unset, float]):
-        lowest_total (Union[None, Unset, float]):
-        from_request_id (Union[Unset, str]):
-        award (Union[Unset, BuyerSourcingEventSummaryAward]):
-        awards (Union[Unset, List['BuyerSourcingEventSummaryAwardsItem']]):
-        created_at (Union[Unset, str]):
-        updated_at (Union[Unset, str]):
+        title (str | Unset):
+        status (BuyerSourcingEventSummaryStatus | Unset):
+        currency (str | Unset):
+        due_at (str | Unset):
+        sealed (bool | Unset):
+        sealed_now (bool | Unset):
+        answers (SourcingAnswerCounts | Unset):
+        line_count (float | Unset):
+        lowest_total (float | None | Unset):
+        from_request_id (str | Unset):
+        award (BuyerSourcingEventSummaryAward | Unset):
+        awards (list[BuyerSourcingEventSummaryAwardsItem] | Unset):
+        created_at (str | Unset):
+        updated_at (str | Unset):
     """
 
     id: str
-    title: Union[Unset, str] = UNSET
-    status: Union[Unset, BuyerSourcingEventSummaryStatus] = UNSET
-    currency: Union[Unset, str] = UNSET
-    due_at: Union[Unset, str] = UNSET
-    sealed: Union[Unset, bool] = UNSET
-    sealed_now: Union[Unset, bool] = UNSET
-    answers: Union[Unset, "SourcingAnswerCounts"] = UNSET
-    line_count: Union[Unset, float] = UNSET
-    lowest_total: Union[None, Unset, float] = UNSET
-    from_request_id: Union[Unset, str] = UNSET
-    award: Union[Unset, "BuyerSourcingEventSummaryAward"] = UNSET
-    awards: Union[Unset, List["BuyerSourcingEventSummaryAwardsItem"]] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    title: str | Unset = UNSET
+    status: BuyerSourcingEventSummaryStatus | Unset = UNSET
+    currency: str | Unset = UNSET
+    due_at: str | Unset = UNSET
+    sealed: bool | Unset = UNSET
+    sealed_now: bool | Unset = UNSET
+    answers: SourcingAnswerCounts | Unset = UNSET
+    line_count: float | Unset = UNSET
+    lowest_total: float | None | Unset = UNSET
+    from_request_id: str | Unset = UNSET
+    award: BuyerSourcingEventSummaryAward | Unset = UNSET
+    awards: list[BuyerSourcingEventSummaryAwardsItem] | Unset = UNSET
+    created_at: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         title = self.title
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -77,13 +81,13 @@ class BuyerSourcingEventSummary:
 
         sealed_now = self.sealed_now
 
-        answers: Union[Unset, Dict[str, Any]] = UNSET
+        answers: dict[str, Any] | Unset = UNSET
         if not isinstance(self.answers, Unset):
             answers = self.answers.to_dict()
 
         line_count = self.line_count
 
-        lowest_total: Union[None, Unset, float]
+        lowest_total: float | None | Unset
         if isinstance(self.lowest_total, Unset):
             lowest_total = UNSET
         else:
@@ -91,11 +95,11 @@ class BuyerSourcingEventSummary:
 
         from_request_id = self.from_request_id
 
-        award: Union[Unset, Dict[str, Any]] = UNSET
+        award: dict[str, Any] | Unset = UNSET
         if not isinstance(self.award, Unset):
             award = self.award.to_dict()
 
-        awards: Union[Unset, List[Dict[str, Any]]] = UNSET
+        awards: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.awards, Unset):
             awards = []
             for awards_item_data in self.awards:
@@ -106,7 +110,7 @@ class BuyerSourcingEventSummary:
 
         updated_at = self.updated_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -145,7 +149,7 @@ class BuyerSourcingEventSummary:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.buyer_sourcing_event_summary_award import (
             BuyerSourcingEventSummaryAward,
         )
@@ -154,13 +158,13 @@ class BuyerSourcingEventSummary:
         )
         from ..models.sourcing_answer_counts import SourcingAnswerCounts
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         title = d.pop("title", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BuyerSourcingEventSummaryStatus]
+        status: BuyerSourcingEventSummaryStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -175,7 +179,7 @@ class BuyerSourcingEventSummary:
         sealed_now = d.pop("sealedNow", UNSET)
 
         _answers = d.pop("answers", UNSET)
-        answers: Union[Unset, SourcingAnswerCounts]
+        answers: SourcingAnswerCounts | Unset
         if isinstance(_answers, Unset):
             answers = UNSET
         else:
@@ -183,32 +187,34 @@ class BuyerSourcingEventSummary:
 
         line_count = d.pop("lineCount", UNSET)
 
-        def _parse_lowest_total(data: object) -> Union[None, Unset, float]:
+        def _parse_lowest_total(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         lowest_total = _parse_lowest_total(d.pop("lowestTotal", UNSET))
 
         from_request_id = d.pop("fromRequestId", UNSET)
 
         _award = d.pop("award", UNSET)
-        award: Union[Unset, BuyerSourcingEventSummaryAward]
+        award: BuyerSourcingEventSummaryAward | Unset
         if isinstance(_award, Unset):
             award = UNSET
         else:
             award = BuyerSourcingEventSummaryAward.from_dict(_award)
 
-        awards = []
         _awards = d.pop("awards", UNSET)
-        for awards_item_data in _awards or []:
-            awards_item = BuyerSourcingEventSummaryAwardsItem.from_dict(
-                awards_item_data
-            )
+        awards: list[BuyerSourcingEventSummaryAwardsItem] | Unset = UNSET
+        if _awards is not UNSET:
+            awards = []
+            for awards_item_data in _awards:
+                awards_item = BuyerSourcingEventSummaryAwardsItem.from_dict(
+                    awards_item_data
+                )
 
-            awards.append(awards_item)
+                awards.append(awards_item)
 
         created_at = d.pop("createdAt", UNSET)
 
@@ -236,7 +242,7 @@ class BuyerSourcingEventSummary:
         return buyer_sourcing_event_summary
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

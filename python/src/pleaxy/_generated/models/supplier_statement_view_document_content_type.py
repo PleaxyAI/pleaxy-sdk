@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierStatementViewDocumentContentType = Literal[
     "application/pdf", "image/jpeg", "image/png"
 ]
 
-SUPPLIER_STATEMENT_VIEW_DOCUMENT_CONTENT_TYPE_VALUES: Set[
+SUPPLIER_STATEMENT_VIEW_DOCUMENT_CONTENT_TYPE_VALUES: set[
     SupplierStatementViewDocumentContentType
 ] = {
     "application/pdf",

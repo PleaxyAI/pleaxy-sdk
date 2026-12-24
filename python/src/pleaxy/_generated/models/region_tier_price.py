@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="RegionTierPrice")
 class RegionTierPrice:
     """
     Attributes:
-        from_region (Union[Unset, float]):
-        to_region (Union[None, Unset, float]):
-        price (Union[Unset, PriceAmount]):
+        from_region (float | Unset):
+        to_region (float | None | Unset):
+        price (PriceAmount | Unset):
     """
 
-    from_region: Union[Unset, float] = UNSET
-    to_region: Union[None, Unset, float] = UNSET
-    price: Union[Unset, "PriceAmount"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    from_region: float | Unset = UNSET
+    to_region: float | None | Unset = UNSET
+    price: PriceAmount | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         from_region = self.from_region
 
-        to_region: Union[None, Unset, float]
+        to_region: float | None | Unset
         if isinstance(self.to_region, Unset):
             to_region = UNSET
         else:
             to_region = self.to_region
 
-        price: Union[Unset, Dict[str, Any]] = UNSET
+        price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.price, Unset):
             price = self.price.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if from_region is not UNSET:
@@ -52,23 +56,23 @@ class RegionTierPrice:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.price_amount import PriceAmount
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         from_region = d.pop("fromRegion", UNSET)
 
-        def _parse_to_region(data: object) -> Union[None, Unset, float]:
+        def _parse_to_region(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         to_region = _parse_to_region(d.pop("toRegion", UNSET))
 
         _price = d.pop("price", UNSET)
-        price: Union[Unset, PriceAmount]
+        price: PriceAmount | Unset
         if isinstance(_price, Unset):
             price = UNSET
         else:
@@ -84,7 +88,7 @@ class RegionTierPrice:
         return region_tier_price
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

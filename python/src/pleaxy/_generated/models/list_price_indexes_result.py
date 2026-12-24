@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -18,21 +22,21 @@ T = TypeVar("T", bound="ListPriceIndexesResult")
 class ListPriceIndexesResult:
     """
     Attributes:
-        indexes (Union[Unset, List['ListPriceIndexesResultIndexesItem']]):
+        indexes (list[ListPriceIndexesResultIndexesItem] | Unset):
     """
 
-    indexes: Union[Unset, List["ListPriceIndexesResultIndexesItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    indexes: list[ListPriceIndexesResultIndexesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        indexes: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        indexes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.indexes, Unset):
             indexes = []
             for indexes_item_data in self.indexes:
                 indexes_item = indexes_item_data.to_dict()
                 indexes.append(indexes_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if indexes is not UNSET:
@@ -41,20 +45,22 @@ class ListPriceIndexesResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.list_price_indexes_result_indexes_item import (
             ListPriceIndexesResultIndexesItem,
         )
 
-        d = src_dict.copy()
-        indexes = []
+        d = dict(src_dict)
         _indexes = d.pop("indexes", UNSET)
-        for indexes_item_data in _indexes or []:
-            indexes_item = ListPriceIndexesResultIndexesItem.from_dict(
-                indexes_item_data
-            )
+        indexes: list[ListPriceIndexesResultIndexesItem] | Unset = UNSET
+        if _indexes is not UNSET:
+            indexes = []
+            for indexes_item_data in _indexes:
+                indexes_item = ListPriceIndexesResultIndexesItem.from_dict(
+                    indexes_item_data
+                )
 
-            indexes.append(indexes_item)
+                indexes.append(indexes_item)
 
         list_price_indexes_result = cls(
             indexes=indexes,
@@ -64,7 +70,7 @@ class ListPriceIndexesResult:
         return list_price_indexes_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

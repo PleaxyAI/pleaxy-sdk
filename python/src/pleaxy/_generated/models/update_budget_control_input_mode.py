@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 UpdateBudgetControlInputMode = Literal["block", "off", "warn"]
 
-UPDATE_BUDGET_CONTROL_INPUT_MODE_VALUES: Set[UpdateBudgetControlInputMode] = {
+UPDATE_BUDGET_CONTROL_INPUT_MODE_VALUES: set[UpdateBudgetControlInputMode] = {
     "block",
     "off",
     "warn",

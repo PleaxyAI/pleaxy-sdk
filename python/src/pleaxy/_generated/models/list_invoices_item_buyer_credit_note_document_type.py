@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemBuyerCreditNoteDocumentType = Literal[
     "credit_note", "debit_note", "invoice"
 ]
 
-LIST_INVOICES_ITEM_BUYER_CREDIT_NOTE_DOCUMENT_TYPE_VALUES: Set[
+LIST_INVOICES_ITEM_BUYER_CREDIT_NOTE_DOCUMENT_TYPE_VALUES: set[
     ListInvoicesItemBuyerCreditNoteDocumentType
 ] = {
     "credit_note",

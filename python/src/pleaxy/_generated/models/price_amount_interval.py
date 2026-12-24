@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PriceAmountInterval = Literal["month", "year"]
 
-PRICE_AMOUNT_INTERVAL_VALUES: Set[PriceAmountInterval] = {
+PRICE_AMOUNT_INTERVAL_VALUES: set[PriceAmountInterval] = {
     "month",
     "year",
 }

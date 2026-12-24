@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_purchase_request_file_result import GetPurchaseRequestFileResult
 from ...types import Response
 
@@ -12,12 +13,13 @@ from ...types import Response
 def _get_kwargs(
     request_id: str,
     file_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/purchase-requests/{request_id}/files/{file_id}".format(
-            request_id=request_id,
-            file_id=file_id,
+            request_id=quote(str(request_id), safe=""),
+            file_id=quote(str(file_id), safe=""),
         ),
     }
 
@@ -25,21 +27,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[GetPurchaseRequestFileResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | GetPurchaseRequestFileResult:
     if response.status_code == 200:
         response_200 = GetPurchaseRequestFileResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[GetPurchaseRequestFileResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | GetPurchaseRequestFileResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,8 +54,8 @@ def sync_detailed(
     request_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetPurchaseRequestFileResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetPurchaseRequestFileResult]:
     """[Buyer] A short-lived link to a file answering one of the request's questions, for whoever may see
     the request
 
@@ -66,7 +68,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetPurchaseRequestFileResult]
+        Response[ApiError | GetPurchaseRequestFileResult]
     """
 
     kwargs = _get_kwargs(
@@ -85,8 +87,8 @@ def sync(
     request_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetPurchaseRequestFileResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetPurchaseRequestFileResult | None:
     """[Buyer] A short-lived link to a file answering one of the request's questions, for whoever may see
     the request
 
@@ -99,7 +101,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetPurchaseRequestFileResult
+        ApiError | GetPurchaseRequestFileResult
     """
 
     return sync_detailed(
@@ -113,8 +115,8 @@ async def asyncio_detailed(
     request_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[GetPurchaseRequestFileResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | GetPurchaseRequestFileResult]:
     """[Buyer] A short-lived link to a file answering one of the request's questions, for whoever may see
     the request
 
@@ -127,7 +129,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetPurchaseRequestFileResult]
+        Response[ApiError | GetPurchaseRequestFileResult]
     """
 
     kwargs = _get_kwargs(
@@ -144,8 +146,8 @@ async def asyncio(
     request_id: str,
     file_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[GetPurchaseRequestFileResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | GetPurchaseRequestFileResult | None:
     """[Buyer] A short-lived link to a file answering one of the request's questions, for whoever may see
     the request
 
@@ -158,7 +160,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetPurchaseRequestFileResult
+        ApiError | GetPurchaseRequestFileResult
     """
 
     return (

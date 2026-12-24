@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendLimitHistoryItemAction = Literal["failed", "raise", "remove", "set"]
 
-AI_SPEND_LIMIT_HISTORY_ITEM_ACTION_VALUES: Set[AiSpendLimitHistoryItemAction] = {
+AI_SPEND_LIMIT_HISTORY_ITEM_ACTION_VALUES: set[AiSpendLimitHistoryItemAction] = {
     "failed",
     "raise",
     "remove",

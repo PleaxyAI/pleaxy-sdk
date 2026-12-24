@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultCloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-RECORD_PAYMENT_RESULT_CLOUD_PROVIDER_VALUES: Set[RecordPaymentResultCloudProvider] = {
+RECORD_PAYMENT_RESULT_CLOUD_PROVIDER_VALUES: set[RecordPaymentResultCloudProvider] = {
     "aws",
     "azure",
     "gcp",

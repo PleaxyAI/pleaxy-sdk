@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 WebhookEndpointViewEventsItem = Literal[
     "credit_note.accepted",
@@ -22,7 +22,7 @@ WebhookEndpointViewEventsItem = Literal[
     "purchase_order.updated",
 ]
 
-WEBHOOK_ENDPOINT_VIEW_EVENTS_ITEM_VALUES: Set[WebhookEndpointViewEventsItem] = {
+WEBHOOK_ENDPOINT_VIEW_EVENTS_ITEM_VALUES: set[WebhookEndpointViewEventsItem] = {
     "credit_note.accepted",
     "credit_note.received",
     "credit_note.rejected",

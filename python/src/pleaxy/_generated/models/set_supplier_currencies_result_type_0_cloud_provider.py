@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetSupplierCurrenciesResultType0CloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-SET_SUPPLIER_CURRENCIES_RESULT_TYPE_0_CLOUD_PROVIDER_VALUES: Set[
+SET_SUPPLIER_CURRENCIES_RESULT_TYPE_0_CLOUD_PROVIDER_VALUES: set[
     SetSupplierCurrenciesResultType0CloudProvider
 ] = {
     "aws",

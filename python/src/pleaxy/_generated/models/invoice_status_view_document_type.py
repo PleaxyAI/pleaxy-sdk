@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceStatusViewDocumentType = Literal["debit_note", "invoice"]
 
-INVOICE_STATUS_VIEW_DOCUMENT_TYPE_VALUES: Set[InvoiceStatusViewDocumentType] = {
+INVOICE_STATUS_VIEW_DOCUMENT_TYPE_VALUES: set[InvoiceStatusViewDocumentType] = {
     "debit_note",
     "invoice",
 }

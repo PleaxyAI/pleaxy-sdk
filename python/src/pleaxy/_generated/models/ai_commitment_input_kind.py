@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiCommitmentInputKind = Literal["capacity", "seats", "spend"]
 
-AI_COMMITMENT_INPUT_KIND_VALUES: Set[AiCommitmentInputKind] = {
+AI_COMMITMENT_INPUT_KIND_VALUES: set[AiCommitmentInputKind] = {
     "capacity",
     "seats",
     "spend",

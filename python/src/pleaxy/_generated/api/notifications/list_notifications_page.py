@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.list_notifications_page_audience import (
     ListNotificationsPageAudience,
 )
@@ -15,10 +15,11 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     audience: ListNotificationsPageAudience,
-    cursor: Union[Unset, str] = UNSET,
-    limit: Union[Unset, float] = 20.0,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    cursor: str | Unset = UNSET,
+    limit: float | Unset = 20.0,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
 
     json_audience: str = audience
     params["audience"] = json_audience
@@ -29,7 +30,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/notifications/inbox",
         "params": params,
@@ -39,21 +40,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[NotificationPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | NotificationPage:
     if response.status_code == 200:
         response_200 = NotificationPage.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[NotificationPage]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | NotificationPage]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,24 +65,24 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsPageAudience,
-    cursor: Union[Unset, str] = UNSET,
-    limit: Union[Unset, float] = 20.0,
-) -> Response[NotificationPage]:
+    cursor: str | Unset = UNSET,
+    limit: float | Unset = 20.0,
+) -> Response[ApiError | NotificationPage]:
     """[Both] List notifications a page at a time, newest first
 
     Args:
         audience (ListNotificationsPageAudience):
-        cursor (Union[Unset, str]):
-        limit (Union[Unset, float]):  Default: 20.0.
+        cursor (str | Unset):
+        limit (float | Unset):  Default: 20.0.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[NotificationPage]
+        Response[ApiError | NotificationPage]
     """
 
     kwargs = _get_kwargs(
@@ -99,24 +100,24 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsPageAudience,
-    cursor: Union[Unset, str] = UNSET,
-    limit: Union[Unset, float] = 20.0,
-) -> Optional[NotificationPage]:
+    cursor: str | Unset = UNSET,
+    limit: float | Unset = 20.0,
+) -> ApiError | NotificationPage | None:
     """[Both] List notifications a page at a time, newest first
 
     Args:
         audience (ListNotificationsPageAudience):
-        cursor (Union[Unset, str]):
-        limit (Union[Unset, float]):  Default: 20.0.
+        cursor (str | Unset):
+        limit (float | Unset):  Default: 20.0.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        NotificationPage
+        ApiError | NotificationPage
     """
 
     return sync_detailed(
@@ -129,24 +130,24 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsPageAudience,
-    cursor: Union[Unset, str] = UNSET,
-    limit: Union[Unset, float] = 20.0,
-) -> Response[NotificationPage]:
+    cursor: str | Unset = UNSET,
+    limit: float | Unset = 20.0,
+) -> Response[ApiError | NotificationPage]:
     """[Both] List notifications a page at a time, newest first
 
     Args:
         audience (ListNotificationsPageAudience):
-        cursor (Union[Unset, str]):
-        limit (Union[Unset, float]):  Default: 20.0.
+        cursor (str | Unset):
+        limit (float | Unset):  Default: 20.0.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[NotificationPage]
+        Response[ApiError | NotificationPage]
     """
 
     kwargs = _get_kwargs(
@@ -162,24 +163,24 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     audience: ListNotificationsPageAudience,
-    cursor: Union[Unset, str] = UNSET,
-    limit: Union[Unset, float] = 20.0,
-) -> Optional[NotificationPage]:
+    cursor: str | Unset = UNSET,
+    limit: float | Unset = 20.0,
+) -> ApiError | NotificationPage | None:
     """[Both] List notifications a page at a time, newest first
 
     Args:
         audience (ListNotificationsPageAudience):
-        cursor (Union[Unset, str]):
-        limit (Union[Unset, float]):  Default: 20.0.
+        cursor (str | Unset):
+        limit (float | Unset):  Default: 20.0.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        NotificationPage
+        ApiError | NotificationPage
     """
 
     return (

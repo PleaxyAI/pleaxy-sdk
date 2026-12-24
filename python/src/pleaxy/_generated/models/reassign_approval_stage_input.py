@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -15,22 +19,22 @@ class ReassignApprovalStageInput:
         stage_id (str): Id of the pending stage to reassign. May be in any group, not only the current one.
         approver_employee_key (str): Employee key (Cognito sub) of the new approver. Must be a buyer member of this
             workspace, and not the acting administrator.
-        reason (Union[Unset, str]): Why the step was reassigned - shown in the approval history.
+        reason (str | Unset): Why the step was reassigned - shown in the approval history.
     """
 
     stage_id: str
     approver_employee_key: str
-    reason: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    reason: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         stage_id = self.stage_id
 
         approver_employee_key = self.approver_employee_key
 
         reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -44,8 +48,8 @@ class ReassignApprovalStageInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         stage_id = d.pop("stageId")
 
         approver_employee_key = d.pop("approverEmployeeKey")
@@ -62,7 +66,7 @@ class ReassignApprovalStageInput:
         return reassign_approval_stage_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

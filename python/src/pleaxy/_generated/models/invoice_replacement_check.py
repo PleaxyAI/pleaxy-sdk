@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,20 +16,20 @@ T = TypeVar("T", bound="InvoiceReplacementCheck")
 class InvoiceReplacementCheck:
     """
     Attributes:
-        credited_in_full (Union[Unset, bool]):
-        uncredited (Union[Unset, float]):
+        credited_in_full (bool | Unset):
+        uncredited (float | Unset):
     """
 
-    credited_in_full: Union[Unset, bool] = UNSET
-    uncredited: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    credited_in_full: bool | Unset = UNSET
+    uncredited: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         credited_in_full = self.credited_in_full
 
         uncredited = self.uncredited
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if credited_in_full is not UNSET:
@@ -36,8 +40,8 @@ class InvoiceReplacementCheck:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         credited_in_full = d.pop("creditedInFull", UNSET)
 
         uncredited = d.pop("uncredited", UNSET)
@@ -51,7 +55,7 @@ class InvoiceReplacementCheck:
         return invoice_replacement_check
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

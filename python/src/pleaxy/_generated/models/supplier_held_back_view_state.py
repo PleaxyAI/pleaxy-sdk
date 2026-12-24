@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierHeldBackViewState = Literal["answered", "carried", "open", "paid", "released"]
 
-SUPPLIER_HELD_BACK_VIEW_STATE_VALUES: Set[SupplierHeldBackViewState] = {
+SUPPLIER_HELD_BACK_VIEW_STATE_VALUES: set[SupplierHeldBackViewState] = {
     "answered",
     "carried",
     "open",

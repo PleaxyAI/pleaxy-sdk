@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderMatchingChangeTo = Literal["three_way", "two_way"]
 
-PURCHASE_ORDER_MATCHING_CHANGE_TO_VALUES: Set[PurchaseOrderMatchingChangeTo] = {
+PURCHASE_ORDER_MATCHING_CHANGE_TO_VALUES: set[PurchaseOrderMatchingChangeTo] = {
     "three_way",
     "two_way",
 }

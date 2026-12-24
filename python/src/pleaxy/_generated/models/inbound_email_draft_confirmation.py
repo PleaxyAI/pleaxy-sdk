@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.inbound_email_draft_confirmation_operation import (
     InboundEmailDraftConfirmationOperation,
@@ -26,30 +30,30 @@ T = TypeVar("T", bound="InboundEmailDraftConfirmation")
 class InboundEmailDraftConfirmation:
     """
     Attributes:
-        type (Union[Unset, InboundEmailDraftConfirmationType]):
-        confirm_id (Union[Unset, str]):
-        operation (Union[Unset, InboundEmailDraftConfirmationOperation]):
-        delivery_date (Union[Unset, str]):
-        note (Union[Unset, str]):
-        lines (Union[Unset, List['InboundEmailDraftConfirmationLinesItem']]):
+        type_ (InboundEmailDraftConfirmationType | Unset):
+        confirm_id (str | Unset):
+        operation (InboundEmailDraftConfirmationOperation | Unset):
+        delivery_date (str | Unset):
+        note (str | Unset):
+        lines (list[InboundEmailDraftConfirmationLinesItem] | Unset):
     """
 
-    type: Union[Unset, InboundEmailDraftConfirmationType] = UNSET
-    confirm_id: Union[Unset, str] = UNSET
-    operation: Union[Unset, InboundEmailDraftConfirmationOperation] = UNSET
-    delivery_date: Union[Unset, str] = UNSET
-    note: Union[Unset, str] = UNSET
-    lines: Union[Unset, List["InboundEmailDraftConfirmationLinesItem"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: InboundEmailDraftConfirmationType | Unset = UNSET
+    confirm_id: str | Unset = UNSET
+    operation: InboundEmailDraftConfirmationOperation | Unset = UNSET
+    delivery_date: str | Unset = UNSET
+    note: str | Unset = UNSET
+    lines: list[InboundEmailDraftConfirmationLinesItem] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_
 
         confirm_id = self.confirm_id
 
-        operation: Union[Unset, str] = UNSET
+        operation: str | Unset = UNSET
         if not isinstance(self.operation, Unset):
             operation = self.operation
 
@@ -57,18 +61,18 @@ class InboundEmailDraftConfirmation:
 
         note = self.note
 
-        lines: Union[Unset, List[Dict[str, Any]]] = UNSET
+        lines: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.lines, Unset):
             lines = []
             for lines_item_data in self.lines:
                 lines_item = lines_item_data.to_dict()
                 lines.append(lines_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if confirm_id is not UNSET:
             field_dict["confirmId"] = confirm_id
         if operation is not UNSET:
@@ -83,23 +87,23 @@ class InboundEmailDraftConfirmation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inbound_email_draft_confirmation_lines_item import (
             InboundEmailDraftConfirmationLinesItem,
         )
 
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, InboundEmailDraftConfirmationType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: InboundEmailDraftConfirmationType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = check_inbound_email_draft_confirmation_type(_type)
+            type_ = check_inbound_email_draft_confirmation_type(_type_)
 
         confirm_id = d.pop("confirmId", UNSET)
 
         _operation = d.pop("operation", UNSET)
-        operation: Union[Unset, InboundEmailDraftConfirmationOperation]
+        operation: InboundEmailDraftConfirmationOperation | Unset
         if isinstance(_operation, Unset):
             operation = UNSET
         else:
@@ -109,17 +113,19 @@ class InboundEmailDraftConfirmation:
 
         note = d.pop("note", UNSET)
 
-        lines = []
         _lines = d.pop("lines", UNSET)
-        for lines_item_data in _lines or []:
-            lines_item = InboundEmailDraftConfirmationLinesItem.from_dict(
-                lines_item_data
-            )
+        lines: list[InboundEmailDraftConfirmationLinesItem] | Unset = UNSET
+        if _lines is not UNSET:
+            lines = []
+            for lines_item_data in _lines:
+                lines_item = InboundEmailDraftConfirmationLinesItem.from_dict(
+                    lines_item_data
+                )
 
-            lines.append(lines_item)
+                lines.append(lines_item)
 
         inbound_email_draft_confirmation = cls(
-            type=type,
+            type_=type_,
             confirm_id=confirm_id,
             operation=operation,
             delivery_date=delivery_date,
@@ -131,7 +137,7 @@ class InboundEmailDraftConfirmation:
         return inbound_email_draft_confirmation
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

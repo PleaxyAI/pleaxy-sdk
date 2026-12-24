@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.approval_history_entry_skip_rule import (
     ApprovalHistoryEntrySkipRule,
@@ -16,18 +20,18 @@ T = TypeVar("T", bound="ApprovalHistoryEntrySkip")
 class ApprovalHistoryEntrySkip:
     """
     Attributes:
-        rule (Union[Unset, ApprovalHistoryEntrySkipRule]):
-        stage_label (Union[Unset, str]):
-        employee_key (Union[Unset, str]):
+        rule (ApprovalHistoryEntrySkipRule | Unset):
+        stage_label (str | Unset):
+        employee_key (str | Unset):
     """
 
-    rule: Union[Unset, ApprovalHistoryEntrySkipRule] = UNSET
-    stage_label: Union[Unset, str] = UNSET
-    employee_key: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    rule: ApprovalHistoryEntrySkipRule | Unset = UNSET
+    stage_label: str | Unset = UNSET
+    employee_key: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        rule: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        rule: str | Unset = UNSET
         if not isinstance(self.rule, Unset):
             rule = self.rule
 
@@ -35,7 +39,7 @@ class ApprovalHistoryEntrySkip:
 
         employee_key = self.employee_key
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if rule is not UNSET:
@@ -48,10 +52,10 @@ class ApprovalHistoryEntrySkip:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _rule = d.pop("rule", UNSET)
-        rule: Union[Unset, ApprovalHistoryEntrySkipRule]
+        rule: ApprovalHistoryEntrySkipRule | Unset
         if isinstance(_rule, Unset):
             rule = UNSET
         else:
@@ -71,7 +75,7 @@ class ApprovalHistoryEntrySkip:
         return approval_history_entry_skip
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

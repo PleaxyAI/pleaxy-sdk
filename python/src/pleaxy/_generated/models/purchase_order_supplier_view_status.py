@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PurchaseOrderSupplierViewStatus = Literal[
     "awaiting_fulfillment",
@@ -12,7 +12,7 @@ PurchaseOrderSupplierViewStatus = Literal[
     "rejected",
 ]
 
-PURCHASE_ORDER_SUPPLIER_VIEW_STATUS_VALUES: Set[PurchaseOrderSupplierViewStatus] = {
+PURCHASE_ORDER_SUPPLIER_VIEW_STATUS_VALUES: set[PurchaseOrderSupplierViewStatus] = {
     "awaiting_fulfillment",
     "canceled",
     "closed",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SpikeFindingSubjectType2Kind = Literal["cloud_account"]
 
-SPIKE_FINDING_SUBJECT_TYPE_2_KIND_VALUES: Set[SpikeFindingSubjectType2Kind] = {
+SPIKE_FINDING_SUBJECT_TYPE_2_KIND_VALUES: set[SpikeFindingSubjectType2Kind] = {
     "cloud_account",
 }
 

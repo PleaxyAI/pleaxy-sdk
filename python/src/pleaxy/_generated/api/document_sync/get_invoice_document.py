@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.get_invoice_document_format import (
     GetInvoiceDocumentFormat,
 )
@@ -14,12 +15,13 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     invoice_id: str,
     *,
-    format_: Union[Unset, GetInvoiceDocumentFormat] = UNSET,
-    buyer: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    format_: GetInvoiceDocumentFormat | Unset = UNSET,
+    buyer: str | Unset = UNSET,
+) -> dict[str, Any]:
 
-    json_format_: Union[Unset, str] = UNSET
+    params: dict[str, Any] = {}
+
+    json_format_: str | Unset = UNSET
     if not isinstance(format_, Unset):
         json_format_ = format_
 
@@ -29,10 +31,10 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/invoices/{invoice_id}/document".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
         "params": params,
     }
@@ -41,17 +43,16 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Any]:
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError:
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Any]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,10 +64,10 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    format_: Union[Unset, GetInvoiceDocumentFormat] = UNSET,
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+    format_: GetInvoiceDocumentFormat | Unset = UNSET,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError]:
     """[Both] An invoice as a UBL 2.1 Invoice (?format=ubl, the default and only format), for the buyer's
     ERP to book or the supplier's archive: the lines, document-level discounts and charges, tax and
     withholdings, prepayments, the supplier's payment instructions, the PO and contract it bills. The
@@ -75,15 +76,15 @@ def sync_detailed(
 
     Args:
         invoice_id (str):
-        format_ (Union[Unset, GetInvoiceDocumentFormat]):
-        buyer (Union[Unset, str]):
+        format_ (GetInvoiceDocumentFormat | Unset):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -99,13 +100,13 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    format_: Union[Unset, GetInvoiceDocumentFormat] = UNSET,
-    buyer: Union[Unset, str] = UNSET,
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+    format_: GetInvoiceDocumentFormat | Unset = UNSET,
+    buyer: str | Unset = UNSET,
+) -> ApiError | None:
     """[Both] An invoice as a UBL 2.1 Invoice (?format=ubl, the default and only format), for the buyer's
     ERP to book or the supplier's archive: the lines, document-level discounts and charges, tax and
     withholdings, prepayments, the supplier's payment instructions, the PO and contract it bills. The
@@ -114,15 +115,49 @@ async def asyncio_detailed(
 
     Args:
         invoice_id (str):
-        format_ (Union[Unset, GetInvoiceDocumentFormat]):
-        buyer (Union[Unset, str]):
+        format_ (GetInvoiceDocumentFormat | Unset):
+        buyer (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        ApiError
+    """
+
+    return sync_detailed(
+        invoice_id=invoice_id,
+        client=client,
+        format_=format_,
+        buyer=buyer,
+    ).parsed
+
+
+async def asyncio_detailed(
+    invoice_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+    format_: GetInvoiceDocumentFormat | Unset = UNSET,
+    buyer: str | Unset = UNSET,
+) -> Response[ApiError]:
+    """[Both] An invoice as a UBL 2.1 Invoice (?format=ubl, the default and only format), for the buyer's
+    ERP to book or the supplier's archive: the lines, document-level discounts and charges, tax and
+    withholdings, prepayments, the supplier's payment instructions, the PO and contract it bills. The
+    supplier's view whoever asks: no matching, findings or approvals. Takes the same ?buyer= as
+    GetInvoice.
+
+    Args:
+        invoice_id (str):
+        format_ (GetInvoiceDocumentFormat | Unset):
+        buyer (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ApiError]
     """
 
     kwargs = _get_kwargs(
@@ -134,3 +169,39 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    invoice_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+    format_: GetInvoiceDocumentFormat | Unset = UNSET,
+    buyer: str | Unset = UNSET,
+) -> ApiError | None:
+    """[Both] An invoice as a UBL 2.1 Invoice (?format=ubl, the default and only format), for the buyer's
+    ERP to book or the supplier's archive: the lines, document-level discounts and charges, tax and
+    withholdings, prepayments, the supplier's payment instructions, the PO and contract it bills. The
+    supplier's view whoever asks: no matching, findings or approvals. Takes the same ?buyer= as
+    GetInvoice.
+
+    Args:
+        invoice_id (str):
+        format_ (GetInvoiceDocumentFormat | Unset):
+        buyer (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ApiError
+    """
+
+    return (
+        await asyncio_detailed(
+            invoice_id=invoice_id,
+            client=client,
+            format_=format_,
+            buyer=buyer,
+        )
+    ).parsed

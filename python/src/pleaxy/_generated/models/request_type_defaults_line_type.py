@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RequestTypeDefaultsLineType = Literal["goods", "service"]
 
-REQUEST_TYPE_DEFAULTS_LINE_TYPE_VALUES: Set[RequestTypeDefaultsLineType] = {
+REQUEST_TYPE_DEFAULTS_LINE_TYPE_VALUES: set[RequestTypeDefaultsLineType] = {
     "goods",
     "service",
 }

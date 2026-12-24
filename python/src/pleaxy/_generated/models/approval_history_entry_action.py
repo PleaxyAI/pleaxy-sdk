@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalHistoryEntryAction = Literal[
     "approved", "limit_exceeded", "reassigned", "rejected", "skipped"
 ]
 
-APPROVAL_HISTORY_ENTRY_ACTION_VALUES: Set[ApprovalHistoryEntryAction] = {
+APPROVAL_HISTORY_ENTRY_ACTION_VALUES: set[ApprovalHistoryEntryAction] = {
     "approved",
     "limit_exceeded",
     "reassigned",

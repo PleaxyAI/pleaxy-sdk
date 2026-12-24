@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,24 +20,24 @@ T = TypeVar("T", bound="ProfileImages")
 class ProfileImages:
     """
     Attributes:
-        profile (Union[Unset, ImageRef]):
-        company (Union[Unset, ImageRef]):
+        profile (ImageRef | Unset):
+        company (ImageRef | Unset):
     """
 
-    profile: Union[Unset, "ImageRef"] = UNSET
-    company: Union[Unset, "ImageRef"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    profile: ImageRef | Unset = UNSET
+    company: ImageRef | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        profile: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        profile: dict[str, Any] | Unset = UNSET
         if not isinstance(self.profile, Unset):
             profile = self.profile.to_dict()
 
-        company: Union[Unset, Dict[str, Any]] = UNSET
+        company: dict[str, Any] | Unset = UNSET
         if not isinstance(self.company, Unset):
             company = self.company.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if profile is not UNSET:
@@ -44,19 +48,19 @@ class ProfileImages:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.image_ref import ImageRef
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _profile = d.pop("profile", UNSET)
-        profile: Union[Unset, ImageRef]
+        profile: ImageRef | Unset
         if isinstance(_profile, Unset):
             profile = UNSET
         else:
             profile = ImageRef.from_dict(_profile)
 
         _company = d.pop("company", UNSET)
-        company: Union[Unset, ImageRef]
+        company: ImageRef | Unset
         if isinstance(_company, Unset):
             company = UNSET
         else:
@@ -71,7 +75,7 @@ class ProfileImages:
         return profile_images
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

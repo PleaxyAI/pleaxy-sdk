@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractTermCreditPriceKind = Literal["capacity", "commit", "on_demand"]
 
-CONTRACT_TERM_CREDIT_PRICE_KIND_VALUES: Set[ContractTermCreditPriceKind] = {
+CONTRACT_TERM_CREDIT_PRICE_KIND_VALUES: set[ContractTermCreditPriceKind] = {
     "capacity",
     "commit",
     "on_demand",

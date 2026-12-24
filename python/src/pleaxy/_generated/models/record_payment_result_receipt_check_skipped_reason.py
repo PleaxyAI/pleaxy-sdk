@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultReceiptCheckSkippedReason = Literal["small_invoice"]
 
-RECORD_PAYMENT_RESULT_RECEIPT_CHECK_SKIPPED_REASON_VALUES: Set[
+RECORD_PAYMENT_RESULT_RECEIPT_CHECK_SKIPPED_REASON_VALUES: set[
     RecordPaymentResultReceiptCheckSkippedReason
 ] = {
     "small_invoice",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SpikeFindingSubjectType2Provider = Literal["aws", "azure", "gcp", "oci"]
 
-SPIKE_FINDING_SUBJECT_TYPE_2_PROVIDER_VALUES: Set[SpikeFindingSubjectType2Provider] = {
+SPIKE_FINDING_SUBJECT_TYPE_2_PROVIDER_VALUES: set[SpikeFindingSubjectType2Provider] = {
     "aws",
     "azure",
     "gcp",

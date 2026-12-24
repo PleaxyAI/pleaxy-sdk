@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_compliance_check_status import (
     ContractComplianceCheckStatus,
@@ -26,47 +30,45 @@ class ContractComplianceCheck:
     """
     Attributes:
         id (str):
-        contract_id (Union[Unset, str]):
-        invoice_id (Union[Unset, str]):
-        status (Union[Unset, ContractComplianceCheckStatus]):
-        findings (Union[Unset, List[str]]):
-        finding_messages (Union[Unset, List['ServerMessage']]):
-        checked_at (Union[Unset, str]):
-        contract_version (Union[Unset, float]):
-        terms_acknowledgement (Union[Unset, ContractComplianceCheckTermsAcknowledgement]):
-        history (Union[Unset, List['ContractComplianceResult']]):
+        contract_id (str | Unset):
+        invoice_id (str | Unset):
+        status (ContractComplianceCheckStatus | Unset):
+        findings (list[str] | Unset):
+        finding_messages (list[ServerMessage] | Unset):
+        checked_at (str | Unset):
+        contract_version (float | Unset):
+        terms_acknowledgement (ContractComplianceCheckTermsAcknowledgement | Unset):
+        history (list[ContractComplianceResult] | Unset):
     """
 
     id: str
-    contract_id: Union[Unset, str] = UNSET
-    invoice_id: Union[Unset, str] = UNSET
-    status: Union[Unset, ContractComplianceCheckStatus] = UNSET
-    findings: Union[Unset, List[str]] = UNSET
-    finding_messages: Union[Unset, List["ServerMessage"]] = UNSET
-    checked_at: Union[Unset, str] = UNSET
-    contract_version: Union[Unset, float] = UNSET
-    terms_acknowledgement: Union[Unset, ContractComplianceCheckTermsAcknowledgement] = (
-        UNSET
-    )
-    history: Union[Unset, List["ContractComplianceResult"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contract_id: str | Unset = UNSET
+    invoice_id: str | Unset = UNSET
+    status: ContractComplianceCheckStatus | Unset = UNSET
+    findings: list[str] | Unset = UNSET
+    finding_messages: list[ServerMessage] | Unset = UNSET
+    checked_at: str | Unset = UNSET
+    contract_version: float | Unset = UNSET
+    terms_acknowledgement: ContractComplianceCheckTermsAcknowledgement | Unset = UNSET
+    history: list[ContractComplianceResult] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         contract_id = self.contract_id
 
         invoice_id = self.invoice_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        findings: Union[Unset, List[str]] = UNSET
+        findings: list[str] | Unset = UNSET
         if not isinstance(self.findings, Unset):
             findings = self.findings
 
-        finding_messages: Union[Unset, List[Dict[str, Any]]] = UNSET
+        finding_messages: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.finding_messages, Unset):
             finding_messages = []
             for finding_messages_item_data in self.finding_messages:
@@ -77,18 +79,18 @@ class ContractComplianceCheck:
 
         contract_version = self.contract_version
 
-        terms_acknowledgement: Union[Unset, str] = UNSET
+        terms_acknowledgement: str | Unset = UNSET
         if not isinstance(self.terms_acknowledgement, Unset):
             terms_acknowledgement = self.terms_acknowledgement
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -117,11 +119,11 @@ class ContractComplianceCheck:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_compliance_result import ContractComplianceResult
         from ..models.server_message import ServerMessage
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         contract_id = d.pop("contractId", UNSET)
@@ -129,27 +131,31 @@ class ContractComplianceCheck:
         invoice_id = d.pop("invoiceId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ContractComplianceCheckStatus]
+        status: ContractComplianceCheckStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_contract_compliance_check_status(_status)
 
-        findings = cast(List[str], d.pop("findings", UNSET))
+        findings = cast(list[str], d.pop("findings", UNSET))
 
-        finding_messages = []
         _finding_messages = d.pop("findingMessages", UNSET)
-        for finding_messages_item_data in _finding_messages or []:
-            finding_messages_item = ServerMessage.from_dict(finding_messages_item_data)
+        finding_messages: list[ServerMessage] | Unset = UNSET
+        if _finding_messages is not UNSET:
+            finding_messages = []
+            for finding_messages_item_data in _finding_messages:
+                finding_messages_item = ServerMessage.from_dict(
+                    finding_messages_item_data
+                )
 
-            finding_messages.append(finding_messages_item)
+                finding_messages.append(finding_messages_item)
 
         checked_at = d.pop("checkedAt", UNSET)
 
         contract_version = d.pop("contractVersion", UNSET)
 
         _terms_acknowledgement = d.pop("termsAcknowledgement", UNSET)
-        terms_acknowledgement: Union[Unset, ContractComplianceCheckTermsAcknowledgement]
+        terms_acknowledgement: ContractComplianceCheckTermsAcknowledgement | Unset
         if isinstance(_terms_acknowledgement, Unset):
             terms_acknowledgement = UNSET
         else:
@@ -159,12 +165,14 @@ class ContractComplianceCheck:
                 )
             )
 
-        history = []
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = ContractComplianceResult.from_dict(history_item_data)
+        history: list[ContractComplianceResult] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = ContractComplianceResult.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
         contract_compliance_check = cls(
             id=id,
@@ -183,7 +191,7 @@ class ContractComplianceCheck:
         return contract_compliance_check
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

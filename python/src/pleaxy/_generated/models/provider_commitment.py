@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -13,45 +17,45 @@ class ProviderCommitment:
     """
     Attributes:
         id (str):
-        contract_id (Union[Unset, str]):
-        category (Union[Unset, str]):
-        type (Union[Unset, str]):
-        description (Union[Unset, str]):
-        issuer (Union[Unset, str]):
-        provider (Union[Unset, str]):
-        period_start (Union[Unset, str]):
-        period_end (Union[Unset, str]):
-        cost (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        quantity (Union[Unset, float]):
-        unit (Union[Unset, str]):
-        status (Union[Unset, str]):
+        contract_id (str | Unset):
+        category (str | Unset):
+        type_ (str | Unset):
+        description (str | Unset):
+        issuer (str | Unset):
+        provider (str | Unset):
+        period_start (str | Unset):
+        period_end (str | Unset):
+        cost (float | Unset):
+        currency (str | Unset):
+        quantity (float | Unset):
+        unit (str | Unset):
+        status (str | Unset):
     """
 
     id: str
-    contract_id: Union[Unset, str] = UNSET
-    category: Union[Unset, str] = UNSET
-    type: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    issuer: Union[Unset, str] = UNSET
-    provider: Union[Unset, str] = UNSET
-    period_start: Union[Unset, str] = UNSET
-    period_end: Union[Unset, str] = UNSET
-    cost: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    quantity: Union[Unset, float] = UNSET
-    unit: Union[Unset, str] = UNSET
-    status: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contract_id: str | Unset = UNSET
+    category: str | Unset = UNSET
+    type_: str | Unset = UNSET
+    description: str | Unset = UNSET
+    issuer: str | Unset = UNSET
+    provider: str | Unset = UNSET
+    period_start: str | Unset = UNSET
+    period_end: str | Unset = UNSET
+    cost: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    quantity: float | Unset = UNSET
+    unit: str | Unset = UNSET
+    status: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         contract_id = self.contract_id
 
         category = self.category
 
-        type = self.type
+        type_ = self.type_
 
         description = self.description
 
@@ -73,7 +77,7 @@ class ProviderCommitment:
 
         status = self.status
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -84,8 +88,8 @@ class ProviderCommitment:
             field_dict["contractId"] = contract_id
         if category is not UNSET:
             field_dict["category"] = category
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if description is not UNSET:
             field_dict["description"] = description
         if issuer is not UNSET:
@@ -110,15 +114,15 @@ class ProviderCommitment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         id = d.pop("id")
 
         contract_id = d.pop("contractId", UNSET)
 
         category = d.pop("category", UNSET)
 
-        type = d.pop("type", UNSET)
+        type_ = d.pop("type", UNSET)
 
         description = d.pop("description", UNSET)
 
@@ -144,7 +148,7 @@ class ProviderCommitment:
             id=id,
             contract_id=contract_id,
             category=category,
-            type=type,
+            type_=type_,
             description=description,
             issuer=issuer,
             provider=provider,
@@ -161,7 +165,7 @@ class ProviderCommitment:
         return provider_commitment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

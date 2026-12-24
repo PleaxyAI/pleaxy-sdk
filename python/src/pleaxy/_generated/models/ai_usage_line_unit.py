@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiUsageLineUnit = Literal[
     "1M_tokens",
@@ -13,7 +13,7 @@ AiUsageLineUnit = Literal[
     "units",
 ]
 
-AI_USAGE_LINE_UNIT_VALUES: Set[AiUsageLineUnit] = {
+AI_USAGE_LINE_UNIT_VALUES: set[AiUsageLineUnit] = {
     "1M_tokens",
     "gpu_hours",
     "images",

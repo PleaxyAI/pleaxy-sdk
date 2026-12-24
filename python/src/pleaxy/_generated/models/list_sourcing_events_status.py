@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListSourcingEventsStatus = Literal["awarded", "canceled", "closed", "draft", "open"]
 
-LIST_SOURCING_EVENTS_STATUS_VALUES: Set[ListSourcingEventsStatus] = {
+LIST_SOURCING_EVENTS_STATUS_VALUES: set[ListSourcingEventsStatus] = {
     "awarded",
     "canceled",
     "closed",

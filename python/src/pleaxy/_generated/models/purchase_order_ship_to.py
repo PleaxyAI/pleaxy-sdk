@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,34 +20,34 @@ T = TypeVar("T", bound="PurchaseOrderShipTo")
 class PurchaseOrderShipTo:
     """
     Attributes:
-        address_id (Union[Unset, str]):
-        label (Union[Unset, str]):
-        attention (Union[Unset, str]):
-        address (Union[Unset, PostalAddress]):
-        phone (Union[Unset, str]):
+        address_id (str | Unset):
+        label (str | Unset):
+        attention (str | Unset):
+        address (PostalAddress | Unset):
+        phone (str | Unset):
     """
 
-    address_id: Union[Unset, str] = UNSET
-    label: Union[Unset, str] = UNSET
-    attention: Union[Unset, str] = UNSET
-    address: Union[Unset, "PostalAddress"] = UNSET
-    phone: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    address_id: str | Unset = UNSET
+    label: str | Unset = UNSET
+    attention: str | Unset = UNSET
+    address: PostalAddress | Unset = UNSET
+    phone: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         address_id = self.address_id
 
         label = self.label
 
         attention = self.attention
 
-        address: Union[Unset, Dict[str, Any]] = UNSET
+        address: dict[str, Any] | Unset = UNSET
         if not isinstance(self.address, Unset):
             address = self.address.to_dict()
 
         phone = self.phone
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if address_id is not UNSET:
@@ -60,10 +64,10 @@ class PurchaseOrderShipTo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.postal_address import PostalAddress
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         address_id = d.pop("addressId", UNSET)
 
         label = d.pop("label", UNSET)
@@ -71,7 +75,7 @@ class PurchaseOrderShipTo:
         attention = d.pop("attention", UNSET)
 
         _address = d.pop("address", UNSET)
-        address: Union[Unset, PostalAddress]
+        address: PostalAddress | Unset
         if isinstance(_address, Unset):
             address = UNSET
         else:
@@ -91,7 +95,7 @@ class PurchaseOrderShipTo:
         return purchase_order_ship_to
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreditRequestHoldState = Literal["answered", "carried", "open", "paid", "released"]
 
-CREDIT_REQUEST_HOLD_STATE_VALUES: Set[CreditRequestHoldState] = {
+CREDIT_REQUEST_HOLD_STATE_VALUES: set[CreditRequestHoldState] = {
     "answered",
     "carried",
     "open",

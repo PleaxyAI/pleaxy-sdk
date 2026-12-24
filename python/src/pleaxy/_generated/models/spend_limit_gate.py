@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -17,43 +21,43 @@ T = TypeVar("T", bound="SpendLimitGate")
 class SpendLimitGate:
     """
     Attributes:
-        employee_key (Union[Unset, str]):
-        employee_name (Union[Unset, str]):
-        limit_amount (Union[Unset, float]):
-        amount (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        limit_currency (Union[Unset, str]):
-        fx (Union[Unset, ApprovalFx]):
-        approver_employee_key (Union[Unset, str]):
-        approver_name (Union[Unset, str]):
-        merged_into_existing_stage (Union[Unset, bool]):
-        exceeded (Union[Unset, List['SpendLimitBreach']]):
-        satisfied_by_employee_key (Union[Unset, str]):
-        satisfied_by_name (Union[Unset, str]):
-        gated_at (Union[Unset, str]):
-        satisfied_at (Union[Unset, str]):
-        satisfied_amount (Union[Unset, float]):
+        employee_key (str | Unset):
+        employee_name (str | Unset):
+        limit_amount (float | Unset):
+        amount (float | Unset):
+        currency (str | Unset):
+        limit_currency (str | Unset):
+        fx (ApprovalFx | Unset):
+        approver_employee_key (str | Unset):
+        approver_name (str | Unset):
+        merged_into_existing_stage (bool | Unset):
+        exceeded (list[SpendLimitBreach] | Unset):
+        satisfied_by_employee_key (str | Unset):
+        satisfied_by_name (str | Unset):
+        gated_at (str | Unset):
+        satisfied_at (str | Unset):
+        satisfied_amount (float | Unset):
     """
 
-    employee_key: Union[Unset, str] = UNSET
-    employee_name: Union[Unset, str] = UNSET
-    limit_amount: Union[Unset, float] = UNSET
-    amount: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    limit_currency: Union[Unset, str] = UNSET
-    fx: Union[Unset, "ApprovalFx"] = UNSET
-    approver_employee_key: Union[Unset, str] = UNSET
-    approver_name: Union[Unset, str] = UNSET
-    merged_into_existing_stage: Union[Unset, bool] = UNSET
-    exceeded: Union[Unset, List["SpendLimitBreach"]] = UNSET
-    satisfied_by_employee_key: Union[Unset, str] = UNSET
-    satisfied_by_name: Union[Unset, str] = UNSET
-    gated_at: Union[Unset, str] = UNSET
-    satisfied_at: Union[Unset, str] = UNSET
-    satisfied_amount: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    employee_key: str | Unset = UNSET
+    employee_name: str | Unset = UNSET
+    limit_amount: float | Unset = UNSET
+    amount: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    limit_currency: str | Unset = UNSET
+    fx: ApprovalFx | Unset = UNSET
+    approver_employee_key: str | Unset = UNSET
+    approver_name: str | Unset = UNSET
+    merged_into_existing_stage: bool | Unset = UNSET
+    exceeded: list[SpendLimitBreach] | Unset = UNSET
+    satisfied_by_employee_key: str | Unset = UNSET
+    satisfied_by_name: str | Unset = UNSET
+    gated_at: str | Unset = UNSET
+    satisfied_at: str | Unset = UNSET
+    satisfied_amount: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         employee_key = self.employee_key
 
         employee_name = self.employee_name
@@ -66,7 +70,7 @@ class SpendLimitGate:
 
         limit_currency = self.limit_currency
 
-        fx: Union[Unset, Dict[str, Any]] = UNSET
+        fx: dict[str, Any] | Unset = UNSET
         if not isinstance(self.fx, Unset):
             fx = self.fx.to_dict()
 
@@ -76,7 +80,7 @@ class SpendLimitGate:
 
         merged_into_existing_stage = self.merged_into_existing_stage
 
-        exceeded: Union[Unset, List[Dict[str, Any]]] = UNSET
+        exceeded: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.exceeded, Unset):
             exceeded = []
             for exceeded_item_data in self.exceeded:
@@ -93,7 +97,7 @@ class SpendLimitGate:
 
         satisfied_amount = self.satisfied_amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if employee_key is not UNSET:
@@ -132,11 +136,11 @@ class SpendLimitGate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.approval_fx import ApprovalFx
         from ..models.spend_limit_breach import SpendLimitBreach
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         employee_key = d.pop("employeeKey", UNSET)
 
         employee_name = d.pop("employeeName", UNSET)
@@ -150,7 +154,7 @@ class SpendLimitGate:
         limit_currency = d.pop("limitCurrency", UNSET)
 
         _fx = d.pop("fx", UNSET)
-        fx: Union[Unset, ApprovalFx]
+        fx: ApprovalFx | Unset
         if isinstance(_fx, Unset):
             fx = UNSET
         else:
@@ -162,12 +166,14 @@ class SpendLimitGate:
 
         merged_into_existing_stage = d.pop("mergedIntoExistingStage", UNSET)
 
-        exceeded = []
         _exceeded = d.pop("exceeded", UNSET)
-        for exceeded_item_data in _exceeded or []:
-            exceeded_item = SpendLimitBreach.from_dict(exceeded_item_data)
+        exceeded: list[SpendLimitBreach] | Unset = UNSET
+        if _exceeded is not UNSET:
+            exceeded = []
+            for exceeded_item_data in _exceeded:
+                exceeded_item = SpendLimitBreach.from_dict(exceeded_item_data)
 
-            exceeded.append(exceeded_item)
+                exceeded.append(exceeded_item)
 
         satisfied_by_employee_key = d.pop("satisfiedByEmployeeKey", UNSET)
 
@@ -202,7 +208,7 @@ class SpendLimitGate:
         return spend_limit_gate
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

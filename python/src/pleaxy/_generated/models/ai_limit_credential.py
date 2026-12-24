@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_limit_credential_invoicer import (
     AiLimitCredentialInvoicer,
@@ -22,44 +26,44 @@ T = TypeVar("T", bound="AiLimitCredential")
 class AiLimitCredential:
     """
     Attributes:
-        invoicer_id (Union[Unset, str]):
-        invoicer (Union[Unset, AiLimitCredentialInvoicer]):
-        aws (Union[Unset, AiLimitCredentialAws]):
-        gcp (Union[Unset, AiLimitCredentialGcp]):
-        azure (Union[Unset, AiLimitCredentialAzure]):
-        key_hint (Union[Unset, str]):
-        notify_email (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        created_by (Union[Unset, str]):
+        invoicer_id (str | Unset):
+        invoicer (AiLimitCredentialInvoicer | Unset):
+        aws (AiLimitCredentialAws | Unset):
+        gcp (AiLimitCredentialGcp | Unset):
+        azure (AiLimitCredentialAzure | Unset):
+        key_hint (str | Unset):
+        notify_email (str | Unset):
+        created_at (str | Unset):
+        created_by (str | Unset):
     """
 
-    invoicer_id: Union[Unset, str] = UNSET
-    invoicer: Union[Unset, AiLimitCredentialInvoicer] = UNSET
-    aws: Union[Unset, "AiLimitCredentialAws"] = UNSET
-    gcp: Union[Unset, "AiLimitCredentialGcp"] = UNSET
-    azure: Union[Unset, "AiLimitCredentialAzure"] = UNSET
-    key_hint: Union[Unset, str] = UNSET
-    notify_email: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    invoicer_id: str | Unset = UNSET
+    invoicer: AiLimitCredentialInvoicer | Unset = UNSET
+    aws: AiLimitCredentialAws | Unset = UNSET
+    gcp: AiLimitCredentialGcp | Unset = UNSET
+    azure: AiLimitCredentialAzure | Unset = UNSET
+    key_hint: str | Unset = UNSET
+    notify_email: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         invoicer_id = self.invoicer_id
 
-        invoicer: Union[Unset, str] = UNSET
+        invoicer: str | Unset = UNSET
         if not isinstance(self.invoicer, Unset):
             invoicer = self.invoicer
 
-        aws: Union[Unset, Dict[str, Any]] = UNSET
+        aws: dict[str, Any] | Unset = UNSET
         if not isinstance(self.aws, Unset):
             aws = self.aws.to_dict()
 
-        gcp: Union[Unset, Dict[str, Any]] = UNSET
+        gcp: dict[str, Any] | Unset = UNSET
         if not isinstance(self.gcp, Unset):
             gcp = self.gcp.to_dict()
 
-        azure: Union[Unset, Dict[str, Any]] = UNSET
+        azure: dict[str, Any] | Unset = UNSET
         if not isinstance(self.azure, Unset):
             azure = self.azure.to_dict()
 
@@ -71,7 +75,7 @@ class AiLimitCredential:
 
         created_by = self.created_by
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if invoicer_id is not UNSET:
@@ -96,37 +100,37 @@ class AiLimitCredential:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_limit_credential_aws import AiLimitCredentialAws
         from ..models.ai_limit_credential_azure import AiLimitCredentialAzure
         from ..models.ai_limit_credential_gcp import AiLimitCredentialGcp
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         invoicer_id = d.pop("invoicerId", UNSET)
 
         _invoicer = d.pop("invoicer", UNSET)
-        invoicer: Union[Unset, AiLimitCredentialInvoicer]
+        invoicer: AiLimitCredentialInvoicer | Unset
         if isinstance(_invoicer, Unset):
             invoicer = UNSET
         else:
             invoicer = check_ai_limit_credential_invoicer(_invoicer)
 
         _aws = d.pop("aws", UNSET)
-        aws: Union[Unset, AiLimitCredentialAws]
+        aws: AiLimitCredentialAws | Unset
         if isinstance(_aws, Unset):
             aws = UNSET
         else:
             aws = AiLimitCredentialAws.from_dict(_aws)
 
         _gcp = d.pop("gcp", UNSET)
-        gcp: Union[Unset, AiLimitCredentialGcp]
+        gcp: AiLimitCredentialGcp | Unset
         if isinstance(_gcp, Unset):
             gcp = UNSET
         else:
             gcp = AiLimitCredentialGcp.from_dict(_gcp)
 
         _azure = d.pop("azure", UNSET)
-        azure: Union[Unset, AiLimitCredentialAzure]
+        azure: AiLimitCredentialAzure | Unset
         if isinstance(_azure, Unset):
             azure = UNSET
         else:
@@ -156,7 +160,7 @@ class AiLimitCredential:
         return ai_limit_credential
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

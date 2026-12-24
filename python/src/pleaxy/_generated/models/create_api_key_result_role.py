@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateApiKeyResultRole = Literal["buyer", "supplier"]
 
-CREATE_API_KEY_RESULT_ROLE_VALUES: Set[CreateApiKeyResultRole] = {
+CREATE_API_KEY_RESULT_ROLE_VALUES: set[CreateApiKeyResultRole] = {
     "buyer",
     "supplier",
 }

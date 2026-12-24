@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.invoice_buyer_view import InvoiceBuyerView
 from ...types import Response
 
 
 def _get_kwargs(
     invoice_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/invoices/{invoice_id}/run-match".format(
-            invoice_id=invoice_id,
+            invoice_id=quote(str(invoice_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[InvoiceBuyerView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | InvoiceBuyerView:
     if response.status_code == 201:
         response_201 = InvoiceBuyerView.from_dict(response.json())
 
         return response_201
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[InvoiceBuyerView]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | InvoiceBuyerView]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | InvoiceBuyerView]:
     """[Buyer] Match an invoice: against the provider's usage for a cloud provider's order (Pleaxy runs
     that match itself as the invoice arrives; call this when it couldn't, e.g. no figure was in yet);
     otherwise against its PO and contract (2-way) and, on a 3-way order, what was received. On an
@@ -67,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InvoiceBuyerView]
+        Response[ApiError | InvoiceBuyerView]
     """
 
     kwargs = _get_kwargs(
@@ -84,8 +86,8 @@ def sync_detailed(
 def sync(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | InvoiceBuyerView | None:
     """[Buyer] Match an invoice: against the provider's usage for a cloud provider's order (Pleaxy runs
     that match itself as the invoice arrives; call this when it couldn't, e.g. no figure was in yet);
     otherwise against its PO and contract (2-way) and, on a 3-way order, what was received. On an
@@ -102,7 +104,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InvoiceBuyerView
+        ApiError | InvoiceBuyerView
     """
 
     return sync_detailed(
@@ -114,8 +116,8 @@ def sync(
 async def asyncio_detailed(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | InvoiceBuyerView]:
     """[Buyer] Match an invoice: against the provider's usage for a cloud provider's order (Pleaxy runs
     that match itself as the invoice arrives; call this when it couldn't, e.g. no figure was in yet);
     otherwise against its PO and contract (2-way) and, on a 3-way order, what was received. On an
@@ -132,7 +134,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InvoiceBuyerView]
+        Response[ApiError | InvoiceBuyerView]
     """
 
     kwargs = _get_kwargs(
@@ -147,8 +149,8 @@ async def asyncio_detailed(
 async def asyncio(
     invoice_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[InvoiceBuyerView]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | InvoiceBuyerView | None:
     """[Buyer] Match an invoice: against the provider's usage for a cloud provider's order (Pleaxy runs
     that match itself as the invoice arrives; call this when it couldn't, e.g. no figure was in yet);
     otherwise against its PO and contract (2-way) and, on a 3-way order, what was received. On an
@@ -165,7 +167,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InvoiceBuyerView
+        ApiError | InvoiceBuyerView
     """
 
     return (

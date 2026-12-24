@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State = Literal[
     "processing", "succeeded"
 ]
 
-LIST_INVOICES_ITEM_SUPPLIER_INVOICE_WITHDRAWN_PAYMENT_TYPE_1_STATE_VALUES: Set[
+LIST_INVOICES_ITEM_SUPPLIER_INVOICE_WITHDRAWN_PAYMENT_TYPE_1_STATE_VALUES: set[
     ListInvoicesItemSupplierInvoiceWithdrawnPaymentType1State
 ] = {
     "processing",

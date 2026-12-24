@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RenewalBriefNoticeRenews = Literal["auto", "ends", "unstated"]
 
-RENEWAL_BRIEF_NOTICE_RENEWS_VALUES: Set[RenewalBriefNoticeRenews] = {
+RENEWAL_BRIEF_NOTICE_RENEWS_VALUES: set[RenewalBriefNoticeRenews] = {
     "auto",
     "ends",
     "unstated",

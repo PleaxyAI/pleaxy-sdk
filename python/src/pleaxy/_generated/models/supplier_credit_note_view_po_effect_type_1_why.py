@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierCreditNoteViewPoEffectType1Why = Literal[
     "no_po", "not_a_correction", "po_closed"
 ]
 
-SUPPLIER_CREDIT_NOTE_VIEW_PO_EFFECT_TYPE_1_WHY_VALUES: Set[
+SUPPLIER_CREDIT_NOTE_VIEW_PO_EFFECT_TYPE_1_WHY_VALUES: set[
     SupplierCreditNoteViewPoEffectType1Why
 ] = {
     "no_po",

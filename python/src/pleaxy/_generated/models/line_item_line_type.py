@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LineItemLineType = Literal["goods", "service"]
 
-LINE_ITEM_LINE_TYPE_VALUES: Set[LineItemLineType] = {
+LINE_ITEM_LINE_TYPE_VALUES: set[LineItemLineType] = {
     "goods",
     "service",
 }

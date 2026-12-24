@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.order_confirmation_line_status import (
     OrderConfirmationLineStatus,
@@ -20,30 +24,30 @@ T = TypeVar("T", bound="OrderConfirmationLine")
 class OrderConfirmationLine:
     """
     Attributes:
-        line_no (Union[Unset, float]):
-        status (Union[Unset, OrderConfirmationLineStatus]):
-        qty (Union[Unset, float]):
-        unit_price (Union[Unset, float]):
-        substitute (Union[Unset, OrderConfirmationSubstitute]):
-        shipment_date (Union[Unset, str]):
-        delivery_date (Union[Unset, str]):
-        reason (Union[Unset, str]):
+        line_no (float | Unset):
+        status (OrderConfirmationLineStatus | Unset):
+        qty (float | Unset):
+        unit_price (float | Unset):
+        substitute (OrderConfirmationSubstitute | Unset):
+        shipment_date (str | Unset):
+        delivery_date (str | Unset):
+        reason (str | Unset):
     """
 
-    line_no: Union[Unset, float] = UNSET
-    status: Union[Unset, OrderConfirmationLineStatus] = UNSET
-    qty: Union[Unset, float] = UNSET
-    unit_price: Union[Unset, float] = UNSET
-    substitute: Union[Unset, "OrderConfirmationSubstitute"] = UNSET
-    shipment_date: Union[Unset, str] = UNSET
-    delivery_date: Union[Unset, str] = UNSET
-    reason: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    line_no: float | Unset = UNSET
+    status: OrderConfirmationLineStatus | Unset = UNSET
+    qty: float | Unset = UNSET
+    unit_price: float | Unset = UNSET
+    substitute: OrderConfirmationSubstitute | Unset = UNSET
+    shipment_date: str | Unset = UNSET
+    delivery_date: str | Unset = UNSET
+    reason: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         line_no = self.line_no
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -51,7 +55,7 @@ class OrderConfirmationLine:
 
         unit_price = self.unit_price
 
-        substitute: Union[Unset, Dict[str, Any]] = UNSET
+        substitute: dict[str, Any] | Unset = UNSET
         if not isinstance(self.substitute, Unset):
             substitute = self.substitute.to_dict()
 
@@ -61,7 +65,7 @@ class OrderConfirmationLine:
 
         reason = self.reason
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if line_no is not UNSET:
@@ -84,14 +88,14 @@ class OrderConfirmationLine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.order_confirmation_substitute import OrderConfirmationSubstitute
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         line_no = d.pop("lineNo", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, OrderConfirmationLineStatus]
+        status: OrderConfirmationLineStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -102,7 +106,7 @@ class OrderConfirmationLine:
         unit_price = d.pop("unitPrice", UNSET)
 
         _substitute = d.pop("substitute", UNSET)
-        substitute: Union[Unset, OrderConfirmationSubstitute]
+        substitute: OrderConfirmationSubstitute | Unset
         if isinstance(_substitute, Unset):
             substitute = UNSET
         else:
@@ -129,7 +133,7 @@ class OrderConfirmationLine:
         return order_confirmation_line
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

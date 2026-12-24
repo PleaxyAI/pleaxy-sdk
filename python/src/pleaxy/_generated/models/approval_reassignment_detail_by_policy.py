@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalReassignmentDetailByPolicy = Literal["away", "requester_rule"]
 
-APPROVAL_REASSIGNMENT_DETAIL_BY_POLICY_VALUES: Set[
+APPROVAL_REASSIGNMENT_DETAIL_BY_POLICY_VALUES: set[
     ApprovalReassignmentDetailByPolicy
 ] = {
     "away",

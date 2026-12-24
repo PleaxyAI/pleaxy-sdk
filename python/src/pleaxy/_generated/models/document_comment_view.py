@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.document_comment_view_author_side import (
     DocumentCommentViewAuthorSide,
@@ -30,50 +34,50 @@ class DocumentCommentView:
     """
     Attributes:
         id (str):
-        author_key (Union[Unset, str]):
-        mentions (Union[Unset, List['CommentMention']]):
-        meeting (Union[Unset, CommentMeetingView]):
-        viewer_is_author (Union[Unset, bool]):
-        created_at (Union[Unset, str]):
-        document_kind (Union[Unset, DocumentCommentViewDocumentKind]):
-        document_id (Union[Unset, str]):
-        body (Union[Unset, str]):
-        visibility (Union[Unset, DocumentCommentViewVisibility]):
-        author_side (Union[Unset, DocumentCommentViewAuthorSide]):
-        author_name (Union[Unset, str]):
-        author_org_name (Union[Unset, str]):
-        deleted_at (Union[Unset, str]):
+        author_key (str | Unset):
+        mentions (list[CommentMention] | Unset):
+        meeting (CommentMeetingView | Unset):
+        viewer_is_author (bool | Unset):
+        created_at (str | Unset):
+        document_kind (DocumentCommentViewDocumentKind | Unset):
+        document_id (str | Unset):
+        body (str | Unset):
+        visibility (DocumentCommentViewVisibility | Unset):
+        author_side (DocumentCommentViewAuthorSide | Unset):
+        author_name (str | Unset):
+        author_org_name (str | Unset):
+        deleted_at (str | Unset):
     """
 
     id: str
-    author_key: Union[Unset, str] = UNSET
-    mentions: Union[Unset, List["CommentMention"]] = UNSET
-    meeting: Union[Unset, "CommentMeetingView"] = UNSET
-    viewer_is_author: Union[Unset, bool] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    document_kind: Union[Unset, DocumentCommentViewDocumentKind] = UNSET
-    document_id: Union[Unset, str] = UNSET
-    body: Union[Unset, str] = UNSET
-    visibility: Union[Unset, DocumentCommentViewVisibility] = UNSET
-    author_side: Union[Unset, DocumentCommentViewAuthorSide] = UNSET
-    author_name: Union[Unset, str] = UNSET
-    author_org_name: Union[Unset, str] = UNSET
-    deleted_at: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    author_key: str | Unset = UNSET
+    mentions: list[CommentMention] | Unset = UNSET
+    meeting: CommentMeetingView | Unset = UNSET
+    viewer_is_author: bool | Unset = UNSET
+    created_at: str | Unset = UNSET
+    document_kind: DocumentCommentViewDocumentKind | Unset = UNSET
+    document_id: str | Unset = UNSET
+    body: str | Unset = UNSET
+    visibility: DocumentCommentViewVisibility | Unset = UNSET
+    author_side: DocumentCommentViewAuthorSide | Unset = UNSET
+    author_name: str | Unset = UNSET
+    author_org_name: str | Unset = UNSET
+    deleted_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         author_key = self.author_key
 
-        mentions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        mentions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.mentions, Unset):
             mentions = []
             for mentions_item_data in self.mentions:
                 mentions_item = mentions_item_data.to_dict()
                 mentions.append(mentions_item)
 
-        meeting: Union[Unset, Dict[str, Any]] = UNSET
+        meeting: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meeting, Unset):
             meeting = self.meeting.to_dict()
 
@@ -81,7 +85,7 @@ class DocumentCommentView:
 
         created_at = self.created_at
 
-        document_kind: Union[Unset, str] = UNSET
+        document_kind: str | Unset = UNSET
         if not isinstance(self.document_kind, Unset):
             document_kind = self.document_kind
 
@@ -89,11 +93,11 @@ class DocumentCommentView:
 
         body = self.body
 
-        visibility: Union[Unset, str] = UNSET
+        visibility: str | Unset = UNSET
         if not isinstance(self.visibility, Unset):
             visibility = self.visibility
 
-        author_side: Union[Unset, str] = UNSET
+        author_side: str | Unset = UNSET
         if not isinstance(self.author_side, Unset):
             author_side = self.author_side
 
@@ -103,7 +107,7 @@ class DocumentCommentView:
 
         deleted_at = self.deleted_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -140,24 +144,26 @@ class DocumentCommentView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.comment_meeting_view import CommentMeetingView
         from ..models.comment_mention import CommentMention
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         author_key = d.pop("authorKey", UNSET)
 
-        mentions = []
         _mentions = d.pop("mentions", UNSET)
-        for mentions_item_data in _mentions or []:
-            mentions_item = CommentMention.from_dict(mentions_item_data)
+        mentions: list[CommentMention] | Unset = UNSET
+        if _mentions is not UNSET:
+            mentions = []
+            for mentions_item_data in _mentions:
+                mentions_item = CommentMention.from_dict(mentions_item_data)
 
-            mentions.append(mentions_item)
+                mentions.append(mentions_item)
 
         _meeting = d.pop("meeting", UNSET)
-        meeting: Union[Unset, CommentMeetingView]
+        meeting: CommentMeetingView | Unset
         if isinstance(_meeting, Unset):
             meeting = UNSET
         else:
@@ -168,7 +174,7 @@ class DocumentCommentView:
         created_at = d.pop("createdAt", UNSET)
 
         _document_kind = d.pop("documentKind", UNSET)
-        document_kind: Union[Unset, DocumentCommentViewDocumentKind]
+        document_kind: DocumentCommentViewDocumentKind | Unset
         if isinstance(_document_kind, Unset):
             document_kind = UNSET
         else:
@@ -179,14 +185,14 @@ class DocumentCommentView:
         body = d.pop("body", UNSET)
 
         _visibility = d.pop("visibility", UNSET)
-        visibility: Union[Unset, DocumentCommentViewVisibility]
+        visibility: DocumentCommentViewVisibility | Unset
         if isinstance(_visibility, Unset):
             visibility = UNSET
         else:
             visibility = check_document_comment_view_visibility(_visibility)
 
         _author_side = d.pop("authorSide", UNSET)
-        author_side: Union[Unset, DocumentCommentViewAuthorSide]
+        author_side: DocumentCommentViewAuthorSide | Unset
         if isinstance(_author_side, Unset):
             author_side = UNSET
         else:
@@ -219,7 +225,7 @@ class DocumentCommentView:
         return document_comment_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

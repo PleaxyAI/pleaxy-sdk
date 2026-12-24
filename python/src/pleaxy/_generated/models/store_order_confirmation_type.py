@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 StoreOrderConfirmationType = Literal["accepted", "partial", "rejected"]
 
-STORE_ORDER_CONFIRMATION_TYPE_VALUES: Set[StoreOrderConfirmationType] = {
+STORE_ORDER_CONFIRMATION_TYPE_VALUES: set[StoreOrderConfirmationType] = {
     "accepted",
     "partial",
     "rejected",

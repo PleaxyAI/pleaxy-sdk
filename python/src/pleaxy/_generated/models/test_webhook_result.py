@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.test_webhook_result_error_code import (
     TestWebhookResultErrorCode,
@@ -16,30 +20,30 @@ T = TypeVar("T", bound="TestWebhookResult")
 class TestWebhookResult:
     """
     Attributes:
-        ok (Union[Unset, bool]):
-        status (Union[Unset, float]):
-        error_code (Union[Unset, TestWebhookResultErrorCode]):
-        duration_ms (Union[Unset, float]):
+        ok (bool | Unset):
+        status (float | Unset):
+        error_code (TestWebhookResultErrorCode | Unset):
+        duration_ms (float | Unset):
     """
 
-    ok: Union[Unset, bool] = UNSET
-    status: Union[Unset, float] = UNSET
-    error_code: Union[Unset, TestWebhookResultErrorCode] = UNSET
-    duration_ms: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    ok: bool | Unset = UNSET
+    status: float | Unset = UNSET
+    error_code: TestWebhookResultErrorCode | Unset = UNSET
+    duration_ms: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         ok = self.ok
 
         status = self.status
 
-        error_code: Union[Unset, str] = UNSET
+        error_code: str | Unset = UNSET
         if not isinstance(self.error_code, Unset):
             error_code = self.error_code
 
         duration_ms = self.duration_ms
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if ok is not UNSET:
@@ -54,14 +58,14 @@ class TestWebhookResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         ok = d.pop("ok", UNSET)
 
         status = d.pop("status", UNSET)
 
         _error_code = d.pop("errorCode", UNSET)
-        error_code: Union[Unset, TestWebhookResultErrorCode]
+        error_code: TestWebhookResultErrorCode | Unset
         if isinstance(_error_code, Unset):
             error_code = UNSET
         else:
@@ -80,7 +84,7 @@ class TestWebhookResult:
         return test_webhook_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

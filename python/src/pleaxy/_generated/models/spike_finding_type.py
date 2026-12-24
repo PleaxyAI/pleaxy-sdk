@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SpikeFindingType = Literal["spike"]
 
-SPIKE_FINDING_TYPE_VALUES: Set[SpikeFindingType] = {
+SPIKE_FINDING_TYPE_VALUES: set[SpikeFindingType] = {
     "spike",
 }
 

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AddInvoiceReplacementLinksResultMatchType = Literal["three_way", "two_way", "usage"]
 
-ADD_INVOICE_REPLACEMENT_LINKS_RESULT_MATCH_TYPE_VALUES: Set[
+ADD_INVOICE_REPLACEMENT_LINKS_RESULT_MATCH_TYPE_VALUES: set[
     AddInvoiceReplacementLinksResultMatchType
 ] = {
     "three_way",

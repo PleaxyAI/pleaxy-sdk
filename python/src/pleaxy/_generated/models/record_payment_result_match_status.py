@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultMatchStatus = Literal[
     "discrepancy", "matched", "pending", "unverified"
 ]
 
-RECORD_PAYMENT_RESULT_MATCH_STATUS_VALUES: Set[RecordPaymentResultMatchStatus] = {
+RECORD_PAYMENT_RESULT_MATCH_STATUS_VALUES: set[RecordPaymentResultMatchStatus] = {
     "discrepancy",
     "matched",
     "pending",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LateFeeTermsInterestPer = Literal["month", "year"]
 
-LATE_FEE_TERMS_INTEREST_PER_VALUES: Set[LateFeeTermsInterestPer] = {
+LATE_FEE_TERMS_INTEREST_PER_VALUES: set[LateFeeTermsInterestPer] = {
     "month",
     "year",
 }

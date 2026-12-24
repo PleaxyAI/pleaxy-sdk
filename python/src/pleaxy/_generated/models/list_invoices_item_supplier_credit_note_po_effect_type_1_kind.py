@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ListInvoicesItemSupplierCreditNotePoEffectType1Kind = Literal["none"]
 
-LIST_INVOICES_ITEM_SUPPLIER_CREDIT_NOTE_PO_EFFECT_TYPE_1_KIND_VALUES: Set[
+LIST_INVOICES_ITEM_SUPPLIER_CREDIT_NOTE_PO_EFFECT_TYPE_1_KIND_VALUES: set[
     ListInvoicesItemSupplierCreditNotePoEffectType1Kind
 ] = {
     "none",

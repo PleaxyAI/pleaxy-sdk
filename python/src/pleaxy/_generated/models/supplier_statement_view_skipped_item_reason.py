@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SupplierStatementViewSkippedItemReason = Literal[
     "badDate", "noAmount", "noNumber", "summary"
 ]
 
-SUPPLIER_STATEMENT_VIEW_SKIPPED_ITEM_REASON_VALUES: Set[
+SUPPLIER_STATEMENT_VIEW_SKIPPED_ITEM_REASON_VALUES: set[
     SupplierStatementViewSkippedItemReason
 ] = {
     "badDate",

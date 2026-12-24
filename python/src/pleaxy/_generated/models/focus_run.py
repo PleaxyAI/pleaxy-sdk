@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.focus_run_status import FocusRunStatus, check_focus_run_status
 from ..models.focus_run_trigger import FocusRunTrigger, check_focus_run_trigger
@@ -20,52 +24,52 @@ T = TypeVar("T", bound="FocusRun")
 class FocusRun:
     """
     Attributes:
-        run_id (Union[Unset, str]):
-        started_at (Union[Unset, str]):
-        finished_at (Union[Unset, str]):
-        status (Union[Unset, FocusRunStatus]):
-        trigger (Union[Unset, FocusRunTrigger]):
-        periods (Union[Unset, List[str]]):
-        files (Union[Unset, float]):
-        rows (Union[Unset, float]):
-        skipped (Union[Unset, float]):
-        skipped_by_reason (Union[Unset, FocusRunSkippedByReason]):
-        version (Union[Unset, FocusRunVersion]):
-        ignored_files (Union[Unset, float]):
-        failure (Union[Unset, FocusRunFailure]):
+        run_id (str | Unset):
+        started_at (str | Unset):
+        finished_at (str | Unset):
+        status (FocusRunStatus | Unset):
+        trigger (FocusRunTrigger | Unset):
+        periods (list[str] | Unset):
+        files (float | Unset):
+        rows (float | Unset):
+        skipped (float | Unset):
+        skipped_by_reason (FocusRunSkippedByReason | Unset):
+        version (FocusRunVersion | Unset):
+        ignored_files (float | Unset):
+        failure (FocusRunFailure | Unset):
     """
 
-    run_id: Union[Unset, str] = UNSET
-    started_at: Union[Unset, str] = UNSET
-    finished_at: Union[Unset, str] = UNSET
-    status: Union[Unset, FocusRunStatus] = UNSET
-    trigger: Union[Unset, FocusRunTrigger] = UNSET
-    periods: Union[Unset, List[str]] = UNSET
-    files: Union[Unset, float] = UNSET
-    rows: Union[Unset, float] = UNSET
-    skipped: Union[Unset, float] = UNSET
-    skipped_by_reason: Union[Unset, "FocusRunSkippedByReason"] = UNSET
-    version: Union[Unset, FocusRunVersion] = UNSET
-    ignored_files: Union[Unset, float] = UNSET
-    failure: Union[Unset, "FocusRunFailure"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    run_id: str | Unset = UNSET
+    started_at: str | Unset = UNSET
+    finished_at: str | Unset = UNSET
+    status: FocusRunStatus | Unset = UNSET
+    trigger: FocusRunTrigger | Unset = UNSET
+    periods: list[str] | Unset = UNSET
+    files: float | Unset = UNSET
+    rows: float | Unset = UNSET
+    skipped: float | Unset = UNSET
+    skipped_by_reason: FocusRunSkippedByReason | Unset = UNSET
+    version: FocusRunVersion | Unset = UNSET
+    ignored_files: float | Unset = UNSET
+    failure: FocusRunFailure | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         run_id = self.run_id
 
         started_at = self.started_at
 
         finished_at = self.finished_at
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
-        trigger: Union[Unset, str] = UNSET
+        trigger: str | Unset = UNSET
         if not isinstance(self.trigger, Unset):
             trigger = self.trigger
 
-        periods: Union[Unset, List[str]] = UNSET
+        periods: list[str] | Unset = UNSET
         if not isinstance(self.periods, Unset):
             periods = self.periods
 
@@ -75,21 +79,21 @@ class FocusRun:
 
         skipped = self.skipped
 
-        skipped_by_reason: Union[Unset, Dict[str, Any]] = UNSET
+        skipped_by_reason: dict[str, Any] | Unset = UNSET
         if not isinstance(self.skipped_by_reason, Unset):
             skipped_by_reason = self.skipped_by_reason.to_dict()
 
-        version: Union[Unset, str] = UNSET
+        version: str | Unset = UNSET
         if not isinstance(self.version, Unset):
             version = self.version
 
         ignored_files = self.ignored_files
 
-        failure: Union[Unset, Dict[str, Any]] = UNSET
+        failure: dict[str, Any] | Unset = UNSET
         if not isinstance(self.failure, Unset):
             failure = self.failure.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if run_id is not UNSET:
@@ -122,11 +126,11 @@ class FocusRun:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.focus_run_failure import FocusRunFailure
         from ..models.focus_run_skipped_by_reason import FocusRunSkippedByReason
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         run_id = d.pop("runId", UNSET)
 
         started_at = d.pop("startedAt", UNSET)
@@ -134,20 +138,20 @@ class FocusRun:
         finished_at = d.pop("finishedAt", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, FocusRunStatus]
+        status: FocusRunStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = check_focus_run_status(_status)
 
         _trigger = d.pop("trigger", UNSET)
-        trigger: Union[Unset, FocusRunTrigger]
+        trigger: FocusRunTrigger | Unset
         if isinstance(_trigger, Unset):
             trigger = UNSET
         else:
             trigger = check_focus_run_trigger(_trigger)
 
-        periods = cast(List[str], d.pop("periods", UNSET))
+        periods = cast(list[str], d.pop("periods", UNSET))
 
         files = d.pop("files", UNSET)
 
@@ -156,14 +160,14 @@ class FocusRun:
         skipped = d.pop("skipped", UNSET)
 
         _skipped_by_reason = d.pop("skippedByReason", UNSET)
-        skipped_by_reason: Union[Unset, FocusRunSkippedByReason]
+        skipped_by_reason: FocusRunSkippedByReason | Unset
         if isinstance(_skipped_by_reason, Unset):
             skipped_by_reason = UNSET
         else:
             skipped_by_reason = FocusRunSkippedByReason.from_dict(_skipped_by_reason)
 
         _version = d.pop("version", UNSET)
-        version: Union[Unset, FocusRunVersion]
+        version: FocusRunVersion | Unset
         if isinstance(_version, Unset):
             version = UNSET
         else:
@@ -172,7 +176,7 @@ class FocusRun:
         ignored_files = d.pop("ignoredFiles", UNSET)
 
         _failure = d.pop("failure", UNSET)
-        failure: Union[Unset, FocusRunFailure]
+        failure: FocusRunFailure | Unset
         if isinstance(_failure, Unset):
             failure = UNSET
         else:
@@ -198,7 +202,7 @@ class FocusRun:
         return focus_run
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

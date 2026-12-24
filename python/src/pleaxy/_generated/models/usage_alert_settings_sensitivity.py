@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 UsageAlertSettingsSensitivity = Literal["high", "low", "medium"]
 
-USAGE_ALERT_SETTINGS_SENSITIVITY_VALUES: Set[UsageAlertSettingsSensitivity] = {
+USAGE_ALERT_SETTINGS_SENSITIVITY_VALUES: set[UsageAlertSettingsSensitivity] = {
     "high",
     "low",
     "medium",

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.ai_spend_limit_history_item_action import (
     AiSpendLimitHistoryItemAction,
@@ -16,28 +20,28 @@ T = TypeVar("T", bound="AiSpendLimitHistoryItem")
 class AiSpendLimitHistoryItem:
     """
     Attributes:
-        at (Union[Unset, str]):
-        by (Union[Unset, str]):
-        action (Union[Unset, AiSpendLimitHistoryItemAction]):
-        amount (Union[Unset, float]):
-        read_back (Union[Unset, float]):
-        error (Union[Unset, str]):
+        at (str | Unset):
+        by (str | Unset):
+        action (AiSpendLimitHistoryItemAction | Unset):
+        amount (float | Unset):
+        read_back (float | Unset):
+        error (str | Unset):
     """
 
-    at: Union[Unset, str] = UNSET
-    by: Union[Unset, str] = UNSET
-    action: Union[Unset, AiSpendLimitHistoryItemAction] = UNSET
-    amount: Union[Unset, float] = UNSET
-    read_back: Union[Unset, float] = UNSET
-    error: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    at: str | Unset = UNSET
+    by: str | Unset = UNSET
+    action: AiSpendLimitHistoryItemAction | Unset = UNSET
+    amount: float | Unset = UNSET
+    read_back: float | Unset = UNSET
+    error: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         at = self.at
 
         by = self.by
 
-        action: Union[Unset, str] = UNSET
+        action: str | Unset = UNSET
         if not isinstance(self.action, Unset):
             action = self.action
 
@@ -47,7 +51,7 @@ class AiSpendLimitHistoryItem:
 
         error = self.error
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if at is not UNSET:
@@ -66,14 +70,14 @@ class AiSpendLimitHistoryItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         at = d.pop("at", UNSET)
 
         by = d.pop("by", UNSET)
 
         _action = d.pop("action", UNSET)
-        action: Union[Unset, AiSpendLimitHistoryItemAction]
+        action: AiSpendLimitHistoryItemAction | Unset
         if isinstance(_action, Unset):
             action = UNSET
         else:
@@ -98,7 +102,7 @@ class AiSpendLimitHistoryItem:
         return ai_spend_limit_history_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

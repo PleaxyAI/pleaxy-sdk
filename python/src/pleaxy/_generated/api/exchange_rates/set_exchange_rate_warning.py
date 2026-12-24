@@ -1,10 +1,10 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.set_exchange_rate_warning_result import SetExchangeRateWarningResult
 from ...models.set_warning_pct_input import SetWarningPctInput
 from ...types import Response
@@ -13,17 +13,16 @@ from ...types import Response
 def _get_kwargs(
     *,
     body: SetWarningPctInput,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/exchange-rates",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,21 +30,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SetExchangeRateWarningResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | SetExchangeRateWarningResult:
     if response.status_code == 200:
         response_200 = SetExchangeRateWarningResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SetExchangeRateWarningResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | SetExchangeRateWarningResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,9 +55,9 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetWarningPctInput,
-) -> Response[SetExchangeRateWarningResult]:
+) -> Response[ApiError | SetExchangeRateWarningResult]:
     """[Buyer] Set how far (percent, 0–100) an invoice's stated rate may be from the reference rate before
     the invoice is flagged. Default 5. Administrators only, signed-in session only.
 
@@ -70,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SetExchangeRateWarningResult]
+        Response[ApiError | SetExchangeRateWarningResult]
     """
 
     kwargs = _get_kwargs(
@@ -86,9 +85,9 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetWarningPctInput,
-) -> Optional[SetExchangeRateWarningResult]:
+) -> ApiError | SetExchangeRateWarningResult | None:
     """[Buyer] Set how far (percent, 0–100) an invoice's stated rate may be from the reference rate before
     the invoice is flagged. Default 5. Administrators only, signed-in session only.
 
@@ -100,7 +99,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SetExchangeRateWarningResult
+        ApiError | SetExchangeRateWarningResult
     """
 
     return sync_detailed(
@@ -111,9 +110,9 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetWarningPctInput,
-) -> Response[SetExchangeRateWarningResult]:
+) -> Response[ApiError | SetExchangeRateWarningResult]:
     """[Buyer] Set how far (percent, 0–100) an invoice's stated rate may be from the reference rate before
     the invoice is flagged. Default 5. Administrators only, signed-in session only.
 
@@ -125,7 +124,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SetExchangeRateWarningResult]
+        Response[ApiError | SetExchangeRateWarningResult]
     """
 
     kwargs = _get_kwargs(
@@ -139,9 +138,9 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: SetWarningPctInput,
-) -> Optional[SetExchangeRateWarningResult]:
+) -> ApiError | SetExchangeRateWarningResult | None:
     """[Buyer] Set how far (percent, 0–100) an invoice's stated rate may be from the reference rate before
     the invoice is flagged. Default 5. Administrators only, signed-in session only.
 
@@ -153,7 +152,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SetExchangeRateWarningResult
+        ApiError | SetExchangeRateWarningResult
     """
 
     return (

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,33 +20,33 @@ T = TypeVar("T", bound="SourcingComparisonQuestionnaire")
 class SourcingComparisonQuestionnaire:
     """
     Attributes:
-        template_id (Union[Unset, str]):
-        version (Union[Unset, float]):
-        name (Union[Unset, str]):
-        fields (Union[Unset, List['SourcingComparisonField']]):
+        template_id (str | Unset):
+        version (float | Unset):
+        name (str | Unset):
+        fields (list[SourcingComparisonField] | Unset):
     """
 
-    template_id: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    name: Union[Unset, str] = UNSET
-    fields: Union[Unset, List["SourcingComparisonField"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    template_id: str | Unset = UNSET
+    version: float | Unset = UNSET
+    name: str | Unset = UNSET
+    fields: list[SourcingComparisonField] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         template_id = self.template_id
 
         version = self.version
 
         name = self.name
 
-        fields: Union[Unset, List[Dict[str, Any]]] = UNSET
+        fields: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.fields, Unset):
             fields = []
             for fields_item_data in self.fields:
                 fields_item = fields_item_data.to_dict()
                 fields.append(fields_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if template_id is not UNSET:
@@ -57,22 +61,24 @@ class SourcingComparisonQuestionnaire:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sourcing_comparison_field import SourcingComparisonField
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         template_id = d.pop("templateId", UNSET)
 
         version = d.pop("version", UNSET)
 
         name = d.pop("name", UNSET)
 
-        fields = []
         _fields = d.pop("fields", UNSET)
-        for fields_item_data in _fields or []:
-            fields_item = SourcingComparisonField.from_dict(fields_item_data)
+        fields: list[SourcingComparisonField] | Unset = UNSET
+        if _fields is not UNSET:
+            fields = []
+            for fields_item_data in _fields:
+                fields_item = SourcingComparisonField.from_dict(fields_item_data)
 
-            fields.append(fields_item)
+                fields.append(fields_item)
 
         sourcing_comparison_questionnaire = cls(
             template_id=template_id,
@@ -85,7 +91,7 @@ class SourcingComparisonQuestionnaire:
         return sourcing_comparison_questionnaire
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

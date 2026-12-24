@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultInvoiceWithdrawnPaymentType0Method = Literal[
     "ach", "card", "check", "credit", "nothing_due", "other", "wire"
 ]
 
-FEED_VALIDATION_RESULT_INVOICE_WITHDRAWN_PAYMENT_TYPE_0_METHOD_VALUES: Set[
+FEED_VALIDATION_RESULT_INVOICE_WITHDRAWN_PAYMENT_TYPE_0_METHOD_VALUES: set[
     FeedValidationResultInvoiceWithdrawnPaymentType0Method
 ] = {
     "ach",

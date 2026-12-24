@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 InvoiceRemittanceFileContentType = Literal["application/pdf", "image/jpeg", "image/png"]
 
-INVOICE_REMITTANCE_FILE_CONTENT_TYPE_VALUES: Set[InvoiceRemittanceFileContentType] = {
+INVOICE_REMITTANCE_FILE_CONTENT_TYPE_VALUES: set[InvoiceRemittanceFileContentType] = {
     "application/pdf",
     "image/jpeg",
     "image/png",

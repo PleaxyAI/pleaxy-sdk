@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -26,79 +30,79 @@ class CreateAiProviderInput:
     """
     Attributes:
         provider (str):
-        key (Union[Unset, str]):
-        snowflake (Union[Unset, SnowflakeConnectionInput]):
-        databricks (Union[Unset, DatabricksConnectionInput]):
-        github (Union[Unset, GitHubConnectionInput]):
-        zoom (Union[Unset, ZoomConnectionInput]):
-        datadog (Union[Unset, DatadogConnectionInput]):
-        twilio (Union[Unset, TwilioConnectionInput]):
-        mongodb (Union[Unset, MongoDbConnectionInput]):
-        confluent (Union[Unset, ConfluentConnectionInput]):
-        vercel (Union[Unset, VercelConnectionInput]):
-        credit_price (Union[Unset, CreditPriceInput]):
+        key (str | Unset):
+        snowflake (SnowflakeConnectionInput | Unset):
+        databricks (DatabricksConnectionInput | Unset):
+        github (GitHubConnectionInput | Unset):
+        zoom (ZoomConnectionInput | Unset):
+        datadog (DatadogConnectionInput | Unset):
+        twilio (TwilioConnectionInput | Unset):
+        mongodb (MongoDbConnectionInput | Unset):
+        confluent (ConfluentConnectionInput | Unset):
+        vercel (VercelConnectionInput | Unset):
+        credit_price (CreditPriceInput | Unset):
     """
 
     provider: str
-    key: Union[Unset, str] = UNSET
-    snowflake: Union[Unset, "SnowflakeConnectionInput"] = UNSET
-    databricks: Union[Unset, "DatabricksConnectionInput"] = UNSET
-    github: Union[Unset, "GitHubConnectionInput"] = UNSET
-    zoom: Union[Unset, "ZoomConnectionInput"] = UNSET
-    datadog: Union[Unset, "DatadogConnectionInput"] = UNSET
-    twilio: Union[Unset, "TwilioConnectionInput"] = UNSET
-    mongodb: Union[Unset, "MongoDbConnectionInput"] = UNSET
-    confluent: Union[Unset, "ConfluentConnectionInput"] = UNSET
-    vercel: Union[Unset, "VercelConnectionInput"] = UNSET
-    credit_price: Union[Unset, "CreditPriceInput"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key: str | Unset = UNSET
+    snowflake: SnowflakeConnectionInput | Unset = UNSET
+    databricks: DatabricksConnectionInput | Unset = UNSET
+    github: GitHubConnectionInput | Unset = UNSET
+    zoom: ZoomConnectionInput | Unset = UNSET
+    datadog: DatadogConnectionInput | Unset = UNSET
+    twilio: TwilioConnectionInput | Unset = UNSET
+    mongodb: MongoDbConnectionInput | Unset = UNSET
+    confluent: ConfluentConnectionInput | Unset = UNSET
+    vercel: VercelConnectionInput | Unset = UNSET
+    credit_price: CreditPriceInput | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         provider = self.provider
 
         key = self.key
 
-        snowflake: Union[Unset, Dict[str, Any]] = UNSET
+        snowflake: dict[str, Any] | Unset = UNSET
         if not isinstance(self.snowflake, Unset):
             snowflake = self.snowflake.to_dict()
 
-        databricks: Union[Unset, Dict[str, Any]] = UNSET
+        databricks: dict[str, Any] | Unset = UNSET
         if not isinstance(self.databricks, Unset):
             databricks = self.databricks.to_dict()
 
-        github: Union[Unset, Dict[str, Any]] = UNSET
+        github: dict[str, Any] | Unset = UNSET
         if not isinstance(self.github, Unset):
             github = self.github.to_dict()
 
-        zoom: Union[Unset, Dict[str, Any]] = UNSET
+        zoom: dict[str, Any] | Unset = UNSET
         if not isinstance(self.zoom, Unset):
             zoom = self.zoom.to_dict()
 
-        datadog: Union[Unset, Dict[str, Any]] = UNSET
+        datadog: dict[str, Any] | Unset = UNSET
         if not isinstance(self.datadog, Unset):
             datadog = self.datadog.to_dict()
 
-        twilio: Union[Unset, Dict[str, Any]] = UNSET
+        twilio: dict[str, Any] | Unset = UNSET
         if not isinstance(self.twilio, Unset):
             twilio = self.twilio.to_dict()
 
-        mongodb: Union[Unset, Dict[str, Any]] = UNSET
+        mongodb: dict[str, Any] | Unset = UNSET
         if not isinstance(self.mongodb, Unset):
             mongodb = self.mongodb.to_dict()
 
-        confluent: Union[Unset, Dict[str, Any]] = UNSET
+        confluent: dict[str, Any] | Unset = UNSET
         if not isinstance(self.confluent, Unset):
             confluent = self.confluent.to_dict()
 
-        vercel: Union[Unset, Dict[str, Any]] = UNSET
+        vercel: dict[str, Any] | Unset = UNSET
         if not isinstance(self.vercel, Unset):
             vercel = self.vercel.to_dict()
 
-        credit_price: Union[Unset, Dict[str, Any]] = UNSET
+        credit_price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credit_price, Unset):
             credit_price = self.credit_price.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -131,7 +135,7 @@ class CreateAiProviderInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.confluent_connection_input import ConfluentConnectionInput
         from ..models.credit_price_input import CreditPriceInput
         from ..models.databricks_connection_input import DatabricksConnectionInput
@@ -143,76 +147,76 @@ class CreateAiProviderInput:
         from ..models.vercel_connection_input import VercelConnectionInput
         from ..models.zoom_connection_input import ZoomConnectionInput
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         provider = d.pop("provider")
 
         key = d.pop("key", UNSET)
 
         _snowflake = d.pop("snowflake", UNSET)
-        snowflake: Union[Unset, SnowflakeConnectionInput]
+        snowflake: SnowflakeConnectionInput | Unset
         if isinstance(_snowflake, Unset):
             snowflake = UNSET
         else:
             snowflake = SnowflakeConnectionInput.from_dict(_snowflake)
 
         _databricks = d.pop("databricks", UNSET)
-        databricks: Union[Unset, DatabricksConnectionInput]
+        databricks: DatabricksConnectionInput | Unset
         if isinstance(_databricks, Unset):
             databricks = UNSET
         else:
             databricks = DatabricksConnectionInput.from_dict(_databricks)
 
         _github = d.pop("github", UNSET)
-        github: Union[Unset, GitHubConnectionInput]
+        github: GitHubConnectionInput | Unset
         if isinstance(_github, Unset):
             github = UNSET
         else:
             github = GitHubConnectionInput.from_dict(_github)
 
         _zoom = d.pop("zoom", UNSET)
-        zoom: Union[Unset, ZoomConnectionInput]
+        zoom: ZoomConnectionInput | Unset
         if isinstance(_zoom, Unset):
             zoom = UNSET
         else:
             zoom = ZoomConnectionInput.from_dict(_zoom)
 
         _datadog = d.pop("datadog", UNSET)
-        datadog: Union[Unset, DatadogConnectionInput]
+        datadog: DatadogConnectionInput | Unset
         if isinstance(_datadog, Unset):
             datadog = UNSET
         else:
             datadog = DatadogConnectionInput.from_dict(_datadog)
 
         _twilio = d.pop("twilio", UNSET)
-        twilio: Union[Unset, TwilioConnectionInput]
+        twilio: TwilioConnectionInput | Unset
         if isinstance(_twilio, Unset):
             twilio = UNSET
         else:
             twilio = TwilioConnectionInput.from_dict(_twilio)
 
         _mongodb = d.pop("mongodb", UNSET)
-        mongodb: Union[Unset, MongoDbConnectionInput]
+        mongodb: MongoDbConnectionInput | Unset
         if isinstance(_mongodb, Unset):
             mongodb = UNSET
         else:
             mongodb = MongoDbConnectionInput.from_dict(_mongodb)
 
         _confluent = d.pop("confluent", UNSET)
-        confluent: Union[Unset, ConfluentConnectionInput]
+        confluent: ConfluentConnectionInput | Unset
         if isinstance(_confluent, Unset):
             confluent = UNSET
         else:
             confluent = ConfluentConnectionInput.from_dict(_confluent)
 
         _vercel = d.pop("vercel", UNSET)
-        vercel: Union[Unset, VercelConnectionInput]
+        vercel: VercelConnectionInput | Unset
         if isinstance(_vercel, Unset):
             vercel = UNSET
         else:
             vercel = VercelConnectionInput.from_dict(_vercel)
 
         _credit_price = d.pop("creditPrice", UNSET)
-        credit_price: Union[Unset, CreditPriceInput]
+        credit_price: CreditPriceInput | Unset
         if isinstance(_credit_price, Unset):
             credit_price = UNSET
         else:
@@ -237,7 +241,7 @@ class CreateAiProviderInput:
         return create_ai_provider_input
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

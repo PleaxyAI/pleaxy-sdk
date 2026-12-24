@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingSummaryInterval = Literal["month", "year"]
 
-BILLING_SUMMARY_INTERVAL_VALUES: Set[BillingSummaryInterval] = {
+BILLING_SUMMARY_INTERVAL_VALUES: set[BillingSummaryInterval] = {
     "month",
     "year",
 }

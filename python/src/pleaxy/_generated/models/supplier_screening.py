@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.supplier_screening_status import (
     SupplierScreeningStatus,
@@ -23,68 +27,68 @@ T = TypeVar("T", bound="SupplierScreening")
 class SupplierScreening:
     """
     Attributes:
-        connection_id (Union[Unset, str]):
-        supplier_key (Union[Unset, str]):
-        supplier_name (Union[Unset, str]):
-        status (Union[Unset, SupplierScreeningStatus]):
-        checked_at (Union[Unset, str]):
-        list_versions (Union[Unset, SupplierScreeningListVersions]):
-        subjects (Union[Unset, List['ScreenSubject']]):
-        countries (Union[Unset, List[str]]):
-        matches (Union[Unset, List['ScreeningMatch']]):
-        history (Union[Unset, List['SupplierScreeningHistoryItem']]):
-        version (Union[Unset, float]):
+        connection_id (str | Unset):
+        supplier_key (str | Unset):
+        supplier_name (str | Unset):
+        status (SupplierScreeningStatus | Unset):
+        checked_at (str | Unset):
+        list_versions (SupplierScreeningListVersions | Unset):
+        subjects (list[ScreenSubject] | Unset):
+        countries (list[str] | Unset):
+        matches (list[ScreeningMatch] | Unset):
+        history (list[SupplierScreeningHistoryItem] | Unset):
+        version (float | Unset):
     """
 
-    connection_id: Union[Unset, str] = UNSET
-    supplier_key: Union[Unset, str] = UNSET
-    supplier_name: Union[Unset, str] = UNSET
-    status: Union[Unset, SupplierScreeningStatus] = UNSET
-    checked_at: Union[Unset, str] = UNSET
-    list_versions: Union[Unset, "SupplierScreeningListVersions"] = UNSET
-    subjects: Union[Unset, List["ScreenSubject"]] = UNSET
-    countries: Union[Unset, List[str]] = UNSET
-    matches: Union[Unset, List["ScreeningMatch"]] = UNSET
-    history: Union[Unset, List["SupplierScreeningHistoryItem"]] = UNSET
-    version: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    connection_id: str | Unset = UNSET
+    supplier_key: str | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    status: SupplierScreeningStatus | Unset = UNSET
+    checked_at: str | Unset = UNSET
+    list_versions: SupplierScreeningListVersions | Unset = UNSET
+    subjects: list[ScreenSubject] | Unset = UNSET
+    countries: list[str] | Unset = UNSET
+    matches: list[ScreeningMatch] | Unset = UNSET
+    history: list[SupplierScreeningHistoryItem] | Unset = UNSET
+    version: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         connection_id = self.connection_id
 
         supplier_key = self.supplier_key
 
         supplier_name = self.supplier_name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
         checked_at = self.checked_at
 
-        list_versions: Union[Unset, Dict[str, Any]] = UNSET
+        list_versions: dict[str, Any] | Unset = UNSET
         if not isinstance(self.list_versions, Unset):
             list_versions = self.list_versions.to_dict()
 
-        subjects: Union[Unset, List[Dict[str, Any]]] = UNSET
+        subjects: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.subjects, Unset):
             subjects = []
             for subjects_item_data in self.subjects:
                 subjects_item = subjects_item_data.to_dict()
                 subjects.append(subjects_item)
 
-        countries: Union[Unset, List[str]] = UNSET
+        countries: list[str] | Unset = UNSET
         if not isinstance(self.countries, Unset):
             countries = self.countries
 
-        matches: Union[Unset, List[Dict[str, Any]]] = UNSET
+        matches: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.matches, Unset):
             matches = []
             for matches_item_data in self.matches:
                 matches_item = matches_item_data.to_dict()
                 matches.append(matches_item)
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
@@ -93,7 +97,7 @@ class SupplierScreening:
 
         version = self.version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if connection_id is not UNSET:
@@ -122,7 +126,7 @@ class SupplierScreening:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.screen_subject import ScreenSubject
         from ..models.screening_match import ScreeningMatch
         from ..models.supplier_screening_history_item import (
@@ -132,7 +136,7 @@ class SupplierScreening:
             SupplierScreeningListVersions,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         connection_id = d.pop("connectionId", UNSET)
 
         supplier_key = d.pop("supplierKey", UNSET)
@@ -140,7 +144,7 @@ class SupplierScreening:
         supplier_name = d.pop("supplierName", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SupplierScreeningStatus]
+        status: SupplierScreeningStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -149,34 +153,40 @@ class SupplierScreening:
         checked_at = d.pop("checkedAt", UNSET)
 
         _list_versions = d.pop("listVersions", UNSET)
-        list_versions: Union[Unset, SupplierScreeningListVersions]
+        list_versions: SupplierScreeningListVersions | Unset
         if isinstance(_list_versions, Unset):
             list_versions = UNSET
         else:
             list_versions = SupplierScreeningListVersions.from_dict(_list_versions)
 
-        subjects = []
         _subjects = d.pop("subjects", UNSET)
-        for subjects_item_data in _subjects or []:
-            subjects_item = ScreenSubject.from_dict(subjects_item_data)
+        subjects: list[ScreenSubject] | Unset = UNSET
+        if _subjects is not UNSET:
+            subjects = []
+            for subjects_item_data in _subjects:
+                subjects_item = ScreenSubject.from_dict(subjects_item_data)
 
-            subjects.append(subjects_item)
+                subjects.append(subjects_item)
 
-        countries = cast(List[str], d.pop("countries", UNSET))
+        countries = cast(list[str], d.pop("countries", UNSET))
 
-        matches = []
         _matches = d.pop("matches", UNSET)
-        for matches_item_data in _matches or []:
-            matches_item = ScreeningMatch.from_dict(matches_item_data)
+        matches: list[ScreeningMatch] | Unset = UNSET
+        if _matches is not UNSET:
+            matches = []
+            for matches_item_data in _matches:
+                matches_item = ScreeningMatch.from_dict(matches_item_data)
 
-            matches.append(matches_item)
+                matches.append(matches_item)
 
-        history = []
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = SupplierScreeningHistoryItem.from_dict(history_item_data)
+        history: list[SupplierScreeningHistoryItem] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = SupplierScreeningHistoryItem.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
         version = d.pop("version", UNSET)
 
@@ -198,7 +208,7 @@ class SupplierScreening:
         return supplier_screening
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

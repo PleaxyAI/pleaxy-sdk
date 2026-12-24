@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentsResultResultsItemOutcome = Literal[
     "already_recorded", "recorded", "refused"
 ]
 
-RECORD_PAYMENTS_RESULT_RESULTS_ITEM_OUTCOME_VALUES: Set[
+RECORD_PAYMENTS_RESULT_RESULTS_ITEM_OUTCOME_VALUES: set[
     RecordPaymentsResultResultsItemOutcome
 ] = {
     "already_recorded",

@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 TierFindingExcess = Literal[0]
 
-TIER_FINDING_EXCESS_VALUES: Set[TierFindingExcess] = {
+TIER_FINDING_EXCESS_VALUES: set[TierFindingExcess] = {
     0,
 }
 

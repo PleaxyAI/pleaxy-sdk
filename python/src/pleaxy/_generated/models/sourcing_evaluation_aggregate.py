@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,32 +16,32 @@ T = TypeVar("T", bound="SourcingEvaluationAggregate")
 class SourcingEvaluationAggregate:
     """
     Attributes:
-        average (Union[None, Unset, float]):
-        lowest (Union[None, Unset, float]):
-        highest (Union[None, Unset, float]):
-        count (Union[Unset, float]):
+        average (float | None | Unset):
+        lowest (float | None | Unset):
+        highest (float | None | Unset):
+        count (float | Unset):
     """
 
-    average: Union[None, Unset, float] = UNSET
-    lowest: Union[None, Unset, float] = UNSET
-    highest: Union[None, Unset, float] = UNSET
-    count: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    average: float | None | Unset = UNSET
+    lowest: float | None | Unset = UNSET
+    highest: float | None | Unset = UNSET
+    count: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        average: Union[None, Unset, float]
+    def to_dict(self) -> dict[str, Any]:
+        average: float | None | Unset
         if isinstance(self.average, Unset):
             average = UNSET
         else:
             average = self.average
 
-        lowest: Union[None, Unset, float]
+        lowest: float | None | Unset
         if isinstance(self.lowest, Unset):
             lowest = UNSET
         else:
             lowest = self.lowest
 
-        highest: Union[None, Unset, float]
+        highest: float | None | Unset
         if isinstance(self.highest, Unset):
             highest = UNSET
         else:
@@ -45,7 +49,7 @@ class SourcingEvaluationAggregate:
 
         count = self.count
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if average is not UNSET:
@@ -60,33 +64,33 @@ class SourcingEvaluationAggregate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
 
-        def _parse_average(data: object) -> Union[None, Unset, float]:
+        def _parse_average(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         average = _parse_average(d.pop("average", UNSET))
 
-        def _parse_lowest(data: object) -> Union[None, Unset, float]:
+        def _parse_lowest(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         lowest = _parse_lowest(d.pop("lowest", UNSET))
 
-        def _parse_highest(data: object) -> Union[None, Unset, float]:
+        def _parse_highest(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         highest = _parse_highest(d.pop("highest", UNSET))
 
@@ -103,7 +107,7 @@ class SourcingEvaluationAggregate:
         return sourcing_evaluation_aggregate
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

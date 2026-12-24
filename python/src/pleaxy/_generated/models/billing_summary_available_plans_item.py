@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.billing_summary_available_plans_item_plan import (
     BillingSummaryAvailablePlansItemPlan,
@@ -21,46 +25,46 @@ T = TypeVar("T", bound="BillingSummaryAvailablePlansItem")
 class BillingSummaryAvailablePlansItem:
     """
     Attributes:
-        plan (Union[Unset, BillingSummaryAvailablePlansItemPlan]):
-        monthly_price_label (Union[Unset, str]):
-        monthly_price (Union[Unset, PriceAmount]):
-        yearly_price_label (Union[Unset, str]):
-        yearly_price (Union[Unset, PriceAmount]):
-        additional_region_price_labels (Union[Unset, List[str]]):
-        additional_region_prices (Union[Unset, List['RegionTierPrice']]):
+        plan (BillingSummaryAvailablePlansItemPlan | Unset):
+        monthly_price_label (str | Unset):
+        monthly_price (PriceAmount | Unset):
+        yearly_price_label (str | Unset):
+        yearly_price (PriceAmount | Unset):
+        additional_region_price_labels (list[str] | Unset):
+        additional_region_prices (list[RegionTierPrice] | Unset):
     """
 
-    plan: Union[Unset, BillingSummaryAvailablePlansItemPlan] = UNSET
-    monthly_price_label: Union[Unset, str] = UNSET
-    monthly_price: Union[Unset, "PriceAmount"] = UNSET
-    yearly_price_label: Union[Unset, str] = UNSET
-    yearly_price: Union[Unset, "PriceAmount"] = UNSET
-    additional_region_price_labels: Union[Unset, List[str]] = UNSET
-    additional_region_prices: Union[Unset, List["RegionTierPrice"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    plan: BillingSummaryAvailablePlansItemPlan | Unset = UNSET
+    monthly_price_label: str | Unset = UNSET
+    monthly_price: PriceAmount | Unset = UNSET
+    yearly_price_label: str | Unset = UNSET
+    yearly_price: PriceAmount | Unset = UNSET
+    additional_region_price_labels: list[str] | Unset = UNSET
+    additional_region_prices: list[RegionTierPrice] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        plan: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        plan: str | Unset = UNSET
         if not isinstance(self.plan, Unset):
             plan = self.plan
 
         monthly_price_label = self.monthly_price_label
 
-        monthly_price: Union[Unset, Dict[str, Any]] = UNSET
+        monthly_price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly_price, Unset):
             monthly_price = self.monthly_price.to_dict()
 
         yearly_price_label = self.yearly_price_label
 
-        yearly_price: Union[Unset, Dict[str, Any]] = UNSET
+        yearly_price: dict[str, Any] | Unset = UNSET
         if not isinstance(self.yearly_price, Unset):
             yearly_price = self.yearly_price.to_dict()
 
-        additional_region_price_labels: Union[Unset, List[str]] = UNSET
+        additional_region_price_labels: list[str] | Unset = UNSET
         if not isinstance(self.additional_region_price_labels, Unset):
             additional_region_price_labels = self.additional_region_price_labels
 
-        additional_region_prices: Union[Unset, List[Dict[str, Any]]] = UNSET
+        additional_region_prices: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.additional_region_prices, Unset):
             additional_region_prices = []
             for additional_region_prices_item_data in self.additional_region_prices:
@@ -69,7 +73,7 @@ class BillingSummaryAvailablePlansItem:
                 )
                 additional_region_prices.append(additional_region_prices_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if plan is not UNSET:
@@ -90,13 +94,13 @@ class BillingSummaryAvailablePlansItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.price_amount import PriceAmount
         from ..models.region_tier_price import RegionTierPrice
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _plan = d.pop("plan", UNSET)
-        plan: Union[Unset, BillingSummaryAvailablePlansItemPlan]
+        plan: BillingSummaryAvailablePlansItemPlan | Unset
         if isinstance(_plan, Unset):
             plan = UNSET
         else:
@@ -105,7 +109,7 @@ class BillingSummaryAvailablePlansItem:
         monthly_price_label = d.pop("monthlyPriceLabel", UNSET)
 
         _monthly_price = d.pop("monthlyPrice", UNSET)
-        monthly_price: Union[Unset, PriceAmount]
+        monthly_price: PriceAmount | Unset
         if isinstance(_monthly_price, Unset):
             monthly_price = UNSET
         else:
@@ -114,24 +118,26 @@ class BillingSummaryAvailablePlansItem:
         yearly_price_label = d.pop("yearlyPriceLabel", UNSET)
 
         _yearly_price = d.pop("yearlyPrice", UNSET)
-        yearly_price: Union[Unset, PriceAmount]
+        yearly_price: PriceAmount | Unset
         if isinstance(_yearly_price, Unset):
             yearly_price = UNSET
         else:
             yearly_price = PriceAmount.from_dict(_yearly_price)
 
         additional_region_price_labels = cast(
-            List[str], d.pop("additionalRegionPriceLabels", UNSET)
+            list[str], d.pop("additionalRegionPriceLabels", UNSET)
         )
 
-        additional_region_prices = []
         _additional_region_prices = d.pop("additionalRegionPrices", UNSET)
-        for additional_region_prices_item_data in _additional_region_prices or []:
-            additional_region_prices_item = RegionTierPrice.from_dict(
-                additional_region_prices_item_data
-            )
+        additional_region_prices: list[RegionTierPrice] | Unset = UNSET
+        if _additional_region_prices is not UNSET:
+            additional_region_prices = []
+            for additional_region_prices_item_data in _additional_region_prices:
+                additional_region_prices_item = RegionTierPrice.from_dict(
+                    additional_region_prices_item_data
+                )
 
-            additional_region_prices.append(additional_region_prices_item)
+                additional_region_prices.append(additional_region_prices_item)
 
         billing_summary_available_plans_item = cls(
             plan=plan,
@@ -147,7 +153,7 @@ class BillingSummaryAvailablePlansItem:
         return billing_summary_available_plans_item
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

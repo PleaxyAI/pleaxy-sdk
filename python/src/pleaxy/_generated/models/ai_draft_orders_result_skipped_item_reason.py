@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiDraftOrdersResultSkippedItemReason = Literal[
     "already_drafted", "no_forecast", "no_supplier", "no_usage"
 ]
 
-AI_DRAFT_ORDERS_RESULT_SKIPPED_ITEM_REASON_VALUES: Set[
+AI_DRAFT_ORDERS_RESULT_SKIPPED_ITEM_REASON_VALUES: set[
     AiDraftOrdersResultSkippedItemReason
 ] = {
     "already_drafted",

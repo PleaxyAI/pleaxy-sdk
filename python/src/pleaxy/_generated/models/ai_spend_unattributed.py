@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -16,23 +20,23 @@ T = TypeVar("T", bound="AiSpendUnattributed")
 class AiSpendUnattributed:
     """
     Attributes:
-        currency (Union[Unset, str]):
-        month_to_date (Union[Unset, float]):
-        forecast (Union[Unset, float]):
-        last_month (Union[Unset, float]):
-        change_pct (Union[Unset, float]):
-        quantities (Union[Unset, List['AiMeterQuantity']]):
+        currency (str | Unset):
+        month_to_date (float | Unset):
+        forecast (float | Unset):
+        last_month (float | Unset):
+        change_pct (float | Unset):
+        quantities (list[AiMeterQuantity] | Unset):
     """
 
-    currency: Union[Unset, str] = UNSET
-    month_to_date: Union[Unset, float] = UNSET
-    forecast: Union[Unset, float] = UNSET
-    last_month: Union[Unset, float] = UNSET
-    change_pct: Union[Unset, float] = UNSET
-    quantities: Union[Unset, List["AiMeterQuantity"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    currency: str | Unset = UNSET
+    month_to_date: float | Unset = UNSET
+    forecast: float | Unset = UNSET
+    last_month: float | Unset = UNSET
+    change_pct: float | Unset = UNSET
+    quantities: list[AiMeterQuantity] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         currency = self.currency
 
         month_to_date = self.month_to_date
@@ -43,14 +47,14 @@ class AiSpendUnattributed:
 
         change_pct = self.change_pct
 
-        quantities: Union[Unset, List[Dict[str, Any]]] = UNSET
+        quantities: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.quantities, Unset):
             quantities = []
             for quantities_item_data in self.quantities:
                 quantities_item = quantities_item_data.to_dict()
                 quantities.append(quantities_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if currency is not UNSET:
@@ -69,10 +73,10 @@ class AiSpendUnattributed:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ai_meter_quantity import AiMeterQuantity
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         currency = d.pop("currency", UNSET)
 
         month_to_date = d.pop("monthToDate", UNSET)
@@ -83,12 +87,14 @@ class AiSpendUnattributed:
 
         change_pct = d.pop("changePct", UNSET)
 
-        quantities = []
         _quantities = d.pop("quantities", UNSET)
-        for quantities_item_data in _quantities or []:
-            quantities_item = AiMeterQuantity.from_dict(quantities_item_data)
+        quantities: list[AiMeterQuantity] | Unset = UNSET
+        if _quantities is not UNSET:
+            quantities = []
+            for quantities_item_data in _quantities:
+                quantities_item = AiMeterQuantity.from_dict(quantities_item_data)
 
-            quantities.append(quantities_item)
+                quantities.append(quantities_item)
 
         ai_spend_unattributed = cls(
             currency=currency,
@@ -103,7 +109,7 @@ class AiSpendUnattributed:
         return ai_spend_unattributed
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

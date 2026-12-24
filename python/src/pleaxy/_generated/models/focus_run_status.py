@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusRunStatus = Literal["failed", "ok", "partial"]
 
-FOCUS_RUN_STATUS_VALUES: Set[FocusRunStatus] = {
+FOCUS_RUN_STATUS_VALUES: set[FocusRunStatus] = {
     "failed",
     "ok",
     "partial",

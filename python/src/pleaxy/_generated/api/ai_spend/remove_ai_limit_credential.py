@@ -1,21 +1,23 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.api_error import ApiError
 from ...models.remove_ai_limit_credential_result import RemoveAiLimitCredentialResult
 from ...types import Response
 
 
 def _get_kwargs(
     invoicer_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/ai-spend/limit-credentials/{invoicer_id}".format(
-            invoicer_id=invoicer_id,
+            invoicer_id=quote(str(invoicer_id), safe=""),
         ),
     }
 
@@ -23,21 +25,21 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[RemoveAiLimitCredentialResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ApiError | RemoveAiLimitCredentialResult:
     if response.status_code == 200:
         response_200 = RemoveAiLimitCredentialResult.from_dict(response.json())
 
         return response_200
-    if client.raise_on_unexpected_status:
-        raise errors.UnexpectedStatus(response.status_code, response.content)
-    else:
-        return None
+
+    response_default = ApiError.from_dict(response.json())
+
+    return response_default
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[RemoveAiLimitCredentialResult]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ApiError | RemoveAiLimitCredentialResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,8 +51,8 @@ def _build_response(
 def sync_detailed(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RemoveAiLimitCredentialResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RemoveAiLimitCredentialResult]:
     """[Buyer] Removes an invoicer's limits credential: Pleaxy sets no more ceilings there; the read-only
     connection stays as it was. Remove the role or key at the provider too. Logged-in users only, 'edit'
     on suppliers.
@@ -63,7 +65,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RemoveAiLimitCredentialResult]
+        Response[ApiError | RemoveAiLimitCredentialResult]
     """
 
     kwargs = _get_kwargs(
@@ -80,8 +82,8 @@ def sync_detailed(
 def sync(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RemoveAiLimitCredentialResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RemoveAiLimitCredentialResult | None:
     """[Buyer] Removes an invoicer's limits credential: Pleaxy sets no more ceilings there; the read-only
     connection stays as it was. Remove the role or key at the provider too. Logged-in users only, 'edit'
     on suppliers.
@@ -94,7 +96,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RemoveAiLimitCredentialResult
+        ApiError | RemoveAiLimitCredentialResult
     """
 
     return sync_detailed(
@@ -106,8 +108,8 @@ def sync(
 async def asyncio_detailed(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[RemoveAiLimitCredentialResult]:
+    client: AuthenticatedClient | Client,
+) -> Response[ApiError | RemoveAiLimitCredentialResult]:
     """[Buyer] Removes an invoicer's limits credential: Pleaxy sets no more ceilings there; the read-only
     connection stays as it was. Remove the role or key at the provider too. Logged-in users only, 'edit'
     on suppliers.
@@ -120,7 +122,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RemoveAiLimitCredentialResult]
+        Response[ApiError | RemoveAiLimitCredentialResult]
     """
 
     kwargs = _get_kwargs(
@@ -135,8 +137,8 @@ async def asyncio_detailed(
 async def asyncio(
     invoicer_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[RemoveAiLimitCredentialResult]:
+    client: AuthenticatedClient | Client,
+) -> ApiError | RemoveAiLimitCredentialResult | None:
     """[Buyer] Removes an invoicer's limits credential: Pleaxy sets no more ceilings there; the read-only
     connection stays as it was. Remove the role or key at the provider too. Logged-in users only, 'edit'
     on suppliers.
@@ -149,7 +151,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RemoveAiLimitCredentialResult
+        ApiError | RemoveAiLimitCredentialResult
     """
 
     return (

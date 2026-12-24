@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ReconciliationResultRecordsUsageSource = Literal["provider_invoice", "provider_report"]
 
-RECONCILIATION_RESULT_RECORDS_USAGE_SOURCE_VALUES: Set[
+RECONCILIATION_RESULT_RECORDS_USAGE_SOURCE_VALUES: set[
     ReconciliationResultRecordsUsageSource
 ] = {
     "provider_invoice",

@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.store_order_status import StoreOrderStatus, check_store_order_status
 from ..types import UNSET, Unset
@@ -19,36 +23,36 @@ T = TypeVar("T", bound="StoreOrder")
 class StoreOrder:
     """
     Attributes:
-        status (Union[Unset, StoreOrderStatus]):
-        payload_id (Union[Unset, str]):
-        attempts (Union[Unset, float]):
-        queued_at (Union[Unset, str]):
-        last_attempt_at (Union[Unset, str]):
-        next_attempt_at (Union[Unset, str]):
-        sent_at (Union[Unset, str]):
-        refusal (Union[Unset, StoreOrderRefusal]):
-        store_answer (Union[Unset, StoreOrderStoreAnswer]):
-        confirmation (Union[Unset, StoreOrderConfirmation]):
-        deadline (Union[Unset, str]):
-        queue_sk (Union[Unset, str]):
+        status (StoreOrderStatus | Unset):
+        payload_id (str | Unset):
+        attempts (float | Unset):
+        queued_at (str | Unset):
+        last_attempt_at (str | Unset):
+        next_attempt_at (str | Unset):
+        sent_at (str | Unset):
+        refusal (StoreOrderRefusal | Unset):
+        store_answer (StoreOrderStoreAnswer | Unset):
+        confirmation (StoreOrderConfirmation | Unset):
+        deadline (str | Unset):
+        queue_sk (str | Unset):
     """
 
-    status: Union[Unset, StoreOrderStatus] = UNSET
-    payload_id: Union[Unset, str] = UNSET
-    attempts: Union[Unset, float] = UNSET
-    queued_at: Union[Unset, str] = UNSET
-    last_attempt_at: Union[Unset, str] = UNSET
-    next_attempt_at: Union[Unset, str] = UNSET
-    sent_at: Union[Unset, str] = UNSET
-    refusal: Union[Unset, "StoreOrderRefusal"] = UNSET
-    store_answer: Union[Unset, "StoreOrderStoreAnswer"] = UNSET
-    confirmation: Union[Unset, "StoreOrderConfirmation"] = UNSET
-    deadline: Union[Unset, str] = UNSET
-    queue_sk: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: StoreOrderStatus | Unset = UNSET
+    payload_id: str | Unset = UNSET
+    attempts: float | Unset = UNSET
+    queued_at: str | Unset = UNSET
+    last_attempt_at: str | Unset = UNSET
+    next_attempt_at: str | Unset = UNSET
+    sent_at: str | Unset = UNSET
+    refusal: StoreOrderRefusal | Unset = UNSET
+    store_answer: StoreOrderStoreAnswer | Unset = UNSET
+    confirmation: StoreOrderConfirmation | Unset = UNSET
+    deadline: str | Unset = UNSET
+    queue_sk: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -64,15 +68,15 @@ class StoreOrder:
 
         sent_at = self.sent_at
 
-        refusal: Union[Unset, Dict[str, Any]] = UNSET
+        refusal: dict[str, Any] | Unset = UNSET
         if not isinstance(self.refusal, Unset):
             refusal = self.refusal.to_dict()
 
-        store_answer: Union[Unset, Dict[str, Any]] = UNSET
+        store_answer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.store_answer, Unset):
             store_answer = self.store_answer.to_dict()
 
-        confirmation: Union[Unset, Dict[str, Any]] = UNSET
+        confirmation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.confirmation, Unset):
             confirmation = self.confirmation.to_dict()
 
@@ -80,7 +84,7 @@ class StoreOrder:
 
         queue_sk = self.queue_sk
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if status is not UNSET:
@@ -111,14 +115,14 @@ class StoreOrder:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.store_order_confirmation import StoreOrderConfirmation
         from ..models.store_order_refusal import StoreOrderRefusal
         from ..models.store_order_store_answer import StoreOrderStoreAnswer
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _status = d.pop("status", UNSET)
-        status: Union[Unset, StoreOrderStatus]
+        status: StoreOrderStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -137,21 +141,21 @@ class StoreOrder:
         sent_at = d.pop("sentAt", UNSET)
 
         _refusal = d.pop("refusal", UNSET)
-        refusal: Union[Unset, StoreOrderRefusal]
+        refusal: StoreOrderRefusal | Unset
         if isinstance(_refusal, Unset):
             refusal = UNSET
         else:
             refusal = StoreOrderRefusal.from_dict(_refusal)
 
         _store_answer = d.pop("storeAnswer", UNSET)
-        store_answer: Union[Unset, StoreOrderStoreAnswer]
+        store_answer: StoreOrderStoreAnswer | Unset
         if isinstance(_store_answer, Unset):
             store_answer = UNSET
         else:
             store_answer = StoreOrderStoreAnswer.from_dict(_store_answer)
 
         _confirmation = d.pop("confirmation", UNSET)
-        confirmation: Union[Unset, StoreOrderConfirmation]
+        confirmation: StoreOrderConfirmation | Unset
         if isinstance(_confirmation, Unset):
             confirmation = UNSET
         else:
@@ -180,7 +184,7 @@ class StoreOrder:
         return store_order
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

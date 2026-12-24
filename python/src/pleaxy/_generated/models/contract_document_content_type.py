@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractDocumentContentType = Literal["image/jpeg", "image/png"]
 
-CONTRACT_DOCUMENT_CONTENT_TYPE_VALUES: Set[ContractDocumentContentType] = {
+CONTRACT_DOCUMENT_CONTENT_TYPE_VALUES: set[ContractDocumentContentType] = {
     "image/jpeg",
     "image/png",
 }

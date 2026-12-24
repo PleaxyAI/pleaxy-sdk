@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 RecordPaymentResultUsageSource = Literal[
     "aws_invoice",
@@ -11,7 +11,7 @@ RecordPaymentResultUsageSource = Literal[
     "usage_api_closed_month",
 ]
 
-RECORD_PAYMENT_RESULT_USAGE_SOURCE_VALUES: Set[RecordPaymentResultUsageSource] = {
+RECORD_PAYMENT_RESULT_USAGE_SOURCE_VALUES: set[RecordPaymentResultUsageSource] = {
     "aws_invoice",
     "billing_export",
     "cost_explorer_month",

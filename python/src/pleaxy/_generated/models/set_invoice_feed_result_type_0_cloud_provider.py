@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 SetInvoiceFeedResultType0CloudProvider = Literal["aws", "azure", "gcp", "oci"]
 
-SET_INVOICE_FEED_RESULT_TYPE_0_CLOUD_PROVIDER_VALUES: Set[
+SET_INVOICE_FEED_RESULT_TYPE_0_CLOUD_PROVIDER_VALUES: set[
     SetInvoiceFeedResultType0CloudProvider
 ] = {
     "aws",

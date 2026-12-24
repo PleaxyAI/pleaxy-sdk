@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FeedValidationResultFindingsItemCode = Literal[
     "ai_batch_discount_missing",
@@ -47,7 +47,7 @@ FeedValidationResultFindingsItemCode = Literal[
     "usage_rate_above_contract",
 ]
 
-FEED_VALIDATION_RESULT_FINDINGS_ITEM_CODE_VALUES: Set[
+FEED_VALIDATION_RESULT_FINDINGS_ITEM_CODE_VALUES: set[
     FeedValidationResultFindingsItemCode
 ] = {
     "ai_batch_discount_missing",

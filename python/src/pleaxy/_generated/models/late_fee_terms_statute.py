@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 LateFeeTermsStatute = Literal["eu_late_payment_directive", "uk_late_payment_act"]
 
-LATE_FEE_TERMS_STATUTE_VALUES: Set[LateFeeTermsStatute] = {
+LATE_FEE_TERMS_STATUTE_VALUES: set[LateFeeTermsStatute] = {
     "eu_late_payment_directive",
     "uk_late_payment_act",
 }

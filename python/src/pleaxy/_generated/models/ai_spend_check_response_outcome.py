@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendCheckResponseOutcome = Literal["fits", "no_budget", "no_po", "over"]
 
-AI_SPEND_CHECK_RESPONSE_OUTCOME_VALUES: Set[AiSpendCheckResponseOutcome] = {
+AI_SPEND_CHECK_RESPONSE_OUTCOME_VALUES: set[AiSpendCheckResponseOutcome] = {
     "fits",
     "no_budget",
     "no_po",

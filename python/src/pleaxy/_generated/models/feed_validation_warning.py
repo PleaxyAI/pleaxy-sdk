@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.feed_validation_warning_code import (
     FeedValidationWarningCode,
@@ -16,22 +20,22 @@ T = TypeVar("T", bound="FeedValidationWarning")
 class FeedValidationWarning:
     """
     Attributes:
-        code (Union[Unset, FeedValidationWarningCode]):
-        message (Union[Unset, str]):
+        code (FeedValidationWarningCode | Unset):
+        message (str | Unset):
     """
 
-    code: Union[Unset, FeedValidationWarningCode] = UNSET
-    message: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    code: FeedValidationWarningCode | Unset = UNSET
+    message: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        code: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        code: str | Unset = UNSET
         if not isinstance(self.code, Unset):
             code = self.code
 
         message = self.message
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if code is not UNSET:
@@ -42,10 +46,10 @@ class FeedValidationWarning:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         _code = d.pop("code", UNSET)
-        code: Union[Unset, FeedValidationWarningCode]
+        code: FeedValidationWarningCode | Unset
         if isinstance(_code, Unset):
             code = UNSET
         else:
@@ -62,7 +66,7 @@ class FeedValidationWarning:
         return feed_validation_warning
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

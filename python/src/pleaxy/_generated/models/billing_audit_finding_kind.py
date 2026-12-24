@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 BillingAuditFindingKind = Literal["recover", "review"]
 
-BILLING_AUDIT_FINDING_KIND_VALUES: Set[BillingAuditFindingKind] = {
+BILLING_AUDIT_FINDING_KIND_VALUES: set[BillingAuditFindingKind] = {
     "recover",
     "review",
 }

@@ -1,7 +1,11 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -12,34 +16,34 @@ T = TypeVar("T", bound="SourcingComparisonAnswer")
 class SourcingComparisonAnswer:
     """
     Attributes:
-        supplier_key (Union[Unset, str]):
-        asked (Union[Unset, bool]):
-        file_name (Union[Unset, str]):
-        points (Union[None, Unset, float]):
-        flagged (Union[Unset, bool]):
-        file_id (Union[Unset, str]):
-        text_answer (Union[Unset, str]):
-        selected_option_ids (Union[Unset, List[str]]):
+        supplier_key (str | Unset):
+        asked (bool | Unset):
+        file_name (str | Unset):
+        points (float | None | Unset):
+        flagged (bool | Unset):
+        file_id (str | Unset):
+        text_answer (str | Unset):
+        selected_option_ids (list[str] | Unset):
     """
 
-    supplier_key: Union[Unset, str] = UNSET
-    asked: Union[Unset, bool] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    points: Union[None, Unset, float] = UNSET
-    flagged: Union[Unset, bool] = UNSET
-    file_id: Union[Unset, str] = UNSET
-    text_answer: Union[Unset, str] = UNSET
-    selected_option_ids: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    supplier_key: str | Unset = UNSET
+    asked: bool | Unset = UNSET
+    file_name: str | Unset = UNSET
+    points: float | None | Unset = UNSET
+    flagged: bool | Unset = UNSET
+    file_id: str | Unset = UNSET
+    text_answer: str | Unset = UNSET
+    selected_option_ids: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         supplier_key = self.supplier_key
 
         asked = self.asked
 
         file_name = self.file_name
 
-        points: Union[None, Unset, float]
+        points: float | None | Unset
         if isinstance(self.points, Unset):
             points = UNSET
         else:
@@ -51,11 +55,11 @@ class SourcingComparisonAnswer:
 
         text_answer = self.text_answer
 
-        selected_option_ids: Union[Unset, List[str]] = UNSET
+        selected_option_ids: list[str] | Unset = UNSET
         if not isinstance(self.selected_option_ids, Unset):
             selected_option_ids = self.selected_option_ids
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if supplier_key is not UNSET:
@@ -78,20 +82,20 @@ class SourcingComparisonAnswer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
         supplier_key = d.pop("supplierKey", UNSET)
 
         asked = d.pop("asked", UNSET)
 
         file_name = d.pop("fileName", UNSET)
 
-        def _parse_points(data: object) -> Union[None, Unset, float]:
+        def _parse_points(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         points = _parse_points(d.pop("points", UNSET))
 
@@ -101,7 +105,7 @@ class SourcingComparisonAnswer:
 
         text_answer = d.pop("textAnswer", UNSET)
 
-        selected_option_ids = cast(List[str], d.pop("selectedOptionIds", UNSET))
+        selected_option_ids = cast(list[str], d.pop("selectedOptionIds", UNSET))
 
         sourcing_comparison_answer = cls(
             supplier_key=supplier_key,
@@ -118,7 +122,7 @@ class SourcingComparisonAnswer:
         return sourcing_comparison_answer
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

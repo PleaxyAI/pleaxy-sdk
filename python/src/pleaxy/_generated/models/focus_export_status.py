@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 FocusExportStatus = Literal["ready"]
 
-FOCUS_EXPORT_STATUS_VALUES: Set[FocusExportStatus] = {
+FOCUS_EXPORT_STATUS_VALUES: set[FocusExportStatus] = {
     "ready",
 }
 

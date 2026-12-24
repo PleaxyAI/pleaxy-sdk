@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 DueRuleInputFrom = Literal["end_of_month", "invoice_date", "next_month_day"]
 
-DUE_RULE_INPUT_FROM_VALUES: Set[DueRuleInputFrom] = {
+DUE_RULE_INPUT_FROM_VALUES: set[DueRuleInputFrom] = {
     "end_of_month",
     "invoice_date",
     "next_month_day",

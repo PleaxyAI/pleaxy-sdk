@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.receipt_reading_view_status import (
     ReceiptReadingViewStatus,
@@ -21,38 +25,38 @@ T = TypeVar("T", bound="ReceiptReadingView")
 class ReceiptReadingView:
     """
     Attributes:
-        po_id (Union[Unset, str]):
-        file_id (Union[Unset, str]):
-        file_name (Union[Unset, str]):
-        status (Union[Unset, ReceiptReadingViewStatus]):
-        started_at (Union[Unset, str]):
-        finished_at (Union[Unset, str]):
-        reading (Union[Unset, ReceiptReading]):
-        error (Union[Unset, str]):
-        error_message_id (Union[Unset, str]):
-        error_params (Union[Unset, ReceiptReadingViewErrorParams]):
+        po_id (str | Unset):
+        file_id (str | Unset):
+        file_name (str | Unset):
+        status (ReceiptReadingViewStatus | Unset):
+        started_at (str | Unset):
+        finished_at (str | Unset):
+        reading (ReceiptReading | Unset):
+        error (str | Unset):
+        error_message_id (str | Unset):
+        error_params (ReceiptReadingViewErrorParams | Unset):
     """
 
-    po_id: Union[Unset, str] = UNSET
-    file_id: Union[Unset, str] = UNSET
-    file_name: Union[Unset, str] = UNSET
-    status: Union[Unset, ReceiptReadingViewStatus] = UNSET
-    started_at: Union[Unset, str] = UNSET
-    finished_at: Union[Unset, str] = UNSET
-    reading: Union[Unset, "ReceiptReading"] = UNSET
-    error: Union[Unset, str] = UNSET
-    error_message_id: Union[Unset, str] = UNSET
-    error_params: Union[Unset, "ReceiptReadingViewErrorParams"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    po_id: str | Unset = UNSET
+    file_id: str | Unset = UNSET
+    file_name: str | Unset = UNSET
+    status: ReceiptReadingViewStatus | Unset = UNSET
+    started_at: str | Unset = UNSET
+    finished_at: str | Unset = UNSET
+    reading: ReceiptReading | Unset = UNSET
+    error: str | Unset = UNSET
+    error_message_id: str | Unset = UNSET
+    error_params: ReceiptReadingViewErrorParams | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         po_id = self.po_id
 
         file_id = self.file_id
 
         file_name = self.file_name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -60,7 +64,7 @@ class ReceiptReadingView:
 
         finished_at = self.finished_at
 
-        reading: Union[Unset, Dict[str, Any]] = UNSET
+        reading: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reading, Unset):
             reading = self.reading.to_dict()
 
@@ -68,11 +72,11 @@ class ReceiptReadingView:
 
         error_message_id = self.error_message_id
 
-        error_params: Union[Unset, Dict[str, Any]] = UNSET
+        error_params: dict[str, Any] | Unset = UNSET
         if not isinstance(self.error_params, Unset):
             error_params = self.error_params.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if po_id is not UNSET:
@@ -99,13 +103,13 @@ class ReceiptReadingView:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.receipt_reading import ReceiptReading
         from ..models.receipt_reading_view_error_params import (
             ReceiptReadingViewErrorParams,
         )
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         po_id = d.pop("poId", UNSET)
 
         file_id = d.pop("fileId", UNSET)
@@ -113,7 +117,7 @@ class ReceiptReadingView:
         file_name = d.pop("fileName", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ReceiptReadingViewStatus]
+        status: ReceiptReadingViewStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -124,7 +128,7 @@ class ReceiptReadingView:
         finished_at = d.pop("finishedAt", UNSET)
 
         _reading = d.pop("reading", UNSET)
-        reading: Union[Unset, ReceiptReading]
+        reading: ReceiptReading | Unset
         if isinstance(_reading, Unset):
             reading = UNSET
         else:
@@ -135,7 +139,7 @@ class ReceiptReadingView:
         error_message_id = d.pop("errorMessageId", UNSET)
 
         _error_params = d.pop("errorParams", UNSET)
-        error_params: Union[Unset, ReceiptReadingViewErrorParams]
+        error_params: ReceiptReadingViewErrorParams | Unset
         if isinstance(_error_params, Unset):
             error_params = UNSET
         else:
@@ -158,7 +162,7 @@ class ReceiptReadingView:
         return receipt_reading_view
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

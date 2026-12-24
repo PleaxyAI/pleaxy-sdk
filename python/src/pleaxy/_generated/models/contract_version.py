@@ -1,7 +1,11 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from typing_extensions import Self
 
 from ..models.contract_version_status import (
     ContractVersionStatus,
@@ -25,47 +29,45 @@ T = TypeVar("T", bound="ContractVersion")
 class ContractVersion:
     """
     Attributes:
-        contract_id (Union[Unset, str]):
-        version (Union[Unset, float]):
-        effective_from (Union[Unset, str]):
-        created_at (Union[Unset, str]):
-        created_by (Union[Unset, str]):
-        changed_fields (Union[Unset, List[str]]):
-        source_import_id (Union[Unset, str]):
-        supplier_acknowledgement (Union[Unset, ContractAcknowledgement]):
-        price_increases (Union[Unset, List['PriceIncreaseFinding']]):
-        price_increase_unchecked (Union[Unset, ContractVersionPriceIncreaseUnchecked]):
-        status (Union[Unset, ContractVersionStatus]):
-        currency (Union[Unset, str]):
-        tolerance_pct (Union[Unset, float]):
-        start_date (Union[Unset, str]):
-        end_date (Union[Unset, str]):
-        total_cap_amount (Union[Unset, float]):
-        terms (Union[Unset, List['ContractTerm']]):
+        contract_id (str | Unset):
+        version (float | Unset):
+        effective_from (str | Unset):
+        created_at (str | Unset):
+        created_by (str | Unset):
+        changed_fields (list[str] | Unset):
+        source_import_id (str | Unset):
+        supplier_acknowledgement (ContractAcknowledgement | Unset):
+        price_increases (list[PriceIncreaseFinding] | Unset):
+        price_increase_unchecked (ContractVersionPriceIncreaseUnchecked | Unset):
+        status (ContractVersionStatus | Unset):
+        currency (str | Unset):
+        tolerance_pct (float | Unset):
+        start_date (str | Unset):
+        end_date (str | Unset):
+        total_cap_amount (float | Unset):
+        terms (list[ContractTerm] | Unset):
     """
 
-    contract_id: Union[Unset, str] = UNSET
-    version: Union[Unset, float] = UNSET
-    effective_from: Union[Unset, str] = UNSET
-    created_at: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    changed_fields: Union[Unset, List[str]] = UNSET
-    source_import_id: Union[Unset, str] = UNSET
-    supplier_acknowledgement: Union[Unset, "ContractAcknowledgement"] = UNSET
-    price_increases: Union[Unset, List["PriceIncreaseFinding"]] = UNSET
-    price_increase_unchecked: Union[Unset, "ContractVersionPriceIncreaseUnchecked"] = (
-        UNSET
-    )
-    status: Union[Unset, ContractVersionStatus] = UNSET
-    currency: Union[Unset, str] = UNSET
-    tolerance_pct: Union[Unset, float] = UNSET
-    start_date: Union[Unset, str] = UNSET
-    end_date: Union[Unset, str] = UNSET
-    total_cap_amount: Union[Unset, float] = UNSET
-    terms: Union[Unset, List["ContractTerm"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contract_id: str | Unset = UNSET
+    version: float | Unset = UNSET
+    effective_from: str | Unset = UNSET
+    created_at: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    changed_fields: list[str] | Unset = UNSET
+    source_import_id: str | Unset = UNSET
+    supplier_acknowledgement: ContractAcknowledgement | Unset = UNSET
+    price_increases: list[PriceIncreaseFinding] | Unset = UNSET
+    price_increase_unchecked: ContractVersionPriceIncreaseUnchecked | Unset = UNSET
+    status: ContractVersionStatus | Unset = UNSET
+    currency: str | Unset = UNSET
+    tolerance_pct: float | Unset = UNSET
+    start_date: str | Unset = UNSET
+    end_date: str | Unset = UNSET
+    total_cap_amount: float | Unset = UNSET
+    terms: list[ContractTerm] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         contract_id = self.contract_id
 
         version = self.version
@@ -76,28 +78,28 @@ class ContractVersion:
 
         created_by = self.created_by
 
-        changed_fields: Union[Unset, List[str]] = UNSET
+        changed_fields: list[str] | Unset = UNSET
         if not isinstance(self.changed_fields, Unset):
             changed_fields = self.changed_fields
 
         source_import_id = self.source_import_id
 
-        supplier_acknowledgement: Union[Unset, Dict[str, Any]] = UNSET
+        supplier_acknowledgement: dict[str, Any] | Unset = UNSET
         if not isinstance(self.supplier_acknowledgement, Unset):
             supplier_acknowledgement = self.supplier_acknowledgement.to_dict()
 
-        price_increases: Union[Unset, List[Dict[str, Any]]] = UNSET
+        price_increases: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.price_increases, Unset):
             price_increases = []
             for price_increases_item_data in self.price_increases:
                 price_increases_item = price_increases_item_data.to_dict()
                 price_increases.append(price_increases_item)
 
-        price_increase_unchecked: Union[Unset, Dict[str, Any]] = UNSET
+        price_increase_unchecked: dict[str, Any] | Unset = UNSET
         if not isinstance(self.price_increase_unchecked, Unset):
             price_increase_unchecked = self.price_increase_unchecked.to_dict()
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status
 
@@ -111,14 +113,14 @@ class ContractVersion:
 
         total_cap_amount = self.total_cap_amount
 
-        terms: Union[Unset, List[Dict[str, Any]]] = UNSET
+        terms: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.terms, Unset):
             terms = []
             for terms_item_data in self.terms:
                 terms_item = terms_item_data.to_dict()
                 terms.append(terms_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if contract_id is not UNSET:
@@ -159,7 +161,7 @@ class ContractVersion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contract_acknowledgement import ContractAcknowledgement
         from ..models.contract_term import ContractTerm
         from ..models.contract_version_price_increase_unchecked import (
@@ -167,7 +169,7 @@ class ContractVersion:
         )
         from ..models.price_increase_finding import PriceIncreaseFinding
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         contract_id = d.pop("contractId", UNSET)
 
         version = d.pop("version", UNSET)
@@ -178,12 +180,12 @@ class ContractVersion:
 
         created_by = d.pop("createdBy", UNSET)
 
-        changed_fields = cast(List[str], d.pop("changedFields", UNSET))
+        changed_fields = cast(list[str], d.pop("changedFields", UNSET))
 
         source_import_id = d.pop("sourceImportId", UNSET)
 
         _supplier_acknowledgement = d.pop("supplierAcknowledgement", UNSET)
-        supplier_acknowledgement: Union[Unset, ContractAcknowledgement]
+        supplier_acknowledgement: ContractAcknowledgement | Unset
         if isinstance(_supplier_acknowledgement, Unset):
             supplier_acknowledgement = UNSET
         else:
@@ -191,17 +193,19 @@ class ContractVersion:
                 _supplier_acknowledgement
             )
 
-        price_increases = []
         _price_increases = d.pop("priceIncreases", UNSET)
-        for price_increases_item_data in _price_increases or []:
-            price_increases_item = PriceIncreaseFinding.from_dict(
-                price_increases_item_data
-            )
+        price_increases: list[PriceIncreaseFinding] | Unset = UNSET
+        if _price_increases is not UNSET:
+            price_increases = []
+            for price_increases_item_data in _price_increases:
+                price_increases_item = PriceIncreaseFinding.from_dict(
+                    price_increases_item_data
+                )
 
-            price_increases.append(price_increases_item)
+                price_increases.append(price_increases_item)
 
         _price_increase_unchecked = d.pop("priceIncreaseUnchecked", UNSET)
-        price_increase_unchecked: Union[Unset, ContractVersionPriceIncreaseUnchecked]
+        price_increase_unchecked: ContractVersionPriceIncreaseUnchecked | Unset
         if isinstance(_price_increase_unchecked, Unset):
             price_increase_unchecked = UNSET
         else:
@@ -210,7 +214,7 @@ class ContractVersion:
             )
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ContractVersionStatus]
+        status: ContractVersionStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -226,12 +230,14 @@ class ContractVersion:
 
         total_cap_amount = d.pop("totalCapAmount", UNSET)
 
-        terms = []
         _terms = d.pop("terms", UNSET)
-        for terms_item_data in _terms or []:
-            terms_item = ContractTerm.from_dict(terms_item_data)
+        terms: list[ContractTerm] | Unset = UNSET
+        if _terms is not UNSET:
+            terms = []
+            for terms_item_data in _terms:
+                terms_item = ContractTerm.from_dict(terms_item_data)
 
-            terms.append(terms_item)
+                terms.append(terms_item)
 
         contract_version = cls(
             contract_id=contract_id,
@@ -257,7 +263,7 @@ class ContractVersion:
         return contract_version
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

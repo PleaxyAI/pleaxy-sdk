@@ -1,4 +1,4 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 AiSpendResponseNotReadableItemInvoicer = Literal[
     "anthropic",
@@ -24,7 +24,7 @@ AiSpendResponseNotReadableItemInvoicer = Literal[
     "zoom",
 ]
 
-AI_SPEND_RESPONSE_NOT_READABLE_ITEM_INVOICER_VALUES: Set[
+AI_SPEND_RESPONSE_NOT_READABLE_ITEM_INVOICER_VALUES: set[
     AiSpendResponseNotReadableItemInvoicer
 ] = {
     "anthropic",

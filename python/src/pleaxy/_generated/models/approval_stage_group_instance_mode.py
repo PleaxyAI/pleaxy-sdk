@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ApprovalStageGroupInstanceMode = Literal["parallel", "sequential"]
 
-APPROVAL_STAGE_GROUP_INSTANCE_MODE_VALUES: Set[ApprovalStageGroupInstanceMode] = {
+APPROVAL_STAGE_GROUP_INSTANCE_MODE_VALUES: set[ApprovalStageGroupInstanceMode] = {
     "parallel",
     "sequential",
 }

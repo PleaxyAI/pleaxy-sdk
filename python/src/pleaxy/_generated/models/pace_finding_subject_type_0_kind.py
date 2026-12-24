@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 PaceFindingSubjectType0Kind = Literal["ai_invoicer"]
 
-PACE_FINDING_SUBJECT_TYPE_0_KIND_VALUES: Set[PaceFindingSubjectType0Kind] = {
+PACE_FINDING_SUBJECT_TYPE_0_KIND_VALUES: set[PaceFindingSubjectType0Kind] = {
     "ai_invoicer",
 }
 

@@ -1,10 +1,10 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 ContractComplianceResultTermsAcknowledgement = Literal[
     "acknowledged", "disputed", "pending"
 ]
 
-CONTRACT_COMPLIANCE_RESULT_TERMS_ACKNOWLEDGEMENT_VALUES: Set[
+CONTRACT_COMPLIANCE_RESULT_TERMS_ACKNOWLEDGEMENT_VALUES: set[
     ContractComplianceResultTermsAcknowledgement
 ] = {
     "acknowledged",

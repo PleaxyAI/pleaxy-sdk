@@ -1,8 +1,8 @@
-from typing import Literal, Set, cast
+from typing import Literal, cast
 
 CreateSupplierStatementInputDateOrder = Literal["dmy", "mdy"]
 
-CREATE_SUPPLIER_STATEMENT_INPUT_DATE_ORDER_VALUES: Set[
+CREATE_SUPPLIER_STATEMENT_INPUT_DATE_ORDER_VALUES: set[
     CreateSupplierStatementInputDateOrder
 ] = {
     "dmy",
